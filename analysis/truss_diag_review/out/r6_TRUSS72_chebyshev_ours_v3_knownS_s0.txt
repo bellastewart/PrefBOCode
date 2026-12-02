@@ -1,0 +1,1 @@
+TRUSS72_chebyshev ours_v3_knownS s0 logged 426.2 | full: regret   503.7 g^   9.62 a^   5.26 h [2.04, -9.23, -21.93] | gh: regret   516.6 g^   9.69 a^   3.12 h [2.09, -9.28, -22.21]

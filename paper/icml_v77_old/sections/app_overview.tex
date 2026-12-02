@@ -1,0 +1,34 @@
+\section*{Appendix Overview}
+
+\Cref{app:setting,app:main} contain the full theory with all proofs: the setting,
+identifiability and the separations between learner classes (\cref{app:setting}), and the main
+regret theorem for the round-batched algorithm PM-MR with its corollaries
+(\cref{app:main}). \Cref{app:experiments} gives experimental details, the pre-registration and
+audit, all per-problem tables, the baselines and their fairness reviews, negative results and
+the compute statement.
+
+
+\begin{table}[h]
+\caption{Notation of the main text (\cref{sec:setting}). In the theory appendices the hint set $\Ss$ is written $\sA$ and $s=1$.}
+\label{tab:notation}
+\vskip -0.05in
+\begin{center}\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$x\in\cX\subset\R^d$ & design; $d$ = design dimension \\
+$h:\cX\to\R^m$ & simulator (measured outcomes); $m$ outcomes \\
+$g:\R^m\to\R$ & trade-off between outcomes (unknown) \\
+$a:\cX\to\R$ & unmeasured part of the preference (unknown) \\
+$U=g\circ h+a$ & engineer's utility; $x^\star$ maximizes $U$ \\
+$\Ss\subseteq\{1,\dots,d\}$ & hint set: variables $a$ depends on; $d_a=|\Ss|$ \\
+$s$ & noise scale of the answers (unit of regret) \\
+$N_\mathrm{S},N_\mathrm{O},N_\mathrm{D}$ & numbers of simulations, outcome and \\
+ & design comparisons; $N_\mathrm{O}+N_\mathrm{D}$ = human effort \\
+$r(\hat x)$ & regret $\bigl(U(x^\star)-U(\hat x)\bigr)/s$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vskip -0.15in
+\end{table}

@@ -1,0 +1,9 @@
+{"code_dir": "/pscratch/sd/i/istewart/prefbo_runs/code_snapshots/v5_named", "code_hash": "2def10121bfe58ae",
+ "measured_cpu_s_per_run": {"theiner_d4_native_RE37": [118, 187], "theiner_d20": 160, "theiner_d50": [147, 309], "boap_d4": [11, 14], "boap_d50": [28, 30]},
+ "measured_peak_gb_per_run": {"theiner_d4_first_run_in_process": [1.2, 1.8], "theiner_d20": 0.84, "theiner_d50": [0.90, 0.92], "boap": [0.52, 0.57]},
+ "not_measured": "problems other than RE37; number of outcomes m (the low-fidelity GP is scalar, so m should matter little); d = 10",
+ "files": {
+  "N_native.tasks": {"runs": 1920, "core_h_est": 58, "NPAR": 126, "wall_est_min": 28, "allow_min": 45, "out": "/pscratch/sd/i/istewart/prefbo_runs/suite_named"},
+  "N_heldout.tasks": {"runs": 920, "core_h_est": 10, "NPAR": 126, "wall_est_min": 5, "allow_min": 15, "out": "/pscratch/sd/i/istewart/prefbo_runs/v5_named"},
+  "N_heldout_theiner_FAILED_ACCEPTANCE.tasks": {"runs": 920, "core_h_est": 82, "NPAR": 126, "wall_est_min": 39, "allow_min": 60, "out": "/pscratch/sd/i/istewart/prefbo_runs/v5_named", "note": "did not pass the pre-written acceptance test at d = 50 (NAMED_LEDGER entry 7); run only on the manager's decision"}},
+ "rule": "Theiner 200 s/run native, 320 s/run held-out (largest measured x ~1.05-1.3); BOAP 20 / 40 s; 126 parallel; peak memory <= 2 GB x 126 = 252 GB"}

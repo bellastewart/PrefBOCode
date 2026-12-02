@@ -1,0 +1,401 @@
+\section{Experimental Details and Further Results}\label{app:experiments}
+
+Every number in this appendix comes from the pre-registration records, the independent
+analyses and adversarial reviews of each study, and the raw run logs; these will be provided as
+an anonymized supplementary archive. \authorcheck{Prepare the anonymized supplementary archive
+(logs, analysis scripts, pre-registration ledger).}
+
+\subsection{Tasks and screening}\label{app:exp-tasks}
+
+\paragraph{Utility.} Outcomes are normalized by the 0.5\% and 99.5\% percentiles of a $2^{16}$-point
+Sobol sample. The unmeasured part is $\lambda\,c_a\,a_\mathrm{raw}(x_\Ss)$ with $c_a=\mathrm{sd}(g\circ h)/\mathrm{sd}(a_\mathrm{raw})$,
+where $a_\mathrm{raw}\le0$ is a concave quadratic bump with an interior maximum, or a held-back objective.
+$\lambda$ is found by bisection in $[0.05,20]$ so that the regret of the cached maximizer of
+$g\circ h$ equals 10 noise scales, and rounded to three significant digits.
+
+\paragraph{Screening (fixed before any method ran).} A task is kept if (1) the matched cost is
+within $10\pm20\%$; (2) the minimum cost over near-maximizers of $g\circ h$ (within $0.1$) is at
+least 3; (3) the best corner of the design cube has regret at least 3; (4) $2\le\mathrm{sd}(U)/s\le30$;
+(5) an independent search does not beat the cached optimum by more than $0.01$; (6) for $m=1$
+only one trade-off is kept. Of 56 candidates, 24 tasks on 8 problems pass. Held-back objectives
+pass only on RE42: elsewhere they put the optimum on a corner of the cube or cost nothing to
+ignore. RE31 and RE32 fail all candidates. Rule (5) was later found to be violated by the three
+RE35 tasks (cached optimum beaten by $0.17$--$0.21$); no conclusion depends on RE35.
+
+\begin{table}[h]
+\caption{Frozen breadth tasks (24 tasks, native $d$). bump = synthetic bump on variables 1--3;
+h.b. = held-back objective. RE37 was the development problem; RE33 was used in early
+experiments; the other six problems were untouched.}
+\label{tab:app-breadth-tasks}
+\begin{center}\small
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Problem & $d$ & $m$ & tasks ($g$, $a$, $\lambda$) \\
+\midrule
+RE21 & 4 & 1 & Chebyshev/bump/1.82 \\
+RE33 & 4 & 2 & Cheb./bump/0.821; target/bump/0.358; priority/bump/0.728 \\
+RE34 & 5 & 2 & Cheb./bump/3.28; target/bump/0.419; priority/bump/3.37 \\
+RE35 & 7 & 2 & Cheb./bump/1.09; target/bump/0.32; priority/bump/0.964 \\
+RE37 & 4 & 2 & Cheb./bump/3.93; target/bump/2.04; priority/bump/2.69 \\
+RE41 & 7 & 3 & Cheb./bump/5.2; target/bump/0.956; priority/bump/1.5 \\
+RE42 & 6 & 3 & Cheb./h.b./2.73; target/h.b./0.981; priority/h.b./1.82; \\
+     &   &   & target/bump/1.3; priority/bump/2.95 \\
+RE61 & 3 & 5 & Cheb./bump/2.76; target/bump/1.15; priority/bump/2.38 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Held-out cells.} For each held-out problem the first trade-off with a frozen
+native bump task was used, at $d\in\{d_0,10,20,50\}$, lift seed 0, with $\lambda$ re-matched per
+cell: RE34 (Chebyshev; $\lambda=3.28,2.99,2.8,2.72$), RE35 (Chebyshev; $1.09,0.996,0.973,0.893$),
+RE41 (Chebyshev; $5.2,4.31,4.24,4.15$), RE42 (target-then-minimize; $1.3,1.17,1.15,1.13$),
+RE61 (Chebyshev; $2.76,1.86,4.09,1.79$). RE33 was also selected, but its $d=50$ cell failed
+screening, so it is not a dimension-test problem (23 of 24 cells included). The cost of
+ignoring $a$ is 10 at the cached maximizer of $g\circ h$, but the smallest cost over its
+near-maximizers is below 3 in some lifted cells, which is why BOPE's realized regret can differ
+from 10.
+
+\paragraph{Lifting.} $W\in\R^{d_0\times d}$ has rows with disjoint supports (variable $j\le d_0$ in
+group $j$, the other variables dealt to groups in a seeded random order), weights drawn from
+$U(0.5,1.5)$ and normalized to sum to one, so $Wx\in[0,1]^{d_0}$ and the map is onto. The
+unmeasured part is evaluated on $x_1,x_2,x_3$ of the lifted design. At $d=50$ an independent
+50-dimensional search did not beat the cached optimum, which lies within $0.05$--$0.31$ of the
+upper bound $\max g\circ h+\max a$.
+
+\paragraph{Simulated engineer.} Answers follow \cref{eq:bt} with the noise scale $s$ set from
+$g\circ h$ on the native space (target error $0.3$ among the top 10\% of designs). Logged
+answer frequencies match $\sigma(\Delta U/s)$ within $0.025$ in every probability bin.
+
+\subsection{Method settings}\label{app:exp-method}
+
+\begin{table}[h]
+\caption{Settings of \ours\ (identical for the matched baselines where they apply). None was
+tuned on held-out problems.}
+\label{tab:app-settings}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Setting & Value & How chosen \\
+\midrule
+plausible-set width $\omega$ & 1 & selected on RE37, $d=4$ (earlier version) \\
+pool: Sobol / local candidates & 256 / 64 & inherited \\
+search for $\hat x$: starts / restarts / iterations & 256 / 8 / 100 & a priori \\
+optimistic challengers / iterations & 16 / 60 & a priori \\
+recommendation search & 1{,}024 / 6 / 60 & inherited \\
+outcome-stage target $\tau_\mathrm{O}$ & 1 noise scale & a priori \\
+cap on outcome comparisons & $n/2$ & a priori \\
+simulations & 1 per 2 comparisons, cap $2(d+1)+n/2$ & inherited (BOPE's schedule) \\
+kernel on $a$ & ARD on $x_\Ss$, dimension-scaled log-normal prior & told $\Ss$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Relation to the analysed algorithm.} \Cref{thm:main-informal} covers PM-MR, not
+\ours. They share the joint model of $g$ and $a$, the restriction to plausibly optimal
+designs, and the max-variance pair rule. The proof does not cover \ours's Laplace posterior,
+refitted hyperparameters and outcome model, width $\omega=1$ instead of $\beta$, lack of rounds
+and elimination, and continuous search.
+
+
+\subsection{Pre-registration, development and audit}\label{app:exp-protocol}
+
+\paragraph{Development.} Development used lifted RE37 only, in at most three rounds, each with
+its expectation written in an append-only ledger before running. Round 1 (continuous search,
+staged outcome comparisons, paced simulations) and round 2 failed the pre-stated criterion at
+$d=50$ ($+0.52\pm1.46$ over PBO, needed $\ge1$ and $\ge2$ SE). The diagnosis was that the
+kernel of $a$ spent variance on the 47 irrelevant variables. Round 3 tried two variants fixed by
+the coordinator before running: a sparsity (SAAS-type) prior on the kernel of $a$, which failed
+its criterion, and the known-$\Ss$ variant, which passed ($+3.35\pm0.41$, 10 of 10 seeds). The
+known-$\Ss$ variant was frozen (code hash recorded) and the primary test was changed to the
+known-$\Ss$ pair before any held-out run. This change is a selection: it was the second of two
+variants after two failed rounds, and it is the variant given more information.
+
+\paragraph{Pre-registered predictions and outcomes.} \Cref{tab:app-predictions} lists every
+prediction made before the held-out run, with the verdicts of the independent analysis and
+the corrections of the adversarial review.
+
+\begin{table}[h]
+\caption{Held-out predictions (written before the runs) and verdicts.}
+\label{tab:app-predictions}
+\begin{center}\small
+\begin{tabular}{@{}p{7.2cm}p{2.3cm}p{5.6cm}@{}}
+\toprule
+Prediction & Verdict & Number \\
+\midrule
+Pooled $D(50)\ge1$ and positive on every problem (primary) & matched & $+4.70\pm0.15$; 5/5; $p=0.001$ \\
+$D$ grows with $\log d$ & matched & slope $+2.13\pm0.06$; $p=0.001$ \\
+Measured part of ours within 1 of BOPE's in every cell & refuted & gap $>1$ in 10/23 cells, all at low $d$ \\
+Ours not better than ours without outcome comparisons ($|\cdot|<0.5$) & matched & $+0.12\pm0.07$ at $d\ge20$ \\
+Ours at least as good as BOPE-then-pick at $d\ge20$ & matched & $+14.1\pm0.9$ \\
+Native: ours not better than PBO, worse by $\le0.5$ & matched & $-0.07$ to $+0.12$ \\
+Ours worse than PBO at 20--40 comparisons at every $d$ & not matched & 8/23 cells at 20 \\
+No native regression vs.\ earlier version & matched & 1/20 flagged \\
+Original primary (not told $\Ss$; superseded) & passes & $+2.08\pm0.19$, 10/10, 5/5 \\
+Proxy with true $g$, told $\Ss$, ties ours within 0.5 on $\ge4/5$ & held & better than ours on 5/5 \\
+Proxy with guessed $g$, told $\Ss$, $\ge1$ worse on $\ge4/5$ & refuted & 2/5 (RE41, RE42) \\
+Proxy with true $g$, told $\Ss$, flat in $d$ ($|d{=}50-\text{native}|<0.5$ on $\ge4/5$) & held & 4/5 (not RE42, $0.96$) \\
+BtR told $\Ss$ ties ours within 0.5 on $\ge4/5$ & refuted & 2/5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+The independent analysis applied the original ``outcome comparisons matter'' prediction to the
+known-$\Ss$ pair and reported it as narrowly refuted ($p=0.053$); the review notes that it was
+written for the arms not told $\Ss$, where it is nominally met ($+0.36\pm0.19$, $p=0.042$,
+unadjusted, secondary). Neither reading supports a benefit of outcome comparisons at $d=50$
+($+0.02\pm0.08$).
+
+\paragraph{Disclosures.} (1)~Before the held-out run, other workstreams had run earlier-version
+arms on some held-out problems (lifted RE34 and RE41 at $d=50$) and baseline arms on the native
+held-out tasks; the developer of the final method did not see those results, and no run of the
+final code on a held-out problem preceded the held-out run. (2)~Four planned ablations of the
+method not told $\Ss$ (pool-only search, cost-aware query choice, no adaptive simulations, 30
+fixed outcome comparisons) were dropped from the held-out run. (3)~The code state of the second
+development round was not snapshotted. (4)~The same synthetic bump, with a fixed centre, is used
+on every problem, so the five held-out problems differ only in their measured part.
+(5)~No preference-only arm with an embedding or additive kernel was run in this study, although
+the lift is exactly a low-dimensional linear embedding plus an axis-aligned part. A later
+pre-registered study (\cref{app:exp-embed}) ran PBO with the true lift matrix in its kernel (an
+oracle reference) and with a learned embedding (a documented fitting failure); embedded-search
+methods were not run, beyond a single-subspace HeSBO floor check. (6)~The told-$\Ss$ proxy arms
+and the 40-outcome-comparison BtR arm were run after the held-out analysis. The proxy arms were
+reviewed adversarially after the run (pairing, implementation and every quoted number
+reproduced from the raw logs); they were not reviewed for fairness before it. The
+40-comparison BtR arm was checked from the raw logs but not adversarially reviewed, and had only
+a smoke run instead of the acceptance test.
+
+\paragraph{Independent audit.} An automated harness rebuilds the ground truth without importing
+the method code, checks the simulated engineer, information access and budgets, reruns logs for
+determinism and recomputes the statistics. On the held-out run its verdict was ``FAIL + cannot
+audit''. Every FAIL was read by the reviewer: the RE35 native optimum (above); BOPE-then-pick
+asking design comparisons (by design); simulation counts below the cap (the cap is a maximum);
+and two arms being identical on RE61 native (expected, since $d=3=|\Ss|$). None concerns
+leakage or budgets. ``Cannot audit'' refers to method options the harness does not know.
+Determinism and statistics passed; five reruns were bit-identical. The reviewer's own
+reimplementation of $U$ reproduced 16{,}500 logged regrets to $2\times10^{-14}$.
+
+\subsection{Breadth study: per-problem results}\label{app:exp-breadth}
+
+\begin{table}[h]
+\caption{Breadth study (earlier version of our method), per problem: our method minus matched
+PBO on the whole-curve metric (AUC = mean over 10 checkpoints of $\min(r,10)$) and at 20
+comparisons; mean $\pm$ SE over 20 seeds. Negative = ours better.}
+\label{tab:app-breadth}
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Problem & $d$ & $m$ & ours $-$ PBO, AUC & Holm $p$ & ours $-$ PBO, at 20 \\
+\midrule
+RE61 & 3 & 5 & $-0.55\pm0.08$ & 0.0002 & $-2.13\pm0.43$ \\
+RE33 & 4 & 2 & $-0.45\pm0.06$ & $<0.001$ & $-0.58\pm0.24$ \\
+RE21 & 4 & 1 & $-0.10\pm0.12$ & -- & $-0.58\pm0.52$ \\
+RE37 & 4 & 2 & $+0.05\pm0.08$ & -- & $-0.22\pm0.56$ \\
+RE34 & 5 & 2 & $+0.17\pm0.14$ & -- & $+0.37\pm0.67$ \\
+RE42 & 6 & 3 & $+0.14\pm0.10$ & -- & $+0.56\pm0.28$ \\
+RE41 & 7 & 3 & $+0.14\pm0.11$ & -- & $-0.08\pm0.56$ \\
+RE35 & 7 & 2 & $+0.20\pm0.10$ & 0.08 & $+0.05\pm0.29$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+Over the 8 problems the mean AUC difference is $-0.05$ ($95\%$ interval $[-0.30,0.20]$,
+$p=0.95$): the pre-registered test of an advantage over matched PBO failed, and we report
+equivalence within $\pm0.25$ (two one-sided tests; not pre-registered as an equivalence test).
+Problems differ beyond noise: a 95\% prediction interval for a new problem is about
+$-0.05\pm0.74$. From 60 comparisons on, most runs are near the noise floor, so differences at 100
+comparisons ($\pm0.13$) are uninformative; at 20 comparisons equivalence holds only within
+$\pm0.89$.
+The design had 80\% power for an average effect of about $0.37$. When the weight of $a$ is
+varied ($\times\frac14,\frac12,1,2$ of the matched value), our method minus BOPE at 100
+comparisons is $-0.7,-3.2,-9.9,-24.4$ on RE61 and $-0.7,-3.2,-8.1,-20.2$ on RE41, tracking the
+cost of ignoring $a$ (10 of 10 seeds per chain, Holm $p=0.027$). Held-out per-cell results are
+in \cref{tab:app-heldout}.
+
+\begin{table}[h]
+\caption{\textbf{At $d=50$ the simulator methods have 5--18 times lower regret than PBO told
+the same hint set.} Regret after 100 comparisons (10 seeds). SD: \oursSD; PM: \ours, frozen.
+$D$ = PBO minus PM (pre-registered primary), $D_{\rm SD}$ = PBO minus SD (post hoc), $\pm$ SE.
+BtR: BOPE, then refine. All told $\Ss$. BOPE: \cref{sec:exp-extremes}.}
+\label{tab:heldout}
+\vskip -0.05in
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Problem & SD & PM & PBO & BtR & $D_{\rm SD}$ & $D$ \\
+\midrule
+RE34 & 0.50 & 0.61 & 6.37 & 1.36 & $+5.87\pm0.41$ & $+5.75\pm0.42$ \\
+RE35 & 0.39 & 0.41 & 4.57 & 0.54 & $+4.17\pm0.45$ & $+4.16\pm0.36$ \\
+RE41 & 0.38 & 0.30 & 5.43 & 1.22 & $+5.04\pm0.28$ & $+5.13\pm0.16$ \\
+RE42 & 1.35 & 1.38 & 6.89 & 3.37 & $+5.53\pm0.29$ & $+5.51\pm0.33$ \\
+RE61 & 0.62 & 0.44 & 3.40 & 0.76 & $+2.77\pm0.26$ & $+2.95\pm0.26$ \\
+\midrule
+Pooled & 0.65 & 0.63 & 5.33 & 1.45 & $+4.68\pm0.16$ & $+4.70\pm0.15$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\input{sections/app_table_heldout}
+\input{sections/app_table_family}
+
+\begin{figure*}[h]
+  \centering
+  \figslot{figures/fig4_family.pdf}{\textwidth}{4.5cm}
+  \vskip -0.05in
+  \caption{\textbf{Hybrids with a fixed trade-off stop improving at the level their trade-off
+  allows; pooled over problems, ours keeps improving.} Regret against human comparisons at
+  $d=50$, all told $\Ss$ (mean $\pm$2 SE, 10 seeds), on RE42, RE34, RE35 (largest, median,
+  smallest gap between BtR and ours) and pooled (with the guessed-proxy failure on RE41,
+  $14.4$). Ours: \ours\ (with outcome comparisons); behind for 10--20 comparisons. Lighter dashed: BtR, 40 outcome comparisons.}
+  \label{fig:family}
+  \vskip -0.1in
+\end{figure*}
+
+
+\begin{figure}[h]
+  \centering
+  \figslot{figures/fig5_breadth.pdf}{\textwidth}{5cm}
+  \caption{\textbf{At native dimension the earlier version of our method is on par with matched
+  preference-only BO and with refined workflows, ahead of PBO-EUBO, and far ahead of BOPE.}
+  Paired differences ours minus comparator per problem at 100 comparisons and on the area under
+  the regret curve (here the \emph{uncapped} mean over the 10 checkpoints; the text and
+  \cref{tab:app-breadth} use the capped version), 24 tasks on 8 problems, mean $\pm$2 SE over 20
+  seeds, and the mean of the 8 problems $\pm$2 SE over problems. At 100 comparisons: matched PBO
+  $+0.05\pm0.08$, Pareto-pick-then-refine $-0.03\pm0.09$, proxy plus guessed linear trade-off
+  $-0.18\pm0.19$, PBO-EUBO $-0.51\pm0.15$, BOPE $-10.3\pm1.7$; BO on the true utility is
+  $0.43\pm0.20$ better than ours.}
+  \label{fig:breadth}
+\end{figure}
+
+\subsection{Baselines and their fairness reviews}\label{app:exp-baselines}
+
+Every baseline was built by one agent and reviewed by another that had not built it, in three
+rounds.
+\begin{itemize}[leftmargin=1.2em]
+\item \emph{Round 1.} Frozen-set workflows (multi-objective BO then pick; BOPE then pick;
+  random then pick) were judged \emph{not} fair representatives: their final regret is within
+  $0.08$--$0.16$ of the best candidate in their frozen set, so their losses measure the set, not
+  the workflow. Proxy plus residual was judged fair with caveats.
+\item \emph{Round 2.} Strongest variants: with a refinement stage, multi-objective BO then
+  refine ties our method at 100 comparisons ($|D|\le0.2$ on 8/8 problems); BOPE then refine ties
+  at 100 and is behind on AUC by $1.34$ (8/8, $p=0.0078$); proxy plus residual is not behind on
+  AUC and ahead at 20 comparisons (true trade-off: $1.59$, 8/8; guessed linear: $1.00$, 6/8). Its
+  early lead comes from the proxy, not from simulating first.
+\item \emph{Round 3.} BOPE-then-refine told $\Ss$ was judged fair; its real limit is the trade-off
+  frozen after 20 outcome comparisons, a property of the approach. The reviewer proposed a
+  40-outcome-comparison sensitivity arm; it ends at $1.27$ pooled at $d=50$ (RE34 $1.20$, RE35
+  $0.66$, RE41 $1.03$, RE42 $2.73$, RE61 $0.74$), $0.64\pm0.14$ behind ours (9 of 10 seeds;
+  $0.18\pm0.15$ better than the 20-comparison arm, not significant, $p=0.14$; worse on RE35).
+  Unlike the 20-comparison arm, it had only a smoke run, not the six-criterion acceptance test. Proxy plus residual told $\Ss$ was validated
+  afterwards (\cref{tab:app-family}). We also reimplemented the methods of
+  \citet{theiner2026controller} and of BOAP \citep{avkumar2024boap} and ran them on the 24
+  small-problem tasks (20 seeds) and the 23 held-out cells (10 seeds). For Theiner et al.\ we
+  follow the paper's AR1 model, probit likelihood and two-phase schedule with EUBO, using
+  expectation propagation at MAP hyperparameters in place of NUTS; on the held-out cells we also
+  run our own extension told $\Ss$ (residual kernel on $x_\Ss$ only). BOAP needs a measured
+  objective, which our setting lacks; we give it a proxy of the simulated outcomes as its
+  objective and elicit $a$ by comparisons of $a$ alone. Since $a$ is not part of that objective,
+  BOAP here reduces to BO on the proxy. It ends at $4.3$--$48.3$ per task or cell: at least
+  $10.1$ behind ours pooled over the small problems and, told $\Ss$, at least $10.6$ at every $d$
+  of the held-out cells. Told $\Ss$, its preference model tracks $a$ (correlation $0.94$ at
+  $d=50$; $0.51$ without $\Ss$), yet it ends about $17$ behind ours at $d=50$. We count a problem
+  as ahead or behind when its mean paired difference exceeds $0.3$, and as level otherwise. On
+  the small problems, Theiner et al.'s model given the true trade-off is ahead of ours at 20
+  comparisons on 5 of 8 problems (level on 3; pooled $-1.32\pm0.50$ over problems) and behind at
+  100 on 8 of 8 ($+0.88\pm0.25$). At $d=50$, told $\Ss$ and given the true $g$, our extension of
+  it ends $1.77\pm0.17$ behind ours (10 of 10 seeds; behind on 4 of 5 problems, level on RE34;
+  with problems as units the 95\% interval, $-0.40$ to $3.94$, includes zero) and
+  $2.04\pm0.18$ behind the proxy-plus-residual hybrid with the same information. Of its 50 runs
+  there, 30 fail the trace test written before the runs, 25 of them because EUBO keeps re-asking
+  a near-tied pair (on development runs, a pair whose uncertainty was low-fidelity variance that
+  comparisons cannot reduce); we report this arm as run, not as validated, at a setting the
+  original paper did not test. At $d=50$ with the guessed linear trade-off, it fails on RE41
+  ($11.35$, of which $11.09$ in $g\circ h$) and RE42 ($4.28$), like the hybrid with that proxy.
+\item \emph{Preference-only.} PBO-EUBO (BoTorch) is ahead of every method at 10--20
+  comparisons and stalls later (64\% of its runs below 1 at 100, against 89--90\% for ours and
+  matched PBO). The restricted Thompson-sampling PBO of the BOPE paper did not plateau in 8 cells
+  under the pre-registered definition.
+\end{itemize}
+
+\subsection{Small problems: further checks}\label{app:exp-small-more}
+
+\paragraph{BOPE's own preference-only baseline.} It elicits preferences only over previously
+observed outcomes, chosen by Thompson sampling (an EUBO variant gave similar results), with new
+experiments chosen by noisy expected improvement. \citet{lin2022bope} report that it ``does not
+achieve the same level of performance'' as their preference-exploration acquisitions and, in
+their supplement for a single exploration stage, that PBO-based strategies ``make little
+progress in the optimization goal after the second stage''.
+Our replication of this restricted baseline found no plateau in any of 8 cells: it was slower
+than matched PBO but kept improving. We do not claim to explain the difference.
+
+\paragraph{When nothing is unmeasured.} With $a\equiv0$, BOPE is ahead of our method on all
+four tasks tried, by $0.6$--$1.0$ noise scales on the whole-curve metric, and level at 100
+comparisons; our method then behaves like PBO.
+
+\subsection{Outcome comparisons}\label{app:exp-outcome}
+
+The theory says outcome comparisons only reallocate human effort (\cref{prop:realloc-informal}).
+The experiments find no measurable benefit: $+0.02\pm0.08$ at $d=50$ held-out; in the breadth
+study the ablation without them is, if anything, better on the whole-curve metric (by $0.10$,
+95\% interval $[-0.01,0.20]$; 1 of 8 problems in favour of outcome comparisons); and in the
+first experiments, including cost ratios $c_\mathrm{D}/c_\mathrm{O}$ up to 8, they helped by 2 SE
+in 1 of 54 cells. On the trusses, told $\Ss$, \ours\ (with them) lost to PBO told $\Ss$
+on 2 of 3 trusses in both truss studies (it was ahead on the 25-bar truss), at cliff scale on the
+72-bar truss (\cref{app:exp-truss,app:exp-truss-conf}). Not told $\Ss$, BOPE-then-refine, which
+asks 20 outcome comparisons before 80 design comparisons, had the lowest mean truss regret of all
+arms without oracle information and was ahead of \oursSD\ by $1.10\pm0.23$
+(\cref{app:exp-truss-simb}); so outcome comparisons alone do not explain the collapse. Without them (\oursSD, told $\Ss$) mean
+regret was $1.2$--$6.1$ per cell in the first study, but one 25-bar run ended at $23.4$, above
+the box centre ($11.3$); in the third it ended worse than the cube centre in 5 of 120 runs.
+
+\input{sections/app_effort}
+
+\input{sections/app_truss}
+\input{sections/app_truss_conf}
+\input{sections/app_truss_simb}
+\input{sections/app_embed}
+
+\subsection{Negative and demoted results}\label{app:exp-negative}
+
+\paragraph{Constraints (demoted).} On four constrained problems, our method beat the better
+PBO by 2 SE on 2 of 3 evaluation tasks; the overall pre-registered verdict was ``mixed''. The
+advantage came from checking feasibility with the simulator, not from our preference model:
+PBO given a feasibility oracle is as good as ours on every task, and our method with the
+constraints ignored is no better than PBO. We therefore
+do not claim a constraints result.
+
+\paragraph{Transfer of the trade-off (negative).} Carrying the learned trade-off $g$ over a
+sequence of three related problems did not help in a pilot (three sequences, 3--5 seeds): no
+transfer version beat both from-scratch baselines on any sequence, and transfer was worse than
+starting from scratch in 8 of 9 cells.
+
+\paragraph{Learning $\Ss$ (negative).} A sparsity prior on the kernel of $a$ found the three
+relevant variables late or not at all in half the development seeds; held out, it was worse
+than plain PBO at $d=50$ ($-1.27\pm0.36$).
+
+\paragraph{Early experiments.} Before the method used the simulator for continuous search, our
+regret rose with $d$ like every other method's, and outcome comparisons helped in 1 of 54
+cells.
+
+\subsection{Compute}\label{app:exp-compute}
+
+All runs use one CPU thread; up to 126 runs share a node. Median wall time per run at $d=50$:
+our method about 9 minutes, without outcome comparisons about 9 minutes, BOPE about 17 minutes,
+proxy plus residual 5--6 minutes, PBO about 1 minute. The held-out study has 3{,}870 runs, plus
+230 (BtR), 460 (told-$\Ss$ proxy arms) and 230 (BtR with 40 outcome comparisons); the breadth
+study and its sweeps 5{,}640 runs; the two main baseline rounds 5{,}760 and 5{,}280 runs.
+The study of \cref{app:exp-truss} has 1{,}430 runs (4.1 node-hours), that of
+\cref{app:exp-truss-conf} 720 (about 2.7 node-hours), that of \cref{app:exp-truss-simb} 720
+(about 4.4 node-hours); the reimplemented
+named baselines 3{,}760 runs (3.5 node-hours, including a rerun of 27 Theiner et al.\ runs
+first killed for exceeding node memory). The embedding study (\cref{app:exp-embed}) has 800 held-out runs
+(one 8-minute job on one node) and 167 development runs and reruns.
+Development used about 75 minutes of wall time on at most three processes per round.
+Batch jobs on 128-core CPU nodes used about 20 node-hours in total by scheduler accounting,
+including cancelled, failed and diagnostic jobs; development and
+review runs on a shared login node are not included. Peak memory per run was below 1\,GB for our
+method and 2.1\,GB for BOPE-then-pick at $d=50$.

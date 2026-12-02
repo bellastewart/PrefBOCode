@@ -1,0 +1,13 @@
+{
+ "_doc": "seconds per run, one thread, login node, lifted RE37 (m = 2), DEV_LEDGER entry 22. 'small' (native d and d = 10) NOT measured: taken as the d = 20 time.",
+ "residual_two_phase_lin_knownS": {
+  "50": 300,
+  "20": 100,
+  "small": 100
+ },
+ "residual_two_phase_trueg_knownS": {
+  "50": 295,
+  "20": 122,
+  "small": 122
+ }
+}

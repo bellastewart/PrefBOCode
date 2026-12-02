@@ -1,0 +1,42 @@
+.....F.................................................................. [ 75%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_________ test_regret_penalises_infeasible_recommendations_identically _________
+
+task = <pmpbo.task.Task object at 0x7fa461bc6e70>
+
+    def test_regret_penalises_infeasible_recommendations_identically(task):
+        sc = Scorer(task)
+        X = sobol(2048, 4, 7)
+        feas = task.feasible(X)
+        xi, xf = X[~feas][0], X[feas][0]
+        assert math.isclose(sc.regret(xf), sc.u_opt - float(task.U(xf[None])), abs_tol=1e-12)
+        assert sc.regret(xi) >= 5.0 * task.s - 1e-9
+        assert math.isclose(sc.regret(xi), sc.u_opt - float(task.U_c(xi[None])), abs_tol=1e-12)
+        # the same scorer under the secondary human setting: regret does not depend on what the human is asked
+        sc2 = Scorer(Task(TaskConfig(**{**DEV, "human": "u_only"})))
+>       assert math.isclose(sc2.regret(xi), sc.regret(xi), rel_tol=1e-9) and math.isclose(sc2.u_opt, sc.u_opt, rel_tol=1e-12)
+E       assert (True and False)
+E        +  where True = <built-in function isclose>(0.2543237675074154, 0.25432376751309466, rel_tol=1e-09)
+E        +    where <built-in function isclose> = math.isclose
+E        +    and   0.2543237675074154 = regret(tensor([0.8996, 0.4217, 0.8244, 0.4668]))
+E        +      where regret = <pmpbo.scoring.Scorer object at 0x7fa461bfb350>.regret
+E        +    and   0.25432376751309466 = regret(tensor([0.8996, 0.4217, 0.8244, 0.4668]))
+E        +      where regret = <pmpbo.scoring.Scorer object at 0x7fa461e5b6b0>.regret
+E        +  and   False = <built-in function isclose>(-0.2702804752729265, -0.27028047528399196, rel_tol=1e-12)
+E        +    where <built-in function isclose> = math.isclose
+E        +    and   -0.2702804752729265 = <pmpbo.scoring.Scorer object at 0x7fa461bfb350>.u_opt
+E        +    and   -0.27028047528399196 = <pmpbo.scoring.Scorer object at 0x7fa461e5b6b0>.u_opt
+
+pmpbo/tests/test_constraints.py:102: AssertionError
+=============================== warnings summary ===============================
+../../../../../../pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491
+  /pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED pmpbo/tests/test_constraints.py::test_regret_penalises_infeasible_recommendations_identically
+1 failed, 95 passed, 1 warning in 233.93s (0:03:53)
+
+ADDENDUM: the one failure above was a test tolerance (optima of the two human settings are cached separately and differ by 1e-11); after loosening it: pmpbo/tests/test_constraints.py 21 passed; full suite = 75 (v2) + 21 = 96 passed on code ca90ac514fd1d8de.

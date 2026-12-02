@@ -1,0 +1,320 @@
+% Readable theory appendix (2026-12-01, v3). Exact constants and complete proofs:
+% paper_work/tech_supplement/supplement.tex ("Suppl. S2.x").
+This appendix proves the upper bounds of \cref{sec:theory}, namely the regret bound for PM-MR
+(\cref{thm:main-informal}), the human-effort corollary (\cref{cor:effort-informal}) and the upper half
+of \cref{prop:realloc-informal}.
+
+\subsection{Overview of the ideas}\label{M:sec:model}
+
+\paragraph{One parameter describes both comparison types.} Write the two unknowns as
+one parameter $\theta^\star=(g,a)$ in the product of their RKHSs, with norm bound
+$B=\sqrt{\Bg^2+\Ba^2}$. By the reproducing property, an outcome comparison of $(y,y')$ and a design
+comparison of $(x,x')$ are both logistic observations of a linear function of $\theta^\star$:
+\[
+  \P(y\succ y')=\sigma\bigl(\ip{\theta^\star}{\psi^{\sO}(y,y')}\bigr),\qquad
+  \P(x\succ x')=\sigma\bigl(\ip{\theta^\star}{\psi^\star(x,x')}\bigr).
+\]
+Here $\psi^{\sO}(y,y')=(\ky(\cdot,y)-\ky(\cdot,y'),0)$ and
+$\psi^\star(x,x')=(\ky(\cdot,h(x))-\ky(\cdot,h(x')),\ka(\cdot,x)-\ka(\cdot,x'))$ are known feature
+vectors, except that $\psi^\star$ needs the outcomes $h$ (\supp{Lemma~S2.1}). Both question
+types are therefore duels of the single function $g(y)+a(x)$. Errors in $g$ and in $a$ are errors in one
+estimated parameter, so they do not amplify each other.
+
+\paragraph{The simulator's error is a bounded misspecification.} The learner does not know
+$h$, so it uses the features $\psihat$ computed with a frozen prediction $\hhat$ from the
+simulations. If $\hhat$ is within $\bar\varepsilon_h$ of $h$ everywhere, the Lipschitz bound on $g$
+(A2) gives
+\[
+  U(x)-U(x')=\ip{\theta^\star}{\psihat(x,x')}+e(x,x'),\qquad |e(x,x')|\le 2L\bar\varepsilon_h=:\wbar .
+\]
+A design comparison is thus a logistic observation with a known feature and an unknown logit
+error of at most $\wbar$ (\supp{Lemma~S2.2}). Nothing here requires $g$ and $a$ to be separately
+identifiable (\cref{S:prop:P1}).
+
+\paragraph{Elimination in rounds.} PM-MR follows the multi-round scheme of
+\citet{kayal2025bohf}. In each round it asks the pairs whose outcome is most uncertain, fits
+$\theta^\star$ by regularised maximum likelihood, and removes every design that is confidently worse
+than another. Every survivor is worse than the best by at most twice the remaining uncertainty.
+Once the burn-in condition holds, the best design is never removed, and after the first round all
+survivors are within one logit unit of each other, where the logistic link is not flat; this is why later rounds have small constants.
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Which questions control which part of the regret bound} (\cref{M:thm:main}).}
+\label{tab:proof-map}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Term of the bound & Learned from & Grows with \\
+\midrule
+design term $\sqrt{\Ga(\ND)/\ND}$ & design comparisons & information gain of $a$ ($d_a$ variables under A7) \\
+outcome term $\sqrt{\Gy(N)/N}$ & outcome ($N=\NO$) or design ($N=\ND$) & information gain of $g$ ($m$ outcomes) \\
+simulation term $A_R\wbar^+$ & simulations & gain of $h$ ($d$ variables), amplified by $A_R$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The algorithm PM-MR}\label{M:sec:alg}
+
+\Cref{M:alg:main} gives the structure; the exact confidence multipliers, curvature constants and
+fit rule are in \supp{Section~S2.2}. Three quantities are worth naming.
+The \emph{simulation band} $\wbar$ bounds the logit error caused by $\hhat$; it is computed from the
+simulation data.
+The \emph{posterior standard deviation} $\sigma_{r}(\psi)$ of a duel $\psi$ after round $r$ is a
+kernel quantity that needs no labels.
+The \emph{confidence multiplier} $\beta_r$ is the width of the confidence interval in standard
+deviations.
+
+\begin{algorithm}[t]
+\caption{PM-MR (structure; exact constants in \supp{Algorithm~1})}
+\label{M:alg:main}
+\begin{algorithmic}[1]
+\REQUIRE budgets $\NS$ and $(\nO_r,\nD_r)_{r=1}^{R}$, $R\ge2$; candidate set $\Xc$; $\delta$; norm
+  bounds $\Bh,\Bg,\Ba$, Lipschitz constant $L$, simulation noise level.
+\STATE Simulate the $\NS$ designs of largest posterior variance under $\kx$, one at a time.
+\STATE Freeze the projected kernel-ridge prediction $\hhat$ and its band $\wbar$. \label{M:line:freeze}
+\STATE $\cM_1\leftarrow\Xc$.
+\FOR{$r=1,\dots,R$}
+  \STATE Ask $\nO_r$ outcome comparisons of predicted profiles $(\hhat(x),\hhat(x'))$,
+    $x,x'\in\cM_r$, each time the one of largest posterior variance.
+  \STATE Ask $\nD_r$ design comparisons of pairs in $\cM_r$, each time the one of largest posterior
+    variance.
+  \STATE Fit $\that_r$ by regularised logistic likelihood on this round's answers; set $\beta_r$.
+  \STATE Keep $x\in\cM_r$ iff
+    $\ip{\that_r}{\psihat(x,x')}+\beta_r\,\sigma_{r}(\psihat(x,x'))+\wbar\ge0$ for all $x'\in\cM_r$.
+\ENDFOR
+\ENSURE any $\xhat\in\cM_{R+1}$.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Proof of \cref{thm:main-informal} (main regret bound)}\label{M:sec:main}
+
+\noindent\textbf{Recall.} After a burn-in round, the regret of PM-MR is at most a design term plus an
+outcome term plus an amplified simulation term.
+
+\paragraph{Notation.} $U^\star_{\mathrm c}$ is the best utility in the candidate set. $\Ga(n)$ and
+$\Gy(n)$ are the maximal information gains of $n$ duels under the kernels of $a$ and of $g$ (at a
+regulariser fixed by the algorithm). The \emph{burn-in condition} (BI) says that after round~1 every
+surviving design is within one logit unit of the best; the algorithm can check it. The
+\emph{localisation condition} (LOC) says that the posterior standard deviations of round~$R$ are small
+compared with the inverse confidence multiplier; it holds for long rounds provided the information gain
+grows slower than $\sqrt n$ and the simulations keep $\wbar\sqrt{\ND}$ bounded (\supp{Thm.~S2.5}).
+
+\begin{theorem}[Main regret bound; \supp{Thm.~S2.5}]\label{M:thm:main}
+Assume A1--A5 and a finite candidate set $\Xc$, which may depend on the simulation data. Run PM-MR
+with option (A) of \supp{Algorithm~1} (pointwise multiplier when (LOC) holds), $\NS\ge1$ and $R\ge2$. With probability at least $1-\delta$:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item \emph{(without burn-in)} the best candidate survives round~1, and
+  $U^\star_{\mathrm c}-U(\xhat)\le2\beta_1\sbar_1+2\wbar$, where $\sbar_1$ is the largest posterior
+  standard deviation, after round~1, among all pairs of candidates;
+\item \emph{(after burn-in)} if (BI) holds, and (LOC) holds in round $R$, then
+\[
+  U^\star_{\mathrm c}-U(\xhat)\ \le\
+  C_R\Bigl[\sqrt{\tfrac{\Ga(\ND)}{\ND}}+\min\Bigl\{\sqrt{\tfrac{\Gy(\ND)}{\ND}},\
+  c\sqrt{\tfrac{\Gy(\NO)}{\NO}}\Bigr\}\Bigr]+A_R\,\wbar^{+},
+\]
+  with $\ND,\NO$ the comparisons of round $R$ ($\NO=0$ allowed).
+\end{enumerate}
+The quantities $\wbar^+$, $c$, $C_R$ and $A_R$ are described below; exact expressions are in
+\supp{Thm.~S2.5(iv)}.
+\end{theorem}
+
+\paragraph{The constants.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $\wbar^+\lesssim L\sqrt m\,\beta_h\sqrt{\gamma^x(\NS)/\NS}$ is a deterministic bound on the
+  simulation band; $\beta_h$ depends on $\Bh$, the simulation noise level and $\gamma^x$.
+\item $c\in[1,\sqrt{1+2/\tau}]$, where $\tau$ is the regulariser of the information gains.
+\item For a regulariser $\lambda$ of order one, $C_R$ is a confidence multiplier of order
+  $B\sqrt{\kappa_R}+\kappa_R\sqrt{\log(R|\Xc|/\delta)}$, plus a correction $\kappa_R\zeta_R$ with
+  $\zeta_R\le1$ for long rounds when, in addition, $\wbar^+\le\ND^{-1/2}$.
+\item $A_R=2+O\bigl(\kappa_R\sqrt{\Ga(\ND)+\Gy(\ND)}\bigr)$ for $\lambda$ of order one is the
+  amplification of the simulation error.
+\item $\kappa_R$ measures the flatness of the logistic link on the surviving designs; $\kappa_R<6$ when the
+  last round asks only design comparisons and $\wbar\le\frac1{20}$.
+\end{itemize}
+
+\noindent The proof has four ingredients, namely a uniform band for the simulations, a confidence interval
+for $\theta^\star$ in each round, an induction over rounds, and a bound on the remaining uncertainty.
+\Cref{fig:proof-roadmap} shows how they fit together.
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Proof roadmap for \cref{M:thm:main}.}}
+\label{fig:proof-roadmap}
+\begin{tabular}{@{}c@{\ \ }c@{\ \ }c@{\ \ }c@{\ \ }c@{\ \ }c@{\ \ }c@{}}
+\fbox{\parbox{0.18\linewidth}{\centering simulation band\\ $|e|\le\wbar$}} & $\Rightarrow$ &
+\fbox{\parbox{0.18\linewidth}{\centering per-round confidence\\ $|\ip{\that_r-\theta^\star}{\psi}|\le\beta_r\sigma_r(\psi)$}} & $\Rightarrow$ &
+\fbox{\parbox{0.18\linewidth}{\centering elimination\\ regret $\le2\beta_R\sbar_R+2\wbar$}} & $\Rightarrow$ &
+\fbox{\parbox{0.18\linewidth}{\centering information gain\\ $\sbar_R^2\lesssim\Gamma/N$}}
+\end{tabular}
+\end{table}
+
+\paragraph{The simulations give a uniform band.} The simulated designs are chosen by posterior
+variance, which does not depend on the outputs. So the standard kernel-ridge confidence band applies
+\citep[Thm.~2]{chowdhury2017}, uniformly in $x$:
+\[
+  \|\hhat(x)-h(x)\|_2\ \le\ c_{\cY}\sqrt m\,\beta_h\,\bar\sigma_{\sS},
+\]
+where $\bar\sigma_{\sS}$ is the largest posterior standard deviation of $h$ and $c_{\cY}\in\{1,2\}$
+accounts for projecting onto $\cY$. The elliptical-potential argument \citep{srinivas2010} bounds
+$\bar\sigma_{\sS}^2$ by $\gamma^x(\NS)/\NS$ up to a constant, which gives $\wbar^+$.
+
+\paragraph{In each round, the fit is close to $\theta^\star$ in every direction.} Within a round the
+questions are chosen from earlier features only, so given the past they are fixed and the answers are
+independent. In round~1 we fit under the norm constraint and use the global curvature of the link.
+The usual self-normalised argument \citep{abbasi2011} then gives, for every direction $\psi$,
+\[
+  |\ip{\that_r-\theta^\star}{\psi}|\ \le\ \beta_r\,\sigma_r(\psi).
+\]
+The misspecification enters through the vector of response-probability biases $\mu(u_i+e_i)-\mu(u_i)$,
+whose norm is at most $\frac{\wbar}{4}\sqrt{\nD_r}$. This is the source of the amplification $A_R$. After burn-in we use a
+sharper pointwise interval (\supp{Lemma~S2.26}), which is new. Its point is that the usual argument
+treats a matrix built from the fitted parameter as if it were fixed, although it depends on the noise
+(\cref{M:rem:kayal-gap}). We instead expand around the Hessian at $\theta^\star$, which is fixed given
+the past; the difference is a second-order term that (LOC) makes small. (LOC) also keeps the fit in
+the region where the link is not flat.
+
+\paragraph{The best design survives, and survivors are near-optimal.} Because the interval holds and
+$|e|\le\wbar$, the best candidate passes every elimination test. Any survivor $x$ passes the test
+against the best candidate $x^\star$, which gives
+\[
+  U(x^\star)-U(x)\ \le\ 2\beta_r\,\sbar_r+2\wbar .
+\]
+This is part (a) for $r=1$. Under (BI) all survivors after round~1 are within one logit unit of each
+other, so later rounds can use the local curvature constant $\kappa_R$; induction over the rounds gives
+the same inequality for $r=R$.
+
+\paragraph{The remaining uncertainty shrinks with the information gain.} The questions of a round are
+chosen to maximise posterior variance, so the elliptical-potential lemma bounds the largest remaining
+variance by the information gain per question. Design features split into a $g$-part and an $a$-part,
+and $\det(I+P+Q)\le\det(I+P)\det(I+Q)$ for positive semi-definite $P,Q$. Hence
+\[
+  \sbar_R^2\ \lesssim\ \frac{\Ga(\ND)}{\ND}+\min\Bigl\{\frac{\Gy(\ND)}{\ND},\ \frac{\Gy(\NO)}{\NO}\Bigr\}.
+\]
+The second argument of the minimum is where outcome comparisons take over the $g$-part. Inserting this
+into the previous display gives (b). \hfill$\square$
+
+\begin{remark}[Burn-in]\label{M:prop:BI}
+A sufficient deterministic first round has of order $\kappa_1^2G_1(G_1+\log(R/\delta))$ design
+comparisons and needs $\wbar^+\lesssim1/(\kappa_1\sqrt{G_1})$, with $G_1$ the round's information gain
+and global curvature $\kappa_1=\kappa(2(\Bg+\Ba))$, exponential in $\Bg+\Ba$ (\supp{Prop.~S2.6}). It is
+large: on a 4-dimensional linear toy problem an independent numerical check found (BI) at the smallest
+tested lengths $3{,}000$ ($\Bg=\Ba=0.05$) and $10{,}000$ ($\Bg=\Ba=0.3$) design comparisons, and not at
+$100{,}000$ for $\Bg=\Ba=1$; at $100$--$200$ comparisons the bound of part (a) exceeds the range of the
+utility. The theorem therefore describes how the regret scales and is uninformative at small budgets.
+\end{remark}
+
+\subsection{Proof of \cref{cor:effort-informal} (human effort)}\label{M:sec:effort}
+
+\noindent\textbf{Recall.} Under A7, human effort for regret $\epsilon$ after burn-in does not depend on
+$d$.
+
+\begin{corollary}[Human effort; \supp{Cor.~S2.10}]\label{M:cor:C1}
+Assume A1--A5, regularisers $\lambda=\lambda_{\sS}=1$, two rounds, design comparisons only in
+round~2, a burn-in round satisfying the sufficient condition of \supp{Prop.~S2.6}, a simulation band
+$\wbar^+\le\frac1{20}$, and $\epsilon\in(0,1]$. Let $G(n)=\Ga(n)+\Gy(n)$. With probability at least
+$1-\delta$ the regret is at most $\epsilon$ as soon as
+\[
+  \ND\ \ge\ \frac{320\,\bar\beta^2\,G(\ND)}{\epsilon^2}
+  \qquad\text{and}\qquad
+  \wbar^+\ \le\ \frac{\epsilon}{4+2\sqrt{120\,G(\ND)}} ,
+\]
+where $\bar\beta$ is an explicit multiplier (\supp{Cor.~S2.10}) that can be taken with
+$\bar\beta^2=O(B^2+G(\ND)+\log\frac1\delta)$ for any finite candidate set (or an infinite one under the
+conditions of \supp{Thm.~S2.8}), or with $\bar\beta^2=O(B^2+\log\frac{|\Xc|}{\delta}+\zeta_2^2)$ for a
+finite one under (LOC); the correction $\zeta_2$ is at most $1$ for long rounds provided
+$\wbar^+\le\ND^{-1/2}$ (a stronger simulation requirement, \supp{Cor.~S2.10}(a)).
+\end{corollary}
+
+\noindent The two forms of $\bar\beta$ come from two confidence intervals, a uniform one, whose width
+grows with the information gain, and the pointwise one, whose width grows with $\log|\Xc|$. Treating $B$ and $\delta$ as constants, human effort is
+\[
+  \NO+\ND\ =\ \tilde O\Bigl(\frac{G\cdot\min\{G,\ \log|\Xc|\}}{\epsilon^2}\Bigr)+\text{burn-in}.
+\]
+
+\begin{remark}[Continuous design spaces]\label{M:cor:net}
+To handle a continuous $\cX$, build $\Xc$ after the simulations as a net that resolves the $m$
+predicted outcomes and the $d_a$ relevant variables only (for kernels whose kernel distance is
+Lipschitz). It loses at most $\eta+\wbar$ in utility and has
+$\log|\Xc|=O((m+d_a)\log(1/\eta))$ (\supp{Cor.~S2.9}). With $\eta\asymp\epsilon$ this gives the effort
+$\tilde O((\gamma_y+\gamma_a)\min\{\gamma_y+\gamma_a,m+d_a\}/\epsilon^2)$ of \cref{cor:effort-informal},
+which does not depend on $d$. Without A7 the net must resolve all $d$ variables.
+\end{remark}
+
+\begin{remark}[Dependence on $d$ through the simulations]\label{M:cor:kernels}
+The design dimension enters only through $\wbar^+$, which must be of order $\epsilon/\sqrt G$. For
+standard kernels this needs, up to logarithms, $\NS=\tilde O(mG\,d^2\epsilon^{-2})$ simulations for a
+linear kernel of $h$, $\tilde O(mG\epsilon^{-2})$ for a squared-exponential one, and
+$\tilde O((mG\epsilon^{-2})^{1/(1-2q)})$ with $q=d/(2\nu_x+d)<\frac12$ for Mat\'ern-$\nu_x$
+(\supp{Cor.~S2.12}, which also lists the human effort for each kernel; for Mat\'ern kernels of $g$
+and $a$ it reaches $\epsilon^{-(2+D/\nu)}$, $D=\max\{m,d_a\}$, only when $\nu>D$). These counts are for $A_R\wbar^+\le\epsilon/2$; keeping $\zeta_R\le1$ in
+\cref{M:thm:main} multiplies them by $O((m+d_a)\log(1/\epsilon))$.
+\end{remark}
+
+\subsection{Proof of the upper half of \cref{prop:realloc-informal} (what outcome comparisons are for)}\label{M:sec:roleO}
+
+\noindent\textbf{Recall.} With outcome comparisons, PM-MR needs only
+$\tilde O(\epsilon^{-(2+d_a/\nu_a)})$ design comparisons, and the total human effort stays of the
+order of the lower bound.
+
+\begin{corollary}[Reallocation; \supp{Cor.~S2.17}]\label{M:cor:ND}
+Assume A1--A5, A7, a Mat\'ern-$\nu_y$ kernel for $g$ on $\R^m$ with $\nu_y>m$, a Mat\'ern-$\nu_a$
+kernel for $a$ on the $d_a$ relevant variables with $\nu_a>d_a$ (with Lipschitz kernel distances and the
+information-gain rates of \supp{Fact~S2.11}), and a kernel for $h$ with $\gamma^x(n)^2/n\to0$. Take
+option (A), $\lambda=\lambda_{\sS}=1$, two rounds, and the net of \cref{M:cor:net} with $\eta=\epsilon/4$. For all small enough $\epsilon$
+there are budgets with
+\[
+  \ND=O(1)+\tilde O\bigl(\epsilon^{-(2+d_a/\nu_a)}\bigr),\qquad
+  \NO=O(1)+\tilde O\bigl(\epsilon^{-(2+m/\nu_y)}\bigr),
+\]
+and enough simulations, for which the regret is at most $\epsilon$ with probability at least
+$1-\delta$ on every instance. The $O(1)$ terms are the burn-in round; neither human count depends on
+$d$.
+\end{corollary}
+
+\paragraph{Proof idea.} Choose the simulation budget so that the band is negligible. Then choose
+$\ND$ so that the design term of \cref{M:thm:main} is at most $\epsilon/8$, and $\NO$ so that the outcome
+term, now computed from outcome comparisons, is at most $\epsilon/8$; the Mat\'ern rates of the
+information gain give the two orders. The remaining step checks that (LOC) and $\zeta_2\le1$ hold for
+small $\epsilon$. This step uses $\nu_y>m$ and $\nu_a>d_a$, which make the posterior standard
+deviation shrink faster than the multiplier grows. With \cref{S:prop:ND}, every learner needs
+$\Omega(\epsilon^{-(2+m/\nu_y)})$ comparisons in total, and PM-MR attains that total while moving all
+but $\tilde O(\epsilon^{-(2+d_a/\nu_a)})$ of them to outcome questions.
+
+\begin{proposition}[When reallocation is cheaper; \supp{Prop.~S2.16}]\label{M:prop:cost}
+Fix a target for the remaining variance in the last round and the regulariser $\tau$, the same for
+both allocations. Let
+$\cO,\cD$ be the costs of an outcome and a design comparison, and $\Gamma_a,\Gamma_y$ bounds on the two
+information gains. The cost-optimal mixed budget that guarantees this target is cheaper than the design-only budget
+that guarantees it if and only if
+\[
+  \sqrt{c'\,\cO/\cD}\ <\ \sqrt{1+\Gamma_a/\Gamma_y}-\sqrt{\Gamma_a/\Gamma_y},
+\]
+where $c'\in[1,1+2/\tau]$ depends only on the regulariser $\tau$. In particular it is never cheaper when $\cO\ge\cD$.
+\end{proposition}
+
+\paragraph{Proof idea.} Both budgets come from the variance bound of the main proof. Minimising the
+cost of the mixed budget is a Cauchy--Schwarz computation, and comparing the two costs reduces to the
+displayed inequality. The comparison is between sufficient budgets for one variance target rather than at a
+fixed accuracy; outcome comparisons in the last round also raise $\kappa_R$, which makes them costlier
+than stated.
+
+\subsection{Relation to preference-only BO}\label{M:sec:related}
+
+\begin{remark}[No simulator]\label{M:cor:m0}
+With no measured outcomes ($m=0$), PM-MR is the algorithm MR-LPF of \citet{kayal2025bohf}, up to
+elimination on the logit scale, a free round schedule and a constrained fit in round~1.
+\Cref{M:thm:main} then reproduces their Corollary~4.4 in the stronger utility-gap form, up to an
+additive correction $\zeta_R$ in the multiplier, under the explicit conditions (BI) and (LOC) in place of
+their $T\ge T_0$ (\supp{Cor.~S2.14}).
+\end{remark}
+
+\begin{remark}[On Theorem~4.7 of \citet{kayal2025bohf}]\label{M:rem:kayal-gap}
+Our pointwise interval plays the role of Theorem~4.7 of \citet{kayal2025bohf}, which we could not use
+as a black box. Its proof treats a coefficient vector built from the fitted parameter as fixed when
+applying sub-Gaussian concentration, and it applies an inequality of \citet[Lemma~12]{pasztor2024}, stated for norm-bounded parameters,
+to the unconstrained fit. In a fixed design of $400$ orthogonal duels with $\delta=0.1$, exact simulation
+shows the stated interval failing with frequency $0.12$ at $\lambda=0.01$ and $0.29$ at $\lambda=0.001$
+(below the nominal $0.1$ for $\lambda\ge0.1$). This does not contradict their regret theorem,
+whose $T_0$ excludes this design, and we do not claim their results are false. Details:
+\supp{Remark~S2.18}.
+\end{remark}

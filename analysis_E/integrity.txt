@@ -1,0 +1,136 @@
+a_coords values in logs: {('bump', '[0, 1, 2, 3]'): 2714, ('bump', '[0, 1]'): 300, ('bump', '[1]'): 300, ('held_back', '[0, 1]'): 300}
+expected: 3620 present: 3614 matched: 3614 missing: 6 unexpected: 0
+duplicates among present keys: 0
+cells: 292 complete: 290
+                dir problem     a      a_coords  lam  lift_d  target_err method  budget  n_init_sim  c_D  expected  present missing_seeds
+90  v2_E2_dim_NS600    RE33  bump  [0, 1, 2, 3]  1.0      20         0.3   bope      60         600  1.0        10        7     [1, 4, 7]
+93  v2_E2_dim_NS600    RE37  bump  [0, 1, 2, 3]  1.0      20         0.3   bope      60         600  1.0        10        7     [4, 6, 7]
+
+per experiment:
+_merge                left_only  right_only  both
+dir                                              
+v2_E1_confirm                 0           0   480
+v2_E2_dim_NS0                 0           0   420
+v2_E2_dim_NS100               0           0    60
+v2_E2_dim_NS200               0           0    60
+v2_E2_dim_NS300               0           0    60
+v2_E2_dim_NS500               0           0    60
+v2_E2_dim_NS600               6           0    54
+v2_E3_noise                   0           0   600
+v2_E4_cost1                   0           0    80
+v2_E4_cost2                   0           0    80
+v2_E4_cost4                   0           0    80
+v2_E4_cost8                   0           0    80
+v2_E5_da1                     0           0   280
+v2_E5_da1_NS10d               0           0    20
+v2_E5_da2                     0           0   280
+v2_E5_da2_NS10d               0           0    20
+v2_E5_da4                     0           0   280
+v2_E5_da4_NS10d               0           0    20
+v2_E5_da4_lam2                0           0   280
+v2_E5_da4_lam2_NS10d          0           0    20
+v2_E5_heldback                0           0   280
+v2_E5_heldback_NS10d          0           0    20
+
+(dir,task,budget) groups with unequal seed sets across methods: 2
+   v2_E2_dim_NS600 {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=1|pad=None|lift=20,0 {('bope', 600, 1.0): 7, ('ours_v2_beta1', 600, 1.0): 10, ('sim_design_composite_v2_beta1', 600, 1.0): 10}
+   v2_E2_dim_NS600 {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=20,0 {('bope', 600, 1.0): 7, ('ours_v2_beta1', 600, 1.0): 10, ('sim_design_composite_v2_beta1', 600, 1.0): 10}
+
+=== INTEGRITY ===
+code versions: {'584c521550c7dbea': 3614} threads: {1: 3614} derived logs: 0
+negative regret (final): 0  (ckpt): 0  min: 0.0 0.0
+NaN regrets: 0 0
+final != last checkpoint regret: 0 ; last ckpt n != budget: 0
+human queries != budget: 0 ; N_O+N_D != budget: 0
+n_ckpt grid:                        min  max
+exp budget ckpt_every          
+E1  60     5            12   12
+E2  60     5            12   12
+E3  120    5            24   24
+E4  60     5            12   12
+E5  150    10           15   15
+checkpoint n_human off-grid: 0 ; N_O+N_D != n_human (non-oracle): 0
+pbo with simulations: 0 ; bope with design duels: 0 ; pbo with outcome duels: 0 ; sim_design with outcome duels: 0 ; exacth with N_S>0: 0
+beta by method: {'bope': array([2.]), 'oracle': array([2.]), 'ours_v2_beta1': array([1.]), 'ours_v2_beta1_exacth': array([1.]), 'pbo_eubo': array([2.]), 'pbo_v2_beta1': array([1.]), 'sim_design_composite_v2_beta1': array([1.]), 'sim_design_composite_v2_beta1_exacth': array([1.])}
+s constant within task_key: 1 u_opt: 1 refs: 1 1
+
+-- identical human-query sequences between different runs (hash of all human queries + labels):
+                                                                                                                                                                        groups  runs  max_N_O
+dirs                                                              methods                                                      n_tasks n_seeds n_distinct_final_regret                       
+(v2_E1_confirm,)                                                  (bope,)                                                      2       1       2                            40    80       60
+                                                                  (ours_v2_beta1, sim_design_composite_v2_beta1)               1       1       1                             5    10        0
+(v2_E1_confirm, v2_E4_cost1)                                      (ours_v2_beta1,)                                             1       1       1                            33    66        5
+                                                                  (ours_v2_beta1, sim_design_composite_v2_beta1)               1       1       1                             7    28        0
+                                                                  (sim_design_composite_v2_beta1,)                             1       1       1                            33    66        0
+(v2_E2_dim_NS0,)                                                  (ours_v2_beta1, sim_design_composite_v2_beta1)               1       1       1                             1     2        0
+(v2_E3_noise,)                                                    (bope,)                                                      2       1       1                            10    20      120
+                                                                                                                               3       1       1                             2     6      120
+                                                                  (ours_v2_beta1,)                                             2       1       1                             1     2        3
+                                                                  (ours_v2_beta1, sim_design_composite_v2_beta1)               1       1       1                            18    36        0
+                                                                  (pbo_eubo,)                                                  3       1       1                             1     3        0
+(v2_E5_da1,)                                                      (ours_v2_beta1_exacth, sim_design_composite_v2_beta1_exacth) 1       1       1                             2     4        0
+(v2_E5_da1, v2_E5_da2, v2_E5_da4, v2_E5_da4_lam2, v2_E5_heldback) (bope,)                                                      5       1       5                            40   200      150
+(v2_E5_da2,)                                                      (ours_v2_beta1, sim_design_composite_v2_beta1)               1       1       1                             1     2        0
+(v2_E5_da4,)                                                      (ours_v2_beta1, sim_design_composite_v2_beta1)               1       1       1                             3     6        0
+(v2_E5_da4_lam2,)                                                 (ours_v2_beta1, sim_design_composite_v2_beta1)               1       1       1                             4     8        0
+(v2_E5_heldback,)                                                 (ours_v2_beta1_exacth, sim_design_composite_v2_beta1_exacth) 1       1       1                             3     6        0
+
+-- identical final regret (to 1e-15) between different methods on the same task+seed+dir, regret>0:
+method
+(ours_v2_beta1, sim_design_composite_v2_beta1)                  45
+(ours_v2_beta1_exacth, sim_design_composite_v2_beta1_exacth)     5
+
+-- zero final regret exactly / below 1e-9, by exp, task, method:
+exp  problem  lam  lift_d  method                       
+E1   RE33     0.0  0       bope                             19
+                           oracle                           20
+                           ours_v2_beta1                    14
+                           pbo_eubo                         15
+                           pbo_v2_beta1                     16
+                           sim_design_composite_v2_beta1    17
+
+-- self duels:
+                                                                           runs  duels
+dir            problem a         lam lift_d method                                    
+v2_E1_confirm  RE33    bump      0.0 0      ours_v2_beta1                     2      3
+                                            pbo_v2_beta1                      8     77
+                                            sim_design_composite_v2_beta1     3      8
+v2_E5_da4      RE37    bump      1.0 0      pbo_v2_beta1                      1      1
+v2_E5_heldback RE37    held_back 1.0 0      pbo_v2_beta1                      1     54
+                                     10     ours_v2_beta1_exacth              1      1
+
+-- fit status: abnormal / other / fit_failures:
+                                          fit_abnormal  fit_other  fit_failures
+exp method                                                                     
+E1  bope                                             2          0             0
+E3  bope                                             3          0             0
+    pbo_eubo                                         1          1             1
+    sim_design_composite_v2_beta1                    6          0             0
+E5  sim_design_composite_v2_beta1                    1          0             0
+    sim_design_composite_v2_beta1_exacth             3          0             0
+
+-- regret larger than range plausible? max regret/s by exp:
+exp
+E1    11.869943
+E2    22.147889
+E3    23.726538
+E4     4.149964
+E5    36.179916
+
+-- BOPE: identical queries at lam=0 and lam=1 in E1 (expected, BOPE never sees a):
+         sum  size
+problem           
+RE33      20    20
+RE37      20    20
+
+-- E1 lam=1 vs E4 c_D=1 (same task/method/budget/seed; code is deterministic so these should be identical):
+pairs: 80 identical queries: 80 identical final regret: 80
+
+-- E3 target 0.3 vs E1 lam=1 first 60 comparisons (different budget -> same trajectory expected up to 60?):
+pairs: 200 identical regret@60:                                sum  size
+method                                  
+bope                            40    40
+ours_v2_beta1                   40    40
+pbo_eubo                        40    40
+pbo_v2_beta1                    40    40
+sim_design_composite_v2_beta1   38    40

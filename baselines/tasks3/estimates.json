@@ -1,0 +1,13 @@
+[
+ {
+  "file": "K6_baselines_knownS_bope.tasks",
+  "runs": 230,
+  "core_hours": 18.9,
+  "longest_run_min": 10.0,
+  "npar": 96,
+  "node_wall_min": 20,
+  "per_method": {
+   "bope_then_refine_knownS": 230
+  }
+ }
+]

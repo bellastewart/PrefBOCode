@@ -1,0 +1,89 @@
++0.0000 s  +1.388e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE32", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +1.388e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE32", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.2}|lam=0|pad=None
++0.0000 s  +5.551e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.2}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +5.551e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.4}|lam=0|pad=None
++0.0000 s  +5.551e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.4}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE34", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +4.441e-16  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE34", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=0|pad=None
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.4}|lam=0|pad=None
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.4}|lam=1|pad=None
+-0.0000 s  -2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE41", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +8.327e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE41", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None
++0.0000 s  +5.551e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=4|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=4|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None
++0.0000 s  +1.388e-17  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE32", "target_err": 0.2}|lam=0|pad=None
++0.0000 s  +2.351e-09  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE32", "target_err": 0.2}|lam=1|pad=None
++0.0000 s  +1.388e-17  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE32", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +2.351e-09  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE32", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.2}|lam=0|pad=None
+-0.0000 s  -3.331e-16  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.2}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=0|pad=None
+-0.0000 s  -3.331e-16  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE34", "target_err": 0.2}|lam=0|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE34", "target_err": 0.2}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE34", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE34", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=0|pad=20
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=0|pad=50
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=0|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=1|pad=10
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=1|pad=12
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=1|pad=20
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=1|pad=50
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=1|pad=None
+-0.0000 s  -1.388e-17  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0.3|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=10
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=12
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=20
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=50
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=6
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=9
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=10
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=12
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=20
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=50
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=6
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=9
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=3|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.4}|lam=0|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.4}|lam=1|pad=None
+-0.0000 s  -2.776e-17  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE41", "target_err": 0.2}|lam=0|pad=None
+-0.0000 s  -5.551e-17  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE41", "target_err": 0.2}|lam=1|pad=None
+-0.0000 s  -2.776e-17  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE41", "target_err": 0.3}|lam=0|pad=None
+-0.0000 s  -5.551e-17  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE41", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "priority", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=2|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "priority", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "priority", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "target_then_min", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=0.5|pad=None
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "target_then_min", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0.5|pad=None
++0.0000 s  +1.110e-16  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "target_then_min", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +0.000e+00  {"a": "none", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.2}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "none", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None
++0.0000 s  +2.776e-17  {"a": "synthetic", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": null, "problem": "RE37", "target_err": 0.2}|lam=1|pad=10
++0.0000 s  +2.776e-17  {"a": "synthetic", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": null, "problem": "RE37", "target_err": 0.2}|lam=1|pad=50
++0.0000 s  +2.776e-17  {"a": "synthetic", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": null, "problem": "RE37", "target_err": 0.2}|lam=1|pad=None
++0.0000 s  +0.000e+00  {"a": "synthetic", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": null, "problem": "RE37", "target_err": 0.3}|lam=0|pad=10
++0.0000 s  +0.000e+00  {"a": "synthetic", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": null, "problem": "RE37", "target_err": 0.3}|lam=0|pad=50
++0.0000 s  +0.000e+00  {"a": "synthetic", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": null, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None
++0.0000 s  +2.776e-17  {"a": "synthetic", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": null, "problem": "RE37", "target_err": 0.3}|lam=1|pad=10
++0.0000 s  +2.776e-17  {"a": "synthetic", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": null, "problem": "RE37", "target_err": 0.3}|lam=1|pad=50
++0.0000 s  +2.776e-17  {"a": "synthetic", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": null, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None

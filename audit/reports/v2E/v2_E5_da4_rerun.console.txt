@@ -1,0 +1,10 @@
+audit: 280 logs, 4 task(s) in /pscratch/sd/i/istewart/prefbo_runs/v2_E5_da4
+
+[PASS] F. Determinism (reruns)
+   PASS × 3
+
+[NA  ] H. Metamorphic tests on the code
+   NA   metamorphic tests not run in this invocation (use --meta --code-dir DIR, or --meta-only)
+   PASS × 0
+
+AUDIT PASS: 0 FAIL, 0 CANNOT AUDIT, 0 WARN. Report: reports/v2E/v2_E5_da4_RERUN.md

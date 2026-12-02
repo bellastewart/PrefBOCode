@@ -1,0 +1,13 @@
+{
+ "file": "K7_residual_knownS.tasks",
+ "runs": 460,
+ "core_hours": 19.4,
+ "longest_run_min": 5.0,
+ "npar": 126,
+ "node_wall_min": 17,
+ "per_method": {
+  "residual_two_phase_lin_knownS": 230,
+  "residual_two_phase_trueg_knownS": 230
+ },
+ "code": "v2_584c521_baselines3 (a7c52214b133bf5b)"
+}

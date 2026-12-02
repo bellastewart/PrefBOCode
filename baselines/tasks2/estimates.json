@@ -1,0 +1,73 @@
+[
+ {
+  "file": "/global/u2/i/istewart/prefBO/baselines/tasks2/R2_fast.tasks",
+  "runs": 3360,
+  "core_hours": 32.8,
+  "longest_run_min": 0.9,
+  "node_wall_min": 25,
+  "per_method": {
+   "residual_two_phase_lin_sched": {
+    "runs": 480,
+    "core_hours": 6.0
+   },
+   "residual_two_phase_trueg_sched": {
+    "runs": 480,
+    "core_hours": 5.6
+   },
+   "residual_two_phase_wlin": {
+    "runs": 480,
+    "core_hours": 5.3
+   },
+   "residual_two_phase_wlin_sched": {
+    "runs": 480,
+    "core_hours": 5.3
+   },
+   "ours_v2_beta1_simsfirst": {
+    "runs": 480,
+    "core_hours": 5.1
+   },
+   "sim_design_composite_v2_beta1_simsfirst": {
+    "runs": 480,
+    "core_hours": 4.5
+   },
+   "random_then_pick_chal": {
+    "runs": 480,
+    "core_hours": 1.1
+   }
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/baselines/tasks2/R2_mobo.tasks",
+  "runs": 960,
+  "core_hours": 34.0,
+  "longest_run_min": 3.7,
+  "node_wall_min": 25,
+  "per_method": {
+   "mobo_pick_refine": {
+    "runs": 480,
+    "core_hours": 17.0
+   },
+   "mobo_then_pick_sched": {
+    "runs": 480,
+    "core_hours": 17.0
+   }
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/baselines/tasks2/R2_bope.tasks",
+  "runs": 960,
+  "core_hours": 61.2,
+  "longest_run_min": 6.3,
+  "node_wall_min": 41,
+  "per_method": {
+   "bope_then_pick_k30": {
+    "runs": 480,
+    "core_hours": 40.0
+   },
+   "bope_then_refine": {
+    "runs": 480,
+    "core_hours": 21.2
+   }
+  }
+ }
+]

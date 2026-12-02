@@ -1,0 +1,7 @@
+task,budget,kind,method_a,method_b,n_human,n_seeds,seeds,mean,se,mean_over_s,median,n_a_better
+"RE37/chebyshev/bump[0,1,2,3]/lam=2/lift20/err=0.3/b150",150,mean,ours_v2_beta1,,50,10,"0 1 2 3 4 5 6 7 8 9",0.065365682,0.0068192847,3.97487,0.05492663,
+"RE37/chebyshev/bump[0,1,2,3]/lam=2/lift20/err=0.3/b150",150,mean,ours_v2_beta1,,100,10,"0 1 2 3 4 5 6 7 8 9",0.023898283,0.0028684823,1.45325,0.022564079,
+"RE37/chebyshev/bump[0,1,2,3]/lam=2/lift20/err=0.3/b150",150,mean,ours_v2_beta1,,150,10,"0 1 2 3 4 5 6 7 8 9",0.032895894,0.0077870921,2.00039,0.028602515,
+"RE37/chebyshev/bump[0,1,2,3]/lam=2/lift50/err=0.3/b150",150,mean,ours_v2_beta1,,50,10,"0 1 2 3 4 5 6 7 8 9",0.10166165,0.010821201,6.18202,0.093341363,
+"RE37/chebyshev/bump[0,1,2,3]/lam=2/lift50/err=0.3/b150",150,mean,ours_v2_beta1,,100,10,"0 1 2 3 4 5 6 7 8 9",0.06481476,0.0073638153,3.94137,0.066582902,
+"RE37/chebyshev/bump[0,1,2,3]/lam=2/lift50/err=0.3/b150",150,mean,ours_v2_beta1,,150,10,"0 1 2 3 4 5 6 7 8 9",0.047915572,0.0047120644,2.91373,0.043831935,

@@ -1,0 +1,116 @@
+[
+ {
+  "file": "/global/u2/i/istewart/prefBO/baselines/tasks/B_main_fast.tasks",
+  "runs": 1440,
+  "core_hours": 10.8,
+  "longest_run_min": 0.7,
+  "node_wall_min": 11,
+  "per_method": {
+   "residual_two_phase_lin": {
+    "runs": 480,
+    "core_hours": 4.7
+   },
+   "residual_two_phase_trueg": {
+    "runs": 480,
+    "core_hours": 4.7
+   },
+   "random_then_pick": {
+    "runs": 480,
+    "core_hours": 1.5
+   }
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/baselines/tasks/B_main_mobo.tasks",
+  "runs": 960,
+  "core_hours": 38.2,
+  "longest_run_min": 5.1,
+  "node_wall_min": 28,
+  "per_method": {
+   "mobo_then_pick": {
+    "runs": 480,
+    "core_hours": 23.2
+   },
+   "fixed_weight_mobo": {
+    "runs": 480,
+    "core_hours": 15.1
+   }
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/baselines/tasks/B_main_bope_then_pick.tasks",
+  "runs": 480,
+  "core_hours": 36.4,
+  "longest_run_min": 5.7,
+  "node_wall_min": 27,
+  "per_method": {
+   "bope_then_pick": {
+    "runs": 480,
+    "core_hours": 36.4
+   }
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/baselines/tasks/B_generous.tasks",
+  "runs": 1440,
+  "core_hours": 241.9,
+  "longest_run_min": 32.7,
+  "node_wall_min": 149,
+  "per_method": {
+   "mobo_then_pick_gen": {
+    "runs": 480,
+    "core_hours": 148.9
+   },
+   "fixed_weight_mobo_gen": {
+    "runs": 480,
+    "core_hours": 90.3
+   },
+   "random_then_pick_gen": {
+    "runs": 480,
+    "core_hours": 2.7
+   }
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/baselines/tasks/B_sens_fast.tasks",
+  "runs": 1440,
+  "core_hours": 14.0,
+  "longest_run_min": 0.7,
+  "node_wall_min": 13,
+  "per_method": {
+   "residual_two_phase_cheb": {
+    "runs": 480,
+    "core_hours": 4.7
+   },
+   "residual_two_phase_lin_eubo": {
+    "runs": 480,
+    "core_hours": 4.7
+   },
+   "residual_two_phase_trueg_eubo": {
+    "runs": 480,
+    "core_hours": 4.7
+   }
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/baselines/tasks/B_sens_slow.tasks",
+  "runs": 1440,
+  "core_hours": 74.7,
+  "longest_run_min": 5.7,
+  "node_wall_min": 49,
+  "per_method": {
+   "bope_then_pick_o20": {
+    "runs": 480,
+    "core_hours": 36.4
+   },
+   "mobo_then_pick_sched": {
+    "runs": 480,
+    "core_hours": 23.2
+   },
+   "fixed_weight_mobo_lin": {
+    "runs": 480,
+    "core_hours": 15.1
+   }
+  }
+ }
+]

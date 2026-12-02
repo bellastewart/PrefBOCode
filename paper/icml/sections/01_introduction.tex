@@ -1,0 +1,69 @@
+\section{Introduction}\label{sec:intro}
+
+Consider an engineer who designs the crash structure of a car. A simulator returns measured
+outcomes, such as mass and peak deceleration. How much deceleration the engineer would trade
+for a kilogram is written down nowhere, and some qualities, such as ease of welding, are not
+simulated at all. The engineer cannot score these qualities but can say which of two designs is
+better. We call such a preference \emph{partially measurable} and model it as
+\begin{equation}\label{eq:model}
+  U(x) \;=\; g\bigl(h(x)\bigr) + a(x),
+\end{equation}
+where $h$ is the simulator, $g$ is the unknown trade-off between outcomes, and $a$ is the
+unmeasured part of the preference. \Cref{fig:concept} shows the three parts on one problem.
+
+There are two existing approaches to this problem, one at each end of the spectrum. The first,
+preference exploration (BOPE; \citealp{lin2022bope}), assumes that everything the engineer cares
+about is simulated, that is, $a\equiv0$. It simulates designs and asks the engineer to compare
+\emph{outcome profiles}, but never whole designs. The second, preference-only Bayesian
+optimization (BO) \citep{gonzalez2017pbo,xu2024principled,kayal2025bohf}, assumes that nothing
+is measured. It asks the engineer to compare \emph{designs} and never uses the simulator.
+
+\begin{figure}[t]
+  \centering
+  \figslot{figures/fig1_concept.pdf}{\columnwidth}{6cm}
+  \vskip -0.05in
+  \caption{\textbf{A method that sees only the simulator optimizes the wrong thing.}
+  The heatmap shows the engineer's trade-off $g$ over the two measured outcomes of the RE37
+  problem, and the blue line encloses the outcomes that the simulator can reach for any design.
+  ${\times}$s show the outcomes that one run of \oursSD\ simulated at three iterations, and the
+  dashed lines enclose the reachable outcomes under its outcome model after each of them. The
+  diamond marks the best reachable outcome under $g$, which is where a method that sees only the
+  simulator would go. The unmeasured quality $a$, which this plot cannot show, moves the true
+  optimum (star) away from the diamond, and the diamond has regret 10 noise scales.}
+  \label{fig:concept}
+  \vskip -0.1in
+\end{figure}
+
+Both approaches fall short when the preference is only partly measured, for different reasons.
+A method that never compares whole designs cannot see $a$. In the worst case, its regret
+therefore has a floor, however much it simulates (\cref{thm:floor-informal}). A method without
+the simulator must learn $g\circ h$ over all $d$ design variables from binary answers, and the
+exponent of the number of comparisons it needs grows with $d$ (\cref{thm:lower-informal}).
+
+Our central idea is to use each source of information for what it measures best. We use the
+simulator to learn $h$, and design comparisons to learn $a$. The trade-off $g$ can then be fixed
+in advance, learned first from outcome comparisons, or learned jointly with $a$, as in the
+method we propose, and we call this the three-query framework. The engineer can speed it up by naming the
+small set of variables on which $a$ depends, which we call the relevant variables of $a$. In our
+experiments, knowing the relevant variables helped greatly on
+lifted problems but not on the trusses.
+Our contributions are as follows.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item We propose a \textbf{three-query framework} of simulations, outcome comparisons and design
+  comparisons. BOPE and preference-only BO are its two extremes, and our
+  joint method, a two-phase BOPE-then-refine schedule and proxy hybrids are instances of it.
+\item We prove \textbf{why both extremes fail} (\cref{sec:theory}). Without design comparisons,
+  regret has a worst-case floor, and without a simulator, a lower bound grows with an exponent
+  that increases with $d$.
+\item We prove that, for an analysed algorithm and known relevant variables, the \textbf{human comparisons}
+  in the asymptotic regret bound \textbf{do not depend on $d$}. The dimension enters only through
+  the number of simulations. Outcome comparisons only move effort between question types, so our main
+  method, \oursSD, uses only the simulator and design comparisons.
+\item We \textbf{evaluate} the framework on lifted problems with up to 50 design variables and on
+  natural trusses with up to 120 (\cref{sec:experiments}). On both high-dimensional problem families, the
+  best instance of the framework has lower regret than both prior extremes. Given the relevant variables on the lifted
+  problems, our joint method has the lowest pooled regret among methods without oracle
+  information. On the trusses without knowledge of the relevant variables, a two-phase instance was strongest, and \oursSD\
+  still outperformed preference-only BO after 100 comparisons. Given the relevant variables on the trusses, it
+  was not reliably better than preference-only BO given the same variables.
+\end{itemize}

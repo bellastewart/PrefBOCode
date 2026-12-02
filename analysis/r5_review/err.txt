@@ -1,0 +1,4 @@
+/global/u2/i/istewart/prefBO/analysis/r5_review/recompute.py:200: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = b.join(a[['reg100', 'rmse_h']], rsuffix='_nt', how='inner')
+/global/u2/i/istewart/prefBO/analysis/r5_review/recompute.py:200: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = b.join(a[['reg100', 'rmse_h']], rsuffix='_nt', how='inner')

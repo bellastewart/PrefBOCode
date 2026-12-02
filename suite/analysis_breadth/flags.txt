@@ -1,0 +1,1 @@
+NEGATIVE regret in 97 runs (cached optimum beaten)

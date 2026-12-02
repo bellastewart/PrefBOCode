@@ -1,0 +1,34 @@
+mean simulations per run (N_S) by d:
+lift_d                            0     10    20     50
+method                                                 
+ours_v3_knownS                  57.0  66.0  86.0  150.0
+sim_design_composite_v3_knownS  55.0  65.0  86.0  151.0
+suite_lift eps=1.0
+lift_d                                           0              10           20
+method                                                                         
+bope                                    0/20 km=inf    0/20 km=inf  0/20 km=inf
+ours_v2_beta1                         17/20 km=40.0  12/20 km=80.0  5/20 km=inf
+ours_v2_beta1_exacth                  19/20 km=40.0  14/20 km=60.0  4/20 km=inf
+pbo_v2_beta1                          16/20 km=40.0  13/20 km=70.0  2/20 km=inf
+sim_design_composite_v2_beta1         20/20 km=40.0  11/20 km=70.0  5/20 km=inf
+sim_design_composite_v2_beta1_exacth  20/20 km=40.0  11/20 km=70.0  6/20 km=inf
+suite_lift eps=2.0
+lift_d                                           0              10           20
+method                                                                         
+bope                                    0/20 km=inf    0/20 km=inf  0/20 km=inf
+ours_v2_beta1                         18/20 km=30.0  17/20 km=50.0  8/20 km=inf
+ours_v2_beta1_exacth                  20/20 km=40.0  17/20 km=60.0  9/20 km=inf
+pbo_v2_beta1                          20/20 km=40.0  17/20 km=50.0  8/20 km=inf
+sim_design_composite_v2_beta1         20/20 km=30.0  17/20 km=50.0  9/20 km=inf
+sim_design_composite_v2_beta1_exacth  20/20 km=30.0  14/20 km=50.0  9/20 km=inf
+suite_lift eps=3.0
+lift_d                                           0   ...             20
+method                                               ...               
+bope                                    0/20 km=inf  ...    0/20 km=inf
+ours_v2_beta1                         20/20 km=30.0  ...  13/20 km=80.0
+ours_v2_beta1_exacth                  20/20 km=30.0  ...  14/20 km=70.0
+pbo_v2_beta1                          20/20 km=30.0  ...  13/20 km=90.0
+sim_design_composite_v2_beta1         20/20 km=30.0  ...  11/20 km=60.0
+sim_design_composite_v2_beta1_exacth  20/20 km=30.0  ...  14/20 km=80.0
+
+[6 rows x 3 columns]

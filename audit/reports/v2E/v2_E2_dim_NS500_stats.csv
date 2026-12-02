@@ -1,0 +1,25 @@
+task,budget,kind,method_a,method_b,n_human,n_seeds,seeds,mean,se,mean_over_s,median,n_a_better
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,bope,,20,10,"0 1 2 3 4 5 6 7 8 9",0.48555083,0.021190881,18.0071,0.48648424,
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,bope,,40,10,"0 1 2 3 4 5 6 7 8 9",0.54115771,0.017667982,20.0693,0.55831352,
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,bope,,60,10,"0 1 2 3 4 5 6 7 8 9",0.54219721,0.01580067,20.1079,0.55626802,
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,ours_v2_beta1,,20,10,"0 1 2 3 4 5 6 7 8 9",0.21767967,0.011961988,8.07285,0.21622283,
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,ours_v2_beta1,,40,10,"0 1 2 3 4 5 6 7 8 9",0.17305943,0.0054829516,6.41806,0.16849481,
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,ours_v2_beta1,,60,10,"0 1 2 3 4 5 6 7 8 9",0.15226392,0.009646873,5.64684,0.14624667,
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,20,10,"0 1 2 3 4 5 6 7 8 9",0.22686997,0.010034489,8.41368,0.21810673,
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,40,10,"0 1 2 3 4 5 6 7 8 9",0.19681644,0.0054617583,7.29911,0.19885913,
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,60,10,"0 1 2 3 4 5 6 7 8 9",0.17886934,0.0057176797,6.63353,0.17697751,
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,paired,bope,ours_v2_beta1,60,10,"0 1 2 3 4 5 6 7 8 9",0.38993328,0.015973526,14.461,0.40566727,0
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,paired,bope,sim_design_composite_v2_beta1,60,10,"0 1 2 3 4 5 6 7 8 9",0.36332786,0.015164858,13.4743,0.37358032,0
+"RE33/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,paired,ours_v2_beta1,sim_design_composite_v2_beta1,60,10,"0 1 2 3 4 5 6 7 8 9",-0.026605419,0.0096986815,-0.986686,-0.036464421,8
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,bope,,20,10,"0 1 2 3 4 5 6 7 8 9",0.21089754,0.021994304,12.8246,0.20879323,
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,bope,,40,10,"0 1 2 3 4 5 6 7 8 9",0.19831289,0.025707167,12.0594,0.19441482,
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,bope,,60,10,"0 1 2 3 4 5 6 7 8 9",0.21202175,0.022956532,12.893,0.19316033,
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,ours_v2_beta1,,20,10,"0 1 2 3 4 5 6 7 8 9",0.089049964,0.0087038546,5.41511,0.085625195,
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,ours_v2_beta1,,40,10,"0 1 2 3 4 5 6 7 8 9",0.079474104,0.0060219498,4.8328,0.076664984,
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,ours_v2_beta1,,60,10,"0 1 2 3 4 5 6 7 8 9",0.067192568,0.0072927968,4.08596,0.063751099,
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,20,10,"0 1 2 3 4 5 6 7 8 9",0.093364796,0.0046377512,5.67749,0.093872576,
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,40,10,"0 1 2 3 4 5 6 7 8 9",0.079667852,0.0055682332,4.84458,0.078201666,
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,60,10,"0 1 2 3 4 5 6 7 8 9",0.067673887,0.0057111667,4.11523,0.066453624,
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,paired,bope,ours_v2_beta1,60,10,"0 1 2 3 4 5 6 7 8 9",0.14482918,0.028191928,8.80703,0.12772719,0
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,paired,bope,sim_design_composite_v2_beta1,60,10,"0 1 2 3 4 5 6 7 8 9",0.14434786,0.023067798,8.77776,0.12019433,0
+"RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b60",60,paired,ours_v2_beta1,sim_design_composite_v2_beta1,60,10,"0 1 2 3 4 5 6 7 8 9",-0.00048131902,0.009794837,-0.0292689,0.0035603457,5

@@ -1,0 +1,20 @@
+kind,what,mean,se,n
+level,pbo_v3_knownS,5.32810708472236,0.11743642112664528,10
+level,residual_two_phase_lin,2.5899683710729877,0.10430966520599441,10
+level,bope_then_refine_knownS,1.449601440454373,0.17891857809722342,10
+level,sim_design_composite_v3_knownS,0.6505134518508047,0.054843067008948386,10
+level,ours_v3_knownS,0.6278887701306795,0.06663247336166232,10
+step,pbo_v3_knownS -> residual_two_phase_lin,2.7381387136493727,0.13319739068356068,10
+step,residual_two_phase_lin -> bope_then_refine_knownS,1.1403669306186153,0.21145839657213722,10
+step,bope_then_refine_knownS -> sim_design_composite_v3_knownS,0.799087988603568,0.16493228933355236,10
+step,sim_design_composite_v3_knownS -> ours_v3_knownS,0.02262468172012535,0.08323446993500798,10
+total,pbo_v3_knownS - ours_v3_knownS,4.700218314591681,0.14816519655114815,10
+check,btr - ours (notes 4-A: +0.82 +/- 0.19),0.8217126703236934,0.1947829382671456,10
+check,sim_design - ours (notes: +0.02 +/- 0.08),0.02262468172012535,0.08323446993500798,10
+check,pbo_knownS - btr (notes 4-A: +3.88 +/- 0.27),3.878505644267988,0.27311236418105966,10
+check,pbo_knownS - residual_lin (notes 4: +2.74 +/- 0.13),2.7381387136493727,0.13319739068356068,10
+check,residual_lin - btr (notes 4: ~1.1 via splice),1.1403669306186153,0.21145839657213722,10
+check,residual_two_phase_lin_knownS level,3.849564265791469,0.05513978277129967,10
+check,residual_two_phase_lin_knownS - ours,3.221675495660789,0.06819126440879307,10
+check,residual_two_phase_trueg_knownS level,0.35738094641017437,0.02232458282561954,10
+check,residual_two_phase_trueg_knownS - ours,-0.270507823720505,0.07296154130050131,10

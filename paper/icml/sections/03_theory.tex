@@ -1,0 +1,190 @@
+\section{Theoretical Analysis}\label{sec:theory}
+
+Here, we show why each existing approach fails and what a learner gains by combining a simulator
+with design comparisons. We compare learners by the kinds of query
+they may ask, and write $\sS$ for simulations, $\sO$ for outcome comparisons and $\sD$ for design
+comparisons. Preference-only BO is then a $\{\sD\}$-learner, BOPE is an $\{\sS,\sO\}$-learner,
+and our main method is an $\{\sS,\sD\}$-learner. \Cref{tab:classes} summarizes the results, and
+\cref{app:setting,app:main} give formal statements and proofs.
+
+\subsection{Overview}\label{sec:theory-overview}
+
+Before stating the results, we explain informally why each extreme fails and why the combination
+removes $d$ from the human effort.
+
+\paragraph{Simulations and outcome comparisons do not reveal $a$.} Neither a simulation nor an
+outcome comparison depends on the unmeasured part $a$. A learner that asks only these queries
+therefore receives answers with the same distribution whether the unmeasured part is $a^\star$ or
+$-a^\star$. Suppose two designs are both nearly optimal in measured utility, and $a^\star$ favours
+one while $-a^\star$ favours the other. The learner must then guess, and on one of the two
+problems it guesses wrong.
+
+\paragraph{Without a simulator, effort grows with $d$.} Without the simulator, a learner must locate the
+optimum of $g\circ h$ over all $d$ design variables from binary answers. A narrow bump of utility
+can hide anywhere in $[0,1]^d$, and the number of places where it can hide grows exponentially
+with $d$. Each comparison reveals little about where the bump is, so the number of comparisons
+needed grows with an exponent that increases with $d$.
+
+\paragraph{With a simulator, human effort does not depend on $d$.} When the relevant variables of $a$ are known, the simulator
+output $h$ is the only part of the utility that depends on all $d$ variables. Once the
+simulations give an accurate predictor $\hat h$, design comparisons only need to learn $g$ on the
+$m$ outcomes and $a$ on the $d_a$ relevant variables. The engineer's effort then depends on $m$ and
+$d_a$, and the dependence on $d$ moves to the number of simulations.
+
+\subsection{Lower Bounds for Single-Source Learning}
+
+The first result bounds the regret of $\{\sS,\sO\}$-learners from below. The bound is half the
+blind-spot gap $\Delta_a(h,g)$, which is the largest difference that an admissible $a$ can make between
+two designs that are both nearly optimal in measured utility.
+
+\begin{theorem}[Regret floor without design comparisons; \cref{S:thm:T2a}]\label{thm:floor-informal}
+Assume A1--A5. For every simulator $h$ and trade-off $g$ there is an unmeasured part $a^\star$
+in the RKHS ball such that every $\{\sS,\sO\}$-learner, with any number of queries and even if
+told $h$, $g$ and $a^\star$ up to its sign, has expected regret at least $\Delta_a(h,g)/2$ on
+$(h,g,a^\star)$ or on $(h,g,-a^\star)$. The floor is tight within a factor $2$.
+\end{theorem}
+
+\paragraph{Proof idea.} We take the pair of designs that attains the blind-spot gap and a
+function $a^\star$ in the RKHS ball that separates them as much as the ball allows. Under
+$a^\star$ the first design is attractive, and under $-a^\star$ the second one is, so the two
+regrets of any design add up to at least $\Delta_a$. Simulations depend only on $h$ and outcome
+comparisons only on $g$, so the recommendation has the same distribution on both problems.
+Averaging, one of the two expected regrets is at least $\Delta_a/2$. The floor vanishes only when
+$g\circ h$ has a peak sharp enough to dominate any admissible $a$ (\cref{S:cor:T2a}).
+
+The second result is a lower bound for learners without the simulator.
+
+\begin{theorem}[Simulator-free learners; \cref{S:thm:sep}(ii)]\label{thm:lower-informal}
+Let $h$ range over a ball of a Mat\'ern-$\nu$ RKHS on $[0,1]^d$. Every $\{\sO,\sD\}$-learner
+that reaches regret $\epsilon$ with probability $1-\delta$ ($\delta\le\frac14$) on this class
+needs $\E[N_\mathrm{D}]=\Omega\bigl(\epsilon^{-(2+d/\nu)}\bigr)$ design comparisons as
+$\epsilon\to0$, however many outcome comparisons it asks.
+\end{theorem}
+
+\paragraph{Proof idea.} We place narrow bumps in the simulator output, and a Mat\'ern-$\nu$ ball
+holds about $\epsilon^{-d/\nu}$ disjoint bumps of height $2\epsilon$. An outcome comparison has the same
+answer distribution on every such problem, and a design comparison is informative only if one of
+its two designs lies in a bump. A correct learner must find the bump of the true problem, which takes the stated number of design comparisons.
+The bound is asymptotic and minimax (\cref{S:rem:lower-scope}), and it adapts the argument of
+\citet{scarlett2017lower,cai2021lower} to Bradley--Terry answers.
+
+\subsection{Regret Bound with a Simulator and Design Comparisons}
+
+We prove our upper bound for an algorithm that we call PM-MR, which follows the multi-round
+structure of \citet{kayal2025bohf}. PM-MR first simulates designs and fits an outcome predictor
+$\hat h$, which it then keeps fixed. Its main step is to treat both kinds of comparison as noisy
+duels of a single function,
+\begin{equation*}
+  F(y,x) \;=\; g(y) + a(x).
+\end{equation*}
+An outcome comparison of two profiles $y$ and $y'$ compares values of $g$ alone, and a design
+comparison of $x$ and $x'$ compares values of $g(\hat h(x))+a(x)$. In each round, PM-MR asks about
+the pairs of plausibly optimal designs whose comparison is most uncertain. At the end of the
+round, it removes the designs that are unlikely to be optimal (\cref{M:alg:main}).
+
+The bound depends on how hard each unknown function is to learn. As is standard in BO
+\citep{srinivas2010}, we measure this by the maximal information gain of the corresponding
+kernel. We write $\Gamma_y(n)$ and $\Gamma_a(n)$ for the information gains of $n$ duels under the
+kernels of $g$ (on $\R^m$) and of $a$, and $\gamma_x$ for that of the kernel of $h$. The theorem
+below bounds the regret of PM-MR by three terms, one for each source of information.
+
+\begin{theorem}[Main regret bound; \cref{M:thm:main}, informal]\label{thm:main-informal}
+Assume A1--A5 and a finite candidate set $\cX_\mathrm{c}$ with best value $U^\star_\mathrm{c}$.
+With probability at least $1-\delta$, after a burn-in round, the recommendation $\hat x$ of PM-MR
+satisfies
+\begin{align*}
+  U^\star_\mathrm{c}-U(\hat x)\ \lesssim\ {}&\beta\sqrt{\tfrac{\Gamma_a(N_\mathrm{D})}{N_\mathrm{D}}}\\
+  &+\beta\min\Bigl\{\sqrt{\tfrac{\Gamma_y(N_\mathrm{D})}{N_\mathrm{D}}},
+     \sqrt{\tfrac{\Gamma_y(N_\mathrm{O})}{N_\mathrm{O}}}\Bigr\}\\
+  &+\alpha\,\bar w(N_\mathrm{S}),
+\end{align*}
+where $\beta$ is a confidence multiplier with $\beta^2\asymp B^2+\log(|\cX_\mathrm{c}|/\delta)$
+for the RKHS norm bound $B$, $\bar w(N_\mathrm{S})$ is the error of $\hat h$ in utility units, and
+$\alpha\lesssim\sqrt{\Gamma_a+\Gamma_y}$ is an amplification factor. The bound allows
+$N_\mathrm{O}=0$, in which case the minimum takes its first term.
+\end{theorem}
+
+Thus, the regret has a design term, an outcome term and a simulation term. The first two shrink
+as the engineer answers more comparisons, and the outcome term can be controlled by design
+comparisons alone. Because PM-MR estimates $g$ and $a$ as parts of one function, an error in one
+does not amplify the other. Only the error of the simulator-based predictor is amplified, and $d$
+appears only in that term.
+
+\paragraph{Proof idea.} We write $g$ and $a$ as one parameter, so that by the reproducing property
+both kinds of comparison are logistic observations of a linear function of this parameter, and
+$\hat h$ adds only a bounded error to each logit (A2). In each round, a confidence interval holds
+in every direction, so the best design is never removed and every surviving design is close to
+it. The pairs of a round maximize posterior variance, so the remaining uncertainty is bounded by
+the information gain per comparison, which splits into a part for $g$ and a part for $a$. The
+logit errors of all comparisons in a round enter the confidence interval together, which is why
+the simulation error is amplified.
+
+Given the relevant variables, the information gains and the candidate set only need to resolve the $m$ outcomes
+and the $d_a$ relevant variables, which gives our main result.
+
+\begin{corollary}[Human effort; \cref{M:cor:C1,M:cor:net}]\label{cor:effort-informal}
+Under A7, regret $\epsilon$ is reached after burn-in with human effort
+\begin{equation*}
+  N_\mathrm{O}+N_\mathrm{D}=\tilde O\bigl((\gamma_y+\gamma_a)\min\{\gamma_y+\gamma_a,\,m+d_a\}/\epsilon^2\bigr),
+\end{equation*}
+where $\gamma_y$ and $\gamma_a$ are information gains on $\R^m$ and on the $d_a$ relevant variables.
+This does not depend on $d$, and after burn-in it uses design comparisons only.
+\end{corollary}
+
+This result shows that the engineer's effort grows with the number of outcomes $m$ and the
+number of relevant variables $d_a$, but not with the design dimension $d$. The dimension enters only
+through the simulations, which must make the amplified error of $\hat h$ smaller than
+$\epsilon/2$ (\cref{M:cor:C1,M:cor:kernels}). The result needs known relevant variables. Without A7, a version that asks only
+design comparisons has a bound that matches a lower bound for every learner in order, up to
+logarithmic and $d$-dependent factors, but only in an idealised regime with $\nu>d$ and an
+accurate outcome model (\cref{NH:sec}). This bound has no $d$-free guarantee and does not cover
+our truss experiments. Finally, all these bounds are statements about scaling, and on a toy
+problem the bound exceeds the range of the utility at 100 to 200 comparisons (\cref{M:prop:BI}).
+
+\subsection{The Role of Outcome Comparisons}\label{sec:theory-roleO}
+
+The result above needs no outcome comparisons, and we now describe their role.
+
+\begin{proposition}[Reallocation, not reduction; \cref{S:prop:ND,M:cor:ND}]\label{prop:realloc-informal}
+On a class with a Mat\'ern trade-off, every learner with all three query types needs
+$N_\mathrm{O}+N_\mathrm{D}=\Omega(\epsilon^{-(2+m/\max\{\nu_y,1\})})$. With outcome
+comparisons, PM-MR needs only $\tilde O(\epsilon^{-(2+d_a/\nu_a)})$ design comparisons
+($\nu_y>m$, $\nu_a>d_a$), and the total stays of the same order.
+\end{proposition}
+
+\paragraph{Proof idea.} For the lower bound, we place the same kind of bumps in the trade-off
+$g$, inside the set of achievable outcomes. A question is then informative only if
+one of its two outcome profiles lies in a bump, so outcome and design comparisons count towards
+the same total. For the upper bound, we choose the number of outcome comparisons so that the
+outcome term of the main regret bound is small, which leaves only the design term to design
+comparisons.
+
+Thus, outcome comparisons can take over the part of the human effort that learns $g$, but they do
+not shrink it. They reduce the cost only if they are sufficiently cheaper for the engineer than design
+comparisons (\cref{M:prop:cost}). Human effort is already free of $d$ without them.
+
+\begin{table}[t]
+\caption{\textbf{Only learners with a simulator and design comparisons combine vanishing
+regret with human effort free of $d$} (under A7). Orders of the proved bounds as
+$\epsilon\to0$. Upper bounds for the last two rows are for PM-MR after burn-in, up to the
+squared confidence multiplier. $\Gamma$ denotes information gains, $\Delta_a$ the blind-spot gap
+of \cref{thm:floor-informal}, and $\bar\nu_y=\max\{\nu_y,1\}$. The BOPE row with $a\equiv0$ is
+\supp{Cor.~S2.13}.}
+\label{tab:classes}
+\vskip -0.05in
+\begin{center}\small\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Queries & Human effort & Proved limitation \\
+\midrule
+$\{\sD\}$ (PBO) & $\tilde O(\epsilon^{-(2+d/\nu)})$, as stated & $N_\mathrm{D}=\Omega(\epsilon^{-(2+d/\nu)})$ \\
+ & by \citet{kayal2025bohf} & \\
+$\{\sS,\sO\}$ (BOPE) & $N_\mathrm{O}\asymp\Gamma_y/\epsilon^2$ if $a\equiv0$ & regret $\ge\frac12\Delta_a$ \\
+$\{\sS,\sD\}$ & $N_\mathrm{D}\asymp(\Gamma_y+\Gamma_a)/\epsilon^2$ & $N_\mathrm{D}=\Omega(\epsilon^{-(2+m/\bar\nu_y)})$ \\
+$\{\sS,\sO,\sD\}$ & $N_\mathrm{D}\asymp\Gamma_a/\epsilon^2$, & same total order \\
+ & $N_\mathrm{O}\asymp\Gamma_y/\epsilon^2$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vskip -0.15in
+\end{table}

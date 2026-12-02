@@ -1,0 +1,270 @@
+{
+ "CRE23": {
+  "info": {
+   "pen_delta_s": 5.000038892095404,
+   "sd_U_feasible_s": 5.942798664505376,
+   "sd_Uc_all_s": 7.474136463593431,
+   "sd_Uc_infeasible_s": 7.823005673315174,
+   "infeasible_pairs: P(answer nearly deterministic, p<0.02 or >0.98)": 0.6837637962911087,
+   "infeasible_pairs: mean entropy bits": 0.19260463629334332,
+   "infeasible_pairs: P(human prefers smaller violation)": 0.6317451734286509,
+   "same under u_only human": 0.5810576336223573,
+   "mixed pair: P(human prefers the feasible design)": 0.7716792253621837,
+   "spearman(U_c, -violation) on infeasible": 0.39667712264541294,
+   "best infeasible U_c regret_s": 5.10814027623078,
+   "median regret of a random feasible design_s": 11.626564439288096,
+   "median regret of a random infeasible design_s": 17.604380070271244
+  },
+  "controls": {
+   "koth_random": {
+    "regret_mean": 2.658444475393988,
+    "regret_se": 0.09343077861659632,
+    "regret_median": 2.375275091201296,
+    "final_feasible": 1.0,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 1.0
+   },
+   "koth_local(0.1)": {
+    "regret_mean": 2.1032389068000445,
+    "regret_se": 0.08356985112735958,
+    "regret_median": 1.7939443811619173,
+    "final_feasible": 0.9966666666666667,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 1.0
+   },
+   "koth_local(0.2)": {
+    "regret_mean": 2.280430734414988,
+    "regret_se": 0.08895633436853749,
+    "regret_median": 1.9547119062892384,
+    "final_feasible": 0.9933333333333333,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 1.0
+   },
+   "koth_local(0.3)": {
+    "regret_mean": 2.5264188392196463,
+    "regret_se": 0.08933606330673889,
+    "regret_median": 2.1566590103878243,
+    "final_feasible": 0.9933333333333333,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 1.0
+   },
+   "simfeas_koth(n=40)": {
+    "regret_mean": 2.9992486641618945,
+    "regret_se": 0.09667153668939228,
+    "regret_median": 2.6755488024581284,
+    "final_feasible": 1.0,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 1.0
+   },
+   "simfeas_koth(n=2000)": {
+    "regret_mean": 2.3877977555236045,
+    "regret_se": 0.08450631914646117,
+    "regret_median": 2.2392750889275987,
+    "final_feasible": 1.0,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 1.0
+   }
+  }
+ },
+ "CRE31": {
+  "info": {
+   "pen_delta_s": 5.861874639773294,
+   "sd_U_feasible_s": 11.667540060057755,
+   "sd_Uc_all_s": 16.922555589399778,
+   "sd_Uc_infeasible_s": 15.335062901137961,
+   "infeasible_pairs: P(answer nearly deterministic, p<0.02 or >0.98)": 0.8565314158534497,
+   "infeasible_pairs: mean entropy bits": 0.0872101096685291,
+   "infeasible_pairs: P(human prefers smaller violation)": 0.7065950228968637,
+   "same under u_only human": 0.6833356328918806,
+   "mixed pair: P(human prefers the feasible design)": 0.858216983255073,
+   "spearman(U_c, -violation) on infeasible": 0.5870230600600811,
+   "best infeasible U_c regret_s": 15.930390638767287,
+   "median regret of a random feasible design_s": 53.44888168240079,
+   "median regret of a random infeasible design_s": 74.05171572885614
+  },
+  "controls": {
+   "koth_random": {
+    "regret_mean": 29.560737164020818,
+    "regret_se": 0.3638930127321287,
+    "regret_median": 29.92127739748137,
+    "final_feasible": 0.72,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 3.0
+   },
+   "koth_local(0.1)": {
+    "regret_mean": 13.147192494089898,
+    "regret_se": 0.3526150503006772,
+    "regret_median": 12.568110827637781,
+    "final_feasible": 0.93,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 6.0
+   },
+   "koth_local(0.2)": {
+    "regret_mean": 10.125960217630961,
+    "regret_se": 0.30467768041601556,
+    "regret_median": 9.499009505259338,
+    "final_feasible": 0.9466666666666667,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 4.0
+   },
+   "koth_local(0.3)": {
+    "regret_mean": 9.175455531051368,
+    "regret_se": 0.28472950142365194,
+    "regret_median": 8.654340856668036,
+    "final_feasible": 0.9333333333333333,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 4.0
+   },
+   "simfeas_koth(n=46)": {
+    "regret_mean": 34.112860552907165,
+    "regret_se": 0.518978966329082,
+    "regret_median": 33.8112726892471,
+    "final_feasible": 1.0,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 4.0
+   },
+   "simfeas_koth(n=2000)": {
+    "regret_mean": 22.603922031167954,
+    "regret_se": 0.2570030298390048,
+    "regret_median": 22.67400374743836,
+    "final_feasible": 1.0,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 4.0
+   }
+  }
+ },
+ "CRE32": {
+  "info": {
+   "pen_delta_s": 5.087325484900776,
+   "sd_U_feasible_s": 3.6847602095182093,
+   "sd_Uc_all_s": 6.301705081772276,
+   "sd_Uc_infeasible_s": 5.994089162118764,
+   "infeasible_pairs: P(answer nearly deterministic, p<0.02 or >0.98)": 0.6470600303639572,
+   "infeasible_pairs: mean entropy bits": 0.21632857480332676,
+   "infeasible_pairs: P(human prefers smaller violation)": 0.7755472399849888,
+   "same under u_only human": 0.7408573455172035,
+   "mixed pair: P(human prefers the feasible design)": 0.9678029059224589,
+   "spearman(U_c, -violation) on infeasible": 0.7676239956460055,
+   "best infeasible U_c regret_s": 6.2590988846007996,
+   "median regret of a random feasible design_s": 10.598256391826178,
+   "median regret of a random infeasible design_s": 23.75527154060801
+  },
+  "controls": {
+   "koth_random": {
+    "regret_mean": 9.67623413802855,
+    "regret_se": 0.18838198733704198,
+    "regret_median": 9.976034181986003,
+    "final_feasible": 0.5633333333333334,
+    "ever_saw_feasible": 0.8233333333333334,
+    "median_first_feasible": 25.5
+   },
+   "koth_local(0.1)": {
+    "regret_mean": 5.700476348582321,
+    "regret_se": 0.18885184081663978,
+    "regret_median": 5.142788590443198,
+    "final_feasible": 0.92,
+    "ever_saw_feasible": 0.9533333333333334,
+    "median_first_feasible": 20.0
+   },
+   "koth_local(0.2)": {
+    "regret_mean": 6.173002353879512,
+    "regret_se": 0.18602140582163085,
+    "regret_median": 5.540086889624349,
+    "final_feasible": 0.8433333333333334,
+    "ever_saw_feasible": 0.9266666666666666,
+    "median_first_feasible": 18.0
+   },
+   "koth_local(0.3)": {
+    "regret_mean": 6.983558457069448,
+    "regret_se": 0.1921740498545852,
+    "regret_median": 6.956464718630029,
+    "final_feasible": 0.73,
+    "ever_saw_feasible": 0.8666666666666667,
+    "median_first_feasible": 24.0
+   },
+   "simfeas_koth(n=44)": {
+    "regret_mean": 11.691286039970139,
+    "regret_se": 0.2723333121935388,
+    "regret_median": 11.108860316177829,
+    "final_feasible": 0.7033333333333334,
+    "ever_saw_feasible": 0.7033333333333334,
+    "median_first_feasible": 30.0
+   },
+   "simfeas_koth(n=2000)": {
+    "regret_mean": 3.978127440144725,
+    "regret_se": 0.08559555522831164,
+    "regret_median": 3.90362307069958,
+    "final_feasible": 1.0,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 30.0
+   }
+  }
+ },
+ "CRE24": {
+  "info": {
+   "pen_delta_s": 34.05436380228455,
+   "sd_U_feasible_s": 10.45704314770075,
+   "sd_Uc_all_s": 12.054186519927518,
+   "sd_Uc_infeasible_s": 11.907227317259494,
+   "infeasible_pairs: P(answer nearly deterministic, p<0.02 or >0.98)": 0.8201368033025643,
+   "infeasible_pairs: mean entropy bits": 0.10991798545678427,
+   "infeasible_pairs: P(human prefers smaller violation)": 0.5088885193660879,
+   "same under u_only human": 0.3992265957086292,
+   "mixed pair: P(human prefers the feasible design)": 0.9639136814353243,
+   "spearman(U_c, -violation) on infeasible": 0.017302639060186798,
+   "best infeasible U_c regret_s": 23.624817691308053,
+   "median regret of a random feasible design_s": 17.664806295957646,
+   "median regret of a random infeasible design_s": 47.57474278474583
+  },
+  "controls": {
+   "koth_random": {
+    "regret_mean": 25.677719249163292,
+    "regret_se": 0.3687713720105333,
+    "regret_median": 27.421965658055292,
+    "final_feasible": 0.2,
+    "ever_saw_feasible": 0.23333333333333334,
+    "median_first_feasible": Infinity
+   },
+   "koth_local(0.1)": {
+    "regret_mean": 24.466409353711395,
+    "regret_se": 0.36317079848587275,
+    "regret_median": 25.71235135729632,
+    "final_feasible": 0.1,
+    "ever_saw_feasible": 0.12,
+    "median_first_feasible": Infinity
+   },
+   "koth_local(0.2)": {
+    "regret_mean": 23.9800191368277,
+    "regret_se": 0.3907525550143629,
+    "regret_median": 25.631979015862512,
+    "final_feasible": 0.13333333333333333,
+    "ever_saw_feasible": 0.15333333333333332,
+    "median_first_feasible": Infinity
+   },
+   "koth_local(0.3)": {
+    "regret_mean": 21.75601088113985,
+    "regret_se": 0.5184728490278618,
+    "regret_median": 25.70381333617332,
+    "final_feasible": 0.2866666666666667,
+    "ever_saw_feasible": 0.30333333333333334,
+    "median_first_feasible": Infinity
+   },
+   "simfeas_koth(n=46)": {
+    "regret_mean": 44.53384431303999,
+    "regret_se": 0.8977602495609663,
+    "regret_median": 44.92236841335322,
+    "final_feasible": 0.17333333333333334,
+    "ever_saw_feasible": 0.17333333333333334,
+    "median_first_feasible": Infinity
+   },
+   "simfeas_koth(n=2000)": {
+    "regret_mean": 7.743935808790645,
+    "regret_se": 0.17552726158276222,
+    "regret_median": 7.147478487160235,
+    "final_feasible": 1.0,
+    "ever_saw_feasible": 1.0,
+    "median_first_feasible": 164.0
+   }
+  }
+ }
+}

@@ -1,0 +1,6 @@
+[  811.8s]  770.0s OK     --sequence RE33_far --method ours_v2_beta1_tr_invest_oo --seed 2 --budget 40 --out /global/u2/i/istewart/prefBO/results_v4/pilot 
+[  815.1s]  773.3s OK     --sequence RE33_far --method ours_v2_beta1_tr_invest_oo --seed 0 --budget 40 --out /global/u2/i/istewart/prefBO/results_v4/pilot 
+[  823.9s]  665.1s OK     --sequence RE33_far --method ours_v2_beta1_tr_invest_oo --seed 1 --budget 40 --out /global/u2/i/istewart/prefBO/results_v4/pilot 
+[  873.8s]   35.4s OK     --sequence RE33_far --method ours_v2_beta1_tr_invest_oo --seed 4 --budget 40 --out /global/u2/i/istewart/prefBO/results_v4/pilot 
+[  875.3s]   40.5s OK     --sequence RE33_far --method ours_v2_beta1_tr_invest_oo --seed 3 --budget 40 --out /global/u2/i/istewart/prefBO/results_v4/pilot 
+total wall 875.4s for 5 runs with 3 processes; 0 failed

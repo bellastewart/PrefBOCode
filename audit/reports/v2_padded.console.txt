@@ -1,0 +1,51 @@
+audit: 44 logs, 2 task(s) in ../results_v2/padded
+
+[WARN] A. Ground truth (U, regret, optimum, reference levels)
+   WARN RE37/chebyshev/held_back/lam=1/pad20/err=0.3/b60: boundary optimum — 3/4 coordinates of x* on a bound; best cube corner has regret 1.5 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE37/chebyshev/held_back/lam=1/pad20/err=0.3/b60: 4 method(s) do not beat a trivial reference level in mean final regret (best corner 0.0249, centre 0.3264, BOPE floor 0.0948)
+   WARN RE37/chebyshev/held_back/lam=1/pad50/err=0.3/b60: boundary optimum — 3/4 coordinates of x* on a bound; best cube corner has regret 1.5 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE37/chebyshev/held_back/lam=1/pad50/err=0.3/b60: 2 method(s) do not beat a trivial reference level in mean final regret (best corner 0.0249, centre 0.3264, BOPE floor 0.0948)
+   NA   normalisation ranges (lo, hi), the lift matrix and the cached x_opt are not in the logs; ranges were read from the config file given to the audit
+   PASS × 11
+
+[WARN] B. Simulated human (calibration, orientation, dependence, query quality)
+   WARN RE37/chebyshev/held_back/lam=1/pad20/err=0.3/b60: for 10 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE37/chebyshev/held_back/lam=1/pad50/err=0.3/b60: for 6 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   PASS × 18
+
+[WARN] C. Information access and budgets
+   WARN RE37/chebyshev/held_back/lam=1/pad20/err=0.3/b60: simulation counts differ across simulator-based methods (mean N_S: {'bope': '72.0', 'ours_v2': '42.0', 'ours_v2_beta1': '43.4', 'ours_v2_hrel': '42.2', 'sim_design_composite_v2_beta1': '43.0'}); a regret comparison at equal human budget is not at equal simulation budget
+   WARN RE37/chebyshev/held_back/lam=1/pad50/err=0.3/b60: simulation counts differ across simulator-based methods (mean N_S: {'bope': '132.0', 'ours_v2_beta1': '102.0', 'sim_design_composite_v2_beta1': '102.0'}); a regret comparison at equal human budget is not at equal simulation budget
+   NA   λ-invariance of methods without design comparisons: no such method was run independently at two values of λ in this directory
+   PASS × 2
+
+[FAIL] D. Completeness, balance, mixtures
+   FAIL RE37/chebyshev/held_back/lam=1/pad20/err=0.3/b60: seed sets differ across methods — 2/7 method(s) miss seeds (common seeds: 2 of 5); unpaired means are over different seeds (survivorship); paired analyses must use the intersection
+   FAIL RE37/chebyshev/held_back/lam=1/pad50/err=0.3/b60: seed sets differ across methods — 1/5 method(s) miss seeds (common seeds: 2 of 3); unpaired means are over different seeds (survivorship); paired analyses must use the intersection
+   FAIL RE37/chebyshev/held_back/lam=1/pad50/err=0.3/b60: method(s) run on other tasks of this directory but absent here: ['ours_v2', 'ours_v2_hrel']
+   WARN mixed engines in one directory: {'pilot': ['bope', 'pbo_eubo'], 'v2': ['ours_v2', 'ours_v2_beta1', 'ours_v2_hrel', 'pbo_v2_beta1', 'sim_design_composite_v2_beta1']}
+   NA   no task list given (--tasks): cells or whole methods/problems that never produced a log cannot be detected, only imbalance among what is present
+   NA   code version (commit/hash of pmpbo) is not in the logs: mixed code versions can only be inferred from schema/engine/config differences. Log files were written over 35 min
+   PASS × 3
+
+[WARN] E. Model health
+   WARN RE37/chebyshev/held_back/lam=1/pad20/err=0.3/b60: amplitude shrinkage at the final checkpoint for 6 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE37/chebyshev/held_back/lam=1/pad50/err=0.3/b60: amplitude shrinkage at the final checkpoint for 4 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   NA   hyperparameter bounds/priors are not logged: pile-up at the directory-wide extreme is used as a proxy for 'at bound'
+   NA   identical-queries-across-λ: only one λ per method in this directory
+   NA   fields absent from the logs that would make model-health checks direct: `code_version` (commit / content hash of pmpbo); `outcome_ranges` (normalisation ranges lo/hi used by the run); `x_opt` (the cached optimiser, not only u_opt); `hyperparameters` (kernel hyperparameters after every fit, with their bounds/priors); `fit_log` (per-fit convergence flag, iterations, gradient norm); `env` (OMP/MKL thread env, hostname, device)
+   PASS × 1
+
+[NA  ] F. Determinism (reruns)
+   NA   determinism not checked in this invocation (use --rerun K --code-dir DIR)
+   PASS × 0
+
+[WARN] G. Statistics (independent recomputation)
+   WARN 2 different tasks in this directory share λ = 1 (RE37/chebyshev/held_back/lam=1/pad20/err=0.3/b60; RE37/chebyshev/held_back/lam=1/pad50/err=0.3/b60): a summary or figure keyed by (λ, method) would overwrite or pool runs of different tasks — check the project's summary with --diff-summary
+   PASS × 2
+
+[NA  ] H. Metamorphic tests on the code
+   NA   metamorphic tests not run in this invocation (use --meta --code-dir DIR, or --meta-only)
+   PASS × 0
+
+AUDIT FAIL: 3 FAIL, 12 WARN. Report: ../results_v2/padded/AUDIT_REPORT.md

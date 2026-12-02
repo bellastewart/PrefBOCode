@@ -1,0 +1,54 @@
+\section{Method}\label{sec:method}
+
+Here, we describe a practical method that follows the structure of PM-MR, and simpler instances
+of the framework that we use as baselines. The method fits an outcome model $\hat h$, a Gaussian
+process (GP) per outcome, to the simulations. It models the utility as one latent GP,
+\begin{align*}
+  f(x)&=g\bigl(\hat h(x)\bigr)+a(x_\Ss),\\
+  k_f(x,x')&=\sigma_f^2\bigl[k_y(\hat h(x),\hat h(x'))+\rho\,k_a(x_\Ss,x'_\Ss)\bigr],
+\end{align*}
+where $k_y$ and $k_a$ are automatic-relevance kernels on the $m$ outcomes and on the $d_a$
+variables in $\Ss$. A design comparison is a logistic duel of $f$, and an outcome comparison of
+$(y,y')$, if used, is a duel of the $g$-component alone. As in standard preferential GPs, we
+approximate the posterior with a Laplace approximation.
+
+\begin{algorithm}[t]
+\caption{\oursSD: preferential BO with partially measurable preferences}
+\label{alg:practical}
+\begin{algorithmic}[1]
+\REQUIRE simulator $h$; relevant variables $\Ss$ (optional); budget $n$ of comparisons
+\STATE Simulate $2(d+1)$ initial designs and fit the outcome model $\hat h$
+\FOR{$t=1,\dots,n$}
+  \STATE Fit the joint model of $g$ and $a$, and let $\mathcal M$ be the designs that may still be optimal
+  \STATE Ask the engineer to compare the pair in $\mathcal M$ whose comparison is most uncertain
+  \STATE Every second step, simulate the design in $\mathcal M$ whose utility is most uncertain
+    because of $\hat h$, and refit $\hat h$
+\ENDFOR
+\ENSURE the design with the highest posterior mean utility
+\end{algorithmic}
+\end{algorithm}
+
+\Cref{alg:practical} follows the $\{\sS,\sD\}$ learner of \cref{sec:theory}, which
+\cref{thm:main-informal} covers with no outcome comparisons. We call this method \oursSD, and it
+is our main variant. The designs that may still be optimal are those whose upper confidence bound
+on the utility gap to the current best design, with width $\omega$, is non-negative. We search for them
+over a random pool, the designs seen so far and local maximizers, and we find the best design by
+multi-start L-BFGS. The variant \ours, which we froze for the held-out test, adds an optional
+stage of outcome comparisons (\cref{alg:full} in \cref{app:exp-method}). At $d=50$, it asks about
+3 of its 15 outcome comparisons in place of design comparisons.
+
+Simpler instances of the framework use the same simulator, design comparisons on $\Ss$ and, when
+given the relevant variables, search. They differ mainly in where the trade-off comes from, but also in the
+simulation schedule and the model. The first instance assumes the trade-off. A fixed proxy $g_0$,
+either a guessed equal-weight linear trade-off or the true $g$ as an oracle, enters as
+$c\,g_0(\hat h(x))$ with a learned scale $c$. A GP residual, on $x_\Ss$ when the relevant variables are given
+and on $x$ otherwise, is learned from design comparisons, and all simulations come first. We call
+this instance proxy plus residual, and it adapts the multi-fidelity model of
+\citet{theiner2026controller}. The second instance learns the trade-off first. It runs BOPE for
+20 outcome comparisons, and then it fixes the learned trade-off and uses it as the proxy for 80 design
+comparisons. We call this two-phase schedule BOPE-then-refine (BtR). The joint methods, \ours\ and
+\oursSD, learn the trade-off jointly, and all their comparisons update $g$ throughout.
+
+\Cref{thm:main-informal} covers PM-MR and not \ours\ or \oursSD, which share the
+joint model, the plausible set and the pair rule with PM-MR, but not its posterior, refitting,
+width, rounds or finite candidate set (\cref{app:exp-method}).

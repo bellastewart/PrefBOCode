@@ -1,0 +1,221 @@
+\subsection{Trusses: simple simulator baselines (fourth pre-registered study)}\label{app:exp-truss-simb}
+
+\paragraph{Why this test exists.} The confirmatory truss study (\cref{app:exp-truss-conf})
+compared \oursSD\ (not told $\Ss$) only with preference-only BO. On the lifted problems, not
+told $\Ss$, our own simple simulator hybrids were ahead of \oursSD\ by $1.78\pm0.22$ (guessed
+trade-off) and $2.23\pm0.27$ (true trade-off), 10/10 seeds each (\cref{sec:exp-family}). So it
+was not known whether the truss result is due to the method or to any use of the simulator. This
+study ran simple simulator baselines, frozen before any truss data existed, on the same six
+cells and seeds (10--29).
+
+\paragraph{Registration and integrity.} The registration was frozen and its SHA-256
+(\texttt{ef0b4355c631\ldots0da2fd2}; full value in the archive) recorded before launch; the file
+was made read-only and not edited. Its file time is 3 seconds before the start of the single
+compute job. Before freezing, an adversarial review of the draft found five items to fix, all of
+wording, disclosure or operations (among them: every truss has three measured outcomes, and the
+BtR arm used here is not the lifted-study BtR); all were applied. No code was written or edited
+for this study: each baseline family was copied byte for byte from its frozen snapshot into a
+copy of the confirmatory working copy (code hashes \texttt{e679bc7ecea83808} for the
+proxy/BtR/no-human family, \texttt{8f7ab65da6dee973} for the Theiner family). Before launch, every
+arm reproduced its own earlier log bit for bit (native RE33; for the four hybrid/Theiner arms
+also lifted RE34 at $d=50$), PBO reproduced its confirmatory truss log from both copies, and the
+task key, optimum and noise scale of all six cells were bit-identical to the confirmatory logs.
+All 720 runs (6 arms $\times$ 6 cells $\times$ 20 seeds) are valid (registered code hash, 100
+comparisons reached, counts as registered, data caches unchanged); no seed was dropped and
+nothing was rerun. An analyst independent of method development wrote the analysis script
+(SHA-256 \texttt{892758177adb\ldots d89213}) and ran it once; its file time is after the runs
+ended and before the report, so ``written before the results were opened'' cannot be verified
+further. An adversarial reviewer recomputed every registered number from the raw logs with
+independent code, found no error, and raised the concerns that the main text now states
+(\cref{sec:exp-truss}).
+
+\paragraph{Disclosures.} (i)~\emph{\oursSD's results on these cells were already known} when
+this comparison was registered (they are the 120 runs of \cref{app:exp-truss-conf}); the
+baselines' were not: no baseline run on any truss cell existed, except six smoke runs whose
+regret was not opened. (ii)~\emph{BtR here is the not-told round-2 arm}, previously run only on
+the native problems. The lifted-problem BtR of \cref{sec:exp-drivers} was told $\Ss$; no
+not-told BtR was ever run on a lifted problem, so this BtR result has no lifted counterpart.
+(iii)~The registration disclosed that 20 outcome comparisons may be too few for a three-outcome
+Chebyshev trade-off, which ``can only favour \oursSD''; this did not hold. (iv)~\emph{A wrong
+pre-stated expectation.} The registration stated, as an expectation and not a test, that the
+guessed-trade-off hybrid (B1) would do worst on TRUSS72, because the cliff of the 72-bar
+outcomes (\cref{app:exp-truss}) would push the guessed linear trade-off towards it. This was
+wrong. B1 had no TRUSS72 run above the cube-centre regret and collapsed on TRUSS120 instead
+(27 of 40 runs above the cube centre); the Theiner arm with the guessed trade-off collapsed on
+TRUSS72 (16 of 40, up to 142). Criterion (iv) of the classification (below) leaves out each
+truss in turn, so it applied to TRUSS120 as to TRUSS72; it is what shows that H1 rests on
+TRUSS120. B1's TRUSS120 collapse was \emph{not} diagnosed; its loss is in the $g\circ h$ part of
+the regret, i.e.\ a bad recommended design. We do not attribute it to the 72-bar cliff mechanism.
+
+\begin{table}[h]
+\caption{Fourth pre-registered study: arms. None is told $\Ss$. Counts $N_\mathrm{S}$ /
+$N_\mathrm{O}$ / $N_\mathrm{D}$ per run on TRUSS25 / 72 / 120, verified from the query lists of
+every log.}
+\label{tab:app-simb-arms}
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Role & Arm & Trade-off used & $N_\mathrm{S}$; $N_\mathrm{O}$; $N_\mathrm{D}$ \\
+\midrule
+comparator (existing runs) & \oursSD & learned jointly from design comparisons & 102/196/292$^*$; 0; 100 \\
+B1, tested (H1) & proxy plus residual & guessed: equal-weight linear mean & 102/196/292; 0; 100 \\
+B2, tested (H2) & BOPE-then-refine (BtR) & learned by BOPE from 20 outcome comparisons & 102/196/292; 20; 80 \\
+B3, tested (H3) & Theiner et al.\ AR1 & guessed: equal-weight linear mean & 102/196/292; 0; 100 \\
+R1, oracle reference & proxy plus residual & true $g$ & 102/196/292; 0; 100 \\
+R2, oracle reference & Theiner et al.\ AR1 & true $g$ & 102/196/292; 0; 100 \\
+R3, no-human reference & BO of a fixed scalarisation & equal-weight Chebyshev ($\approx$ true $g$) & 102/196/292; 0; 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize $^*$One of 40 TRUSS120 runs of \oursSD\ used 290 simulations.}
+\end{table}
+
+\paragraph{Design.} Cells, seeds, budget and settings as in \cref{app:exp-truss-conf}
+(\cref{tab:app-trconf-design}). The guessed trade-off is the one fixed for the lifted study
+before any truss data existed: the equal-weight mean of the three normalised outcomes; nothing
+was chosen for the trusses. Hybrids simulate $2(d+1)+50$ designs before their first design
+comparison; \oursSD\ interleaves its simulations with comparisons. BtR's 50 non-initial
+simulations are placed by BOPE while it asks its 20 outcome comparisons; its residual GP then
+covers all design variables. For baseline B, $\Delta_B$ = regret(B) $-$ regret(\oursSD) in noise
+scales (positive: \oursSD\ better); per seed, $P_B$ is the mean over the three trusses of the
+mean over that truss's two cells. Test: exact two-sided Wilcoxon signed-rank on $P_B$ over 20
+seeds, Holm over \{H1, H2, H3\}. A comparison is classed ``\oursSD\ better'' if (i)~Holm
+$p\le0.05$ with mean $P_B>0$, (ii)~mean $P_B\ge0.5$, (iii)~mean $\Delta_B>0$ in $\ge4$ of 6
+cells, and (iv)~the mean is $>0$ with each truss left out; ``\oursSD\ worse'' is the mirror image.
+The references R1--R3 are descriptive; no $p$-value is used for them. The registration fixed one
+sentence per outcome; the main text uses the sentences for the observed outcome (H1 better with
+oracle clause~A, H2 worse, H3 better), with the unit ``s'' written as noise scales and the
+context sentence shortened.
+
+\begin{table}[h]
+\caption{Fourth pre-registered study: every registered criterion (100 comparisons, 20 seeds).
+Values of $P_B$ in noise scales. Classes: H1 \oursSD\ better; H2 \oursSD\ worse (BtR ahead); H3
+\oursSD\ better. Oracle clause A selected (mean $\Delta_{\rm R1}=-0.84<-0.5$).}
+\label{tab:app-simb-verdicts}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Test & mean $P_B\pm$SE; seeds $>0$ & Holm $p$ & (i) & (ii) & (iii) cells & (iv) without T25 / T72 / T120 \\
+\midrule
+H1 vs B1 & $+4.15\pm0.49$; 20/20 & $5.7\times10^{-6}$ & pass & pass & 4/6 & $+6.65$ / $+5.76$ / $\mathbf{+0.048}$ \\
+H2 vs B2 (BtR) & $-1.10\pm0.23$; 3/20 & $3.9\times10^{-4}$ & pass ($-$) & pass ($-$) & 6/6 $<0$ & $-0.99$ / $-1.10$ / $-1.20$ \\
+H3 vs B3 & $+9.30\pm2.19$; 20/20 & $5.7\times10^{-6}$ & pass & pass & 6/6 & $+13.67$ / $+4.58$ / $+9.65$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Registered results.} 95\% $t$-intervals: H1 $[+3.14,+5.17]$, H2 $[-1.57,-0.63]$,
+H3 $[+4.71,+13.90]$; Hodges--Lehmann estimates $+4.11$, $-1.24$, $+7.71$. References at 100
+comparisons, in the registered wording: ``Given the true trade-off (an oracle),
+proxy-plus-residual and Theiner's model ended at 3.85 and 9.45 against \oursSD's 4.69 (paired
+$\Delta=-0.84\pm0.22$ and $+4.76\pm0.72$; \oursSD\ ahead in 4/20 and 19/20 seeds); BO on the
+simulated outcomes with an equal-weight Chebyshev scalarisation and no human ($\approx$ the
+true $g$, ignoring the unmeasured part) ended at 9.31 (paired $\Delta=+4.62\pm0.40$; 20/20).''
+Capped at the cube-centre regret, B1 $+2.68\pm0.25$ (without TRUSS120 still $+0.05$), B2
+$-1.10\pm0.23$, B3 $+5.04\pm0.31$, R1 $-0.84$, R2 $+3.73$, R3 $+3.71$: every direction survives.
+The losses of the baselines are mainly in the $g\circ h$ part of the regret, not in $a$
+(\cref{tab:app-simb-cells}).
+
+\begin{table}[h]
+\caption{Fourth pre-registered study, per cell. Top: mean regret at 100 comparisons [at 20],
+with the arms of \cref{app:exp-truss-conf}; ``mean'' is over the 6 cells (equal to the
+truss-weighted mean). Middle: mean $\Delta_B$ at 100 comparisons (\oursSD\ ahead in $k$ of 20
+seeds). Bottom: regret split $g\circ h$ part / $a$ part at 100 comparisons.}
+\label{tab:app-simb-cells}
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Arm & T25 orig. & T25 new & T72 orig. & T72 new & T120 orig. & T120 new & mean \\
+\midrule
+\oursSD\ & 4.50 [8.13] & 4.86 [7.95] & 3.66 [7.72] & 4.04 [10.82] & 5.85 [11.64] & 5.23 [9.67] & 4.69 \\
+B1 proxy, guessed $g$ & 3.46 [6.56] & 4.22 [9.62] & 5.01 [10.42] & 4.56 [11.86] & 17.22 [36.35] & 18.60 [24.71] & 8.84 \\
+B2 BtR & 3.46 [13.49] & 3.29 [18.62] & 3.02 [19.24] & 2.50 [25.52] & 5.00 [18.59] & 4.30 [9.63] & 3.60 \\
+B3 Theiner, guessed $g$ & 5.05 [6.76] & 5.43 [9.55] & 20.49 [42.20] & 24.69 [50.94] & 15.91 [20.12] & 12.40 [14.11] & 13.99 \\
+R1 proxy, true $g$ & 3.40 [4.83] & 3.12 [5.78] & 2.76 [4.07] & 2.79 [5.27] & 6.02 [9.60] & 5.02 [6.43] & 3.85 \\
+R2 Theiner, true $g$ & 5.93 [7.55] & 7.20 [12.26] & 7.58 [11.71] & 12.68 [20.18] & 12.75 [14.25] & 10.59 [8.78] & 9.45 \\
+R3 no human & 8.34 & 14.24 & 6.33 & 8.79 & 12.53 & 5.64 & 9.31 \\
+\oursSD, told $\Ss$ & 4.58 [9.52] & 5.10 [11.40] & 3.76 [9.05] & 21.60 [14.51] & 6.28 [15.57] & 6.05 [10.18] & 7.89 \\
+\ours, told $\Ss$ & 4.22 [14.32] & 2.75 [22.99] & 99.66 [152.2] & 87.47 [165.4] & 8.93 [25.52] & 11.15 [16.85] & 35.70 \\
+matched PBO & 6.44 [8.40] & 6.52 [9.88] & 4.76 [8.69] & 5.90 [11.20] & 9.42 [11.31] & 7.01 [8.48] & 6.67 \\
+earlier PBO & 5.13 [8.35] & 5.55 [9.61] & 4.16 [7.86] & 4.93 [10.48] & 7.55 [11.50] & 6.47 [8.07] & 5.63 \\
+PBO told $\Ss$ & 5.93 [9.79] & 6.45 [10.01] & 4.95 [10.45] & 4.16 [14.06] & 7.19 [13.82] & 6.45 [9.13] & 5.86 \\
+cube centre & 11.30 & 14.30 & 12.12 & 17.43 & 16.78 & 12.32 & \\
+\midrule
+$\Delta_{\rm B1}$ & $-1.04$ (3) & $-0.64$ (8) & $+1.35$ (15) & $+0.52$ (13) & $+11.36$ (20) & $+13.36$ (20) & $+4.15$ \\
+$\Delta_{\rm B2}$ & $-1.04$ (4) & $-1.57$ (5) & $-0.64$ (5) & $-1.54$ (4) & $-0.85$ (7) & $-0.94$ (7) & $-1.10$ \\
+$\Delta_{\rm B3}$ & $+0.55$ (11) & $+0.57$ (11) & $+16.83$ (19) & $+20.65$ (19) & $+10.05$ (20) & $+7.16$ (20) & $+9.30$ \\
+$\Delta_{\rm R1}$ & $-1.11$ (3) & $-1.74$ (2) & $-0.90$ (4) & $-1.25$ (5) & $+0.16$ (9) & $-0.21$ (9) & $-0.84$ \\
+$\Delta_{\rm R2}$ & $+1.43$ (16) & $+2.35$ (15) & $+3.92$ (12) & $+8.64$ (15) & $+6.89$ (19) & $+5.35$ (19) & $+4.76$ \\
+$\Delta_{\rm R3}$ & $+3.83$ (16) & $+9.39$ (19) & $+2.67$ (16) & $+4.75$ (18) & $+6.68$ (14) & $+0.40$ (9) & $+4.62$ \\
+\midrule
+\oursSD\ & 3.7 / 0.8 & 4.6 / 0.3 & 3.1 / 0.6 & 3.5 / 0.5 & 4.9 / 0.9 & 4.4 / 0.9 & \\
+B1 & 3.1 / 0.4 & 4.0 / 0.3 & 4.2 / 0.8 & 4.0 / 0.5 & 15.1 / 2.1 & 15.8 / 2.8 & \\
+B2 BtR & 3.1 / 0.4 & 2.9 / 0.4 & 2.2 / 0.9 & 2.2 / 0.3 & 4.1 / 0.9 & 3.1 / 1.2 & \\
+B3 & 4.1 / 1.0 & 4.2 / 1.3 & 15.4 / 5.1 & 17.8 / 6.8 & 12.0 / 4.0 & 11.0 / 1.4 & \\
+R1 & 3.0 / 0.4 & 2.9 / 0.2 & 2.1 / 0.6 & 2.5 / 0.3 & 5.1 / 0.9 & 4.1 / 1.0 & \\
+R2 & 4.5 / 1.4 & 4.0 / 3.2 & 5.4 / 2.2 & 7.9 / 4.8 & 11.2 / 1.6 & 9.3 / 1.3 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vskip -0.05in
+{\footnotesize R3 asks no comparisons, so its value is the same at every budget, and it logs no split.
+Mean $\Delta$ with each truss left out (T25 / T72 / T120): R1 $-0.55$ / $-0.72$ / $-1.25$,
+R2 $+6.20$ / $+4.00$ / $+4.08$, R3 $+3.62$ / $+5.07$ / $+5.16$.}
+\end{table}
+
+\paragraph{At 20 comparisons} (descriptive; registered as mandatory beside the claims), mean
+$P_B$ ($k$/20 seeds with \oursSD\ ahead): B1 $+7.27\pm1.07$ (20), B2 $+8.19\pm3.84$ (15), B3
+$+14.63\pm4.41$ (19), R1 $-3.33\pm0.46$ (1), R2 $+3.13\pm1.59$ (14), R3 $-0.01\pm0.40$ (14). At
+20 comparisons BtR has asked only its 20 outcome comparisons and no design comparison, so its
+value there is the recommendation made before refinement.
+
+\paragraph{The H2 comparison: what is and is not matched.} Simulations are matched exactly: every
+BtR run used 102 / 196 / 292 simulations, as did \oursSD\ except one TRUSS120 run (290). The
+number of human queries is matched (100), but not their type: 20 of BtR's queries are outcome
+comparisons, which \oursSD\ never asks. Our simulated engineer answers an outcome comparison
+with the true $g$ on two outcome vectors, with the same noise scale $s$ as design comparisons and
+without $a$. Over all 2{,}400 outcome comparisons BtR asked, the median $|g(y)-g(y')|$ was
+6.4--6.9 noise scales and only 5.5--6.2\% of answers disagreed with $g$: in this simulated
+engineer, each outcome comparison is a nearly noiseless reading of $g$. Information per query
+and human cost are therefore not matched. No oracle quantity reaches BtR's decisions (checked in
+the code: the true $g$, $h$, $a$, optimum and $s$ appear only in diagnostics and logs).
+
+\paragraph{Exploratory (not registered; no claims).}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \emph{Ranking by truss} (mean regret): BtR is first or second on every truss (TRUSS25:
+  R1 3.26, BtR 3.37, B1 3.84, \oursSD\ 4.68; TRUSS72: BtR 2.76, R1 2.77, \oursSD\ 3.85;
+  TRUSS120: BtR 4.65, R1 5.52, \oursSD\ 5.54).
+\item \emph{Learned, true and guessed trade-off.} Within the same residual engine, the guessed
+  linear trade-off (8.84), BOPE's trade-off learned from 20 outcome comparisons (3.60) and the
+  true trade-off (3.85) give the ordering learned $\approx$ true $\ll$ guessed. This is not a
+  clean ablation of $g$: BtR also differs in where 50 of its simulations go and in asking 80
+  rather than 100 design comparisons. BtR minus R1 is $-0.26\pm0.27$ (7/20 seeds positive,
+  two-sided exact $p=0.19$): no detectable difference, which is not evidence that the two are
+  level (no equivalence test was registered).
+\item \emph{Outcome comparisons and the truss collapse.} On these trusses, an arm that spent 20
+  of its 100 queries on outcome comparisons, not told $\Ss$, had the lowest mean regret of all
+  arms without oracle information, while the frozen \ours\ told $\Ss$, which also asks outcome
+  comparisons, failed on the 72-bar cells (87--100). Its failure is therefore not explained by
+  outcome comparisons alone. It is consistent with the mechanism of \cref{app:exp-truss} ($\hat
+  h$ overshoots, outcome comparisons on the predicted profiles reward the overshoot, and told
+  $\Ss$ the model has no design-space term to correct it); this is not a test of that
+  mechanism. BtR's own outcome comparisons are also on predicted profiles that leave the outcome
+  range (44\% of its pairs on TRUSS25 and 81--83\% on TRUSS72/120 contain a predicted outcome
+  above 1.1), and at 20 comparisons its recommendation is poor (TRUSS72 19.2 / 25.5); its 80
+  design comparisons, with a residual over all design variables, then correct it. No not-told
+  \ours\ run exists on these cells; on seeds 0--9 of the first truss study (\cref{tab:app-truss},
+  10 runs per truss, exploratory) not-told \ours\ ended at 4.06 / 4.82 / 5.57 against \oursSD's
+  4.57 / 3.23 / 4.28.
+\item \emph{Not to be set beside H2:} the lifted-study comparison of \ours\ with the told-$\Ss$
+  BtR (\cref{sec:exp-drivers}) is a different setting with a different BtR arm.
+\item \emph{Lifted counterparts} (other study, $d=50$, not told $\Ss$, 10 seeds; not pooled):
+  \oursSD\ was behind B1 by $1.78\pm0.22$ and behind R1 by $2.23\pm0.27$ there; on the trusses it
+  is ahead of B1 by $4.15$ and behind R1 by $0.84$. Theiner, guessed / true $g$: 8.94 / 8.17
+  against \oursSD's 4.37 there (unpaired). BtR and R3 have no lifted not-told counterpart.
+\end{itemize}
+
+\paragraph{Compute.} 720 runs in one 3-node CPU job of 1.5 hours of wall time (about 4.4
+node-hours), plus smoke runs on one node. Median wall time per run: proxy plus residual 18--31
+minutes, BtR 19, Theiner 8--11, no-human BO 12.
+\FloatBarrier

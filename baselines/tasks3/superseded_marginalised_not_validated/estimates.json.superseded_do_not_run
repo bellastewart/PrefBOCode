@@ -1,0 +1,28 @@
+[
+ {
+  "file": "K6_baselines_knownS.tasks",
+  "runs": 920,
+  "core_hours": 36.2,
+  "longest_run_min": 4.3,
+  "npar": 126,
+  "node_wall_min": 27,
+  "per_method": {
+   "residual_two_phase_lin_v3": 230,
+   "residual_two_phase_trueg_v3": 230,
+   "residual_two_phase_lin_knownS": 230,
+   "residual_two_phase_trueg_knownS": 230
+  }
+ },
+ {
+  "file": "K6_baselines_knownS_bope.tasks",
+  "runs": 460,
+  "core_hours": 35.2,
+  "longest_run_min": 8.3,
+  "npar": 96,
+  "node_wall_min": 32,
+  "per_method": {
+   "bope_then_refine_v3": 230,
+   "bope_then_refine_knownS": 230
+  }
+ }
+]

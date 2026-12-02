@@ -1,0 +1,43 @@
+audit: 80 logs, 2 task(s) in /pscratch/sd/i/istewart/prefbo_runs/v2_E4_cost2
+
+[WARN] A. Ground truth (U, regret, optimum, reference levels)
+   WARN RE33/chebyshev/bump[0,1,2,3]/lam=1/native/err=0.3/b60: trivial design nearly optimal — the cube centre has regret 0.67 s (< 1 s): a method can score well on this task without learning anything
+   WARN RE37/chebyshev/bump[0,1,2,3]/lam=1/native/err=0.3/b60: near-deterministic human — sd(U)/s = 8.2, range(U)/s = 52, random pairs answered against the true order 4.7 % of the time; latent variance 68 must be representable by every preference model (check output-scale priors/bounds)
+   PASS × 24
+
+[WARN] B. Simulated human (calibration, orientation, dependence, query quality)
+   WARN RE33/chebyshev/bump[0,1,2,3]/lam=1/native/err=0.3/b60: for 1 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE37/chebyshev/bump[0,1,2,3]/lam=1/native/err=0.3/b60: for 1 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   PASS × 8
+
+[WARN] C. Information access and budgets
+   WARN RE33/chebyshev/bump[0,1,2,3]/lam=1/native/err=0.3/b60: simulation counts differ across simulator-based methods (mean N_S: {'ours_v2_beta1': '17.6', 'sim_design_composite_v2_beta1': '16.9'}); a regret comparison at equal human budget is not at equal simulation budget
+   WARN RE37/chebyshev/bump[0,1,2,3]/lam=1/native/err=0.3/b60: simulation counts differ across simulator-based methods (mean N_S: {'ours_v2_beta1': '19.8', 'sim_design_composite_v2_beta1': '21.7'}); a regret comparison at equal human budget is not at equal simulation budget
+   NA   λ-invariance of methods without design comparisons: no such method was run independently at two values of λ in this directory
+   PASS × 2
+
+[PASS] D. Completeness, balance, mixtures
+   PASS × 7
+
+[WARN] E. Model health
+   WARN RE33/chebyshev/bump[0,1,2,3]/lam=1/native/err=0.3/b60: amplitude shrinkage at the final checkpoint for 2 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE37/chebyshev/bump[0,1,2,3]/lam=1/native/err=0.3/b60: amplitude shrinkage at the final checkpoint for 2 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   NA   hyperparameter bounds/priors are not logged: pile-up at the directory-wide extreme is used as a proxy for 'at bound'
+   NA   identical-queries-across-λ: only one λ per method in this directory
+   NA   fields absent from the logs that would make model-health checks direct: `hyperparameters` (kernel hyperparameters after every fit, with their bounds/priors); `fit_log` (per-fit convergence flag, iterations, gradient norm); `env` (OMP/MKL thread env, hostname, device)
+   PASS × 1
+
+[NA  ] F. Determinism (reruns)
+   NA   determinism not checked in this invocation (use --rerun K --code-dir DIR)
+   PASS × 0
+
+[WARN] G. Statistics (independent recomputation)
+   WARN 2 different tasks in this directory share λ = 1 (RE33/chebyshev/bump[0,1,2,3]/lam=1/native/err=0.3/b60; RE37/chebyshev/bump[0,1,2,3]/lam=1/native/err=0.3/b60): a summary or figure keyed by (λ, method) would overwrite or pool runs of different tasks — check the project's summary with --diff-summary
+   NA   no project summary given (--diff-summary FILE): the audit's tables were not diffed against the project's
+   PASS × 1
+
+[NA  ] H. Metamorphic tests on the code
+   NA   metamorphic tests not run in this invocation (use --meta --code-dir DIR, or --meta-only)
+   PASS × 0
+
+AUDIT WARN: 0 FAIL, 0 CANNOT AUDIT, 9 WARN. Report: reports/v2E/v2_E4_cost2.md

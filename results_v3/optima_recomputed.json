@@ -1,0 +1,311 @@
+{
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"CRE24\", \"target_err\": 0.3}|lam=2|pad=None|human=penalised|margin=5": {
+  "u_opt": -0.8017044573160311,
+  "x_opt_native": [
+   1.0,
+   0.20000228976672188,
+   0.13636355838494413,
+   0.6995548388922562,
+   0.5925934393455832,
+   0.9997185090138802,
+   0.0
+  ],
+  "u_box": -0.10891927835057744,
+  "x_box": [
+   0.24730601523838244,
+   0.6664956759635492,
+   0.2272634271520907,
+   0.6861695572540213,
+   0.08720729411718184,
+   0.9017395259500692,
+   0.01556723714185321
+  ],
+  "box_optimum_feasible": false,
+  "sobol_best": -0.8703710590446101,
+  "n_sobol": 262144,
+  "n_feasible_sobol": 1099,
+  "n_starts": 54,
+  "n_slsqp_feasible": 54,
+  "n_agree": 50,
+  "polish_gain": 0.02870660173731865,
+  "de_penalised_values": [
+   -0.8004891187456927,
+   -0.80048911600869
+  ],
+  "active": [
+   6
+  ],
+  "seed": 20261202,
+  "gradients": "autograd",
+  "constrained": true
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"CRE24\", \"target_err\": 0.3}|lam=0|pad=None|human=penalised|margin=5": {
+  "u_opt": -0.05566545231570347,
+  "x_opt_native": [
+   0.899998849145449,
+   0.0,
+   0.03369531123332572,
+   0.4499986400599579,
+   0.10000069400567806,
+   1.0,
+   0.0
+  ],
+  "u_box": -0.02544896647591883,
+  "x_box": [
+   0.0,
+   0.0,
+   0.02751209307461977,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  "box_optimum_feasible": false,
+  "sobol_best": -0.06573641069265317,
+  "n_sobol": 262144,
+  "n_feasible_sobol": 1099,
+  "n_starts": 54,
+  "n_slsqp_feasible": 54,
+  "n_agree": 27,
+  "polish_gain": 4.6017101913709e-08,
+  "de_penalised_values": [
+   -0.055665499100674226,
+   -0.05566550248902931
+  ],
+  "active": [
+   6,
+   7,
+   8
+  ],
+  "seed": 20261202,
+  "gradients": "autograd",
+  "constrained": true
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"CRE32\", \"target_err\": 0.3}|lam=1|pad=None|human=penalised|margin=5": {
+  "u_opt": -0.10571161794181977,
+  "x_opt_native": [
+   0.3019357342447087,
+   0.7288685342631995,
+   0.2472744846559753,
+   0.6748267508124053,
+   0.0,
+   0.0
+  ],
+  "u_box": -0.10360105119604174,
+  "x_box": [
+   0.2759797364538904,
+   0.6878932841337853,
+   0.26230589907474755,
+   0.7091259717058721,
+   0.0,
+   0.0
+  ],
+  "box_optimum_feasible": false,
+  "sobol_best": -0.13017868026853316,
+  "n_sobol": 262144,
+  "n_feasible_sobol": 6760,
+  "n_starts": 54,
+  "n_slsqp_feasible": 54,
+  "n_agree": 54,
+  "polish_gain": 9.471264821037106e-08,
+  "de_penalised_values": [
+   -0.10571171324232487,
+   -0.10571171300190467
+  ],
+  "active": [
+   3
+  ],
+  "seed": 20261202,
+  "gradients": "autograd",
+  "constrained": true
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"CRE32\", \"target_err\": 0.3}|lam=0|pad=None|human=penalised|margin=5": {
+  "u_opt": -0.0990289208911835,
+  "x_opt_native": [
+   0.3922570096538645,
+   0.3506221770859558,
+   0.0787317215904367,
+   0.26979650661443577,
+   0.0,
+   0.0
+  ],
+  "u_box": -0.08920202457471818,
+  "x_box": [
+   0.5177491279074213,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "box_optimum_feasible": false,
+  "sobol_best": -0.11240372038447718,
+  "n_sobol": 262144,
+  "n_feasible_sobol": 6760,
+  "n_starts": 54,
+  "n_slsqp_feasible": 54,
+  "n_agree": 54,
+  "polish_gain": 1.3003623802743114e-08,
+  "de_penalised_values": [
+   -0.09902931916783128,
+   -0.09902906339159595
+  ],
+  "active": [
+   2,
+   3,
+   4
+  ],
+  "seed": 20261202,
+  "gradients": "autograd",
+  "constrained": true
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"CRE31\", \"target_err\": 0.3}|lam=4|pad=None|human=penalised|margin=5": {
+  "u_opt": 1.635108821329864,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   1.0,
+   0.17049867704979915,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "u_box": 1.6532605580662922,
+  "x_box": [
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box_optimum_feasible": false,
+  "sobol_best": 1.4689437895361386,
+  "n_sobol": 262144,
+  "n_feasible_sobol": 47750,
+  "n_starts": 54,
+  "n_slsqp_feasible": 54,
+  "n_agree": 54,
+  "polish_gain": 1.4220645372375884e-07,
+  "de_penalised_values": [
+   1.635108447635941,
+   1.6351085561128547
+  ],
+  "active": [
+   7
+  ],
+  "seed": 20261202,
+  "gradients": "autograd",
+  "constrained": true
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"CRE31\", \"target_err\": 0.3}|lam=0|pad=None|human=penalised|margin=5": {
+  "u_opt": -0.16723539625205047,
+  "x_opt_native": [
+   0.0,
+   0.8619235855160953,
+   0.0,
+   1.0,
+   0.0,
+   0.6052409371885215,
+   0.0
+  ],
+  "u_box": -0.15403713904403124,
+  "x_box": [
+   0.0,
+   0.3893106022722452,
+   0.26483259910999035,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "box_optimum_feasible": false,
+  "sobol_best": -0.196128648545133,
+  "n_sobol": 262144,
+  "n_feasible_sobol": 47750,
+  "n_starts": 54,
+  "n_slsqp_feasible": 54,
+  "n_agree": 54,
+  "polish_gain": 7.031728194162312e-08,
+  "de_penalised_values": [
+   -0.16723547568931235,
+   -0.16723547339921244
+  ],
+  "active": [
+   6,
+   9
+  ],
+  "seed": 20261202,
+  "gradients": "autograd",
+  "constrained": true
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"CRE23\", \"target_err\": 0.3}|lam=1|pad=None|human=penalised|margin=5": {
+  "u_opt": -0.27028047528399196,
+  "x_opt_native": [
+   0.513267907895821,
+   0.3666183979859949,
+   0.41591661861498286,
+   0.6532235125081055
+  ],
+  "u_box": -0.27027987615317756,
+  "x_box": [
+   0.5140857065248313,
+   0.3658505248779048,
+   0.4161742358973275,
+   0.6537036547981563
+  ],
+  "box_optimum_feasible": false,
+  "sobol_best": -0.27095815959616404,
+  "n_sobol": 262144,
+  "n_feasible_sobol": 168523,
+  "n_starts": 54,
+  "n_slsqp_feasible": 54,
+  "n_agree": 54,
+  "polish_gain": 1.3256600261968288e-09,
+  "de_penalised_values": [
+   -0.2702804766096666,
+   -0.2702804766097048
+  ],
+  "active": [
+   0
+  ],
+  "seed": 20261202,
+  "gradients": "autograd",
+  "constrained": true
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"CRE23\", \"target_err\": 0.3}|lam=0|pad=None|human=penalised|margin=5": {
+  "u_opt": -0.1574369947798895,
+  "x_opt_native": [
+   0.7769707375216783,
+   0.5549775552805605,
+   0.9999999724929692,
+   0.0
+  ],
+  "u_box": -0.021852613529845577,
+  "x_box": [
+   1.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "box_optimum_feasible": false,
+  "sobol_best": -0.15798857993558582,
+  "n_sobol": 262144,
+  "n_feasible_sobol": 168523,
+  "n_starts": 54,
+  "n_slsqp_feasible": 54,
+  "n_agree": 54,
+  "polish_gain": 2.1133589717114987e-07,
+  "de_penalised_values": [
+   -0.15743720611582385,
+   -0.15743720611580894
+  ],
+  "active": [
+   0
+  ],
+  "seed": 20261202,
+  "gradients": "autograd",
+  "constrained": true
+ }
+}

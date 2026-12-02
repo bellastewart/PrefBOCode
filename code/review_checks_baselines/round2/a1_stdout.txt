@@ -1,0 +1,155 @@
+## files in suite_baselines2: 5280 json; 0 .failed; 0 .tmp; code versions {'10a46bf5a1de6943': 5280}
+## rescoring shifts (s) for tasks whose cached optimum was beaten: {'6 RE35': 0.097, '7 RE35': 0.168, '5 RE35': 0.149}
+## completeness (cells with 20 seeds / 24):
+   mobo_pick_refine                           runs 480/480; complete tasks 24/24
+   mobo_then_pick_sched                       runs 480/480; complete tasks 24/24
+   bope_then_pick_k30                         runs 480/480; complete tasks 24/24
+   bope_then_refine                           runs 480/480; complete tasks 24/24
+   residual_two_phase_wlin                    runs 480/480; complete tasks 24/24
+   residual_two_phase_wlin_sched              runs 480/480; complete tasks 24/24
+   residual_two_phase_lin_sched               runs 480/480; complete tasks 24/24
+   residual_two_phase_trueg_sched             runs 480/480; complete tasks 24/24
+   random_then_pick_chal                      runs 480/480; complete tasks 24/24
+   ours_v2_beta1_simsfirst                    runs 480/480; complete tasks 24/24
+   sim_design_composite_v2_beta1_simsfirst    runs 480/480; complete tasks 24/24
+## flags:
+    mobo_pick_refine: negative regret (RE35) 5
+    mobo_then_pick_sched: comparisons asked != 100 (task 4) 20
+    ours_v2_beta1_simsfirst: negative regret (RE35) 4
+    residual_two_phase_lin_sched: negative regret (RE35) 1
+    residual_two_phase_trueg_sched: negative regret (RE35) 1
+    residual_two_phase_wlin: negative regret (RE35) 1
+    residual_two_phase_wlin_sched: negative regret (RE35) 3
+    sim_design_composite_v2_beta1_simsfirst: negative regret (RE35) 6
+## parity (all runs present): method | N_O+N_D mean [min-max] | N_O mean | N_S mean [min-max] | simulations before first comparison mean
+   ours_v2_beta1                              |  100.0 [100-100] |   3.4 |  28.0 [11-66] |  12.3
+   pbo_v2_beta1                               |  100.0 [100-100] |   0.0 |   0.0 [0-0] |   0.0
+   residual_two_phase_lin                     |  100.0 [100-100] |   0.0 |  62.3 [58-66] |  62.3
+   residual_two_phase_trueg                   |  100.0 [100-100] |   0.0 |  62.3 [58-66] |  62.3
+   mobo_pick_refine                           |  100.0 [100-100] |   0.0 |  62.3 [58-66] |  62.3
+   mobo_then_pick_sched                       |   95.8 [0-100] |   0.0 |  62.3 [58-66] |  14.5
+   bope_then_pick_k30                         |  100.0 [100-100] |  50.0 |  62.3 [58-66] |  12.3
+   bope_then_refine                           |  100.0 [100-100] |  20.0 |  62.3 [58-66] |  12.3
+   residual_two_phase_wlin                    |  100.0 [100-100] |   0.0 |  62.3 [58-66] |  62.3
+   residual_two_phase_wlin_sched              |  100.0 [100-100] |   0.0 |  45.1 [23-66] |  14.4
+   residual_two_phase_lin_sched               |  100.0 [100-100] |   0.0 |  45.4 [23-66] |  14.4
+   residual_two_phase_trueg_sched             |  100.0 [100-100] |   0.0 |  37.5 [14-66] |  13.2
+   random_then_pick_chal                      |  100.0 [100-100] |   0.0 |  62.3 [58-66] |  62.3
+   ours_v2_beta1_simsfirst                    |  100.0 [100-100] |   3.4 |  62.3 [58-66] |  62.3
+   sim_design_composite_v2_beta1_simsfirst    |  100.0 [100-100] |   0.0 |  62.3 [58-66] |  62.3
+## stuck runs (R100 >= 1 s, regret within 0.25 s of R100 at every checkpoint 60..100, recommendation moved < 0.05 in sup norm from 60 to 100): method | total | by problem | runs with R100 >= 3 s
+   ours_v2_beta1                              |   9/480 | RE37 1/60, RE21 0/20, RE35 0/60, RE61 0/60, RE33 0/60, RE41 1/60, RE34 3/60, RE42 4/100 | 2
+   pbo_v2_beta1                               |   6/480 | RE37 0/60, RE21 1/20, RE35 0/60, RE61 0/60, RE33 1/60, RE41 0/60, RE34 0/60, RE42 4/100 | 0
+   sim_design_composite_v2_beta1              |   9/480 | RE37 0/60, RE21 0/20, RE35 0/60, RE61 1/60, RE33 1/60, RE41 1/60, RE34 0/60, RE42 6/100 | 3
+   ours_v2_beta1_simsfirst                    |  16/480 | RE37 0/60, RE21 2/20, RE35 0/60, RE61 2/60, RE33 2/60, RE41 2/60, RE34 1/60, RE42 7/100 | 1
+   residual_two_phase_lin                     |  47/480 | RE37 1/60, RE21 0/20, RE35 4/60, RE61 13/60, RE33 7/60, RE41 2/60, RE34 11/60, RE42 9/100 | 6
+   residual_two_phase_lin_sched               |  60/480 | RE37 1/60, RE21 2/20, RE35 5/60, RE61 13/60, RE33 13/60, RE41 8/60, RE34 7/60, RE42 11/100 | 17
+   residual_two_phase_trueg                   |  19/480 | RE37 0/60, RE21 1/20, RE35 3/60, RE61 1/60, RE33 1/60, RE41 8/60, RE34 1/60, RE42 4/100 | 3
+   residual_two_phase_trueg_sched             |  36/480 | RE37 1/60, RE21 0/20, RE35 0/60, RE61 6/60, RE33 6/60, RE41 8/60, RE34 2/60, RE42 13/100 | 13
+   residual_two_phase_wlin                    |  39/480 | RE37 2/60, RE21 0/20, RE35 0/60, RE61 9/60, RE33 10/60, RE41 3/60, RE34 8/60, RE42 7/100 | 15
+   residual_two_phase_wlin_sched              |  63/480 | RE37 1/60, RE21 0/20, RE35 2/60, RE61 10/60, RE33 19/60, RE41 4/60, RE34 10/60, RE42 17/100 | 36
+   bope_then_refine                           |  14/480 | RE37 0/60, RE21 0/20, RE35 3/60, RE61 3/60, RE33 5/60, RE41 0/60, RE34 0/60, RE42 3/100 | 8
+   mobo_pick_refine                           |  10/480 | RE37 0/60, RE21 0/20, RE35 0/60, RE61 0/60, RE33 2/60, RE41 2/60, RE34 0/60, RE42 6/100 | 2
+## stuck runs by task for the two arms in question: wlin: {1: np.int64(0), 2: np.int64(0), 3: np.int64(2), 4: np.int64(0), 5: np.int64(0), 6: np.int64(0), 7: np.int64(0), 8: np.int64(2), 9: np.int64(3), 10: np.int64(4), 11: np.int64(3), 12: np.int64(2), 13: np.int64(5), 14: np.int64(0), 15: np.int64(0), 16: np.int64(3), 17: np.int64(3), 18: np.int64(5), 19: np.int64(0), 20: np.int64(2), 21: np.int64(3), 22: np.int64(1), 23: np.int64(1), 24: np.int64(0)}; lin_sched: {1: np.int64(0), 2: np.int64(0), 3: np.int64(1), 4: np.int64(2), 5: np.int64(0), 6: np.int64(4), 7: np.int64(1), 8: np.int64(0), 9: np.int64(5), 10: np.int64(8), 11: np.int64(1), 12: np.int64(5), 13: np.int64(7), 14: np.int64(1), 15: np.int64(1), 16: np.int64(6), 17: np.int64(0), 18: np.int64(7), 19: np.int64(0), 20: np.int64(4), 21: np.int64(3), 22: np.int64(4), 23: np.int64(0), 24: np.int64(0)}; wlin_sched: {1: np.int64(0), 2: np.int64(0), 3: np.int64(1), 4: np.int64(0), 5: np.int64(1), 6: np.int64(0), 7: np.int64(1), 8: np.int64(4), 9: np.int64(1), 10: np.int64(5), 11: np.int64(2), 12: np.int64(11), 13: np.int64(6), 14: np.int64(3), 15: np.int64(0), 16: np.int64(1), 17: np.int64(2), 18: np.int64(6), 19: np.int64(2), 20: np.int64(1), 21: np.int64(6), 22: np.int64(2), 23: np.int64(1), 24: np.int64(7)}
+## frozen-set arms: method | mean R100 - mean floor over tasks (range) | runs > 1 s above floor | mean floor range | (R20 - floor at 20) mean
+   random_then_pick         | 0.16 (0.00..0.32) | 28/480 | 0.56..6.43 | 2.44; tasks within 0.3 s of floor at 20: 0/24
+   random_then_pick_chal    | 0.54 (0.04..1.24) | 81/480 | 0.56..6.43 | 1.04; tasks within 0.3 s of floor at 20: 0/24
+   mobo_then_pick           | 0.16 (0.01..0.54) | 16/460 | 0.81..25.32 | 0.56; tasks within 0.3 s of floor at 20: 9/23
+   mobo_then_pick_sched     | 0.13 (0.01..0.61) | 11/460 | 0.81..25.32 | 0.26; tasks within 0.3 s of floor at 20: 12/23
+   bope_then_pick           | 0.08 (0.01..0.20) | 10/480 | 3.72..18.05 | nan; tasks within 0.3 s of floor at 20: 0/24
+   bope_then_pick_k30       | 0.29 (0.05..0.61) | 47/480 | 0.65..6.11 | nan; tasks within 0.3 s of floor at 20: 0/24
+## levels (mean over complete tasks; s): method | tasks | R20 | R100 | AUC
+   ours_v2_beta1                              | 24 |  4.28 |  0.48 |  1.69
+   pbo_v2_beta1                               | 24 |  4.51 |  0.43 |  1.72
+   sim_design_composite_v2_beta1              | 24 |  4.02 |  0.49 |  1.60
+   residual_two_phase_lin                     | 24 |  3.11 |  0.66 |  1.58
+   residual_two_phase_trueg                   | 24 |  2.37 |  0.50 |  1.24
+   random_then_pick                           | 24 |  5.22 |  2.94 |  3.59
+   mobo_then_pick                             | 24 |  6.64 |  6.25 |  5.64
+   bope_then_pick                             | 24 | 11.46 |  7.57 |  7.79
+   mobo_pick_refine                           | 24 |  6.18 |  0.54 |  2.22
+   mobo_then_pick_sched                       | 24 |  6.60 |  6.21 |  5.76
+   bope_then_pick_k30                         | 24 | 11.46 |  2.83 |  5.90
+   bope_then_refine                           | 24 | 11.46 |  0.62 |  2.92
+   residual_two_phase_wlin                    | 24 |  3.63 |  0.73 |  1.74
+   residual_two_phase_wlin_sched              | 24 |  3.17 |  1.10 |  1.77
+   residual_two_phase_lin_sched               | 24 |  2.75 |  0.73 |  1.51
+   residual_two_phase_trueg_sched             | 24 |  2.17 |  0.58 |  1.24
+   random_then_pick_chal                      | 24 |  3.82 |  3.32 |  3.54
+   ours_v2_beta1_simsfirst                    | 24 |  4.34 |  0.47 |  1.71
+   sim_design_composite_v2_beta1_simsfirst    | 24 |  3.93 |  0.47 |  1.57
+## ours_v2_beta1 minus baseline, per problem (D_p; negative = ours better), exact two-sided Wilcoxon over problems
+   baseline | metric | RE37 | RE21 | RE35 | RE61 | RE33 | RE41 | RE34 | RE42 | mean | problems ours better/worse | p exact | n problems
+   mobo_pick_refine                         | R100 | +0.01 | +0.11 | +0.08 | -0.07 | -0.20 | -0.04 | +0.05 | -0.20 | -0.03 | 4/4 | 0.7422 | 8
+   mobo_pick_refine                         | AUC  | -0.42 | +0.01 | -0.05 | -0.06 | -2.18 | +0.46 | -0.58 | -0.84 | -0.46 | 6/2 | 0.1094 | 8
+   mobo_pick_refine                         | R20  | -1.53 | -0.81 | -0.57 | -0.55 | -6.85 | +1.77 | -0.21 | -4.21 | -1.62 | 7/1 | 0.1094 | 8
+   bope_then_refine                         | R100 | -0.08 | +0.01 | +0.04 | -0.34 | -0.48 | -0.05 | -0.13 | -0.03 | -0.13 | 6/2 | 0.0547 | 8
+   bope_then_refine                         | AUC  | -1.58 | -1.75 | -1.17 | -1.78 | -2.27 | -0.58 | -1.28 | -0.34 | -1.34 | 8/0 | 0.0078 | 8
+   bope_then_refine                         | R20  | -5.72 | -8.13 | -7.12 | -6.92 | -6.55 | -2.51 | -7.15 | -11.23 | -6.92 | 8/0 | 0.0078 | 8
+   bope_then_pick_k30                       | R100 | -1.99 | -0.67 | -3.31 | -1.28 | -2.45 | -2.54 | -1.42 | -3.35 | -2.13 | 8/0 | 0.0078 | 8
+   bope_then_pick_k30                       | AUC  | -4.45 | -4.57 | -5.25 | -4.01 | -4.82 | -3.31 | -3.99 | -3.80 | -4.28 | 8/0 | 0.0078 | 8
+   bope_then_pick_k30                       | R20  | -5.72 | -8.13 | -7.12 | -6.92 | -6.55 | -2.51 | -7.15 | -11.23 | -6.92 | 8/0 | 0.0078 | 8
+   residual_two_phase_lin                   | R100 | -0.17 | -0.04 | -0.03 | -0.71 | -0.39 | +0.10 | -0.25 | +0.05 | -0.18 | 6/2 | 0.1484 | 8
+   residual_two_phase_lin                   | AUC  | -0.68 | +0.25 | +0.43 | -0.55 | -0.69 | +0.46 | +0.18 | +0.99 | +0.05 | 3/5 | 1.0000 | 8
+   residual_two_phase_lin                   | R20  | +0.21 | +0.96 | +1.33 | -0.43 | -0.92 | +1.63 | +2.21 | +3.01 | +1.00 | 2/6 | 0.0781 | 8
+   residual_two_phase_wlin                  | R100 | -0.16 | -0.06 | +0.05 | -0.53 | -0.67 | +0.11 | -0.40 | -0.21 | -0.23 | 6/2 | 0.0547 | 8
+   residual_two_phase_wlin                  | AUC  | -0.68 | +0.13 | +0.51 | -0.35 | -0.83 | +0.16 | +0.11 | +0.39 | -0.07 | 3/5 | 0.9453 | 8
+   residual_two_phase_wlin                  | R20  | -1.42 | +0.54 | +1.36 | -0.38 | -0.83 | +0.35 | +2.34 | +2.14 | +0.51 | 3/5 | 0.4609 | 8
+   residual_two_phase_trueg                 | R100 | -0.08 | -0.19 | +0.10 | -0.20 | -0.18 | +0.15 | +0.06 | +0.08 | -0.03 | 4/4 | 0.4609 | 8
+   residual_two_phase_trueg                 | AUC  | +0.04 | -0.02 | +0.47 | -0.03 | -0.16 | +0.76 | +0.47 | +1.22 | +0.34 | 3/5 | 0.1484 | 8
+   residual_two_phase_trueg                 | R20  | +1.32 | +0.07 | +1.45 | +0.20 | +0.32 | +2.72 | +2.72 | +3.94 | +1.59 | 0/8 | 0.0078 | 8
+   residual_two_phase_lin_sched             | R100 | -0.18 | -0.20 | +0.12 | -0.55 | -0.78 | -0.02 | -0.17 | -0.18 | -0.25 | 7/1 | 0.0234 | 8
+   residual_two_phase_lin_sched             | AUC  | -0.35 | -0.05 | +0.60 | -0.28 | -0.79 | +0.56 | +0.40 | +0.77 | +0.11 | 4/4 | 0.6406 | 8
+   residual_two_phase_lin_sched             | R20  | -0.15 | +0.39 | +1.61 | +0.31 | -0.55 | +2.81 | +2.56 | +3.32 | +1.29 | 2/6 | 0.0781 | 8
+   residual_two_phase_wlin_sched            | R100 | -0.19 | -0.07 | +0.07 | -0.74 | -0.88 | +0.16 | -0.50 | -1.68 | -0.48 | 6/2 | 0.0781 | 8
+   residual_two_phase_wlin_sched            | AUC  | -0.71 | +0.28 | +0.67 | -0.45 | -0.95 | +0.70 | +0.10 | -0.06 | -0.05 | 4/4 | 0.8438 | 8
+   residual_two_phase_wlin_sched            | R20  | -0.95 | +1.11 | +1.45 | +0.01 | -0.74 | +2.41 | +2.73 | +2.18 | +1.02 | 2/6 | 0.0781 | 8
+   residual_two_phase_trueg_sched           | R100 | -0.02 | -0.07 | +0.05 | -0.28 | -0.44 | +0.07 | -0.14 | +0.00 | -0.10 | 5/3 | 0.2500 | 8
+   residual_two_phase_trueg_sched           | AUC  | +0.17 | +0.19 | +0.51 | -0.01 | -0.48 | +0.77 | +0.51 | +1.23 | +0.36 | 2/6 | 0.0781 | 8
+   residual_two_phase_trueg_sched           | R20  | +1.76 | +0.79 | +1.55 | +0.42 | -0.41 | +2.95 | +3.03 | +4.38 | +1.81 | 1/7 | 0.0156 | 8
+   random_then_pick_chal                    | R100 | -2.16 | -1.25 | -1.59 | -0.86 | -0.73 | -4.06 | -4.22 | -5.19 | -2.51 | 8/0 | 0.0078 | 8
+   random_then_pick_chal                    | AUC  | -1.23 | -0.92 | -0.89 | -0.44 | -0.27 | -2.67 | -2.96 | -3.60 | -1.62 | 8/0 | 0.0078 | 8
+   random_then_pick_chal                    | R20  | +1.23 | -0.40 | +0.37 | +0.38 | +0.70 | +0.67 | +0.33 | +0.10 | +0.42 | 1/7 | 0.0781 | 8
+   ours_v2_beta1_simsfirst                  | R100 | -0.00 | -0.12 | +0.07 | -0.05 | -0.08 | +0.13 | +0.01 | +0.02 | -0.00 | 4/4 | 1.0000 | 8
+   ours_v2_beta1_simsfirst                  | AUC  | -0.02 | -0.48 | +0.09 | -0.06 | -0.11 | -0.09 | -0.24 | +0.27 | -0.08 | 6/2 | 0.3828 | 8
+   ours_v2_beta1_simsfirst                  | R20  | -0.08 | -1.11 | +0.30 | -0.45 | -0.17 | -1.17 | -0.29 | +1.06 | -0.24 | 6/2 | 0.3125 | 8
+   sim_design_composite_v2_beta1_simsfirst  | R100 | +0.01 | -0.05 | +0.11 | -0.07 | -0.05 | +0.15 | -0.05 | +0.00 | +0.01 | 4/4 | 1.0000 | 8
+   sim_design_composite_v2_beta1_simsfirst  | AUC  | +0.14 | -0.12 | +0.26 | -0.00 | -0.11 | +0.16 | -0.06 | +0.37 | +0.08 | 4/4 | 0.3125 | 8
+   sim_design_composite_v2_beta1_simsfirst  | R20  | +0.55 | -0.42 | +0.77 | +0.14 | -0.26 | +0.17 | +0.07 | +0.89 | +0.24 | 2/6 | 0.2500 | 8
+   pbo_v2_beta1                             | R100 | +0.08 | +0.01 | +0.13 | +0.01 | -0.16 | +0.22 | +0.12 | -0.00 | +0.05 | 2/6 | 0.1953 | 8
+   pbo_v2_beta1                             | AUC  | +0.05 | -0.10 | +0.20 | -0.55 | -0.45 | +0.14 | +0.17 | +0.14 | -0.05 | 3/5 | 0.9453 | 8
+   pbo_v2_beta1                             | R20  | -0.22 | -0.58 | +0.05 | -2.13 | -0.58 | -0.08 | +0.37 | +0.56 | -0.33 | 5/3 | 0.3125 | 8
+## Holm within R100 over 6 complete comparisons of the family: bope_then_pick_k30 p=0.0078 adj=0.047; bope_then_refine p=0.0547 adj=0.273; B3_wlin p=0.0547 adj=0.273; B3_lin p=0.1484 adj=0.445; B3_trueg p=0.4609 adj=0.922; mobo_pick_refine p=0.7422 adj=0.922
+## Holm within AUC over 6 complete comparisons of the family: bope_then_pick_k30 p=0.0078 adj=0.047; bope_then_refine p=0.0078 adj=0.047; mobo_pick_refine p=0.1094 adj=0.438; B3_trueg p=0.1484 adj=0.445; B3_wlin p=0.9453 adj=1.000; B3_lin p=1.0000 adj=1.000
+## Holm within R20 over 6 complete comparisons of the family: bope_then_pick_k30 p=0.0078 adj=0.047; bope_then_refine p=0.0078 adj=0.047; B3_trueg p=0.0078 adj=0.047; B3_lin p=0.0781 adj=0.234; mobo_pick_refine p=0.1094 adj=0.234; B3_wlin p=0.4609 adj=0.461
+## Holm over all 18 (family x 3 metrics): bope_then_pick_k30/AUC 0.141; bope_then_pick_k30/R100 0.141; bope_then_pick_k30/R20 0.141; bope_then_refine/AUC 0.141; bope_then_refine/R20 0.141; B3_trueg/R20 0.141; bope_then_refine/R100 0.656; B3_wlin/R100 0.656; B3_lin/R20 0.781; mobo_pick_refine/AUC 0.984; mobo_pick_refine/R20 0.984; B3_lin/R100 1.000; B3_trueg/AUC 1.000; B3_trueg/R100 1.000; B3_wlin/R20 1.000; mobo_pick_refine/R100 1.000; B3_wlin/AUC 1.000; B3_lin/AUC 1.000
+## other paired contrasts (first minus second), per problem
+   mobo_pick_refine - pbo_v2_beta1 | AUC | RE37 +0.47 | RE21 -0.11 | RE35 +0.24 | RE61 -0.49 | RE33 +1.72 | RE41 -0.32 | RE34 +0.75 | RE42 +0.97 | mean +0.40 | neg/pos 3/5 | p 0.2500
+   mobo_pick_refine - pbo_v2_beta1 | R100 | RE37 +0.07 | RE21 -0.10 | RE35 +0.05 | RE61 +0.08 | RE33 +0.04 | RE41 +0.27 | RE34 +0.06 | RE42 +0.20 | mean +0.08 | neg/pos 1/7 | p 0.1094
+   ours_v2_beta1_simsfirst - ours_v2_beta1 | R20 | RE37 +0.08 | RE21 +1.11 | RE35 -0.30 | RE61 +0.45 | RE33 +0.17 | RE41 +1.17 | RE34 +0.29 | RE42 -1.06 | mean +0.24 | neg/pos 2/6 | p 0.3125
+   ours_v2_beta1_simsfirst - ours_v2_beta1 | AUC | RE37 +0.02 | RE21 +0.48 | RE35 -0.09 | RE61 +0.06 | RE33 +0.11 | RE41 +0.09 | RE34 +0.24 | RE42 -0.27 | mean +0.08 | neg/pos 2/6 | p 0.3828
+   ours_v2_beta1_simsfirst - ours_v2_beta1 | R100 | RE37 +0.00 | RE21 +0.12 | RE35 -0.07 | RE61 +0.05 | RE33 +0.08 | RE41 -0.13 | RE34 -0.01 | RE42 -0.02 | mean +0.00 | neg/pos 4/4 | p 1.0000
+   sim_design_composite_v2_beta1_simsfirst - sim_design_composite_v2_beta1 | R20 | RE37 -0.14 | RE21 +0.74 | RE35 -0.25 | RE61 +0.33 | RE33 +0.56 | RE41 +0.58 | RE34 -0.51 | RE42 -0.88 | mean +0.05 | neg/pos 4/4 | p 0.7422
+   sim_design_composite_v2_beta1_simsfirst - sim_design_composite_v2_beta1 | AUC | RE37 -0.09 | RE21 +0.23 | RE35 -0.01 | RE61 +0.05 | RE33 +0.12 | RE41 +0.13 | RE34 -0.02 | RE42 -0.31 | mean +0.02 | neg/pos 4/4 | p 0.7422
+   B3_trueg - ours_v2_beta1 | R20 | RE37 -1.32 | RE21 -0.07 | RE35 -1.45 | RE61 -0.20 | RE33 -0.32 | RE41 -2.72 | RE34 -2.72 | RE42 -3.94 | mean -1.59 | neg/pos 8/0 | p 0.0078
+   B3_trueg - ours_v2_beta1_simsfirst | R20 | RE37 -1.39 | RE21 -1.18 | RE35 -1.15 | RE61 -0.64 | RE33 -0.49 | RE41 -3.89 | RE34 -3.01 | RE42 -2.88 | mean -1.83 | neg/pos 8/0 | p 0.0078
+   B3_trueg - ours_v2_beta1_simsfirst | AUC | RE37 -0.07 | RE21 -0.46 | RE35 -0.38 | RE61 -0.03 | RE33 +0.04 | RE41 -0.84 | RE34 -0.71 | RE42 -0.94 | mean -0.42 | neg/pos 7/1 | p 0.0234
+   B3_trueg_sched - ours_v2_beta1 | R20 | RE37 -1.76 | RE21 -0.79 | RE35 -1.55 | RE61 -0.42 | RE33 +0.41 | RE41 -2.95 | RE34 -3.03 | RE42 -4.38 | mean -1.81 | neg/pos 7/1 | p 0.0156
+   B3_trueg_sched - ours_v2_beta1 | AUC | RE37 -0.17 | RE21 -0.19 | RE35 -0.51 | RE61 +0.01 | RE33 +0.48 | RE41 -0.77 | RE34 -0.51 | RE42 -1.23 | mean -0.36 | neg/pos 6/2 | p 0.0781
+   B3_trueg_sched - B3_trueg | AUC | RE37 -0.13 | RE21 -0.21 | RE35 -0.04 | RE61 -0.02 | RE33 +0.32 | RE41 -0.01 | RE34 -0.04 | RE42 -0.01 | mean -0.02 | neg/pos 7/1 | p 0.1953
+   B3_trueg_sched - B3_trueg | R20 | RE37 -0.45 | RE21 -0.72 | RE35 -0.10 | RE61 -0.23 | RE33 +0.73 | RE41 -0.23 | RE34 -0.31 | RE42 -0.44 | mean -0.22 | neg/pos 7/1 | p 0.1953
+   B3_lin - ours_v2_beta1_simsfirst | R20 | RE37 -0.29 | RE21 -2.07 | RE35 -1.03 | RE61 -0.01 | RE33 +0.75 | RE41 -2.80 | RE34 -2.50 | RE42 -1.95 | mean -1.24 | neg/pos 7/1 | p 0.0391
+   B3_lin - ours_v2_beta1_simsfirst | AUC | RE37 +0.66 | RE21 -0.73 | RE35 -0.34 | RE61 +0.49 | RE33 +0.58 | RE41 -0.55 | RE34 -0.42 | RE42 -0.71 | mean -0.13 | neg/pos 5/3 | p 0.6406
+   B3_lin_sched - ours_v2_beta1 | R20 | RE37 +0.15 | RE21 -0.39 | RE35 -1.61 | RE61 -0.31 | RE33 +0.55 | RE41 -2.81 | RE34 -2.56 | RE42 -3.32 | mean -1.29 | neg/pos 6/2 | p 0.0781
+   B3_lin_sched - ours_v2_beta1 | AUC | RE37 +0.35 | RE21 +0.05 | RE35 -0.60 | RE61 +0.28 | RE33 +0.79 | RE41 -0.56 | RE34 -0.40 | RE42 -0.77 | mean -0.11 | neg/pos 4/4 | p 0.6406
+   B3_lin_sched - B3_lin | AUC | RE37 -0.34 | RE21 +0.30 | RE35 -0.16 | RE61 -0.27 | RE33 +0.10 | RE41 -0.10 | RE34 -0.22 | RE42 +0.22 | mean -0.06 | neg/pos 5/3 | p 0.4609
+   B3_lin_sched - B3_lin | R100 | RE37 +0.01 | RE21 +0.16 | RE35 -0.15 | RE61 -0.16 | RE33 +0.39 | RE41 +0.12 | RE34 -0.08 | RE42 +0.23 | mean +0.07 | neg/pos 3/5 | p 0.3828
+   B3_wlin - B3_lin | AUC | RE37 -0.00 | RE21 +0.13 | RE35 -0.08 | RE61 -0.20 | RE33 +0.14 | RE41 +0.30 | RE34 +0.07 | RE42 +0.59 | mean +0.12 | neg/pos 3/5 | p 0.3125
+   B3_wlin - B3_lin | R100 | RE37 -0.01 | RE21 +0.02 | RE35 -0.09 | RE61 -0.18 | RE33 +0.28 | RE41 -0.01 | RE34 +0.15 | RE42 +0.26 | mean +0.05 | neg/pos 4/4 | p 0.5469
+   B3_wlin_sched - B3_wlin | AUC | RE37 +0.03 | RE21 -0.15 | RE35 -0.15 | RE61 +0.11 | RE33 +0.11 | RE41 -0.53 | RE34 +0.01 | RE42 +0.45 | mean -0.02 | neg/pos 3/5 | p 0.9453
+   random_then_pick_chal - random_then_pick | R100 | RE37 +0.29 | RE21 +0.03 | RE35 +0.24 | RE61 +0.07 | RE33 +0.18 | RE41 +0.46 | RE34 +0.80 | RE42 +0.62 | mean +0.34 | neg/pos 0/8 | p 0.0078
+   mobo_then_pick_sched - mobo_then_pick | R100 | RE37 -0.10 | RE21 +0.00 | RE35 -0.03 | RE61 -0.02 | RE33 -0.10 | RE41 -0.01 | RE34 -0.03 | RE42 -0.00 | mean -0.03 | neg/pos 7/0 | p 0.0156
+   bope_then_refine - bope_then_pick_k30 | R100 | RE37 -1.91 | RE21 -0.68 | RE35 -3.35 | RE61 -0.94 | RE33 -1.97 | RE41 -2.49 | RE34 -1.30 | RE42 -3.31 | mean -1.99 | neg/pos 8/0 | p 0.0078
+## Q9 per badly guessed task, AUC wlin - lin (mean, se): {1: (np.float64(0.03), np.float64(0.25)), 2: (np.float64(-0.27), np.float64(0.46)), 14: (np.float64(0.43), np.float64(0.23)), 15: (np.float64(0.53), np.float64(0.15)), 16: (np.float64(-0.07), np.float64(0.21)), 20: (np.float64(0.43), np.float64(0.22)), 21: (np.float64(0.88), np.float64(0.26)), 23: (np.float64(0.63), np.float64(0.19))}
+## Q9: wlin runs with R100 > 3 s: 15/480; lin (round 1): 6/480; ours: 2/480
+## Q10 part 2: tasks with |R100 chal - round 1| < 0.2 s: 8 /24; differences [np.float64(0.56), np.float64(0.21), np.float64(0.08), np.float64(0.03), np.float64(0.56), np.float64(0.29), np.float64(-0.13), np.float64(0.13), np.float64(0.09), np.float64(-0.0), np.float64(0.07), np.float64(0.21), np.float64(0.26), np.float64(0.58), np.float64(0.45), np.float64(0.34), np.float64(1.14), np.float64(0.41), np.float64(0.85), np.float64(0.5), np.float64(0.13), np.float64(0.79), np.float64(0.64), np.float64(1.04)]

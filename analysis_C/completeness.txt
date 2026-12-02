@@ -1,0 +1,37 @@
+task file: 840 lines, 840 distinct
+v3_C1_constraints: 540 files, non-json: []
+v3_C1_margin20: 180 files, non-json: []
+v3_C1_uonly: 120 files, non-json: []
+logs: 840 runs, 840 distinct cells
+in task file but no log: []
+log but not in task file: []
+duplicates: [] []
+seed sets per (setting, task, method): Counter({(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14): 56})
+code versions: Counter({'ca90ac514fd1d8de': 840})
+fit failures (sum per method): {'bope': 0, 'oracle': 0, 'ours_v2_beta1': 0, 'ours_v2_beta1_nocon': 0, 'ours_v2_beta1_noverify': 0, 'pbo_eubo': 0, 'pbo_v2_beta1': 0, 'pbo_v2_beta1_feasoracle': 0, 'sim_design_composite_v2_beta1': 0}
+logged-vs-recomputed mismatches: {} | max |regret recomputed - logged| in s: {'regret (s)': np.float64(9.187178199157941e-15)}
+failure records (*.failed) anywhere: 0
+
+u_opt / s / Delta per task key:
+  CRE23 human=penalised margin=20: u_opt=[-0.27028048] s=[0.01540495] Delta/s=[20.00003889] feasible_fraction=[0.64277649] n=45
+  CRE23 human=penalised margin=5: u_opt=[-0.27028048] s=[0.01540495] Delta/s=[5.00003889] feasible_fraction=[0.64277649] n=135
+  CRE23 human=u_only margin=5: u_opt=[-0.27028048] s=[0.01540495] Delta/s=[5.00003889] feasible_fraction=[0.64277649] n=30
+  CRE24 human=penalised margin=20: u_opt=[-0.80170446] s=[0.02384444] Delta/s=[49.0543638] feasible_fraction=[0.00410461] n=45
+  CRE24 human=penalised margin=5: u_opt=[-0.8005045] s=[0.02384444] Delta/s=[34.00403936] feasible_fraction=[0.00410461] n=135
+  CRE24 human=u_only margin=5: u_opt=[-0.80170446] s=[0.02384444] Delta/s=[34.0543638] feasible_fraction=[0.00410461] n=30
+  CRE32 human=penalised margin=20: u_opt=[-0.10571162] s=[0.02416897] Delta/s=[20.08732548] feasible_fraction=[0.02561951] n=45
+  CRE32 human=penalised margin=5: u_opt=[-0.10571162] s=[0.02416897] Delta/s=[5.08732548] feasible_fraction=[0.02561951] n=135
+  CRE32 human=u_only margin=5: u_opt=[-0.10571162] s=[0.02416897] Delta/s=[5.08732548] feasible_fraction=[0.02561951] n=30
+  CRE31 human=penalised margin=20: u_opt=[1.63510882] s=[0.02106076] Delta/s=[20.86187464] feasible_fraction=[0.18218994] n=45
+  CRE31 human=penalised margin=5: u_opt=[1.63510882] s=[0.02106076] Delta/s=[5.86187464] feasible_fraction=[0.18218994] n=135
+  CRE31 human=u_only margin=5: u_opt=[1.63510882] s=[0.02106076] Delta/s=[5.86187464] feasible_fraction=[0.18218994] n=30
+
+negative regrets (recomputed, in s) per task key:
+  none
+feasible recommendations with U > u_opt: 0
+
+best feasible U among all logged designs vs cached optimum:
+  CRE23|bump|lam=1: best logged feasible U = -0.270293018, cached u_opt = [-0.27028048 -0.27028048], excess = -0.0008 s (CRE23_chebyshev_bump_lam1_dnat_con_a94581__oracle__b60__s3.json query)
+  CRE24|bump|lam=2: best logged feasible U = -0.801532736, cached u_opt = [-0.8005045  -0.80170446], excess = -0.0431 s (CRE24_chebyshev_bump_lam2_dnat_con_73719c__oracle__b60__s4.json query)
+  CRE31|held_back|lam=4: best logged feasible U = 1.635108722, cached u_opt = [1.63510882], excess = -0.0000 s (CRE31_chebyshev_held_back_lam4_dnat_con_8566cf__sim_design_composite_v2_beta1__b60__s4.json query)
+  CRE32|bump|lam=1: best logged feasible U = -0.105794636, cached u_opt = [-0.10571162], excess = -0.0034 s (CRE32_chebyshev_bump_lam1_dnat_con_9c45fa__oracle__b60__s10.json query)

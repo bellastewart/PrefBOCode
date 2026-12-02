@@ -1,0 +1,221 @@
+{
+ "_doc": {
+  "unit": "seconds per run, one thread, login node, budget 100, checkpoints every 10",
+  "factors": {
+   "stage": "stage-1-dominated methods. Measured: RE37 (d4, m2, qLogNEHVI) 109 s whole run; RE41 (d7, m3, qLogNEHVI) stage 1 293 s; RE61 (d3, m5, qLogNParEGO) stage 1 64 s. RE42 taken from RE41; RE21, RE34, RE35 interpolated on d (NOT measured)",
+   "dimonly": "v2-engine methods: the suite's dimension factor (suite/make_suite_tasks.py), NOT measured for these methods",
+   "bope": "suite's BOPE dimension factor times (m/2)^0.5; the dependence on m is NOT measured",
+   "flat": "no dependence assumed"
+  }
+ },
+ "random_then_pick": {
+  "base": 11,
+  "measured": "dev task, 11 s",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 1.0,
+   "RE34": 1.0,
+   "RE35": 1.0,
+   "RE41": 1.0,
+   "RE42": 1.0,
+   "RE61": 1.0
+  }
+ },
+ "random_then_pick_gen": {
+  "base": 20,
+  "measured": "NOT measured (240-264 candidates instead of 60-66; same number of duels)",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 1.0,
+   "RE34": 1.0,
+   "RE35": 1.0,
+   "RE41": 1.0,
+   "RE42": 1.0,
+   "RE61": 1.0
+  }
+ },
+ "residual_two_phase_lin": {
+  "base": 31,
+  "measured": "dev task, 31 s",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 1.0,
+   "RE34": 1.1,
+   "RE35": 1.3,
+   "RE41": 1.3,
+   "RE42": 1.2,
+   "RE61": 1.0
+  }
+ },
+ "residual_two_phase_trueg": {
+  "base": 31,
+  "measured": "as _lin (same code path)",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 1.0,
+   "RE34": 1.1,
+   "RE35": 1.3,
+   "RE41": 1.3,
+   "RE42": 1.2,
+   "RE61": 1.0
+  }
+ },
+ "residual_two_phase_cheb": {
+  "base": 31,
+  "measured": "as _lin",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 1.0,
+   "RE34": 1.1,
+   "RE35": 1.3,
+   "RE41": 1.3,
+   "RE42": 1.2,
+   "RE61": 1.0
+  }
+ },
+ "residual_two_phase_lin_eubo": {
+  "base": 31,
+  "measured": "NOT measured at budget 100 (EUBO over the same candidate sets)",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 1.0,
+   "RE34": 1.1,
+   "RE35": 1.3,
+   "RE41": 1.3,
+   "RE42": 1.2,
+   "RE61": 1.0
+  }
+ },
+ "residual_two_phase_trueg_eubo": {
+  "base": 31,
+  "measured": "NOT measured at budget 100",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 1.0,
+   "RE34": 1.1,
+   "RE35": 1.3,
+   "RE41": 1.3,
+   "RE42": 1.2,
+   "RE61": 1.0
+  }
+ },
+ "mobo_then_pick": {
+  "base": 109,
+  "measured": "dev task, 109 s (stage 1 about 95 s)",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 0.7,
+   "RE34": 1.15,
+   "RE35": 1.5,
+   "RE41": 2.8,
+   "RE42": 2.6,
+   "RE61": 0.75
+  }
+ },
+ "mobo_then_pick_sched": {
+  "base": 109,
+  "measured": "NOT measured at budget 100 (same number of qLogNEHVI steps as mobo_then_pick)",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 0.7,
+   "RE34": 1.15,
+   "RE35": 1.5,
+   "RE41": 2.8,
+   "RE42": 2.6,
+   "RE61": 0.75
+  }
+ },
+ "fixed_weight_mobo": {
+  "base": 100,
+  "measured": "NOT measured at budget 100 (50 qLogNEI steps on the outcome GPs; taken as stage 1 of mobo_then_pick)",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 1.0,
+   "RE34": 1.1,
+   "RE35": 1.3,
+   "RE41": 1.3,
+   "RE42": 1.2,
+   "RE61": 1.0
+  }
+ },
+ "fixed_weight_mobo_lin": {
+  "base": 100,
+  "measured": "NOT measured at budget 100",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 1.0,
+   "RE34": 1.1,
+   "RE35": 1.3,
+   "RE41": 1.3,
+   "RE42": 1.2,
+   "RE61": 1.0
+  }
+ },
+ "mobo_then_pick_gen": {
+  "base": 700,
+  "measured": "EXTRAPOLATED: 6 x stage 1 of mobo_then_pick (50 rounds of q = 4 on 4 x the simulations) + picker; at budget 6 the generous arm took 1.9 x the default arm",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 0.7,
+   "RE34": 1.15,
+   "RE35": 1.5,
+   "RE41": 2.8,
+   "RE42": 2.6,
+   "RE61": 0.75
+  }
+ },
+ "fixed_weight_mobo_gen": {
+  "base": 600,
+  "measured": "EXTRAPOLATED: 6 x fixed_weight_mobo",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 1.0,
+   "RE34": 1.1,
+   "RE35": 1.3,
+   "RE41": 1.3,
+   "RE42": 1.2,
+   "RE61": 1.0
+  }
+ },
+ "bope_then_pick": {
+  "base": 215,
+  "measured": "dev task, 215 s",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 0.9,
+   "RE34": 1.1,
+   "RE35": 1.25,
+   "RE41": 1.5,
+   "RE42": 1.45,
+   "RE61": 1.6
+  }
+ },
+ "bope_then_pick_o20": {
+  "base": 215,
+  "measured": "NOT measured (20 instead of 50 BOPE comparisons, the same 50 simulation steps); taken as bope_then_pick",
+  "f": {
+   "RE37": 1.0,
+   "RE33": 1.0,
+   "RE21": 0.9,
+   "RE34": 1.1,
+   "RE35": 1.25,
+   "RE41": 1.5,
+   "RE42": 1.45,
+   "RE61": 1.6
+  }
+ }
+}

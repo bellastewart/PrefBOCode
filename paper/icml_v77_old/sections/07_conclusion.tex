@@ -1,0 +1,21 @@
+\section{Limitations and Conclusion}\label{sec:conclusion}
+
+\paragraph{Limitations.} (1)~The engineer is simulated. (2)~The unmeasured part is mostly one
+synthetic bump. (3)~Our positive evidence told the hint comes from one lifting construction
+($g\circ h$ with 2--3 effective directions; trusses: 14--34); PBO given the true lift matrix is
+$0.62$ behind \ours, mostly on two problems; embedded search is untested beyond one HeSBO
+subspace. (4)~A3 is assumed; the bounds are asymptotic, vacuous at our budgets, and cover PM-MR, not our
+method. (5)~The hint set is assumed exactly right; learning it failed;
+without it, simpler hybrids beat ours on the lifted problems, and BtR and a true-trade-off
+hybrid on the trusses. (6)~$2(d+1)+50$ simulations per run (${\approx}150$ at $d=50$, ${\approx}290$ at
+$d=120$). (7)~At 10--20 comparisons other methods can be ahead. (8)~The truss results cover
+three trusses, one load case and one registered $g$ with a synthetic $a$; the test of \ours\
+failed (also without the 72-bar truss, $-0.35\pm0.84$); \oursSD's truss results were known when
+its simulator baselines were registered, and its lead over the guessed-trade-off hybrid rests on
+one truss. More: \cref{app:exp-protocol}.
+
+\paragraph{Conclusion.} Told the hint on lifted problems, \oursSD\ has regret $0.65$ at $d=50$
+(PBO: $5.33$). Not told it on trusses, it beat PBO after 100 comparisons (a practical gain, not
+evidence for the $d$-free claim), but BOPE-then-refine was ahead of it: which member of the
+family is best depends on the problem. Use the hint only when $\hat h$ is accurate; it never
+lowered mean regret in a confirmatory truss cell.

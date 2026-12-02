@@ -1,0 +1,160 @@
+{
+ "CRE23": {
+  "problem": "CRE23",
+  "a": "bump",
+  "lam": 1.0,
+  "d": 4,
+  "m": 2,
+  "k": 4,
+  "feasible_fraction": 0.6429023742675781,
+  "s": 0.01540495075379468,
+  "sd_feas": 5.961752737244516,
+  "sd_Uc": 7.487418924913663,
+  "gain_s": 3.889137709677103e-05,
+  "box_infeasible": true,
+  "active": [
+   0
+  ],
+  "floor_s": 21.271250285914164,
+  "feas_corner_s": 21.86903195862837,
+  "rand60_s": 1.7381949915009638,
+  "delta_s": 5.000038891377097,
+  "n_agree": 36,
+  "n_starts": 36,
+  "polish_gain_s": 8.677246587385829e-08,
+  "ms_per_1000": 6.345000932924449,
+  "fails": [
+   "R2"
+  ],
+  "keep": false,
+  "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"CRE23\", \"target_err\": 0.3}|lam=1|pad=None|human=penalised|margin=5",
+  "short": "CRE23_chebyshev_bump_lam1_dnat_con_a94581",
+  "x_opt": [
+   0.5132691851895013,
+   0.36661931230757755,
+   0.41592849828548367,
+   0.6532158470755646
+  ],
+  "u_opt": -0.2702804752729265
+ },
+ "CRE24": {
+  "problem": "CRE24",
+  "a": "bump",
+  "lam": 2.0,
+  "d": 7,
+  "m": 2,
+  "k": 11,
+  "feasible_fraction": 0.004207611083984375,
+  "s": 0.023844444974939698,
+  "sd_feas": 10.104635566680619,
+  "sd_Uc": 12.058546181502026,
+  "gain_s": 30.258235779104044,
+  "box_infeasible": true,
+  "active": [
+   6
+  ],
+  "floor_s": 5.555977020431977,
+  "feas_corner_s": 12.668461089326312,
+  "rand60_s": 3.630142331375764,
+  "delta_s": 35.25823577910405,
+  "n_agree": 32,
+  "n_starts": 36,
+  "polish_gain_s": 3.953244364716021e-05,
+  "ms_per_1000": 0.7139228982850909,
+  "fails": [],
+  "keep": true,
+  "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"CRE24\", \"target_err\": 0.3}|lam=2|pad=None|human=penalised|margin=5",
+  "short": "CRE24_chebyshev_bump_lam2_dnat_con_73719c",
+  "x_opt": [
+   1.0,
+   0.2000024613662513,
+   0.2999425175650911,
+   0.6992934606420337,
+   0.10040095362638568,
+   0.9101333943208081,
+   0.0
+  ],
+  "u_opt": -0.8304101164241755
+ },
+ "CRE31": {
+  "problem": "CRE31",
+  "a": "held_back",
+  "lam": 4.0,
+  "d": 7,
+  "m": 2,
+  "k": 10,
+  "feasible_fraction": 0.18224716186523438,
+  "s": 0.021060762086239058,
+  "sd_feas": 11.692697799189611,
+  "sd_Uc": 16.94100811032646,
+  "gain_s": 0.8618751165119781,
+  "box_infeasible": true,
+  "active": [
+   7
+  ],
+  "floor_s": 71.84002261339374,
+  "feas_corner_s": 4.256940746281024,
+  "rand60_s": 22.636320296002186,
+  "delta_s": 5.861875116511978,
+  "n_agree": 36,
+  "n_starts": 36,
+  "polish_gain_s": 6.275469737232402e-06,
+  "ms_per_1000": 0.6627680268138647,
+  "fails": [
+   "R2"
+  ],
+  "keep": false,
+  "key": "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"CRE31\", \"target_err\": 0.3}|lam=4|pad=None|human=penalised|margin=5",
+  "short": "CRE31_chebyshev_held_back_lam4_dnat_con_8566cf",
+  "x_opt": [
+   1.0,
+   1.0,
+   1.0,
+   0.1704987704565099,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "u_opt": 1.635108811289384
+ },
+ "CRE32": {
+  "problem": "CRE32",
+  "a": "bump",
+  "lam": 1.0,
+  "d": 6,
+  "m": 3,
+  "k": 9,
+  "feasible_fraction": 0.025844573974609375,
+  "s": 0.024168966804778313,
+  "sd_feas": 3.6322450398077533,
+  "sd_Uc": 6.31638827418824,
+  "gain_s": 0.08732658455708725,
+  "box_infeasible": true,
+  "active": [
+   3
+  ],
+  "floor_s": 6.113566361878818,
+  "feas_corner_s": null,
+  "rand60_s": 3.0875865990543665,
+  "delta_s": 5.087326584557087,
+  "n_agree": 36,
+  "n_starts": 36,
+  "polish_gain_s": 2.8191147715666635e-06,
+  "ms_per_1000": 0.8578719571232796,
+  "fails": [
+   "R2"
+  ],
+  "keep": false,
+  "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"constrained\": true, \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"CRE32\", \"target_err\": 0.3}|lam=1|pad=None|human=penalised|margin=5",
+  "short": "CRE32_chebyshev_bump_lam1_dnat_con_9c45fa",
+  "x_opt": [
+   0.30172597823394753,
+   0.7291398983427465,
+   0.24735934013241576,
+   0.6748171521286505,
+   0.0,
+   0.0
+  ],
+  "u_opt": -0.10571164451937665
+ }
+}

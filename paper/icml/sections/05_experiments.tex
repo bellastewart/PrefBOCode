@@ -1,0 +1,178 @@
+\section{Experiments}\label{sec:experiments}
+
+Here, we test the three claims of the previous sections on engineering design problems. We first
+check that each prior extreme fails as predicted. We then evaluate instances of the framework on
+held-out problems lifted to 50 design variables, and finally on natural trusses with up to 120.
+
+\subsection{Experimental Setup}\label{sec:exp-setup}
+
+\paragraph{Problems.} We use eight engineering problems of the BOCoDe benchmark
+\citep{yu2026bocode} with 3 to 7 design variables, and three BOCoDe trusses. In each problem we
+hold one objective back and keep $m=1$ to 5 measured outcomes, combined by a Chebyshev,
+target-then-minimize or priority trade-off $g$. Most tasks use a synthetic, smooth ``bump'' $a$ on
+$\Ss=\{1,2,3\}$, weighted so that ignoring $a$ costs 10 noise scales
+(\cref{app:exp-tasks}). The simulated engineer answers with Bradley--Terry noise, with $s$ set so
+that random pairs among the top 10\% of designs are answered wrongly 30\% of the time. To reach
+$d=10$, 20 and 50, we set $h(x)=h_0(Wx)$, where each row of $W$ averages a disjoint group of design
+variables, so that every variable moves the outcomes, and we call these the lifted problems.
+
+\paragraph{Baselines.} Preference-only BO (PBO) uses the same model class, priors, search and
+pair rule, but on designs only. When given the relevant variables, it adds a kernel on $x_\Ss$ but must still
+learn $g\circ h$ over all $d$ variables. BOPE is the BoTorch implementation with EUBO-$\zeta$
+\citep{lin2022bope}. We also run the two simpler instances of the framework, BtR and proxy plus
+residual with a guessed trade-off, and two oracle references that no method could use in practice.
+All simulator methods use at most $2(d+1)+50$ simulations.
+
+\paragraph{Evaluation protocol.} We developed the method on one lifted problem, froze its code,
+and pre-registered every test reported below, except those marked post hoc, before running it on held-out problems or fresh seeds
+(\cref{app:exp-protocol}). We report regret after 100 comparisons, as mean $\pm$ one standard error
+over 10 or 20 seeds.
+
+\begin{table}[t]
+\caption{\textbf{An instance of the framework has the lowest regret in three of the four high-dimensional
+settings.} Regret after 100 comparisons (lifted problems at $d=50$) for the best instance without oracle information and for
+preference-only BO (PBO), and ``Theory'' marks whether the $d$-free bound of \cref{cor:effort-informal} covers the setting.
+Truss values are means over the six confirmatory cells and 20 seeds, with BtR and PBO from the fifth and third studies (descriptive).}
+\label{tab:map}
+\vskip -0.05in
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Setting & Theory & Best instance & Best vs PBO \\
+\midrule
+Lifted, $\Ss$ known & $\checkmark$ & joint (ours) & 0.63 vs 5.33 \\
+Lifted, $\Ss$ unknown & $\times$ & proxy hybrid & 2.59 vs 5.91 \\
+Trusses, $\Ss$ unknown & $\times$ & BtR & 3.60 vs 5.63 \\
+Trusses, $\Ss$ known & $\times$ & none & SD 7.89 vs 5.86 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vskip -0.15in
+\end{table}
+
+\subsection{Comparison with BOPE and Preference-Only BO}\label{sec:exp-extremes}
+
+Without design comparisons, the regret floor appears. In a pre-registered breadth study with 24
+tasks on 8 problems, BOPE has higher regret than an earlier version of the joint method on all 8
+problems, by 10.26 noise scales. This gap is the cost of ignoring $a$, which we set by
+construction, and matched PBO outperforms BOPE by as much. The study therefore supports the use of
+design comparisons in general. Without a simulator, regret grows with $d$, and \cref{fig:app-heldout-vs-d} shows that the regret of
+preference-only BO rises with $d$ on all five held-out problems, from 0.11 to 0.51 at native $d$
+to 3.40 to 6.89 at $d=50$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_heldout_curves.pdf}
+  \vskip -0.05in
+  \caption{\textbf{Given the relevant variables, \oursSD\ ends within 0.3 noise scales of the oracle reference at
+  $d=50$, while preference-only BO stays above 3.} Regret of the recommended design after a given number of human
+  comparisons on the five held-out problems lifted to $d=50$. Every method except BOPE is given the relevant
+  variables, and ``Proxy + residual, true trade-off'' in black is an oracle reference that uses the true $g$. CIs are
+  $\pm2$ standard errors of the mean across 10 replications.}
+  \label{fig:heldout}
+  \vskip -0.1in
+\end{figure*}
+
+\subsection{Held-Out Lifted Problems}\label{sec:exp-heldout}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_effort_vs_d.pdf}
+  \vskip -0.05in
+  \caption{\textbf{\ours\ and \oursSD\ reached regret $\le2$ after a median of 30--40 human comparisons at every $d$,
+  while PBO given the relevant variables needed 30, 50, 80 and over 100.} Comparisons needed to reach regret $\le2$
+  on the five held-out lifted problems (exploratory and post hoc, 50 runs per point, simulations not counted). Left,
+  the Kaplan--Meier median with bootstrap 95\% intervals, where the open marker means not reached by 100. Middle, the
+  mean with unreached runs counted as 100, with CIs of $\pm2$ standard errors of the mean, which shows \oursSD's rise
+  from 28 to 44. Right, the fraction of runs that reach the target, with 95\% Wilson intervals.}
+  \label{fig:effort}
+  \vskip -0.1in
+\end{figure*}
+
+The pre-registered primary test compares \ours\ with PBO at $d=50$ on five held-out problems,
+with both methods given the relevant variables. \ours\ reaches a regret of 0.63 noise scales, against 5.33 for
+PBO. It is better in all 10 seeds and in all 50 problem--seed pairs, with one-sided $p=0.001$, and the
+pre-registered test of the slope in $\log d$ confirms that the gap widens with $d$. The main
+variant \oursSD, evaluated post hoc, performs similarly, with regret 0.65. We chose this test, with
+the relevant variables, after two development rounds without them had failed and before any held-out run.
+
+We next count the human comparisons that each method needs to reach regret 2, the quantity in
+\cref{cor:effort-informal}. \Cref{fig:effort} shows that this effort barely grows with $d$ for the joint
+methods. From native $d$ to $d=50$, the mean number of comparisons needed rises by $16\pm2$ for
+\oursSD\ at target 2, 13 to 26 across the targets 1, 2 and 3, and by 60 to 67 for PBO at each target. This exploratory analysis is consistent
+with the corollary, since A7 holds by construction, though it cannot show that effort
+is independent of $d$.
+
+\begin{table}[t]
+\caption{\textbf{Given the relevant variables, the simulator and the joint model give the lowest regret without
+oracle information.} Pooled regret at $d=50$ (held-out, 10 seeds). PM is \ours, and SD is \oursSD\
+(post hoc). Proxy arms given the relevant variables are post hoc, and those without them use an older pool search. $^\ddagger$Oracle reference.}
+\label{tab:factorial}
+\vskip -0.05in
+\begin{center}\footnotesize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\Ss$ unknown & $\Ss$ known & value of $\Ss$ \\
+\midrule
+PBO (no simulator) & 5.91 & 5.33 & $0.59\pm0.17$ \\
+PM & 3.83 & 0.63 & $3.20\pm0.15$ \\
+SD (no outcome comp.) & 4.37 & 0.65 & $3.72\pm0.28$ \\
+\midrule
+BtR, 20 outcome comp. & -- & 1.45 & \\
+Proxy, guessed linear $g$ & 2.59 & 3.85 & \\
+Proxy, true $g^\ddagger$ & 2.14 & 0.36 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vskip -0.15in
+\end{table}
+
+\subsection{Ablation Study}\label{sec:exp-drivers}
+
+The simulator provides more than the lift subspace. Given the true lift matrix $W$, which no method
+observes, PBO with the relevant variables improves from 5.33 to 1.25, but its regret remains $0.62\pm0.16$
+higher than that of \ours\ in a pre-registered test with one-sided $p=0.002$, mostly on two problems.
+This oracle is a reference and not a competing method, because it is given $W$ at no cost, while \ours\ runs about 150 simulations.
+The gap reflects what the simulations give beyond the subspace, such as $h_0$ and a model of $g$,
+together with every other difference between the methods (\cref{app:exp-embed}). We then compare the instances of the
+framework in \cref{tab:factorial}. The two-phase BtR recovers most of the gap to PBO, with regret 1.45,
+and \oursSD\ improves on it by $0.80\pm0.16$ (post hoc). Proxy plus residual with a guessed trade-off performs
+well on three problems but poorly on two, because a residual on $x_\Ss$ cannot correct a proxy
+whose error varies along the other variables. Given the true trade-off as an oracle, it reaches
+0.36, which shows the cost of learning the trade-off. Without the relevant variables, the hybrids have the
+lowest regret, and knowing them is worth far more to methods with the simulator than to PBO.
+
+\subsection{Truss Design Problems}\label{sec:exp-truss}\label{sec:exp-truss-conf}\label{sec:exp-small}
+
+The 25-, 72- and 120-bar trusses of BOCoDe test the framework where the design variables are
+natural, the member areas, and $d$ ranges from 25 to 120 (\cref{app:exp-truss}). The outcomes are
+weight, stress and displacement, $g$ is Chebyshev, and the bump sits on three member areas. On the trusses $g\circ h$ needs 14 to 34 directions, compared with 2 to 3 on the lifted
+problems, which may make $\hat h$ harder to learn.
+
+Without knowledge of the relevant variables, \oursSD\ outperforms preference-only BO (\cref{fig:truss} in \cref{app:exp-truss-simb}). In a pre-registered confirmatory study
+on fresh seeds, it had lower regret after 100 comparisons, by $0.94\pm0.27$ noise scales over 20 seeds
+with Holm $p=0.0027$, and the advantage is positive in all 6 cells. The pattern was first seen post hoc on seeds 0--9 of the same trusses.
+It holds at 100 comparisons
+but not at 20, where its advantages over the matched and the earlier PBO variant are $+0.34\pm0.49$ and $-0.01\pm0.43$, and it costs about 196 simulations per run, which PBO does not use. We do not
+claim that the method learned $a$. In a further study, registered when the results of \oursSD\ on these cells were known, \oursSD\ had lower
+regret than proxy plus residual with a guessed trade-off, by $4.15\pm0.49$, although this
+difference comes from the 120-bar truss. The two-phase BtR is the strongest instance here, with
+regret lower than that of \oursSD\ by $1.10\pm0.23$. At 20 comparisons, \oursSD\ had lower regret than the hybrid by 7.27 and than BtR, which had not yet made a design comparison, by $8.19\pm3.84$. Given the true trade-off as an oracle, proxy
+plus residual is also lower, by $0.84\pm0.22$, so on the trusses the advantage of \oursSD\ comes from
+learning the trade-off. \Cref{app:exp-truss-conf,app:exp-truss-simb} quote the registered
+sentences verbatim.
+
+Given the relevant variables, the result does not carry over to the trusses. In the first truss study, \ours\ given them
+had higher regret than PBO given them in all 10 seeds ($D=-43.0\pm16.1$), mostly from a collapse on the 72-bar truss. In the confirmatory study, \oursSD\ given them was not reliably better (Holm $p=0.088$).
+The result for known relevant variables is therefore not supported on the trusses. In a post hoc check, the
+error of $\hat h$ there was about 10 times larger than on the lifted problems, a contrast between problem families that we have not shown to be the cause, and the guarantee
+needs an accurate $\hat h$ through the term $\alpha\bar w(N_\mathrm{S})$ of
+\cref{thm:main-informal}.
+
+\paragraph{Choice of query schedule.}\label{sec:exp-family} Every method that
+performed best in the high-dimensional settings is an instance of the three-query framework, and
+the instances differ mainly in where the trade-off comes from. When the relevant variables are reliably known, the joint
+method is best without oracle information, with regret 0.63 against 1.45 for BtR on the lifted
+problems. On the trusses without them, the two-phase schedule was strongest, while \oursSD\
+still outperformed preference-only BO. On the lifted problems without them, the proxy hybrids had the lowest regret,
+and BtR was not run there.

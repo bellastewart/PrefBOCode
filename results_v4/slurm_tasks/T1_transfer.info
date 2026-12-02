@@ -1,0 +1,22 @@
+T1 — transfer of the trade-off g over a sequence of problems (notes/17). Nothing in these files has been run.
+
+Files (one line = one method on one WHOLE sequence of 3 problems with one seed; sequences are stateful):
+  T1_transfer.tasks       800 runs: 4 sequences x (9 v2-engine methods x seeds 0-19 + bope_tr and bope x seeds 0-9),
+                          40 comparisons per problem, c_D = c_O = 1. BOPE lines come first (slowest).
+  T1_transfer_cD2.tasks   320 runs: the 4 cost-aware methods re-run with --c-D 2 (own output directory)
+  T1_transfer_cD4.tasks   320 runs: same with --c-D 4
+
+Estimate: v2-engine sequence run 30-80 s measured on the loaded login node (one thread) -> 1360 runs at 65 s = 25 core-hours.
+BOPE is NOT measured: three pilot runs (bope_tr, budget 40 x 3 problems) were stopped after 14.5 min without having finished,
+so 30 min per run is a guess -> 80 runs = 40 core-hours. Total about 65 core-hours = about 31 node-minutes of work at 126
+parallel, bounded below by the longest BOPE run. Request 90 min; if BOPE has not finished, the v2-engine results are complete
+without it (BOPE only supplies the "ignores a" reference).
+
+Run (code must be a frozen snapshot of code_v4; logs carry its code_version):
+  D=/pscratch/sd/i/istewart/prefbo_runs/drivers/node_run.sh; C=<snapshot of /global/u2/i/istewart/prefBO/code_v4>
+  T=/global/u2/i/istewart/prefBO/results_v4/slurm_tasks
+  bash $D $C v4_T1 $T/T1_transfer.tasks && bash $D $C v4_T1cD2 $T/T1_transfer_cD2.tasks && bash $D $C v4_T1cD4 $T/T1_transfer_cD4.tasks
+(three invocations, because the driver's warm-up rewrites method/seed/budget/out but not --c-D; in one invocation the
+c_D variants would warm the same file twice at once. All caches these tasks need already exist in code_v4/pmpbo/data.)
+
+Afterwards: python scripts/summarize_transfer.py /pscratch/sd/i/istewart/prefbo_runs/v4_T1_transfer  (and _cD2, _cD4)

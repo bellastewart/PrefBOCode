@@ -1,0 +1,9 @@
+salloc: Pending job allocation 62340967
+salloc: job 62340967 queued and waiting for resources
+salloc: job 62340967 has been allocated resources
+salloc: Granted job allocation 62340967
+salloc: Waiting for resource configuration
+salloc: Nodes nid006932 are ready for job
+519 jobs
+done
+salloc: Relinquishing job allocation 62340967

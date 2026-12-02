@@ -1,0 +1,58 @@
+{
+ "_doc": "seconds per run, one thread, LOGIN node, budget 100, development task (RE37, d = 4, m = 2); DEV_LEDGER entries 1-9. 'factor' = problem factor set of smoke/timing_model.json (round 1): stage (stage-1-dominated; measured at RE37, RE41, RE61, interpolated elsewhere), dimonly (suite's dimension factor), bope (dimension factor x (m/2)^0.5, m NOT measured), flat.",
+ "mobo_pick_refine": {
+  "base": 80,
+  "factor": "stage",
+  "measured": "80 s (stage 1 70 s, refinement 10 s), seed 0"
+ },
+ "mobo_then_pick_sched": {
+  "base": 80,
+  "factor": "stage",
+  "measured": "80 s, seed 0"
+ },
+ "bope_then_pick_k30": {
+  "base": 236,
+  "factor": "bope",
+  "measured": "236 s, seed 0"
+ },
+ "bope_then_refine": {
+  "base": 125,
+  "factor": "bope",
+  "measured": "117, 134, 121 s, seeds 0-2"
+ },
+ "residual_two_phase_wlin": {
+  "base": 35,
+  "factor": "dimonly",
+  "measured": "41, 32, 31 s"
+ },
+ "residual_two_phase_wlin_sched": {
+  "base": 35,
+  "factor": "dimonly",
+  "measured": "37, 30, 38 s"
+ },
+ "residual_two_phase_lin_sched": {
+  "base": 40,
+  "factor": "dimonly",
+  "measured": "37, 39, 45 s"
+ },
+ "residual_two_phase_trueg_sched": {
+  "base": 37,
+  "factor": "dimonly",
+  "measured": "38, 37, 35 s"
+ },
+ "random_then_pick_chal": {
+  "base": 8,
+  "factor": "flat",
+  "measured": "8, 7, 8 s"
+ },
+ "ours_v2_beta1_simsfirst": {
+  "base": 34,
+  "factor": "dimonly",
+  "measured": "27, 33, 42 s"
+ },
+ "sim_design_composite_v2_beta1_simsfirst": {
+  "base": 30,
+  "factor": "dimonly",
+  "measured": "28 s, seed 0"
+ }
+}

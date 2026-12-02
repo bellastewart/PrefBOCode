@@ -1,0 +1,96 @@
+%%%% Technical supplement: full theory (long version, 2026-12-01), standalone.
+%%%% Built from paper_backups/icml_before_cuts_20261201/sections/app_theory_*.tex with minimal edits.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[round,authoryear]{natbib}
+\usepackage{microtype,graphicx,booktabs,array,amsmath,amssymb,mathtools,amsthm,enumitem,xcolor}
+\usepackage{algorithm,algorithmic}
+\usepackage{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\renewcommand{\textfraction}{0.07}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS (shared by main text and the ported appendix)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% cleveref files shared-counter environments under [theorem]; alias each to its own name.
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/fact/begin}{\crefalias{theorem}{fact}}
+\AddToHook{env/conjecture/begin}{\crefalias{theorem}{conjecture}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+\crefname{assumption}{Assumption}{Assumptions}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{fact}{Fact}{Facts}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DRAFT MARKERS
+\newcommand{\pending}[1]{\textcolor{red}{[\textbf{pending:} #1]}}
+\newcommand{\authorcheck}[1]{{\color{violet}[\textbf{Author check:} #1]}}
+\newcommand{\unverifiedref}[1]{(#1)}
+\newcommand{\CHECK}[1]{\textcolor{orange}{[CHECK: #1]}}
+% Figure slot: include the file if present, otherwise a framed placeholder.
+\newcommand{\figslot}[3]{% #1 file, #2 width, #3 placeholder height
+  \IfFileExists{#1}{\includegraphics[width=#2]{#1}}%
+  {\fbox{\parbox[c][#3][c]{0.95#2}{\centering\textcolor{red}{[figure \texttt{\detokenize{#1}} not yet produced]}}}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% NOTATION
+\input{sections/macros_theory}
+% Cross-references used by the ported main-theorem appendix (formerly hard-coded numbers).
+\newcommand{\SprpNaive}{Proposition~\ref{S:prop:naive}}
+\newcommand{\SthmSep}{Theorem~\ref{S:thm:sep}}
+\newcommand{\ScorSep}{Corollary~\ref{S:cor:sep}}
+\newcommand{\SprpAmp}{Proposition~\ref{S:prop:amp}}
+\newcommand{\SprpND}{Proposition~\ref{S:prop:ND}}
+\newcommand{\SconjND}{Conjecture~\ref{S:conj:ND}}
+\newcommand{\SlemMatern}{Lemma~\ref{S:lem:matern-metric}}
+
+\providecommand{\ours}{\textsc{PM-PBO}}\providecommand{\oursSD}{\textsc{PM-PBO-SD}}\providecommand{\Ss}{\mathcal{J}}
+\title{Technical Supplement to ``Preferential Bayesian Optimization with Partially Measurable
+Preferences'': Full Statements and Proofs}
+\author{Anonymous Authors}
+\date{}
+\begin{document}
+\maketitle
+\noindent This supplement contains the complete theory with explicit constants and full proofs.
+The paper's appendix gives readable statements and proof sketches and points here for details.
+Assumptions A1--A7 are stated formally in \cref{S:sec:setting}.
+\tableofcontents
+\appendix
+\renewcommand{\thesection}{S\arabic{section}}
+\section{Setting, identifiability and separations}\label{app:setting}
+\input{sections/app_theory_setting}
+\section{The main regret theorem}\label{app:main}
+\input{sections/app_theory_main}
+\input{sections/app_theory_nohint}
+\subsection{Open issues}\label{app:theory-open}
+(1)~A per-step, cost-aware choice of the query type is not analysed; budgets of each type are
+inputs (\cref{M:alg:main}).
+(2)~Whether the overlap condition holds for a squared-exponential $\ky$ and $\ka=\kx$ with
+generic $h$ is not determined (\cref{S:rem:overlap-scope}).
+(3)~Whether outcome comparisons reduce the order of design comparisons for smooth $\kpa$ is
+\cref{S:conj:ND}, not proved.
+(4)~The burn-in of \cref{M:thm:main} is large (\cref{M:prop:BI}); whether the rate of
+\citet{kayal2025bohf} holds without a localisation condition is open (\cref{M:rem:kayal-gap}).
+(5)~Without the hint, the design-comparison-only upper bound matches the lower bound only in
+an idealised regime (\cref{NH:sec}).
+(6)~No result covers \ours\ or \oursSD\ as run; the theorems are for PM-MR.
+\bibliography{references}
+\bibliographystyle{icml2027}
+\end{document}

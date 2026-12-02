@@ -1,0 +1,95 @@
+audit: 175 logs, 4 task(s) in /pscratch/sd/i/istewart/prefbo_runs/wave1
+/global/u2/i/istewart/prefBO/audit/truth.py:236: RuntimeWarning: overflow encountered in exp
+  err = float(np.mean(1.0 / (1.0 + np.exp(diff / math.exp(mid)))))
+/global/u2/i/istewart/prefBO/audit/truth.py:236: RuntimeWarning: overflow encountered in exp
+  err = float(np.mean(1.0 / (1.0 + np.exp(diff / math.exp(mid)))))
+
+[WARN] A. Ground truth (U, regret, optimum, reference levels)
+   WARN RE32/chebyshev/held_back/lam=0/native/err=0.2/b100: boundary optimum — 3/4 coordinates of x* on a bound; best cube corner has regret 0.2 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE32/chebyshev/held_back/lam=0/native/err=0.2/b100: near-deterministic human — sd(U)/s = 134.7, range(U)/s = 8859, random pairs answered against the true order 1.2 % of the time; latent variance 18140 must be representable by every preference model (check output-scale priors/bounds)
+   WARN RE32/chebyshev/held_back/lam=0/native/err=0.2/b100: 1 method(s) do not beat a trivial reference level in mean final regret (best corner 0.0004, centre 0.0708, BOPE floor 0.0000)
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.2/b100: boundary optimum — 2/4 coordinates of x* on a bound; best cube corner has regret 3.5 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.2/b100: near-deterministic human — sd(U)/s = 9.1, range(U)/s = 50, random pairs answered against the true order 4.2 % of the time; latent variance 83 must be representable by every preference model (check output-scale priors/bounds)
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.2/b100: 1 method(s) do not beat a trivial reference level in mean final regret (best corner 0.0295, centre 0.0985, BOPE floor 0.0000)
+   WARN RE32/chebyshev/held_back/lam=1/native/err=0.2/b100: boundary optimum — 1/4 coordinates of x* on a bound; best cube corner has regret 0.5 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE32/chebyshev/held_back/lam=1/native/err=0.2/b100: near-deterministic human — sd(U)/s = 257.8, range(U)/s = 17890, random pairs answered against the true order 1.2 % of the time; latent variance 66459 must be representable by every preference model (check output-scale priors/bounds)
+   WARN RE32/chebyshev/held_back/lam=1/native/err=0.2/b100: even the oracle (direct evaluations of U, mean final regret 0.0009 = 0.6 s) does not beat the best cube corner (0.0008 = 0.5 s): on this task a corner-seeking method outranks the oracle
+   WARN RE32/chebyshev/held_back/lam=1/native/err=0.2/b100: 1 method(s) do not beat a trivial reference level in mean final regret (best corner 0.0008, centre 0.0696, BOPE floor 0.0650)
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: boundary optimum — 3/4 coordinates of x* on a bound; best cube corner has regret 3.0 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: near-deterministic human — sd(U)/s = 12.5, range(U)/s = 84, random pairs answered against the true order 3.1 % of the time; latent variance 155 must be representable by every preference model (check output-scale priors/bounds)
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: 3 method(s) do not beat a trivial reference level in mean final regret (best corner 0.0249, centre 0.3264, BOPE floor 0.0948)
+   WARN task list, RE33/chebyshev/held_back/lam=0/native/err=0.2 (no logs yet): boundary optimum — 4/4 coordinates of x* on a bound; best cube corner has regret 0.0 s
+   WARN task list, RE34/chebyshev/held_back/lam=0/native/err=0.2 (no logs yet): boundary optimum — 5/5 coordinates of x* on a bound; best cube corner has regret 0.0 s
+   WARN task list, RE41/chebyshev/held_back/lam=0/native/err=0.2 (no logs yet): boundary optimum — 6/7 coordinates of x* on a bound; best cube corner has regret 2.5 s
+   WARN task list, RE33/chebyshev/held_back/lam=1/native/err=0.2 (no logs yet): no BOPE floor — argmax of g∘h has regret 0.51 s under U; this task cannot separate methods that learn a from BOPE
+   WARN task list, RE33/chebyshev/held_back/lam=1/native/err=0.2 (no logs yet): boundary optimum — 3/4 coordinates of x* on a bound; best cube corner has regret 0.5 s
+   WARN task list, RE33/chebyshev/held_back/lam=1/native/err=0.2 (no logs yet): near-deterministic human — sd(U)/s = 24.0, random pairs answered wrongly 6.3 %
+   WARN task list, RE34/chebyshev/held_back/lam=1/native/err=0.2 (no logs yet): no BOPE floor — argmax of g∘h has regret 0.00 s under U; this task cannot separate methods that learn a from BOPE
+   WARN task list, RE34/chebyshev/held_back/lam=1/native/err=0.2 (no logs yet): boundary optimum — 5/5 coordinates of x* on a bound; best cube corner has regret 0.0 s
+   WARN task list, RE34/chebyshev/held_back/lam=1/native/err=0.2 (no logs yet): near-deterministic human — sd(U)/s = 7.5, random pairs answered wrongly 5.0 %
+   WARN task list, RE41/chebyshev/held_back/lam=1/native/err=0.2 (no logs yet): boundary optimum — 5/7 coordinates of x* on a bound; best cube corner has regret 1.5 s
+   WARN task list, RE41/chebyshev/held_back/lam=1/native/err=0.2 (no logs yet): near-deterministic human — sd(U)/s = 9.1, random pairs answered wrongly 4.7 %
+   NA   normalisation ranges (lo, hi), the lift matrix and the cached x_opt are not in the logs; ranges were read from the config file given to the audit
+   PASS × 22
+
+[WARN] B. Simulated human (calibration, orientation, dependence, query quality)
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.2/b100: pbo_eubo [D] 39 % of pairs repeat an earlier pair of the same run
+   WARN RE32/chebyshev/held_back/lam=1/native/err=0.2/b100: pbo_eubo [D] 74 % of pairs repeat an earlier pair of the same run
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: pbo_eubo [D] 54 % of pairs repeat an earlier pair of the same run
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: separate_sum [D] 43 % of pairs repeat an earlier pair of the same run
+   WARN RE32/chebyshev/held_back/lam=0/native/err=0.2/b100: for 1 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.2/b100: for 11 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE32/chebyshev/held_back/lam=1/native/err=0.2/b100: for 1 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: for 10 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   PASS × 26
+
+[PASS] C. Information access and budgets
+   NA   λ-invariance of methods without design comparisons: no such method was run at two values of λ in this directory
+   PASS × 4
+
+[FAIL] D. Completeness, balance, mixtures
+   FAIL RE37/chebyshev/held_back/lam=0/native/err=0.2/b100: seed sets differ across methods — 2/8 method(s) miss seeds (common seeds: 7 of 10); unpaired means are over different seeds (survivorship); paired analyses must use the intersection
+   FAIL RE32/chebyshev/held_back/lam=1/native/err=0.2/b100: seed sets differ across methods — 1/2 method(s) miss seeds (common seeds: 1 of 10); unpaired means are over different seeds (survivorship); paired analyses must use the intersection
+   FAIL RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: seed sets differ across methods — 2/7 method(s) miss seeds (common seeds: 8 of 10); unpaired means are over different seeds (survivorship); paired analyses must use the intersection
+   FAIL RE32/chebyshev/held_back/lam=0/native/err=0.2/b100: method(s) run on other tasks of this directory but absent here: ['ours_joint', 'ours_joint_interleaved', 'ours_two_phase', 'ours_two_phase_fixedhp', 'separate_sum', 'sim_design_composite']
+   FAIL RE32/chebyshev/held_back/lam=1/native/err=0.2/b100: method(s) run on other tasks of this directory but absent here: ['ours_joint', 'ours_joint_interleaved', 'ours_two_phase', 'ours_two_phase_fixedhp', 'separate_sum', 'sim_design_composite']
+   FAIL RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: method(s) run on other tasks of this directory but absent here: ['ours_joint_interleaved']
+   FAIL 725 of 900 runs of the task list wave1.tasks have no log
+   WARN the task list asks for --threads ['4'] but the logs record threads {'1': 165, '4': 10}: some runs were not executed as the task list says
+   WARN mixed thread counts {1: 165, 4: 10}: trajectories are thread-count dependent, so seeds are not paired across thread counts
+   NA   code version (commit/hash of pmpbo) is not in the logs: mixed code versions can only be inferred from schema/engine/config differences. Log files were written over 17 min
+   PASS × 3
+
+[FAIL] E. Model health
+   FAIL ours_joint: 84 hyperparameter fits per run end 'not converged' (0.84 per human comparison) — the model fits are not at an optimum; typical of a hyperparameter pinned at a bound/prior cliff
+   FAIL ours_joint_interleaved: 72 hyperparameter fits per run end 'not converged' (0.72 per human comparison) — the model fits are not at an optimum; typical of a hyperparameter pinned at a bound/prior cliff
+   FAIL separate_sum: 57 hyperparameter fits per run end 'not converged' (0.57 per human comparison) — the model fits are not at an optimum; typical of a hyperparameter pinned at a bound/prior cliff
+   FAIL sim_design_composite: 72 hyperparameter fits per run end 'not converged' (0.72 per human comparison) — the model fits are not at an optimum; typical of a hyperparameter pinned at a bound/prior cliff
+   WARN ours_two_phase: 46.9 non-converged fits per run (0.47 per comparison)
+   WARN ours_two_phase_fixedhp: 37.5 non-converged fits per run (0.38 per comparison)
+   WARN pbo_eubo: 49.4 non-converged fits per run (0.49 per comparison)
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.2/b100: amplitude shrinkage at the final checkpoint for 6 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: amplitude shrinkage at the final checkpoint for 5 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.2/b100: pbo_eubo — final recommendation is an exact cube vertex in 5/10 runs (true optimum is not a vertex: 2/4 coordinates on a bound); its regret is then the regret of a corner (best corner: 0.0295), not evidence of learning
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: pbo_eubo — final recommendation is an exact cube vertex in 7/10 runs (true optimum is not a vertex: 3/4 coordinates on a bound); its regret is then the regret of a corner (best corner: 0.0249), not evidence of learning
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.2/b100: pbo_eubo — recommendation frozen (bit-identical) over the second half of the run in 60 % of runs
+   WARN ours_two_phase (budget 100): 1/10 seeds ask exactly the same queries and get the same labels at different λ — the design comparisons carried no information about a in those runs
+   NA   hyperparameter bounds/priors are not logged: pile-up at the directory-wide extreme is used as a proxy for 'at bound'; NOT logged at all: output scale, lengthscales — 'output scale at its bound' can only be seen through its symptoms (non-converged fits, amplitude slopes, λ-identical query sequences)
+   NA   fields absent from the logs that would make model-health checks direct: `code_version` (commit / content hash of pmpbo); `outcome_ranges` (normalisation ranges lo/hi used by the run); `x_opt` (the cached optimiser, not only u_opt); `hyperparameters` (kernel hyperparameters after every fit, with their bounds/priors); `fit_log` (per-fit convergence flag, iterations, gradient norm); `env` (OMP/MKL thread env, hostname, device)
+   PASS × 8
+
+[NA  ] F. Determinism (reruns)
+   NA   determinism not checked in this invocation (use --rerun K --code-dir DIR)
+   PASS × 0
+
+[WARN] G. Statistics (independent recomputation)
+   WARN 2 different tasks in this directory share λ = 0 (RE32/chebyshev/held_back/lam=0/native/err=0.2/b100; RE37/chebyshev/held_back/lam=0/native/err=0.2/b100): a summary or figure keyed by (λ, method) would overwrite or pool runs of different tasks — check the project's summary with --diff-summary
+   WARN 2 different tasks in this directory share λ = 1 (RE32/chebyshev/held_back/lam=1/native/err=0.2/b100; RE37/chebyshev/held_back/lam=1/native/err=0.2/b100): a summary or figure keyed by (λ, method) would overwrite or pool runs of different tasks — check the project's summary with --diff-summary
+   NA   no project summary given (--diff-summary FILE): the audit's tables were not diffed against the project's
+   PASS × 1
+
+[NA  ] H. Metamorphic tests on the code
+   NA   metamorphic tests not run in this invocation (use --meta --code-dir DIR, or --meta-only)
+   PASS × 0
+
+AUDIT FAIL: 11 FAIL, 45 WARN. Report: /pscratch/sd/i/istewart/prefbo_runs/wave1/AUDIT_REPORT.md

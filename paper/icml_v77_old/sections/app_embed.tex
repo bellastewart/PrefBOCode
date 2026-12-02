@@ -1,0 +1,222 @@
+\subsection{Embedding references for preference-only BO (fourth pre-registered study)}\label{app:exp-embed}
+
+\paragraph{Question.} PBO told $\Ss$ must learn $g\circ h$ over all $d$ variables, although on
+the lifted problems $U$ depends on $x$ only through $Wx$ ($d_0=3$--$7$ directions) and
+$x_\Ss$. How much of the $d=50$ gap between PBO told $\Ss$ and our method remains when PBO's
+kernel is told the lift $h(x)=h_0(Wx)$?
+
+\paragraph{Arms.} All arms run PBO's loop unchanged (design comparisons only, same search,
+pair rule, recommendation, budget 100, seeds 0--9); only the kernel differs.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \emph{Oracle told $\Ss$} (primary reference): kernel
+  $\mathrm{RBF}_{\mathrm{ARD}}(Wx)+\rho\,\mathrm{RBF}_{\mathrm{ARD}}(x_\Ss)$, with $W$ the task's
+  true lift matrix, fixed, and lengthscales on $Wx$ under the dimension-scaled prior for $d_0$.
+\item \emph{Oracle not told $\Ss$} (secondary reference): PBO's ARD kernel on $x$ plus
+  $\rho_e\,\mathrm{RBF}_{\mathrm{ARD}}(Wx)$.
+\item \emph{Learned embedding}, told and not told $\Ss$ (secondary, descriptive): a rank-10
+  linear embedding $\hat W\in\R^{10\times d}$ with a Gaussian prior on its entries,
+  $N(0,24/(10d))$ \citep{garnett2014embeddings}, fitted by MAP on the Laplace evidence like
+  every other hyperparameter; told $\Ss$, it adds the ARD kernel on $x_\Ss$. The rank 10 was
+  fixed a priori as the largest $d_0+|\Ss|$ over the held-out problems.
+\end{itemize}
+The oracle arms need $W$, so they run on the 17 lifted cells; the learned arms run on all 23
+held-out cells; 800 runs in total. The comparison arms (\ours, \oursSD, PBO, told and not told
+$\Ss$) are reused from the held-out study: the new code adds files and default-off options only,
+the code paths of those arms are textually unchanged, and PBO reproduces its earlier logs
+bit for bit on the development task. The ARD prior of every PBO arm is the dimension-scaled
+prior of \citet{hvarfner2024vanilla}.
+
+\paragraph{Reference statement and information asymmetry (stated wherever the oracle
+appears).} The oracle arms use the task's ground-truth lift matrix $W$ in PBO's kernel. They show
+what this preference-only BO loop achieves when told the exact relevant linear subspace. They
+are a reference, not a competing method and not a formal upper bound. The oracle is told $\Ss$
+and the exact $W$, at no simulation cost. Our method is told $\Ss$ and runs $2(d+1)$ plus up to
+50 simulations of $h$: at $d=50$, \ours\ ran $149.5$ on average (range 137--152) and \oursSD\
+$150.6$ (144--152). From these simulations, $W$ and $h_0$ are both identifiable. Our method also
+models $g$ in outcome space. Neither side's information contains the other's. The oracle is given
+$W$ in its kernel only; its acquisition and recommendation still search the full
+$d$-dimensional design space.
+
+\paragraph{Registration and integrity.} The pre-registration was frozen with SHA-256
+\texttt{82776b1a\allowbreak ebc18ad4\allowbreak 9e5dd993\allowbreak c95319bb\allowbreak cf6fd37b\allowbreak e804d820\allowbreak 4e2f7f65\allowbreak 3225239c} and made read-only
+15\,s before the single held-out job started (file times, append-only ledger and scheduler
+accounting agree). Code (hash \texttt{b71bd8bcdfc23a1b}), task files and the HeSBO-floor script
+were hashed in it. Before the freeze, four development runs were rerun under the frozen hash and
+reproduced the development logs at every checkpoint and query. All 800 logs carry the frozen hash,
+with 0 missing, duplicated or failed runs, and every cell's optimum and noise scale equal those of
+the held-out study. An analyst who had not built the arms analysed the logs; an adversarial
+reviewer then recomputed every registered number with independent code (own exact Wilcoxon,
+Holm and bootstrap) and reproduced all of them exactly.
+
+\paragraph{Development and protocol deviations.} Development used lifted RE37 only, in at most
+two rounds, with expectations written in the ledger before each run. The learned-embedding
+sanity criterion (beat PBO told $\Ss$ by $\ge1$ noise scale and $\ge2$ SE at $d=50$) failed in both
+rounds. Round 1 (unit-norm directions, rank 10 or 4) ended at $15.7$--$21.6$ against $3.65$ for
+PBO told $\Ss$; offline, MAP fits from random starts reached the same penalised evidence as fits
+started at the true directions, and fits started at the truth drifted away: 100 duels in 50
+dimensions did not identify the lift subspace. In round 2 the Gaussian-prior embedding told $\Ss$
+reached $6.92\pm0.80$, and an ARD-plus-embedding kernel that contains PBO's as a limit reached
+$10.75\pm1.23$ (its starts never include the nested solution). Both MAP fits moved to a
+large-amplitude, nearly linear model in $\hat Wx$, and the recommendation went to a corner of the
+cube. A freeze rule written before round 2's results selected the Gaussian-prior family. The
+oracle told $\Ss$ passed ($0.92\pm0.13$). We report three deviations from the development
+protocol:
+(i)~the protocol allowed one change in round 2; round 2 made three (the Gaussian projection
+prior, the ARD-plus-embedding family, and the optimiser's iteration limit, 100 to 200);
+(ii)~the oracle arm not told $\Ss$ was added after round 2, post hoc, and its development result
+($2.78\pm0.40$) was seen before freezing;
+(iii)~round 1 was planned as 88 runs, and 83 ran (a counting error).
+The held-out results of \ours, \oursSD\ and PBO were known while the embedding arms were developed;
+every design choice was made on RE37, and no held-out log of the new arms was opened before the
+freeze. The task files were regenerated once before freezing, to change the output directory
+only.
+
+\paragraph{Registered tests and verdicts.} Regret after 100 comparisons at $d=50$; pooled
+statistic = per-seed mean over RE34, RE35, RE41, RE42, RE61; exact Wilcoxon signed-rank over 10
+seeds; Holm over the five problems; 95\% seed-bootstrap intervals (\cref{tab:app-embed-verdicts}).
+
+\begin{table}[h]
+\caption{Embedding study: every registered criterion and its verdict ($d=50$, 10 seeds, mean
+$\pm$ SE in noise scales). Oracle = PBO told $\Ss$ and the true $W$. Learned = rank-10
+learned-embedding PBO told $\Ss$. $G$ = share of the gap between PBO told $\Ss$ and \ours\ closed by
+the oracle.}
+\label{tab:app-embed-verdicts}
+\begin{center}\small
+\begin{tabular}{@{}p{4.3cm}p{4.3cm}p{4.6cm}p{2.0cm}@{}}
+\toprule
+Criterion & Rule & Result & Verdict \\
+\midrule
+P1 (primary): oracle $-$ \ours & A: one-sided $p\le0.05$, mean $\ge0.25$, mean $>0$ in $\ge3/5$ problems & $+0.62\pm0.16$; $p=0.002$; 9/10 seeds; 4/5 problems; CI $[0.33,0.93]$ & A; PASS \\
+P2: oracle $-$ \oursSD & as P1 & $+0.60\pm0.15$; $p=0.002$; 9/10 seeds; 4/5 problems; CI $[0.32,0.88]$ & A; PASS \\
+P3: PBO told $\Ss$ $-$ oracle; $G$ & supported if CI of $G$ has lower limit $\ge0.5$ & $+4.08\pm0.15$; $5.33\to1.25$; $G=0.87$, CI $[0.80,0.93]$ & supported; PASS \\
+Prediction: oracle about 1 & -- & $1.25\pm0.12$ & PASS \\
+Prediction: $G$ in $[0.6,0.95]$ & -- & $0.87$ & PASS \\
+S1: learned $-$ PBO told $\Ss$ & ``worse'' if one-sided $p\le0.05$ for $>0$ & $+4.69\pm0.92$; $p=0.001$; 10/10 seeds; 5/5 problems & worse \\
+Prediction: S1 $>0$ & -- & $+4.69$ & PASS \\
+Mechanism clause for S1 & include if median share $\le0.4$ & median $0.10$ & included \\
+S5: HeSBO floor, $d_e=10$ & first sentence if floor $>$ \ours's cell mean in $\ge8/10$ seeds in $\ge4/5$ cells & 50/50 cell-seeds; 5/5 cells & first sentence \\
+Learned-embedding development sanity check & $\ge1$ and $\ge2$ SE better than PBO told $\Ss$ on RE37 & worse by $3.27\pm0.80$ & FAIL \\
+Oracle development sanity check & better than PBO told $\Ss$ on RE37 & $0.92$ vs $3.65$ & PASS \\
+Integrity (hashes, freeze before launch, counts) & as registered & all met & PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{The primary difference is concentrated in two problems.} Per problem
+(\cref{tab:app-embed-cells}), only RE41 ($+1.98$, 10 of 10 seeds) and RE61 ($+0.86$, 10 of 10
+seeds) are significant after Holm correction (Holm $p=0.005$ each); RE34 ($+0.22$, 4 of 10 seeds
+positive) and RE35 ($+0.09$) are positive by small amounts, and RE42 is $-0.05$. RE41 contributes
+$+0.40$ of the pooled $+0.62$. Leaving out RE41 gives $+0.28\pm0.16$, one-sided $p=0.08$, 95\% CI
+$[-0.02,0.57]$ (exploratory); leaving out any other problem gives $p\le0.003$. The per-seed
+median over the five problems is still positive ($p=0.0098$), and the difference is positive in
+34 of 50 problem--seed pairs. The direction is therefore robust; its size, and any per-problem
+reading, are not. Against \oursSD\ only RE41 is significant after Holm (RE61: Holm $p=0.098$).
+At $d=10$ and $20$ the difference is positive in every lifted cell ($+0.00$ to $+1.14$); the
+per-seed slope of the difference on $\log d$ is flat ($+0.03\pm0.14$, two-sided $p=0.92$;
+descriptive).
+
+\begin{table}[h]
+\caption{Embedding study per cell: regret after 100 comparisons (mean $\pm$ SE, 10 seeds). Oracle
+arms on lifted cells only. At $d=50$: $D_1$ = oracle told $\Ss$ minus \ours\ (Holm $p$ for $>0$),
+$G$ per problem, and the median (range) over 10 seeds of the HeSBO floor with $d_e=10$. Other
+arms: \cref{tab:app-heldout}.}
+\label{tab:app-embed-cells}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Problem & $d$ & Oracle $+\Ss$ & Oracle & Learned $+\Ss$ & Learned & \ours & $D_1$ (Holm $p$) & $G$ & HeSBO floor \\
+\midrule
+RE33 & 10 & 0.76$\pm$0.24 & 1.10$\pm$0.13 & 2.89$\pm$0.58 & 7.87$\pm$0.65 & 0.41 & & & \\
+     & 20 & 0.55$\pm$0.12 & 2.09$\pm$0.35 & 5.83$\pm$0.54 & 10.26$\pm$1.09 & 0.54 & & & \\
+\midrule
+RE34 & 10 & 0.52$\pm$0.16 & 0.99$\pm$0.22 & 2.81$\pm$0.65 & 18.71$\pm$3.63 & 0.37 & & & \\
+     & 20 & 1.06$\pm$0.39 & 2.53$\pm$0.52 & 5.81$\pm$1.14 & 23.29$\pm$3.00 & 0.16 & & & \\
+     & 50 & 0.83$\pm$0.35 & 4.77$\pm$0.42 & 9.87$\pm$0.96 & 24.28$\pm$2.46 & 0.61 & $+0.22$ (0.92) & 0.96 & 6.71 (5.29--9.97) \\
+\midrule
+RE35 & 10 & 0.91$\pm$0.21 & 1.15$\pm$0.20 & 2.89$\pm$0.45 & 14.55$\pm$2.65 & 0.28 & & & \\
+     & 20 & 0.57$\pm$0.16 & 2.27$\pm$0.33 & 4.68$\pm$0.46 & 15.28$\pm$1.91 & 0.31 & & & \\
+     & 50 & 0.50$\pm$0.07 & 3.80$\pm$0.36 & 8.48$\pm$1.25 & 13.76$\pm$1.39 & 0.41 & $+0.09$ (0.56) & 0.98 & 4.05 (3.26--6.38) \\
+\midrule
+RE41 & 10 & 0.78$\pm$0.18 & 1.11$\pm$0.24 & 7.56$\pm$2.20 & 17.41$\pm$2.81 & 0.20 & & & \\
+     & 20 & 0.45$\pm$0.11 & 3.48$\pm$0.37 & 9.02$\pm$0.92 & 33.03$\pm$4.71 & 0.16 & & & \\
+     & 50 & 2.28$\pm$0.53 & 4.98$\pm$0.57 & 13.28$\pm$3.13 & 28.58$\pm$3.21 & 0.30 & $+1.98$ (0.005) & 0.61 & 5.19 (4.38--9.55) \\
+\midrule
+RE42 & 10 & 1.48$\pm$0.30 & 1.51$\pm$0.24 & 2.41$\pm$0.39 & 24.06$\pm$3.57 & 0.34 & & & \\
+     & 20 & 1.62$\pm$0.79 & 2.63$\pm$0.36 & 6.83$\pm$0.99 & 26.37$\pm$2.64 & 1.00 & & & \\
+     & 50 & 1.32$\pm$0.25 & 4.09$\pm$0.61 & 9.86$\pm$1.03 & 27.34$\pm$3.76 & 1.38 & $-0.05$ (0.92) & 1.01 & 6.99 (6.33--8.27) \\
+\midrule
+RE61 & 10 & 0.73$\pm$0.14 & 1.21$\pm$0.29 & 1.64$\pm$0.45 & 11.42$\pm$1.75 & 0.38 & & & \\
+     & 20 & 1.09$\pm$0.12 & 1.72$\pm$0.36 & 5.19$\pm$0.90 & 29.63$\pm$4.31 & 0.41 & & & \\
+     & 50 & 1.30$\pm$0.28 & 3.83$\pm$0.45 & 8.59$\pm$1.01 & 15.68$\pm$2.00 & 0.44 & $+0.86$ (0.005) & 0.71 & 4.16 (2.84--5.85) \\
+\midrule
+Pooled & 50 & 1.25$\pm$0.12 & 4.29 & 10.02 & 21.93 & 0.63 & $+0.62\pm0.16$ & 0.87 & 5.81 (2.84--9.97) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Why the oracle is worse at $d=50$ than at $d=20$ on RE41.} Its regret is $0.78$,
+$0.45$ and $2.28\pm0.53$ at $d=10,20,50$, almost all in the $g\circ h$ part. The reviewer rebuilt
+$W$ for RE41 and checked that the oracle uses the task's $W$ (same object as the task; logged lift
+seed and dimension correct; rescored regrets equal the logged ones; the fitted metric lies
+entirely in the lift subspace in every run). The failure is one of exploration, not of the
+recommendation: at $d=50$ the best design the oracle ever queried already has regret $0.37$--$5.38$
+(median about $1.2$), against $0.13$--$0.92$ at $d=20$. The RE41 optimum lies at a corner of
+$z=Wx$, with five of seven coordinates at their bounds; three seeds (regret $2.5$, $5.9$, $4.3$)
+sit in another basin and query designs with small $z_0$ only 18--58 times out of 200 (good seeds:
+95--149; \ours: about 90\% of its design duels). At $d=50$ each $z_j$ averages about seven
+variables, so reaching a corner of $z$ takes about seven coordinated moves in $x$, and the oracle
+searches $x\in[0,1]^{50}$. The other preference-only arms show the same trend on RE41 (PBO told
+$\Ss$: $1.59$, $2.32$, $5.43$; oracle not told $\Ss$: $1.11$, $3.48$, $4.98$). This is genuine
+behaviour of this preference-only loop.
+
+\paragraph{Not told $\Ss$ (registered as descriptive).} At $d=50$ the oracle not told $\Ss$ ends at
+$4.29$: $0.46\pm0.32$ behind \ours\ not told $\Ss$ ($3.83$; 7 of 10 seeds; CI $[-0.16,1.06]$), level
+with \oursSD\ not told $\Ss$ ($4.37$; $-0.08\pm0.19$), and $1.62\pm0.28$ ahead of PBO not told
+$\Ss$ ($5.91$; 10 of 10 seeds). Exploratory: given $W$, being told $\Ss$ is worth $3.05\pm0.29$ to
+the oracle (10 of 10 seeds), more than its remaining gap to \ours.
+
+\paragraph{The learned embedding is a documented fitting failure.} A learned rank-10
+linear-embedding PBO (MAP, Gaussian prior on the projection) was worse than ARD-PBO by $4.69$
+noise scales (one-sided $p=0.001$; 10/10 seeds), on all five problems (Holm $p\le0.0098$); not told
+$\Ss$ it ends at $21.9$, $16.0\pm2.0$ behind PBO not told $\Ss$. This arm failed its development
+sanity check (worse than ARD-PBO on the development task); it is a documented MAP failure, not a
+tuned embedding baseline. In the held-out runs the fitted metric's share in the lift subspace
+stayed at chance (median share $0.10$ vs the chance level $d_0/d=0.06$--$0.14$; median ratio
+$0.83$).\footnote{The pre-registration stated the chance level as rank$/d=0.2$; the correct
+expectation for a random metric is $d_0/d$. The pre-registered inclusion condition ($\le0.4$)
+holds under either value.} Here the share is $\mathrm{tr}(Q^\top MQ)/\mathrm{tr}(M)$ for the
+fitted metric $M=\hat W^\top\hat W$ and an orthonormal basis $Q$ of the row space of $W$; per
+problem, the ratio to chance is $1.16$, $1.07$, $0.78$, $0.93$ and $0.56$. In the oracle arms it is
+$1$ by construction. As registered, MAP fits that stop at the iteration limit are reported, not
+filtered: $3.5\%$ of the learned arm's fits told $\Ss$ ($2{,}431$ of $69{,}000$), against 13 of $69{,}000$ not told $\Ss$ and at most 2 in each
+oracle arm.
+
+\paragraph{HeSBO subspace floor (registered, descriptive).} For each $d=50$ cell and seed we drew
+one HeSBO count-sketch embedding \citep{nayebi2019hesbo}, rescaled to $[0,1]$: every variable $v$
+gets a bucket $b(v)$ uniform in $\{1,\dots,d_e\}$ and a sign, and $x_v(y)=y_{b(v)}$ or
+$1-y_{b(v)}$ for $y\in[0,1]^{d_e}$. We then maximised the \emph{true} $U(x(y))$ over $y$ (the best
+24 of $2^{14}$ Sobol points, then L-BFGS-B), with no preference queries. The floor is the regret
+of the best design found in the subspace; it bounds from below the regret of any method whose
+search \emph{and recommendation} are confined to that subspace, provided the maximisation is
+global. The reviewer re-optimised the three lowest floors with a heavier search ($2^{16}$ Sobol
+points with another seed plus $2^{14}$ uniform points, 64 starts, 2000 iterations) and reproduced
+them to three decimals ($2.837$, $3.100$, $3.263$). A random HeSBO subspace of dimension 10 does
+not contain a design within ours' regret in 50/50 cell-seeds (median floor $5.81$ noise scales;
+minimum $2.84$ against ours' largest cell mean of $1.38$). PBO restricted to a single such HeSBO
+subspace with $d_e=10$ therefore cannot match our method on these tasks, whatever its model.
+This check does not cover other embeddings (REMBO, ALEBO;
+\citealp{wang2016rembo,letham2020alebo}) or methods that enlarge or resample the subspace
+(BAxUS; \citealp{papenmeier2022baxus}). Sensitivity: with $d_e=20$ the median floor is $4.08$
+(minimum $1.03$), with $d_e=5$ it is $7.05$; in both, 50/50. The floor lies almost entirely in the
+$g\circ h$ part ($a$ part $\le0.24$).
+
+\paragraph{Scope.} The study says nothing about methods that search in a random or learned
+low-dimensional subspace (REMBO, HeSBO, ALEBO, BAxUS) beyond the single-subspace floor above,
+about fully Bayesian embedding models, about nonlinear embeddings, or about problems other than
+the lift. A SAAS-type axis-sparsity prior was not run: in the lift every variable carries
+$1/3$ to $3$ times its group's mean weight, so no axis-aligned lengthscale can switch a variable
+off for $g\circ h$, and its only possible gain, finding $\Ss$, is already given to the told-$\Ss$
+arms. Compute: 800 held-out runs in one 8-minute job on one CPU node; development 148 runs, a
+15-run smoke test of the not-told oracle and 4 frozen-code reruns.

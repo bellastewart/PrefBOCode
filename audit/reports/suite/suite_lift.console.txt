@@ -1,0 +1,79 @@
+audit: 360 logs, 6 task(s) in /pscratch/sd/i/istewart/prefbo_runs/suite_lift
+
+[WARN] A. Ground truth (U, regret, optimum, reference levels)
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.14/lift20/err=0.3/b100: boundary optimum — 13/20 coordinates of x* on a bound; best cube corner has regret 16.1 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.14/lift20/err=0.3/b100: near-deterministic human — sd(U)/s = 15.3, range(U)/s = 97, random pairs answered against the true order 2.7 % of the time; latent variance 234 must be representable by every preference model (check output-scale priors/bounds)
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.14/lift20/err=0.3/b100: 1 method(s) do not beat a trivial reference level in mean final regret (best corner 0.2642, centre 0.2110, BOPE floor 0.1605)
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.45/lift10/err=0.3/b100: boundary optimum — 5/10 coordinates of x* on a bound; best cube corner has regret 16.9 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.45/lift10/err=0.3/b100: near-deterministic human — sd(U)/s = 17.2, range(U)/s = 104, random pairs answered against the true order 2.3 % of the time; latent variance 296 must be representable by every preference model (check output-scale priors/bounds)
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.45/lift10/err=0.3/b100: 1 method(s) do not beat a trivial reference level in mean final regret (best corner 0.2780, centre 0.2097, BOPE floor 0.1641)
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.93/native/err=0.3/b100: near-deterministic human — sd(U)/s = 21.6, range(U)/s = 128, random pairs answered against the true order 1.9 % of the time; latent variance 467 must be representable by every preference model (check output-scale priors/bounds)
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.93/native/err=0.3/b100: 1 method(s) do not beat a trivial reference level in mean final regret (best corner 0.3306, centre 0.2027, BOPE floor 0.1644)
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.24/lift20/err=0.3/b100: boundary optimum — 15/20 coordinates of x* on a bound; best cube corner has regret 13.1 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.24/lift20/err=0.3/b100: near-deterministic human — sd(U)/s = 12.3, range(U)/s = 76, random pairs answered against the true order 3.3 % of the time; latent variance 151 must be representable by every preference model (check output-scale priors/bounds)
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.24/lift20/err=0.3/b100: 1 method(s) do not beat a trivial reference level in mean final regret (best corner 0.1647, centre 0.1644, BOPE floor 0.1256)
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.31/lift10/err=0.3/b100: boundary optimum — 7/10 coordinates of x* on a bound; best cube corner has regret 13.1 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.31/lift10/err=0.3/b100: near-deterministic human — sd(U)/s = 12.6, range(U)/s = 82, random pairs answered against the true order 3.2 % of the time; latent variance 158 must be representable by every preference model (check output-scale priors/bounds)
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.31/lift10/err=0.3/b100: 1 method(s) do not beat a trivial reference level in mean final regret (best corner 0.1649, centre 0.1632, BOPE floor 0.1252)
+   WARN RE41/chebyshev/bump[0,1,2]/lam=5.2/native/err=0.3/b100: near-deterministic human — sd(U)/s = 15.5, range(U)/s = 96, random pairs answered against the true order 2.6 % of the time; latent variance 241 must be representable by every preference model (check output-scale priors/bounds)
+   WARN RE41/chebyshev/bump[0,1,2]/lam=5.2/native/err=0.3/b100: 1 method(s) do not beat a trivial reference level in mean final regret (best corner 0.1916, centre 0.1517, BOPE floor 0.1253)
+   NA   the lift matrix is not in the logs (field to add: `lift_matrix`)
+   NA   RE37/chebyshev/bump[0,1,2]/lam=3.14/lift20/err=0.3/b100: LIFTED ground truth is verified against pmpbo's matrix only — the matrix is not in the logs and its random stream is not fixed by the written definition; it was read from the code snapshot bdad7f6e3f9c (the audit's replica of the generator differs from it by 0.0e+00)
+   NA   RE37/chebyshev/bump[0,1,2]/lam=3.45/lift10/err=0.3/b100: LIFTED ground truth is verified against pmpbo's matrix only — the matrix is not in the logs and its random stream is not fixed by the written definition; it was read from the code snapshot bdad7f6e3f9c (the audit's replica of the generator differs from it by 0.0e+00)
+   NA   RE41/chebyshev/bump[0,1,2]/lam=4.24/lift20/err=0.3/b100: LIFTED ground truth is verified against pmpbo's matrix only — the matrix is not in the logs and its random stream is not fixed by the written definition; it was read from the code snapshot bdad7f6e3f9c (the audit's replica of the generator differs from it by 0.0e+00)
+   NA   RE41/chebyshev/bump[0,1,2]/lam=4.31/lift10/err=0.3/b100: LIFTED ground truth is verified against pmpbo's matrix only — the matrix is not in the logs and its random stream is not fixed by the written definition; it was read from the code snapshot bdad7f6e3f9c (the audit's replica of the generator differs from it by 0.0e+00)
+   PASS × 72
+
+[WARN] B. Simulated human (calibration, orientation, dependence, query quality)
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.93/native/err=0.3/b100: sim_design_composite_v2_beta1 [D] 22 % of pairs repeat an earlier pair of the same run
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.93/native/err=0.3/b100: sim_design_composite_v2_beta1_exacth [D] 22 % of pairs repeat an earlier pair of the same run
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.14/lift20/err=0.3/b100: for 3 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.45/lift10/err=0.3/b100: for 3 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.93/native/err=0.3/b100: for 3 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.24/lift20/err=0.3/b100: for 1 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.31/lift10/err=0.3/b100: for 2 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE41/chebyshev/bump[0,1,2]/lam=5.2/native/err=0.3/b100: for 3 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   PASS × 50
+
+[WARN] C. Information access and budgets
+   WARN exact_h runs present ({'ours_v2_beta1_exacth': 60, 'sim_design_composite_v2_beta1_exacth': 60}): these read the TRUE h(x) at any design without a simulation being counted (N_S = 0 in the log). They are diagnostics with unlimited simulator access, not methods at the protocol's budget; never rank them with the others
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.14/lift20/err=0.3/b100: simulation counts differ across simulator-based methods (mean N_S: {'bope': '92.0', 'ours_v2_beta1': '46.4', 'ours_v2_beta1_exacth': '0.0', 'sim_design_composite_v2_beta1': '44.9', 'sim_design_composite_v2_beta1_exacth': '0.0'}); a regret comparison at equal human budget is not at equal simulation budget
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.45/lift10/err=0.3/b100: simulation counts differ across simulator-based methods (mean N_S: {'bope': '72.0', 'ours_v2_beta1': '34.2', 'ours_v2_beta1_exacth': '0.0', 'sim_design_composite_v2_beta1': '30.5', 'sim_design_composite_v2_beta1_exacth': '0.0'}); a regret comparison at equal human budget is not at equal simulation budget
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.93/native/err=0.3/b100: simulation counts differ across simulator-based methods (mean N_S: {'bope': '60.0', 'ours_v2_beta1': '23.2', 'ours_v2_beta1_exacth': '0.0', 'sim_design_composite_v2_beta1': '24.3', 'sim_design_composite_v2_beta1_exacth': '0.0'}); a regret comparison at equal human budget is not at equal simulation budget
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.24/lift20/err=0.3/b100: simulation counts differ across simulator-based methods (mean N_S: {'bope': '92.0', 'ours_v2_beta1': '43.4', 'ours_v2_beta1_exacth': '0.0', 'sim_design_composite_v2_beta1': '45.2', 'sim_design_composite_v2_beta1_exacth': '0.0'}); a regret comparison at equal human budget is not at equal simulation budget
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.31/lift10/err=0.3/b100: simulation counts differ across simulator-based methods (mean N_S: {'bope': '72.0', 'ours_v2_beta1': '30.8', 'ours_v2_beta1_exacth': '0.0', 'sim_design_composite_v2_beta1': '32.9', 'sim_design_composite_v2_beta1_exacth': '0.0'}); a regret comparison at equal human budget is not at equal simulation budget
+   WARN RE41/chebyshev/bump[0,1,2]/lam=5.2/native/err=0.3/b100: simulation counts differ across simulator-based methods (mean N_S: {'bope': '66.0', 'ours_v2_beta1': '25.8', 'ours_v2_beta1_exacth': '0.0', 'sim_design_composite_v2_beta1': '29.8', 'sim_design_composite_v2_beta1_exacth': '0.0'}); a regret comparison at equal human budget is not at equal simulation budget
+   NA   λ-invariance of methods without design comparisons: no such method was run independently at two values of λ in this directory
+   PASS × 2
+
+[WARN] D. Completeness, balance, mixtures
+   WARN mixed engines in one directory: {'pilot': ['bope'], 'v2': ['ours_v2_beta1', 'ours_v2_beta1_exacth', 'pbo_v2_beta1', 'sim_design_composite_v2_beta1', 'sim_design_composite_v2_beta1_exacth']}
+   NA   no task list given (--tasks): cells or whole methods/problems that never produced a log cannot be detected, only imbalance among what is present
+   PASS × 10
+
+[WARN] E. Model health
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.14/lift20/err=0.3/b100: amplitude shrinkage at the final checkpoint for 6 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.45/lift10/err=0.3/b100: amplitude shrinkage at the final checkpoint for 6 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.93/native/err=0.3/b100: amplitude shrinkage at the final checkpoint for 6 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.24/lift20/err=0.3/b100: amplitude shrinkage at the final checkpoint for 6 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE41/chebyshev/bump[0,1,2]/lam=4.31/lift10/err=0.3/b100: amplitude shrinkage at the final checkpoint for 5 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE41/chebyshev/bump[0,1,2]/lam=5.2/native/err=0.3/b100: amplitude shrinkage at the final checkpoint for 6 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE37/chebyshev/bump[0,1,2]/lam=3.93/native/err=0.3/b100: ours_v2_beta1 and sim_design_composite_v2_beta1 have identical comparison sequences in 2/10 seeds and identical recommendations at every checkpoint in 2/10 — the two settings do not differ in effect
+   WARN RE41/chebyshev/bump[0,1,2]/lam=5.2/native/err=0.3/b100: ours_v2_beta1 and sim_design_composite_v2_beta1 have identical comparison sequences in 1/10 seeds and identical recommendations at every checkpoint in 1/10 — the two settings do not differ in effect
+   NA   hyperparameter bounds/priors are not logged: pile-up at the directory-wide extreme is used as a proxy for 'at bound'
+   NA   identical-queries-across-λ: only one λ per method in this directory
+   NA   fields absent from the logs that would make model-health checks direct: `hyperparameters` (kernel hyperparameters after every fit, with their bounds/priors); `fit_log` (per-fit convergence flag, iterations, gradient norm); `env` (OMP/MKL thread env, hostname, device)
+   PASS × 1
+
+[PASS] F. Determinism (reruns)
+   PASS × 3
+
+[PASS] G. Statistics (independent recomputation)
+   NA   no project summary given (--diff-summary FILE): the audit's tables were not diffed against the project's
+   PASS × 1
+
+[NA  ] H. Metamorphic tests on the code
+   NA   metamorphic tests not run in this invocation (use --meta --code-dir DIR, or --meta-only)
+   PASS × 0
+
+AUDIT WARN: 0 FAIL, 0 CANNOT AUDIT, 40 WARN. Report: reports/suite/suite_lift.md

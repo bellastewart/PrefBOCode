@@ -1,0 +1,33 @@
+{
+ "_doc": "seconds per run at d = 50 (lifted RE37, m = 2, 152 simulations), one thread, LOGIN node, budget 100; peak resident memory. DEV_LEDGER entries 14-15. Other d are scaled in make_baseline_tasks3.py and NOT measured for these arms; dependence on m NOT measured. Repair round: bope_then_refine_knownS remeasured (entry 17).",
+ "residual_two_phase_lin_knownS": {
+  "d50": 250,
+  "npar": 126,
+  "measured": "220 s, 0.83 GB (seed 0)"
+ },
+ "residual_two_phase_trueg_knownS": {
+  "d50": 250,
+  "npar": 126,
+  "measured": "253 s, 0.81 GB"
+ },
+ "residual_two_phase_lin_v3": {
+  "d50": 260,
+  "npar": 126,
+  "measured": "261 s, 0.85 GB"
+ },
+ "residual_two_phase_trueg_v3": {
+  "d50": 260,
+  "npar": 126,
+  "measured": "NOT measured; taken as residual_two_phase_lin_v3"
+ },
+ "bope_then_refine_knownS": {
+  "d50": 600,
+  "npar": 96,
+  "measured": "repaired (point-estimate) arm, lifted RE37 d = 50, seeds 0-2: 542, 573, 657 s; peak 2.46-2.50 GB; d = 20 seed 0: 253 s, 1.33 GB (DEV_LEDGER entry 17)"
+ },
+ "bope_then_refine_v3": {
+  "d50": 500,
+  "npar": 96,
+  "measured": "NOT measured; taken as bope_then_refine_knownS"
+ }
+}

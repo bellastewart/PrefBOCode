@@ -1,0 +1,11 @@
+audit: 130 logs, 2 task(s) in ../results_v2/native
+
+[WARN] F. Determinism (reruns)
+   WARN the code in --code-dir has configuration fields that the logs lack ([((), ('exact_h',))]): the logs were written by an earlier code version; the reruns say whether the current code still reproduces them
+   PASS × 8
+
+[NA  ] H. Metamorphic tests on the code
+   NA   metamorphic tests not run in this invocation (use --meta --code-dir DIR, or --meta-only)
+   PASS × 0
+
+AUDIT WARN: 0 FAIL, 1 WARN. Report: reports/v2_native_RERUN.md

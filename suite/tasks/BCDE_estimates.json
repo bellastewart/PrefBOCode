@@ -1,0 +1,94 @@
+[
+ {
+  "file": "/global/u2/i/istewart/prefBO/suite/tasks/B_lambda_core.tasks",
+  "runs": 480,
+  "core_hours": 4.3805555555555555,
+  "longest_run_min": 0.8074999999999999,
+  "node_wall_min": 7.607473544973545,
+  "per_method": {
+   "ours_v2_beta1": 120,
+   "sim_design_composite_v2_beta1": 120,
+   "ours_v2_beta1_exacth": 120,
+   "pbo_v2_beta1": 120
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/suite/tasks/B_lambda_bope.tasks",
+  "runs": 120,
+  "core_hours": 17.083333333333332,
+  "longest_run_min": 9.375,
+  "node_wall_min": 16.71875,
+  "per_method": {
+   "bope": 120
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/suite/tasks/C_da_core.tasks",
+  "runs": 480,
+  "core_hours": 4.264444444444444,
+  "longest_run_min": 0.8074999999999999,
+  "node_wall_min": 7.538359788359788,
+  "per_method": {
+   "ours_v2_beta1": 120,
+   "sim_design_composite_v2_beta1": 120,
+   "ours_v2_beta1_exacth": 120,
+   "pbo_v2_beta1": 120
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/suite/tasks/D_lift_core.tasks",
+  "runs": 420,
+  "core_hours": 6.786458333333333,
+  "longest_run_min": 2.026666666666667,
+  "node_wall_min": 9.039558531746032,
+  "per_method": {
+   "ours_v2_beta1": 120,
+   "sim_design_composite_v2_beta1": 120,
+   "ours_v2_beta1_exacth": 60,
+   "sim_design_composite_v2_beta1_exacth": 60,
+   "pbo_v2_beta1": 60
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/suite/tasks/D_lift_bope.tasks",
+  "runs": 60,
+  "core_hours": 12.0625,
+  "longest_run_min": 16.500000000000004,
+  "node_wall_min": 25.625000000000004,
+  "per_method": {
+   "bope": 60
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/suite/tasks/E_repl_core.tasks",
+  "runs": 120,
+  "core_hours": 1.443888888888889,
+  "longest_run_min": 1.2566666666666668,
+  "node_wall_min": 6.570833333333334,
+  "per_method": {
+   "pbo_eubo": 40,
+   "ours_v2_beta1": 40,
+   "pbo_v2_beta1": 40
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/suite/tasks/E_repl_bope.tasks",
+  "runs": 40,
+  "core_hours": 5.833333333333333,
+  "longest_run_min": 9.375,
+  "node_wall_min": 16.71875,
+  "per_method": {
+   "bope": 40
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/suite/tasks/E_repl_restricted_CODE_bopepbo.tasks",
+  "runs": 80,
+  "core_hours": 3.1555555555555554,
+  "longest_run_min": 2.55,
+  "node_wall_min": 8.1875,
+  "per_method": {
+   "pbo_restricted_ts": 80
+  }
+ }
+]

@@ -1,0 +1,6 @@
+/global/u2/i/istewart/prefBO/analysis/analyse_named.py:379: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[["R100", "R20", "gh100"]].join(b[["R100", "R20", "gh100"]], rsuffix="_ho", how="inner")
+/global/u2/i/istewart/prefBO/analysis/analyse_named.py:400: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  jj = a[["R100", "arm_h_share"]].join(b[["R100", "arm_h_share"]], rsuffix="_plain", how="inner")
+/global/u2/i/istewart/prefBO/analysis/analyse_named.py:400: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  jj = a[["R100", "arm_h_share"]].join(b[["R100", "arm_h_share"]], rsuffix="_plain", how="inner")

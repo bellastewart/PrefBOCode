@@ -1,0 +1,1 @@
+TRUSS72_target_then_min ours_v3_knownS s3 logged 32.6 | full: regret    32.4 g^   3.91 a^   3.08 h [0.85, 0.87, 0.53] | gh: regret    33.6 g^   3.91 a^   3.07 h [0.85, 0.86, 0.51]

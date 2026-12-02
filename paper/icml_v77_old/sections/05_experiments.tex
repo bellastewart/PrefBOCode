@@ -1,0 +1,280 @@
+\section{Experiments}\label{sec:experiments}
+
+\subsection{Setup}\label{sec:exp-setup}
+
+\paragraph{Problems.} We use eight engineering problems of the BOCoDe benchmark
+\citep{yu2026bocode} (RE21, RE33, RE34, RE35, RE37, RE41, RE42, RE61; $d=3$--$7$), with one
+objective held back, $m=1$--$5$ measured outcomes, and a Chebyshev, target-then-minimize or
+priority $g$; later studies add BOPE's two problems and three trusses (\cref{sec:exp-truss}).
+Held-back objectives rarely pass our screening (only RE42 does), so most tasks use a synthetic,
+smooth, concave ``bump'' $a$ on $\Ss=\{1,2,3\}$, weighted so that ignoring $a$ costs exactly
+10 noise scales (\cref{app:exp-tasks}).
+
+\paragraph{Simulated engineer and lifting.} The engineer answers by \cref{eq:bt}, with $s$ set
+so that random pairs among the top 10\% of designs (by $g\circ h$) are answered wrongly 30\% of
+the time. To reach $d=10,20,50$ we set $h(x)=h_0(Wx)$, where each row of $W$ is a weighted average of
+a disjoint group of design variables, so every variable moves the outcomes; $a$ depends on
+$x_1,x_2,x_3$ only, so A7 holds.
+
+\paragraph{Baselines.} \emph{Preference-only BO} (PBO) uses exactly our model class, priors,
+search and pair rule, on designs only; told $\Ss$, it adds a kernel on $x_\Ss$ but must still
+learn $g\circ h$ over all $d$ variables. \emph{BOPE} is the BoTorch implementation with
+EUBO-$\zeta$ \citep{lin2022bope}. Simulator methods all use at most $2(d+1)+50$ simulations.
+Each baseline was reviewed by an agent that did not build it, for fairness before the run
+(the told-$\Ss$ proxy arms only adversarially, after it; \cref{app:exp-baselines}).
+
+\paragraph{Protocol.} The method was developed on lifted RE37 only and frozen. Held-out cells,
+primary test (revised once before the run) and refutation criteria were fixed before the single
+held-out run, which was analysed independently, reviewed adversarially and audited
+(\cref{app:exp-protocol}). Budget 100 comparisons; 10 (held-out, first truss study) or 20 (breadth, truss confirmatory) seeds; mean
+regret at 100 comparisons $\pm$ one SE; exact Wilcoxon signed-rank tests. The lifted and first
+truss tests were registered for \ours; we report \oursSD\ beside it (post hoc there).
+
+\begin{table}[t]
+\caption{\textbf{Where the theory applies and what the evidence shows.} Regret at 100
+comparisons; differences against preference-only BO (PBO) unless stated.}
+\label{tab:map}
+\vskip -0.05in
+\begin{center}\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{4.85cm}@{}}
+\toprule
+Setting & Theory & Evidence \\
+\midrule
+Lifted, told $\Ss$ & A7 exact: $d$-free effort & confirmed: $0.65$ vs $5.33$ at $d=50$ (\ours, registered: $0.63$; PBO given the unobservable $W$: $1.25$); effort grows far less with $d$ than PBO's \\
+Lifted, not told & no $d$-free bound & \ours\ passes test ($+2.08$; \oursSD\ $+1.54$); simpler hybrids beat both \\
+Trusses, not told & no $d$-free bound & gain over PBO $+0.94\pm0.27$ at 100, not 20; BtR ahead of \oursSD\ by $1.10\pm0.23$, true-$g$ hybrid by $0.84$; guessed-$g$ hybrid behind (one truss) \\
+Trusses, told $\Ss$ & A7 holds; needs accurate $\hat h$ & not supported (Holm $p=0.088$); \ours\ collapsed; \oursSD\ worse told than not told in 6/6 cells (means) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vskip -0.15in
+\end{table}
+
+\subsection{Both extremes fail}\label{sec:exp-extremes}
+
+\paragraph{Without design comparisons, the floor appears.} In the pre-registered breadth
+study (24 tasks on 8 problems at native $d$), an earlier version of our method beats BOPE by $10.26$ noise scales
+(95\% interval $[8.26,12.27]$) at 100 comparisons: on 8 of 8 problems ($p=0.0078$), on all 24
+tasks by at least 2 SE. The size is the cost of ignoring $a$, set
+by construction; matched PBO beats BOPE by as much, so this is evidence for design comparisons; at $d=50$, BOPE ends at $9.8$--$36.7$.
+
+\paragraph{Without a simulator, regret grows with $d$.} On the held-out problems, PBO told
+$\Ss$ has regret $0.11$--$0.51$ at native $d$ and $3.40$--$6.89$ at $d=50$. The best
+preference-only arm rises on all five problems, by $1.15$ to $3.09$ noise scales per unit of
+$\log d$ (\cref{fig:heldout}).
+
+\begin{figure*}[t]
+  \centering
+  \figslot{figures/fig2_heldout_dimension.pdf}{\textwidth}{5cm}
+  \vskip -0.05in
+  \caption{\textbf{Without the simulator, regret rises with $d$; with it and the hint, our
+  regret stays below 1.4 noise scales up to $d=50$.} Regret after 100 comparisons against
+  design dimension on the five held-out problems (log scale; mean $\pm$2 SE over 10 seeds;
+  native $d$ left-most). Ours: \ours, with outcome comparisons; light blue: \oursSD. Dashed grey:
+  regret of the maximizer of $g\circ h$.}
+  \label{fig:heldout}
+  \vskip -0.1in
+\end{figure*}
+
+\subsection{Held-out problems at high dimension}\label{sec:exp-heldout}
+
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_comparisons_vs_d.pdf}
+  \vskip -0.05in
+  \caption{\textbf{\ours\ and \oursSD\ reached regret $\le2$ after a median of
+  30--40 human comparisons at every $d$; PBO told $\Ss$ needed 30, 50, 80
+  and over 100.} Exploratory, post hoc; five held-out \emph{lifted} problems ($\Ss$ exact,
+  $g\circ h$ with 2--3 effective directions); 50 runs per point; simulations not counted. (a)~Kaplan--Meier median first checkpoint (every 10) with regret
+  $\le2$, censored at 100 (bootstrap 95\% intervals; open: not reached). (b)~Mean first-hit budget
+  (censored $=100$) $\pm$2 SE: the medians hide \oursSD's rise from 28 to 44 (\ours: 40 to 44).
+  (c)~Fraction reaching the target (95\% Wilson). At targets 1 and 3 (\cref{app:exp-effort})
+  PBO falls behind likewise, but \oursSD's median also rises (30 $\to$ 60, 20 $\to$ 40); target 2
+  gives it the flattest median.}
+  \label{fig:effort}
+  \vskip -0.1in
+\end{figure}
+
+\paragraph{Pre-registered primary test.} At $d=50$, \ours\ reaches $0.63$ against $5.33$ for PBO told $\Ss$:
+$D=+4.70\pm0.15$ (per problem: \cref{tab:heldout}), positive in all 10 seeds (exact one-sided $p=0.001$)
+and in all 50 problem--seed pairs. The $\pm0.15$ is seed noise; treating
+the five problems as units gives $4.70\pm1.43$ (95\% $t$-interval), still above the
+pre-registered threshold of 1. The five problems share one construction, so they are weaker
+evidence than five independent problems. The pre-registered slope of $D$ on $\log d$ is
+$+2.13\pm0.06$ ($p=0.001$): the gap widens with $d$. Post hoc, \oursSD\ does the same
+($0.65$; $D_{\rm SD}=+4.68\pm0.16$, 10 of 10 seeds, 50 of 50 pairs); the two
+are level ($0.02\pm0.08$). Exploratory: both are roughly flat in $d$ on four problems and rise on RE42
+(\ours: $0.17$ to $1.38$). \emph{Without the hint:} the originally registered primary test (\emph{not} told $\Ss$) was
+replaced after two failed development rounds, before any held-out run, by the told-$\Ss$ pair (a
+recorded selection). It also passes ($3.83$ against $5.91$, $+2.08\pm0.19$, 10 of 10 seeds), but
+there both proxy hybrids of \cref{sec:method} beat \ours, by $1.24$ and $1.69$ (10 of 10 seeds
+each).
+\emph{Costs} at $d=50$: about $150$ simulations and 9 minutes per run (\ours: $15$ outcome, $85$
+design comparisons); PBO 1 minute. \ours\ is not anytime: while asking outcome comparisons it
+can be far behind ($6$--$8$ at 20 comparisons on RE61).
+
+\paragraph{Human effort against $d$ (exploratory).} \Cref{fig:effort} counts the comparisons
+needed to reach regret $\epsilon=2$ (\cref{cor:effort-informal}). From native $d$ to $d=50$ the
+mean first-hit budget rises by $+15.8\pm1.9$ for \oursSD, $+4.2\pm2.3$ for \ours\ (mostly its
+schedule), and $+60$ to $+67$ for PBO told $\Ss$ at every $\epsilon\in\{1,2,3\}$: consistent with
+\cref{cor:effort-informal} where A7 holds by construction, but not a demonstration that effort is
+independent of $d$; the targets were fixed after the regrets at 20, 40 and 60 comparisons had
+been seen (\cref{app:exp-effort}).
+
+\subsection{What drives the gain}\label{sec:exp-drivers}
+
+\begin{table}[t]
+\caption{\textbf{The simulator and the hint interact; a plain two-phase pipeline recovers most
+of the gap.} Pooled regret at $d=50$ (held-out, 10 seeds); paired differences $\pm$ SE.
+PM: \ours; SD: \oursSD\ (rows post hoc). Not-told-$\Ss$ proxy arms use the older pool search. $^\dagger$Sensitivity arm added after
+review. $^\ddagger$Oracle reference.}
+\label{tab:factorial}
+\vskip -0.05in
+\begin{center}\footnotesize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & not told $\Ss$ & told $\Ss$ & value of $\Ss$ \\
+\midrule
+PBO (no simulator) & 5.91 & 5.33 & $0.59\pm0.17$ \\
+PM & 3.83 & 0.63 & $3.20\pm0.15$ \\
+SD (no outcome comp.) & 4.37 & 0.65 & $3.72\pm0.28$ \\
+\midrule
+BtR, 20 outcome comp. & -- & 1.45 & \\
+BtR, 40 outcome comp.$^\dagger$ & -- & 1.27 & \\
+Proxy, guessed linear $g$ & 2.59 & 3.85 & \\
+Proxy, true $g^\ddagger$ & 2.14 & 0.36 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vskip -0.15in
+\end{table}
+
+\paragraph{The simulator and the hint interact.} At $d=50$, the simulator lowers regret by
+$2.08\pm0.19$ when neither method is told $\Ss$ and by $4.70\pm0.15$ when both are; $\Ss$ is
+worth $0.59$ to PBO and $3.20$ to \ours, so the effects do not add up (\cref{tab:factorial}; \oursSD: $3.72$). Not told $\Ss$, \oursSD\ is $0.54\pm0.32$ behind \ours\ (6 of 10
+seeds); told $\Ss$, they are level.
+
+
+\paragraph{How much of this needs our method?} A plain two-phase pipeline told $\Ss$ (BtR: BOPE
+for 20 outcome comparisons, then 80 design comparisons on $x_\Ss$ with that trade-off frozen)
+reaches $1.45$, recovering $3.88$ of the $4.70$. \ours\ improves on it by $0.82\pm0.19$ (9 of 10
+seeds; after Holm over problems significant only on RE42), \oursSD\ by $0.80\pm0.16$; we do not
+attribute this to any one difference from BtR. Freezing after 40 outcome comparisons (added after review) narrows the gap nominally to
+$0.64\pm0.14$ (change $0.18\pm0.15$, $p=0.14$; RE35 worse). Outcome comparisons are not the source
+at $d=50$ ($0.02\pm0.08$); at $d=20$ they help, by $0.31\pm0.11$ ($p=0.014$; not pre-registered).
+
+\paragraph{Is knowing the lift subspace enough?} Given the true lift matrix $W$ (a reference no
+method observes; \cref{app:exp-embed}), PBO told $\Ss$ closes $0.87$ of the gap ($5.33\to1.25$)
+but ends $0.62\pm0.16$ behind \ours\ and $0.60\pm0.15$ behind \oursSD\ (one-sided $p=0.002$),
+mostly on RE41 and RE61 (without RE41: $+0.28$, $p=0.08$); the remainder reflects the nonlinear
+$h_0$ and modelling $g$ in outcome space, with every other difference between the methods. A
+learned embedding failed; one random HeSBO subspace \citep{nayebi2019hesbo} holds no design
+within our regret; REMBO, ALEBO and BAxUS are untested
+\citep{wang2016rembo,letham2020alebo,papenmeier2022baxus}.
+
+\paragraph{Hybrids that fix the trade-off.}\label{sec:exp-family} With the \emph{true}
+trade-off (an oracle reference; \cref{fig:family,tab:app-family}), proxy plus residual is ahead
+of ours on all five problems ($0.36$ against $0.63$ pooled; paired $0.27\pm0.07$, 9 of 10 seeds;
+individually significant on two): the price of having to learn the trade-off. With a
+\emph{guessed} linear trade-off it is the best arm without oracle information on RE34, RE35 and
+RE61 ($0.11$, $0.22$, $0.40$; clearly ahead of ours only on RE34) but fails badly on RE41
+($14.4$) and RE42 ($4.1$), over $97\%$ in the measured part: a residual on $x_\Ss$ cannot correct
+a proxy whose error varies along the other variables. \oursSD\ is $0.29\pm0.06$ behind the
+true-trade-off hybrid told $\Ss$, and not told $\Ss$, $1.78$ and $2.23$ behind the two hybrids
+(10 of 10 seeds each). Two of four predictions written before these runs were refuted
+(\cref{tab:app-predictions}).
+
+\subsection{Small problems and baselines}\label{sec:exp-small}
+
+\paragraph{At native dimension the simulator buys little.} On 24 tasks at $d=3$--$7$, the
+pre-registered test of an advantage over matched PBO failed ($-0.05$, 95\% CI $[-0.30,0.20]$;
+earlier version of our method); \ours\ (20 tasks) matches it ($+0.035$) and trails PBO told $\Ss$
+by $0.11$ (13 of 20 tasks, $p=0.058$; \cref{fig:breadth}); in every pooled native-$d$
+comparison, including BOPE's problems, PBO is level or nominally ahead. \emph{Baseline
+construction matters:} BoTorch's PBO-EUBO and our reimplementation of
+\citet{theiner2026controller}'s model (given the true $g$) lead at 10--20 comparisons but trail at
+100; frozen-set workflows miss the optimum, and with refinement reach our regret. Told $\Ss$ at
+$d=50$, our extension of the latter ends $1.77\pm0.17$ behind ours (problem-level interval
+includes zero; not validated: it failed its trace test in 30 of 50 runs); BOAP
+\citep{avkumar2024boap} ends $\ge10$ behind (\cref{app:exp-baselines,app:exp-small-more}).
+
+\subsection{Natural trusses}\label{sec:exp-truss}\label{sec:exp-truss-conf}
+
+\paragraph{First study: the frozen method failed.} A second pre-registered study ran \ours\ on
+BOCoDe's 25-, 72- and 120-bar trusses (member areas as natural design variables, $d=25$--$120$;
+weight, stress, displacement; Chebyshev $g$; the bump on three areas; \cref{app:exp-truss}). It predicted that, told
+$\Ss$, \ours\ beats PBO told $\Ss$ by at least 1. Instead \ours\ is worse in all 10 seeds:
+$D=-43.0\pm16.1$ (per truss $+0.63$, $-128$, $-1.33$; $-0.35\pm0.84$ without the 72-bar truss);
+every other truss prediction failed too, one (C5) favourably: not told $\Ss$, \ours\ beat PBO by
+$1.87\pm0.47$, above the predicted $(0,1)$ (\cref{tab:app-truss-verdicts}). Being told the
+(exactly right) $\Ss$ raised regret on 5 of 7 truss cells. \emph{Why:} on the 72-bar truss,
+stress and displacement fall off a cliff near the optimum; $\hat h$ predicts unattainable,
+favourable stresses there, outcome comparisons teach $\hat g$ to favour them, and the search
+follows ($11.9\%$ of simulations on the cliff, against $2.0\%$ without them). Told $\Ss$,
+design comparisons have no design-space term to record that a design is bad: the
+recommendation is worse than the box centre in 7 of 10 runs on both 72-bar utilities. In
+\cref{thm:main-informal} this is the term $\alpha\bar w(N_\mathrm{S})$: the guarantee needs an
+accurate $\hat h$. \oursSD, told $\Ss$, did not collapse (cell means $1.2$--$6.1$), but one
+25-bar run ended at $23.4$, above the box centre ($11.3$).
+
+\paragraph{Confirmatory study} (\cref{app:exp-truss-conf}; seeds 0--9 not pooled).
+\emph{Not told the hint: passed.} In a pre-registered test on fresh seeds (20 seeds) --- on
+BOCoDe's 25-, 72- and 120-bar trusses, with the unmeasured preference on the originally chosen
+members and on a second, rule-chosen set of members --- a simulator + design-comparison method
+that asks no outcome comparisons and is not told which members carry the unmeasured part ended
+ahead of two preference-only BO baselines after 100 comparisons: by $1.98\pm0.29$ noise scales
+against the matched one and $0.94\pm0.27$ against the stronger one, ahead of both in 15/20
+seeds (of the matched one in 20/20). The pattern was first seen post hoc on seeds 0--9 of the
+same trusses. It holds at 100 comparisons, not at 20 ($+0.34\pm0.49$, $-0.01\pm0.43$). Holm
+$p=0.0027$; both gaps are positive in 6 of 6 cells and leaving out any truss
+(\cref{tab:app-trconf-verdicts}). This advantage costs about 196 simulations per run, which PBO
+does not use. We claim lower regret, not that $a$ was learned: on 5 of 6 cells some
+near-maximizers of $g\circ h$ are nearly optimal for $U$ too, so the test mainly measures how
+well $g\circ h$ is optimized (as composite BO would), though cell means ($3.7$--$5.9$) are well
+below the 10-noise-scale cost of the maximizer of $g\circ h$.
+\emph{Told the hint: failed.} Told the members, \oursSD\ was not reliably ahead of
+preference-only BO told the same members: Holm $p=0.088$, mean $-2.04\pm2.88$ (median $+1.45$,
+15/20 seeds ahead), $\le0$ on TRUSS72 and on the new members; 5 of its 120 runs ended worse than
+the cube centre (one at 333), against 0 for its comparator; we do not discount that run. Told
+the members, it had higher mean regret than not told in all 6 cells (by $0.07$--$0.82$; $17.6$
+on the TRUSS72 cell with the collapses; the median paired difference favoured being told in 4).
+The told-$\Ss$ thesis is not supported on the trusses. Post hoc, $\hat h$'s error was about 10 times larger than on the lifted problems
+(\cref{app:exp-effort}; a proxy, not evidence for the floor), so we suggest the hint only when
+$\hat h$ is accurate (untested). \ours, run as a reference, again lost to PBO told $\Ss$ on 2 of
+3 trusses (cliff-scale on the 72-bar truss only), consistent with, but not shown to be, the
+mechanism above. \emph{Scope:} the configuration that passed is outside
+\cref{cor:effort-informal} and the one it covers did not pass (\cref{tab:map}): the truss pass is
+evidence of a practical gain, not of the $d$-free claim.
+
+\paragraph{Simple simulator baselines} (fourth pre-registered study, \cref{app:exp-truss-simb}).
+On the same cells and seeds we ran three simulator baselines frozen before any truss data
+existed, none told the members: proxy plus residual and \citet{theiner2026controller}'s AR1
+model, each with the guessed linear trade-off of \cref{sec:exp-family}, and BtR (not told, unlike
+the lifted BtR). \oursSD's results on these cells were already known when
+this comparison was registered; the baselines' were not. \oursSD\ ended ahead of the
+guessed-trade-off simulator hybrid after 100 comparisons, by $4.15\pm0.49$ (20/20 seeds;
+Holm-adjusted $p=5.7\times10^{-6}$), on at least four of six cells and with any one truss left
+out. The confirmatory truss advantage is therefore not explained by using the simulator with a
+guessed trade-off. The difference comes from the 120-bar truss, where the guessed-trade-off
+hybrid ended above the box-centre regret in 27 of 40 runs (structure mean $+12.4$; not
+diagnosed). With the 120-bar truss left out, the mean difference is $+0.05$; on the 25-bar truss
+the hybrid was ahead ($-0.84$). Given the true trade-off, the hybrid ended ahead of \oursSD\
+($0.84\pm0.22$), so on the trusses the advantage lies in learning the trade-off, not in a better
+use of the simulator. BtR was ahead of it ($1.10\pm0.23$, Holm-adjusted $p=3.9\times10^{-4}$;
+17/20 seeds, all 6 cells, any truss left out). BtR spends 20 of its 100 queries on outcome
+comparisons, which \oursSD\ does not ask; the comparison is matched in number of queries and
+simulations (102/196/292), not in query type. At 20 comparisons, before BtR's first design
+comparison, \oursSD\ was ahead ($8.19\pm3.84$). It was also ahead of Theiner et al.'s model with
+the guessed trade-off ($9.30\pm2.19$, Holm-adjusted $p=5.7\times10^{-6}$). BtR had the lowest
+mean regret of the arms without oracle information ($3.60$; \oursSD\ $4.69$; oracle and no-human references:
+\cref{app:exp-truss-simb}). On the trusses, \oursSD\ beat preference-only BO and the
+guessed-trade-off hybrid, but not BtR (which ended ahead of it), and the clause above is not a
+strength of \oursSD: BtR learned the trade-off better. Failures of individual arms were
+structure-specific and were not predicted in advance.
+
+\paragraph{One family, no single winner.} The hybrids, BtR and our joint methods differ mainly in
+where the trade-off comes from (\cref{sec:method}); which did best depended on the problem: on
+the lifted problems told $\Ss$, ours ($0.63$ against BtR's $1.45$); on the trusses not told
+$\Ss$, BtR ($3.60$ against $4.69$; different settings and BtR arms). As BtR asks outcome
+comparisons first, these alone do not explain the told-$\Ss$ collapse of \ours.

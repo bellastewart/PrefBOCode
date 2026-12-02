@@ -1,0 +1,72 @@
+\section{Introduction}\label{sec:intro}
+
+Consider an engineer who designs the crash structure of a car. A simulator returns measured
+outcomes, such as mass and peak deceleration. How much deceleration the engineer would trade
+for a kilogram is written down nowhere, and some qualities, such as ease of welding, are not
+simulated at all. The engineer cannot score these, but can say which of two designs is better. Their preference is
+therefore \emph{partially measurable}:
+\begin{equation}\label{eq:model}
+  U(x) \;=\; g\bigl(h(x)\bigr) + a(x),
+\end{equation}
+where $h$ is the simulator, $g$ is the unknown trade-off between outcomes, and $a$ is the
+unmeasured part of the preference (\cref{fig:concept}).
+
+Preferential Bayesian optimization (BO) covers the two ends of this spectrum. Preference
+exploration (BOPE; \citealp{lin2022bope}) assumes everything is measured ($a\equiv0$): it
+simulates designs and asks the engineer to compare \emph{outcome profiles}, but never whole
+designs. Preference-only BO
+\citep{gonzalez2017pbo,xu2024principled,kayal2025bohf} assumes nothing is measured: it asks the
+engineer to compare \emph{designs}, and never uses the simulator.
+
+\begin{figure*}[t]
+  \centering
+  \figslot{figures/fig1_concept.pdf}{\textwidth}{5cm}
+  \vskip -0.05in
+  \caption{\textbf{A method that sees only the simulator optimizes the wrong thing.}
+  (a) Trade-off $g$ (grey) over the achievable outcomes $h(\cX)$ (blue); the diamond maximizes
+  $g\circ h$, all that BOPE can learn. (b) Design-space slice through the optimum: unmeasured part
+  $\lambda a$ (brown), contours of $g(h(x))$. The optimum (star) trades a little measured utility
+  for a large unmeasured gain; the diamond has regret 10 noise scales. RE37, Chebyshev $g$,
+  synthetic $a$. Dots: one run of \oursSD\ told $\Ss$ (seed 0, development problem; regret
+  $0.03$): its 41 simulated outcomes (a) and compared designs (b), lighter = earlier.}
+  \label{fig:concept}
+  \vskip -0.1in
+\end{figure*}
+
+Both extremes fail in the realistic middle, for different reasons. A method that never
+compares whole designs cannot see $a$, so in the worst case its regret has a floor however
+much it simulates (\cref{thm:floor-informal}). A method without the simulator must learn
+$g\circ h$ over all $d$ design variables from binary answers, and the exponent of the number
+of comparisons it needs grows with $d$ (\cref{thm:lower-informal}). Our thesis is about
+information: use the simulator for $h$ and design comparisons for $a$. Methods of this kind
+get $g$ fixed in advance, learned first from outcome comparisons, or learned jointly (ours);
+which is best depends on the problem. A hint from the engineer,
+the small set of variables $a$ depends on, can accelerate this: it helped greatly on our lifted
+problems, where the outcome model was accurate, and did not help on the trusses. Our contributions are:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \textbf{Why both extremes fail} (\cref{sec:setting,sec:theory}): a worst-case regret
+  floor without design comparisons, and a lower bound whose exponent grows with $d$ without a
+  simulator.
+\item \textbf{Human effort free of $d$} (\cref{sec:theory}): for an analysed algorithm, the
+  human comparisons in the (asymptotic) regret bound do not depend on $d$ when the hint is
+  known; $d$ is paid in simulations. Outcome comparisons only move effort
+  between question types, so our method, \oursSD\ (\cref{sec:method}), uses the simulator and
+  design comparisons; \ours\ adds optional outcome comparisons.
+\item \textbf{Lifted problems, told the hint} (\cref{sec:exp-heldout,sec:exp-drivers,sec:exp-small}).
+  On five held-out problems embedded in $d=50$, with a synthetic unmeasured part, \oursSD\
+  reaches regret $0.65$ noise scales (pre-registered \ours: $0.63$) against $5.33$ for
+  preference-only BO told the hint ($1.25$ if also given the true lift, which no method
+  observes) and $1.45$ for a plain two-phase pipeline. The
+  comparisons needed to reach a fixed regret grow far less with $d$ than for preference-only BO
+  (\cref{fig:effort}). Hybrids with a fixed trade-off beat ours given the true one (an oracle,
+  by $0.27$ pooled); with a guessed one they fail badly on two of five problems and match or
+  beat ours on the other three; without the hint, they beat ours. At native $d$ preference-only
+  BO is level or nominally ahead.
+\item \textbf{Natural trusses, $d=25$--$120$} (\cref{sec:exp-truss}). Not told the hint
+  (outside our $d$-free bound), \oursSD\ passed a confirmatory test against preference-only BO
+  (after 100 comparisons, not 20) and was ahead of a guessed-trade-off hybrid that collapsed on
+  one truss; but the two-phase pipeline (20 outcome, then 80 design comparisons) was ahead of it
+  by $1.10\pm0.23$, and so was a hybrid given the true trade-off. Told the hint, neither variant
+  was reliably better than preference-only BO told it, and \ours\ collapsed on the 72-bar truss
+  (\cref{tab:map}).
+\end{itemize}

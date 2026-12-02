@@ -1,0 +1,143 @@
+{
+ "task_lines": 3870,
+ "duplicates": 0,
+ "logs": 3870,
+ "missing": [],
+ "multiple": [],
+ "stray": [],
+ "negatives": [
+  [
+   "v5_heldout_knownS",
+   "('RE35', 'chebyshev', 1.09, None, 'ours_v2_beta1', 3)",
+   "80",
+   "-0.0943010044540896",
+   "-0.0943010044540896"
+  ],
+  [
+   "v5_heldout_knownS_baselines",
+   "('RE35', 'chebyshev', 1.09, None, 'residual_two_phase_trueg', 0)",
+   "100",
+   "-0.047044446535676944",
+   "-0.047044446535676944"
+  ],
+  [
+   "v5_breadth_knownS",
+   "('RE35', 'priority', 0.964, None, 'ours_v3_knownS', 5)",
+   "60",
+   "-0.037728720118089726",
+   "-0.037728720118089726"
+  ],
+  [
+   "v5_breadth_knownS",
+   "('RE35', 'priority', 0.964, None, 'ours_v3_knownS', 5)",
+   "70",
+   "-0.01906647058859845",
+   "-0.01906647058859845"
+  ],
+  [
+   "v5_breadth_knownS",
+   "('RE35', 'priority', 0.964, None, 'ours_v3_knownS', 5)",
+   "80",
+   "-0.10054676325521794",
+   "-0.10054676325521794"
+  ],
+  [
+   "v5_breadth_knownS",
+   "('RE35', 'priority', 0.964, None, 'ours_v3_knownS', 5)",
+   "90",
+   "-0.12993274080981104",
+   "-0.12993274080981104"
+  ],
+  [
+   "v5_breadth_knownS",
+   "('RE35', 'priority', 0.964, None, 'ours_v3_knownS', 5)",
+   "100",
+   "-0.04911284702299822",
+   "-0.04911284702299822"
+  ],
+  [
+   "v5_breadth_knownS",
+   "('RE35', 'priority', 0.964, None, 'pbo_v3_knownS', 1)",
+   "40",
+   "-0.07403913679126424",
+   "-0.07403913679126424"
+  ],
+  [
+   "v5_breadth_knownS",
+   "('RE35', 'priority', 0.964, None, 'pbo_v3_knownS', 8)",
+   "90",
+   "-0.03339126347810164",
+   "-0.03339126347810164"
+  ],
+  [
+   "v5_breadth_knownS",
+   "('RE35', 'priority', 0.964, None, 'pbo_v3_knownS', 8)",
+   "100",
+   "-0.01867069082964417",
+   "-0.01867069082964417"
+  ],
+  [
+   "v5_breadth_knownS",
+   "('RE35', 'priority', 0.964, None, 'sim_design_composite_v3_knownS', 0)",
+   "90",
+   "-0.09406495465245993",
+   "-0.09406495465245993"
+  ],
+  [
+   "v5_breadth_knownS",
+   "('RE35', 'priority', 0.964, None, 'sim_design_composite_v3_knownS', 0)",
+   "100",
+   "-0.11218722785928927",
+   "-0.11218722785928927"
+  ],
+  [
+   "suite_breadth",
+   "('RE35', 'chebyshev', 1.09, None, 'ours_v2_beta1', 3)",
+   "80",
+   "-0.0943010044540896",
+   "-0.0943010044540896"
+  ],
+  [
+   "suite_breadth",
+   "('RE35', 'chebyshev', 1.09, None, 'sim_design_composite_v2_beta1', 9)",
+   "100",
+   "-0.03702561236424791",
+   "-0.03702561236424791"
+  ],
+  [
+   "suite_breadth",
+   "('RE35', 'priority', 0.964, None, 'pbo_v2_beta1', 8)",
+   "40",
+   "-0.04786349541070676",
+   "-0.04786349541070676"
+  ],
+  [
+   "suite_breadth",
+   "('RE35', 'priority', 0.964, None, 'sim_design_composite_v2_beta1', 4)",
+   "70",
+   "-0.08495625754831614",
+   "-0.08495625754831614"
+  ],
+  [
+   "suite_breadth",
+   "('RE35', 'priority', 0.964, None, 'sim_design_composite_v2_beta1', 4)",
+   "80",
+   "-0.016144480989104953",
+   "-0.016144480989104953"
+  ],
+  [
+   "suite_breadth",
+   "('RE35', 'priority', 0.964, None, 'sim_design_composite_v2_beta1', 5)",
+   "70",
+   "-0.03276464987778138",
+   "-0.03276464987778138"
+  ],
+  [
+   "suite_breadth",
+   "('RE35', 'priority', 0.964, None, 'sim_design_composite_v2_beta1', 9)",
+   "70",
+   "-0.03619048892110757",
+   "-0.03619048892110757"
+  ]
+ ]
+}

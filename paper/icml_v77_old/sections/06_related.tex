@@ -1,0 +1,14 @@
+\section{Related Work}\label{sec:related}
+
+BOPE \citep{lin2022bope} and multi-attribute BO \citep{astudillo2020multiattribute} learn the
+trade-off from outcome comparisons \citep[theory:][]{dubey2026archetypes,shao2023eliciting}; all
+assume $a\equiv0$. Preferential BO
+learns a latent utility from design comparisons \citep{gonzalez2017pbo,takeno2023skew,kobalczyk2026lilo},
+with regret bounds \citep{xu2024principled,pasztor2024,kayal2025bohf,lazzaro2026ts}; our analysis
+builds on the multi-round structure of \citet{kayal2025bohf} (\cref{M:cor:m0,M:rem:kayal-gap}).
+BOAP \citep{avkumar2024boap}, \citet{theiner2026controller,theiner2025driving} and
+\citet{cercola2025glisp} combine measured signals with design preferences, empirically; we add
+an unknown nonlinear trade-off, identifiability and regret theory. Composite BO exploits a known
+outer function of measured intermediates
+\citep{astudillo2019composite,astudillo2021networks,li2024cascaded,xu2023nestedgrey}. Our error
+in $\hat h$ enters as a bounded logit misspecification \citep{bogunovic2021}.

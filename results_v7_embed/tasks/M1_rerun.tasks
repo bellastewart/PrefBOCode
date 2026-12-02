@@ -1,0 +1,4 @@
+--problem RE37 --g chebyshev --a bump --a-coords 0 1 2 --lam 3.12 --lift-d 50 --target-err 0.3 --method pbo_v3_oracleA_knownS --seed 0 --budget 100 --out /pscratch/sd/i/istewart/prefbo_runs/v7_embed_M1rerun --checkpoint-every 10
+--problem RE37 --g chebyshev --a bump --a-coords 0 1 2 --lam 3.12 --lift-d 50 --target-err 0.3 --method pbo_v3_oracleA_knownS --seed 1 --budget 100 --out /pscratch/sd/i/istewart/prefbo_runs/v7_embed_M1rerun --checkpoint-every 10
+--problem RE37 --g chebyshev --a bump --a-coords 0 1 2 --lam 3.12 --lift-d 50 --target-err 0.3 --method pbo_v3_embedG_knownS --seed 0 --budget 100 --out /pscratch/sd/i/istewart/prefbo_runs/v7_embed_M1rerun --checkpoint-every 10
+--problem RE37 --g chebyshev --a bump --a-coords 0 1 2 --lam 3.12 --lift-d 50 --target-err 0.3 --method pbo_v3_embedG --seed 0 --budget 100 --out /pscratch/sd/i/istewart/prefbo_runs/v7_embed_M1rerun --checkpoint-every 10

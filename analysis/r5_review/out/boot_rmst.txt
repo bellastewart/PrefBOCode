@@ -1,0 +1,33 @@
+  diff_b_a = subtract(b, a)
+ours_v3_knownS
+   d=0: med 40.0 [40.0,40.0] RMST 39.6 [36.4,42.6]
+   d=10: med 40.0 [40.0,50.0] RMST 43.2 [39.8,46.8]
+   d=20: med 40.0 [40.0,40.0] RMST 39.8 [37.8,41.8]
+   d=50: med 40.0 [40.0,50.0] RMST 43.8 [41.2,46.6]
+sim_design_composite_v3_knownS
+   d=0: med 30.0 [30.0,30.0] RMST 28.2 [26.0,30.4]
+   d=10: med 30.0 [30.0,40.0] RMST 35.4 [33.4,37.6]
+   d=20: med 40.0 [40.0,40.0] RMST 41.4 [37.8,45.6]
+   d=50: med 40.0 [40.0,40.0] RMST 44.0 [41.6,46.4]
+bope_then_refine_knownS
+   d=0: med 40.0 [40.0,50.0] RMST 46.6 [42.2,51.2]
+   d=10: med 50.0 [40.0,50.0] RMST 48.8 [44.8,53.4]
+   d=20: med 40.0 [40.0,50.0] RMST 47.8 [43.4,53.0]
+   d=50: med 50.0 [50.0,50.0] RMST 60.8 [55.2,66.6]
+residual_two_phase_lin_knownS
+   d=0: med 20.0 [20.0,30.0] RMST 25.8 [22.0,30.2]
+   d=10: med 30.0 [20.0,30.0] RMST 42.4 [39.2,46.2]
+   d=20: med 30.0 [20.0,40.0] RMST 52.2 [49.2,54.6]
+   d=50: med 30.0 [30.0,40.0] RMST 53.8 [52.2,55.4]
+pbo_v3_knownS
+   d=0: med 30.0 [30.0,40.0] RMST 33.8 [32.0,35.6]
+   d=10: med 50.0 [50.0,60.0] RMST 53.8 [50.4,57.6]
+   d=20: med 80.0 [70.0,90.0] RMST 79.2 [75.2,83.0]
+   d=50: med inf [nan,nan] RMST 99.8 [99.4,100.0]
+pbo_v3
+   d=0: med 40.0 [30.0,40.0] RMST 37.0 [34.2,39.6]
+   d=10: med 50.0 [50.0,50.0] RMST 53.6 [50.0,57.2]
+   d=20: med 100.0 [90.0,nan] RMST 85.2 [81.4,89.2]
+   d=50: med inf [nan,nan] RMST 100.0 [100.0,100.0]
+ours_v3_knownS T(d=50)-T(native) mean 4.2 SE 2.3
+sim_design_composite_v3_knownS T(d=50)-T(native) mean 15.8 SE 1.9

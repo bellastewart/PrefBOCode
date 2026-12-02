@@ -1,0 +1,23 @@
+	Command being timed: "python -W ignore -m pmpbo.run --problem RE37 --g chebyshev --a bump --a-coords 0 1 2 --lam 3.12 --lift-d 50 --target-err 0.3 --seed 0 --budget 100 --checkpoint-every 10 --threads 1 --out /global/u2/i/istewart/prefBO/results_v6/timing --method ours_v4"
+	User time (seconds): 324.39
+	System time (seconds): 25.17
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:54.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 917032
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 11193118
+	Voluntary context switches: 2978
+	Involuntary context switches: 189330
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

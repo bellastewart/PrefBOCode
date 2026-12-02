@@ -1,0 +1,15 @@
+task,budget,kind,method_a,method_b,n_human,n_seeds,seeds,mean,se,mean_over_s,median,n_a_better
+"RE33/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,ours_v2_beta1,,20,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.11729808,0.014142505,4.3501,0.10310154,
+"RE33/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,ours_v2_beta1,,40,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.16649747,0.0091736153,6.17471,0.15846155,
+"RE33/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,ours_v2_beta1,,60,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.18647215,0.0064718084,6.91549,0.18450794,
+"RE33/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,20,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.21471898,0.016266268,7.96305,0.1906862,
+"RE33/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,40,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.18427575,0.0065445629,6.83403,0.18688273,
+"RE33/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,60,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.19451443,0.0054582954,7.21374,0.1973363,
+"RE33/chebyshev/bump/lam=1/native/err=0.3/b60",60,paired,ours_v2_beta1,sim_design_composite_v2_beta1,60,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",-0.0080422805,0.0098512102,-0.298255,-0.00010138498,10
+"RE37/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,ours_v2_beta1,,20,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.013819914,0.001818251,0.840386,0.014028824,
+"RE37/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,ours_v2_beta1,,40,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.015039129,0.0023476044,0.914526,0.011695257,
+"RE37/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,ours_v2_beta1,,60,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.01119601,0.0012217172,0.680827,0.0092825904,
+"RE37/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,20,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.024795235,0.0030199521,1.50779,0.018446657,
+"RE37/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,40,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.014604219,0.0018738438,0.888079,0.012148566,
+"RE37/chebyshev/bump/lam=1/native/err=0.3/b60",60,mean,sim_design_composite_v2_beta1,,60,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",0.014508612,0.0022737976,0.882265,0.0097857949,
+"RE37/chebyshev/bump/lam=1/native/err=0.3/b60",60,paired,ours_v2_beta1,sim_design_composite_v2_beta1,60,20,"0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19",-0.0033126019,0.002602294,-0.201439,-0.00015237713,11

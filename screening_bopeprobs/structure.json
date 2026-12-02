@@ -1,0 +1,47 @@
+[
+ {
+  "problem": "TRUSS25g",
+  "d": 8,
+  "unimodal_share": 1.0,
+  "median_deficit_s": 2.884809541370149e-09,
+  "separable_regret_s": 0.012988003794584691,
+  "boundary_share": 0.25,
+  "n_coords_moved_by_a": 6
+ },
+ {
+  "problem": "TRUSS25",
+  "d": 25,
+  "unimodal_share": 0.84375,
+  "median_deficit_s": 6.253740338458419e-07,
+  "separable_regret_s": 0.006225012543377178,
+  "boundary_share": 0.36,
+  "n_coords_moved_by_a": 16
+ },
+ {
+  "problem": "TRUSS72g",
+  "d": 16,
+  "unimodal_share": 1.0,
+  "median_deficit_s": 1.3114611505947767e-06,
+  "separable_regret_s": 0.023317163605230517,
+  "boundary_share": 0.3125,
+  "n_coords_moved_by_a": 11
+ },
+ {
+  "problem": "TRUSS72",
+  "d": 72,
+  "unimodal_share": 0.3125,
+  "median_deficit_s": 0.10093412680211468,
+  "separable_regret_s": 0.004485299703922017,
+  "boundary_share": 0.25,
+  "n_coords_moved_by_a": 58
+ },
+ {
+  "problem": "TRUSS120",
+  "d": 120,
+  "unimodal_share": 1.0,
+  "median_deficit_s": 0.006709719120642983,
+  "separable_regret_s": 8.28817802117214e-05,
+  "boundary_share": 0.13333333333333333,
+  "n_coords_moved_by_a": 117
+ }
+]

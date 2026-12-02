@@ -1,0 +1,6 @@
+
+[WARN] H. Metamorphic tests on the code
+   WARN transform 'swap': trajectories are not bit-identical for ['bope', 'pbo_eubo', 'ours_two_phase', 'separate_sum', 'sim_design_composite', 'ours_joint'] while they are for ['ours_v2', 'sim_design_composite_v2', 'pbo_v2', 'ours_v2_offset'] — these methods fail an invariance the others pass exactly; statistical comparison: bope: NOT EXACT, borderline, pbo_eubo: NOT EXACT, stat. unchanged, ours_two_phase: NOT EXACT, stat. unchanged, separate_sum: NOT EXACT, stat. unchanged, sim_design_composite: NOT EXACT, stat. unchanged, ours_joint: NOT EXACT, stat. unchanged
+   PASS × 17
+
+AUDIT WARN: 0 FAIL, 1 WARN. Report: reports/META_code_v2.md

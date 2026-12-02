@@ -1,0 +1,501 @@
+runs 5970, checkpoint rows 59700, issues 6370
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope__b100__s0.json', "method mismatch bope vs {'name': 'bope', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope__b100__s1.json', "method mismatch bope vs {'name': 'bope', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope__b100__s2.json', "method mismatch bope vs {'name': 'bope', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope__b100__s3.json', "method mismatch bope vs {'name': 'bope', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope__b100__s4.json', "method mismatch bope vs {'name': 'bope', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope__b100__s5.json', "method mismatch bope vs {'name': 'bope', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope__b100__s6.json', "method mismatch bope vs {'name': 'bope', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope__b100__s7.json', "method mismatch bope vs {'name': 'bope', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope__b100__s8.json', "method mismatch bope vs {'name': 'bope', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope__b100__s9.json', "method mismatch bope vs {'name': 'bope', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope_then_pick__b100__s0.json', "method mismatch bope_then_pick vs {'name': 'bope_then_pick', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope_then_pick__b100__s1.json', "method mismatch bope_then_pick vs {'name': 'bope_then_pick', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope_then_pick__b100__s2.json', "method mismatch bope_then_pick vs {'name': 'bope_then_pick', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope_then_pick__b100__s3.json', "method mismatch bope_then_pick vs {'name': 'bope_then_pick', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope_then_pick__b100__s4.json', "method mismatch bope_then_pick vs {'name': 'bope_then_pick', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope_then_pick__b100__s5.json', "method mismatch bope_then_pick vs {'name': 'bope_then_pick', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope_then_pick__b100__s6.json', "method mismatch bope_then_pick vs {'name': 'bope_then_pick', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope_then_pick__b100__s7.json', "method mismatch bope_then_pick vs {'name': 'bope_then_pick', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope_then_pick__b100__s8.json', "method mismatch bope_then_pick vs {'name': 'bope_then_pick', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__bope_then_pick__b100__s9.json', "method mismatch bope_then_pick vs {'name': 'bope_then_pick', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'two_phase', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 2.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__ours_v2_beta1__b100__s0.json', "method mismatch ours_v2_beta1 vs {'name': 'ours_v2_beta1', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'adaptive', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 1.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__ours_v2_beta1__b100__s1.json', "method mismatch ours_v2_beta1 vs {'name': 'ours_v2_beta1', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'adaptive', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 1.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__ours_v2_beta1__b100__s2.json', "method mismatch ours_v2_beta1 vs {'name': 'ours_v2_beta1', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'adaptive', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 1.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__ours_v2_beta1__b100__s3.json', "method mismatch ours_v2_beta1 vs {'name': 'ours_v2_beta1', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'adaptive', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 1.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__ours_v2_beta1__b100__s4.json', "method mismatch ours_v2_beta1 vs {'name': 'ours_v2_beta1', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'adaptive', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 1.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__ours_v2_beta1__b100__s5.json', "method mismatch ours_v2_beta1 vs {'name': 'ours_v2_beta1', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'adaptive', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 1.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__ours_v2_beta1__b100__s6.json', "method mismatch ours_v2_beta1 vs {'name': 'ours_v2_beta1', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'adaptive', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 1.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__ours_v2_beta1__b100__s7.json', "method mismatch ours_v2_beta1 vs {'name': 'ours_v2_beta1', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'adaptive', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 1.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__ours_v2_beta1__b100__s8.json', "method mismatch ours_v2_beta1 vs {'name': 'ours_v2_beta1', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'adaptive', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 1.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+  ISSUE ('v5_heldout_knownS', 'RE33_chebyshev_bump_lam0.504_L20_6d3300__ours_v2_beta1__b100__s9.json', "method mismatch ours_v2_beta1 vs {'name': 'ours_v2_beta1', 'n_init_sim': None, 'sim_every': 2, 'n_init_comp': 3, 'frac_outcome': 0.5, 'schedule': 'adaptive', 'checkpoint_every': 10, 'num_restarts': 4, 'raw_samples': 128, 'mc_samples': 64, 'pref_samples': 8, 'rec_raw': 1024, 'rec_restarts': 6, 'fix_a_hypers': False, 'refit_every': 1, 'diagnostics': True, 'select': 'mv', 'act_rule': 'reduction', 'beta': 1.0, 'c_S': 0.5, 'c_O': 1.0, 'c_D': 1.0, 'n_cand': 256, 'n_local': 64, 'h_samples': 16, 'hyp_outcomes': False, 'exact_h': False, 'ka_prior': 'dim_scaled', 'n_chal': 16, 'chal_raw': 256, 'opt_restarts': 8, 'opt_maxiter': 100, 'act3': 'staged', 'tau_O': 1.0, 'max_frac_O': 0.5, 'n_O_fixed': None, 'sim3': 'paced', 'cont': True, 'ka_saas': False, 'ka_known_S': False}")
+
+runs per (method, lift_d), held-out 5 problems:
+lift_d                           0   10  20  50
+method                                         
+bope                             50  50  50  50
+bope_then_pick                   50  50  50  50
+bope_then_refine_knownS          50  50  50  50
+ours_v2_beta1                    50  50  50  50
+ours_v3                          50  50  50  50
+ours_v3_knownS                   50  50  50  50
+ours_v3_sparse                   50  50  50  50
+pbo_v2_beta1                     50  50  50  50
+pbo_v3                           50  50  50  50
+pbo_v3_knownS                    50  50  50  50
+pbo_v3_sparse                    50  50  50  50
+residual_two_phase_lin           50  50  50  50
+residual_two_phase_lin_knownS    50  50  50  50
+residual_two_phase_trueg         50  50  50  50
+residual_two_phase_trueg_knownS  50  50  50  50
+sim_design_composite_v3          50  50  50  50
+sim_design_composite_v3_knownS   50  50  50  50
+sim_design_composite_v3_sparse   50  50  50  50
+
+native d per problem: {'RE34': 5, 'RE35': 7, 'RE41': 7, 'RE42': 6, 'RE61': 3}
+bope_floor (regret of argmax g∘h, s) by problem x lift_d:
+lift_d      0      10     20     50
+problem                            
+RE34      9.97   9.98   9.98  10.01
+RE35     10.30  10.63  10.57  10.37
+RE41      9.99   9.98  10.01   9.99
+RE42     10.01  10.00  10.03  10.04
+RE61     10.01   9.98   9.99   9.99
+
+mean N_S/N_O/N_D at n=100 by method x lift_d:
+                                          N_S    N_O    N_D
+method                          lift_d                     
+bope                            0        63.2  100.0    0.0
+                                10       72.0  100.0    0.0
+                                20       92.0  100.0    0.0
+                                50      152.0  100.0    0.0
+bope_then_pick                  0        38.2   50.0   50.0
+                                10       47.0   50.0   50.0
+                                20       67.0   50.0   50.0
+                                50      127.0   50.0   50.0
+bope_then_refine_knownS         0        63.2   20.0   80.0
+                                10       72.0   20.0   80.0
+                                20       92.0   20.0   80.0
+                                50      152.0   20.0   80.0
+ours_v2_beta1                   0        30.4    3.3   96.7
+                                10       30.3    5.8   94.2
+                                20       44.1    9.7   90.3
+                                50      102.9   13.9   86.1
+ours_v3                         0        59.4   17.1   82.9
+                                10       70.5   15.7   84.3
+                                20       91.9   14.7   85.3
+                                50      151.8   12.1   87.9
+ours_v3_knownS                  0        56.8   17.4   82.6
+                                10       66.0   16.1   83.9
+                                20       86.5   16.4   83.6
+                                50      149.5   15.1   84.9
+ours_v3_sparse                  0        56.9   19.2   80.8
+                                10       68.4   17.3   82.7
+                                20       90.5   16.3   83.7
+                                50      151.2   14.8   85.2
+pbo_v2_beta1                    0         0.0    0.0  100.0
+                                10        0.0    0.0  100.0
+                                20        0.0    0.0  100.0
+                                50        0.0    0.0  100.0
+pbo_v3                          0         0.0    0.0  100.0
+                                10        0.0    0.0  100.0
+                                20        0.0    0.0  100.0
+                                50        0.0    0.0  100.0
+pbo_v3_knownS                   0         0.0    0.0  100.0
+                                10        0.0    0.0  100.0
+                                20        0.0    0.0  100.0
+                                50        0.0    0.0  100.0
+pbo_v3_sparse                   0         0.0    0.0  100.0
+                                10        0.0    0.0  100.0
+                                20        0.0    0.0  100.0
+                                50        0.0    0.0  100.0
+residual_two_phase_lin          0        63.2    0.0  100.0
+                                10       72.0    0.0  100.0
+                                20       92.0    0.0  100.0
+                                50      152.0    0.0  100.0
+residual_two_phase_lin_knownS   0        63.2    0.0  100.0
+                                10       72.0    0.0  100.0
+                                20       92.0    0.0  100.0
+                                50      152.0    0.0  100.0
+residual_two_phase_trueg        0        63.2    0.0  100.0
+                                10       72.0    0.0  100.0
+                                20       92.0    0.0  100.0
+                                50      152.0    0.0  100.0
+residual_two_phase_trueg_knownS 0        63.2    0.0  100.0
+                                10       72.0    0.0  100.0
+                                20       92.0    0.0  100.0
+                                50      152.0    0.0  100.0
+sim_design_composite_v3         0        54.6    0.0  100.0
+                                10       69.0    0.0  100.0
+                                20       91.6    0.0  100.0
+                                50      151.7    0.0  100.0
+sim_design_composite_v3_knownS  0        54.9    0.0  100.0
+                                10       65.0    0.0  100.0
+                                20       85.5    0.0  100.0
+                                50      150.6    0.0  100.0
+sim_design_composite_v3_sparse  0        53.7    0.0  100.0
+                                10       67.7    0.0  100.0
+                                20       89.9    0.0  100.0
+                                50      151.8    0.0  100.0
+
+== eps=0.5: reached/runs  KM-median
+lift_d                                  0            10          20          50
+method                                                                         
+ours_v3_knownS                  47/50 50.0   45/50 50.0  39/50 60.0  34/50 70.0
+sim_design_composite_v3_knownS  45/50 40.0   41/50 50.0  30/50 70.0  27/50 90.0
+bope_then_refine_knownS         37/50 60.0   26/50 80.0  19/50  inf  21/50  inf
+residual_two_phase_lin_knownS   38/50 40.0   29/50 50.0  28/50 40.0  28/50 40.0
+pbo_v3_knownS                   42/50 50.0   29/50 80.0   5/50  inf   0/50  inf
+pbo_v3                          40/50 50.0   23/50  inf   3/50  inf   0/50  inf
+bope                             0/50  inf    0/50  inf   0/50  inf   0/50  inf
+ours_v3                         38/50 70.0   21/50  inf   4/50  inf   1/50  inf
+sim_design_composite_v3         39/50 50.0   20/50  inf   5/50  inf   0/50  inf
+residual_two_phase_lin          36/50 50.0  25/50 100.0   7/50  inf   3/50  inf
+residual_two_phase_trueg        37/50 40.0  25/50 100.0   9/50  inf   3/50  inf
+ours_v3_sparse                  17/50  inf   17/50  inf  12/50  inf   2/50  inf
+sim_design_composite_v3_sparse  31/50 50.0   30/50 90.0  17/50  inf   5/50  inf
+pbo_v3_sparse                   33/50 60.0    9/50  inf   0/50  inf   0/50  inf
+
+== eps=1: reached/runs  KM-median
+lift_d                                  0           10           20          50
+method                                                                         
+ours_v3_knownS                  50/50 40.0  48/50 50.0   45/50 50.0  38/50 50.0
+sim_design_composite_v3_knownS  47/50 30.0  47/50 40.0   37/50 50.0  41/50 60.0
+bope_then_refine_knownS         46/50 50.0  37/50 50.0  25/50 100.0  29/50 50.0
+residual_two_phase_lin_knownS   48/50 30.0  35/50 30.0   30/50 30.0  29/50 40.0
+pbo_v3_knownS                   50/50 40.0  39/50 60.0   16/50  inf   0/50  inf
+pbo_v3                          49/50 40.0  37/50 60.0    8/50  inf   0/50  inf
+bope                             0/50  inf   0/50  inf    0/50  inf   0/50  inf
+ours_v3                         48/50 50.0  37/50 80.0   10/50  inf   1/50  inf
+sim_design_composite_v3         46/50 40.0  30/50 80.0   11/50  inf   0/50  inf
+residual_two_phase_lin          43/50 40.0  38/50 50.0   11/50  inf  10/50  inf
+residual_two_phase_trueg        46/50 30.0  42/50 50.0   20/50  inf  15/50  inf
+ours_v3_sparse                  24/50  inf  24/50  inf   16/50  inf   3/50  inf
+sim_design_composite_v3_sparse  42/50 40.0  39/50 70.0   32/50 80.0  12/50  inf
+pbo_v3_sparse                   42/50 50.0  17/50  inf    1/50  inf   0/50  inf
+
+== eps=1.5: reached/runs  KM-median
+lift_d                                   0            10           20           50
+method                                                                            
+ours_v3_knownS                   50/50 40.0   49/50 40.0   49/50 40.0   49/50 50.0
+sim_design_composite_v3_knownS   48/50 30.0   49/50 40.0   45/50 40.0   47/50 50.0
+bope_then_refine_knownS          47/50 40.0   41/50 50.0   41/50 50.0   33/50 50.0
+residual_two_phase_lin_knownS    48/50 30.0   37/50 30.0   30/50 30.0   30/50 30.0
+pbo_v3_knownS                    50/50 40.0   45/50 50.0   23/50  inf    0/50  inf
+pbo_v3                           50/50 40.0   44/50 60.0   15/50  inf    0/50  inf
+bope                              1/50  inf    0/50  inf    0/50  inf    1/50  inf
+ours_v3                          49/50 50.0   45/50 70.0   21/50  inf    2/50  inf
+sim_design_composite_v3          49/50 40.0   41/50 60.0   21/50  inf    1/50  inf
+residual_two_phase_lin           47/50 40.0   44/50 50.0   27/50 70.0   23/50  inf
+residual_two_phase_trueg         50/50 30.0   48/50 40.0   39/50 50.0  25/50 100.0
+ours_v3_sparse                  26/50 100.0   27/50 90.0  25/50 100.0    7/50  inf
+sim_design_composite_v3_sparse   43/50 40.0   41/50 50.0   38/50 70.0   18/50  inf
+pbo_v3_sparse                    44/50 50.0  27/50 100.0    5/50  inf    0/50  inf
+
+== eps=2: reached/runs  KM-median
+lift_d                                  0           10           20          50
+method                                                                         
+ours_v3_knownS                  50/50 40.0  49/50 40.0   50/50 40.0  50/50 40.0
+sim_design_composite_v3_knownS  50/50 30.0  50/50 30.0   48/50 40.0  50/50 40.0
+bope_then_refine_knownS         47/50 40.0  47/50 50.0   45/50 40.0  35/50 50.0
+residual_two_phase_lin_knownS   48/50 20.0  39/50 30.0   31/50 30.0  30/50 30.0
+pbo_v3_knownS                   50/50 30.0  47/50 50.0   36/50 80.0   1/50  inf
+pbo_v3                          50/50 40.0  48/50 50.0  28/50 100.0   0/50  inf
+bope                             1/50  inf   0/50  inf    1/50  inf   1/50  inf
+ours_v3                         49/50 50.0  47/50 60.0   35/50 90.0   8/50  inf
+sim_design_composite_v3         50/50 40.0  45/50 50.0  27/50 100.0   5/50  inf
+residual_two_phase_lin          48/50 30.0  48/50 40.0   38/50 50.0  27/50 90.0
+residual_two_phase_trueg        50/50 30.0  49/50 30.0   46/50 50.0  33/50 60.0
+ours_v3_sparse                  33/50 60.0  33/50 80.0   32/50 80.0  12/50  inf
+sim_design_composite_v3_sparse  45/50 40.0  44/50 50.0   45/50 60.0  24/50  inf
+pbo_v3_sparse                   46/50 40.0  37/50 80.0   10/50  inf   0/50  inf
+
+== eps=2.5: reached/runs  KM-median
+lift_d                                  0           10          20          50
+method                                                                        
+ours_v3_knownS                  50/50 40.0  50/50 40.0  50/50 40.0  50/50 40.0
+sim_design_composite_v3_knownS  50/50 30.0  50/50 30.0  48/50 40.0  50/50 40.0
+bope_then_refine_knownS         48/50 40.0  49/50 40.0  46/50 40.0  41/50 40.0
+residual_two_phase_lin_knownS   48/50 20.0  40/50 30.0  36/50 20.0  30/50 30.0
+pbo_v3_knownS                   50/50 30.0  48/50 40.0  39/50 70.0   2/50  inf
+pbo_v3                          50/50 30.0  48/50 50.0  34/50 80.0   1/50  inf
+bope                             1/50  inf   0/50  inf   1/50  inf   1/50  inf
+ours_v3                         50/50 40.0  48/50 60.0  39/50 80.0  12/50  inf
+sim_design_composite_v3         50/50 30.0  46/50 50.0  34/50 70.0  10/50  inf
+residual_two_phase_lin          48/50 30.0  49/50 30.0  45/50 40.0  32/50 70.0
+residual_two_phase_trueg        50/50 20.0  50/50 30.0  49/50 40.0  39/50 50.0
+ours_v3_sparse                  34/50 60.0  34/50 70.0  33/50 80.0  16/50  inf
+sim_design_composite_v3_sparse  45/50 40.0  45/50 50.0  47/50 60.0  30/50 80.0
+pbo_v3_sparse                   48/50 40.0  41/50 60.0  16/50  inf   0/50  inf
+
+== eps=3: reached/runs  KM-median
+lift_d                                  0           10          20          50
+method                                                                        
+ours_v3_knownS                  50/50 40.0  50/50 40.0  50/50 40.0  50/50 40.0
+sim_design_composite_v3_knownS  50/50 20.0  50/50 30.0  49/50 30.0  50/50 40.0
+bope_then_refine_knownS         48/50 40.0  49/50 40.0  49/50 40.0  42/50 40.0
+residual_two_phase_lin_knownS   48/50 20.0  40/50 20.0  37/50 20.0  30/50 20.0
+pbo_v3_knownS                   50/50 30.0  48/50 40.0  40/50 60.0   4/50  inf
+pbo_v3                          50/50 30.0  49/50 40.0  37/50 70.0   2/50  inf
+bope                             1/50  inf   2/50  inf   1/50  inf   2/50  inf
+ours_v3                         50/50 40.0  48/50 60.0  44/50 80.0  18/50  inf
+sim_design_composite_v3         50/50 30.0  47/50 50.0  40/50 70.0  15/50  inf
+residual_two_phase_lin          48/50 30.0  49/50 30.0  47/50 40.0  33/50 60.0
+residual_two_phase_trueg        50/50 20.0  50/50 30.0  49/50 40.0  43/50 50.0
+ours_v3_sparse                  38/50 50.0  38/50 60.0  33/50 80.0  19/50  inf
+sim_design_composite_v3_sparse  45/50 40.0  48/50 50.0  47/50 60.0  33/50 80.0
+pbo_v3_sparse                   50/50 40.0  43/50 60.0  22/50  inf   0/50  inf
+
+== eps=4: reached/runs  KM-median
+lift_d                                  0           10          20          50
+method                                                                        
+ours_v3_knownS                  50/50 30.0  50/50 30.0  50/50 30.0  50/50 30.0
+sim_design_composite_v3_knownS  50/50 20.0  50/50 30.0  49/50 30.0  50/50 30.0
+bope_then_refine_knownS         50/50 40.0  49/50 40.0  49/50 40.0  46/50 40.0
+residual_two_phase_lin_knownS   49/50 20.0  40/50 20.0  40/50 20.0  35/50 20.0
+pbo_v3_knownS                   50/50 30.0  50/50 40.0  48/50 50.0  13/50  inf
+pbo_v3                          50/50 30.0  50/50 40.0  46/50 50.0  10/50  inf
+bope                             1/50  inf   3/50  inf   2/50  inf   4/50  inf
+ours_v3                         50/50 40.0  49/50 50.0  49/50 60.0  33/50 80.0
+sim_design_composite_v3         50/50 30.0  48/50 40.0  45/50 50.0  26/50 90.0
+residual_two_phase_lin          50/50 20.0  50/50 30.0  49/50 30.0  45/50 50.0
+residual_two_phase_trueg        50/50 20.0  50/50 20.0  49/50 30.0  47/50 40.0
+ours_v3_sparse                  44/50 40.0  43/50 50.0  36/50 70.0  24/50  inf
+sim_design_composite_v3_sparse  48/50 30.0  50/50 40.0  49/50 50.0  40/50 70.0
+pbo_v3_sparse                   50/50 40.0  45/50 50.0  36/50 80.0   2/50  inf
+
+== eps=5: reached/runs  KM-median
+lift_d                                  0           10          20          50
+method                                                                        
+ours_v3_knownS                  50/50 30.0  50/50 20.0  50/50 30.0  50/50 30.0
+sim_design_composite_v3_knownS  50/50 20.0  50/50 30.0  50/50 30.0  50/50 30.0
+bope_then_refine_knownS         50/50 30.0  50/50 40.0  50/50 40.0  49/50 40.0
+residual_two_phase_lin_knownS   50/50 10.0  40/50 20.0  40/50 20.0  40/50 20.0
+pbo_v3_knownS                   50/50 20.0  50/50 40.0  50/50 50.0  22/50  inf
+pbo_v3                          50/50 20.0  50/50 40.0  48/50 50.0  16/50  inf
+bope                             2/50  inf   4/50  inf   2/50  inf   4/50  inf
+ours_v3                         50/50 30.0  50/50 40.0  50/50 60.0  43/50 60.0
+sim_design_composite_v3         50/50 20.0  49/50 40.0  49/50 50.0  36/50 70.0
+residual_two_phase_lin          50/50 20.0  50/50 20.0  50/50 30.0  48/50 40.0
+residual_two_phase_trueg        50/50 10.0  50/50 20.0  50/50 20.0  49/50 30.0
+ours_v3_sparse                  48/50 30.0  49/50 40.0  39/50 70.0  31/50 80.0
+sim_design_composite_v3_sparse  50/50 30.0  50/50 40.0  50/50 50.0  45/50 70.0
+pbo_v3_sparse                   50/50 30.0  47/50 40.0  43/50 60.0   6/50  inf
+
+== eps=2 per problem KM median (told sim arms + PBO told):
+ours_v3_knownS
+lift_d           0           10          20          50
+problem                                                
+RE34     10/10:40.0   9/10:40.0  10/10:40.0  10/10:40.0
+RE35     10/10:30.0  10/10:20.0  10/10:20.0  10/10:40.0
+RE41     10/10:40.0  10/10:40.0  10/10:40.0  10/10:40.0
+RE42     10/10:40.0  10/10:50.0  10/10:40.0  10/10:60.0
+RE61     10/10:50.0  10/10:50.0  10/10:40.0  10/10:40.0
+sim_design_composite_v3_knownS
+lift_d           0           10          20          50
+problem                                                
+RE34     10/10:30.0  10/10:30.0   9/10:40.0  10/10:40.0
+RE35     10/10:20.0  10/10:30.0  10/10:30.0  10/10:40.0
+RE41     10/10:40.0  10/10:40.0   9/10:40.0  10/10:40.0
+RE42     10/10:40.0  10/10:40.0  10/10:40.0  10/10:40.0
+RE61     10/10:10.0  10/10:40.0  10/10:40.0  10/10:40.0
+pbo_v3_knownS
+lift_d           0           10          20        50
+problem                                              
+RE34     10/10:30.0  10/10:50.0  5/10:100.0  0/10:inf
+RE35     10/10:30.0  10/10:40.0  10/10:70.0  0/10:inf
+RE41     10/10:40.0   8/10:60.0   6/10:90.0  0/10:inf
+RE42     10/10:40.0   9/10:50.0  5/10:100.0  0/10:inf
+RE61     10/10:30.0  10/10:40.0  10/10:60.0  1/10:inf
+bope_then_refine_knownS
+lift_d           0           10          20          50
+problem                                                
+RE34      9/10:40.0  10/10:50.0  10/10:40.0   7/10:50.0
+RE35     10/10:30.0  10/10:30.0  10/10:40.0   9/10:40.0
+RE41     10/10:50.0   8/10:40.0   8/10:40.0   7/10:50.0
+RE42     10/10:40.0   9/10:50.0   8/10:40.0    2/10:inf
+RE61      8/10:40.0  10/10:50.0   9/10:40.0  10/10:40.0
+
+== eps=2 distribution of first-hit T (counts at 10..100, 100c = censored), told sim arms + PBO told:
+  ours_v3_knownS                   d= 0 [2, 5, 7, 22, 8, 5, 1, 0, 0, 0] cens=0  mean T(uncensored-as-100)=39.6
+  ours_v3_knownS                   d=10 [0, 7, 4, 18, 14, 4, 2, 0, 0, 0] cens=1  mean T(uncensored-as-100)=43.2
+  ours_v3_knownS                   d=20 [0, 6, 6, 24, 12, 1, 1, 0, 0, 0] cens=0  mean T(uncensored-as-100)=39.8
+  ours_v3_knownS                   d=50 [0, 3, 6, 21, 12, 6, 1, 1, 0, 0] cens=0  mean T(uncensored-as-100)=43.8
+  sim_design_composite_v3_knownS   d= 0 [10, 5, 21, 12, 2, 0, 0, 0, 0, 0] cens=0  mean T(uncensored-as-100)=28.2
+  sim_design_composite_v3_knownS   d=10 [0, 4, 22, 19, 3, 2, 0, 0, 0, 0] cens=0  mean T(uncensored-as-100)=35.4
+  sim_design_composite_v3_knownS   d=20 [1, 2, 10, 26, 7, 1, 1, 0, 0, 0] cens=2  mean T(uncensored-as-100)=41.4
+  sim_design_composite_v3_knownS   d=50 [0, 0, 5, 28, 12, 3, 1, 1, 0, 0] cens=0  mean T(uncensored-as-100)=44.0
+  pbo_v3_knownS                    d= 0 [1, 5, 23, 16, 5, 0, 0, 0, 0, 0] cens=0  mean T(uncensored-as-100)=33.8
+  pbo_v3_knownS                    d=10 [0, 0, 3, 14, 13, 12, 3, 2, 0, 0] cens=3  mean T(uncensored-as-100)=53.8
+  pbo_v3_knownS                    d=20 [0, 0, 0, 1, 4, 10, 7, 6, 5, 3] cens=14  mean T(uncensored-as-100)=79.2
+  pbo_v3_knownS                    d=50 [0, 0, 0, 0, 0, 0, 0, 0, 1, 0] cens=49  mean T(uncensored-as-100)=99.8
+
+== median regret (s) at fixed budgets n, by lift_d:
+ours_v3_knownS
+lift_d     0      10     20     50
+n                                 
+10      12.28  14.04  13.34  16.77
+20       7.44   5.13   5.90   5.91
+30       4.92   4.05   4.61   3.68
+40       1.36   1.14   1.17   1.82
+50       0.54   0.59   0.74   0.97
+60       0.36   0.47   0.50   0.62
+100      0.21   0.18   0.27   0.45
+sim_design_composite_v3_knownS
+lift_d    0     10     20    50
+n                              
+10      5.69  9.04  10.97  9.95
+20      3.84  6.39   7.88  7.72
+30      1.06  2.07   3.19  3.70
+40      0.41  0.68   1.26  1.68
+50      0.28  0.44   0.87  1.32
+60      0.28  0.36   0.71  0.89
+100     0.19  0.19   0.35  0.46
+pbo_v3_knownS
+lift_d    0     10     20     50
+n                               
+10      9.03  9.25  12.91  11.03
+20      4.86  8.01   8.90  11.16
+30      1.79  5.55   7.81   8.64
+40      0.59  2.80   5.90   7.14
+50      0.32  1.61   3.92   6.92
+60      0.33  0.80   3.11   6.31
+100     0.30  0.79   1.84   5.36
+bope_then_refine_knownS
+lift_d     0      10     20     50
+n                                 
+10      10.74  11.82  16.15  15.97
+20       9.97  10.97  16.80  14.16
+30       4.64   5.08   5.86   5.45
+40       1.60   2.44   1.64   2.43
+50       0.74   1.15   1.23   0.90
+60       0.37   0.73   1.25   0.84
+100      0.27   0.51   1.09   0.76
+residual_two_phase_lin_knownS
+lift_d    0     10    20    50
+n                             
+10      4.94  5.60  5.88  6.08
+20      1.87  2.99  2.55  2.98
+30      0.54  1.13  0.99  1.34
+40      0.50  0.90  0.51  0.51
+50      0.39  0.64  0.49  0.48
+60      0.33  0.51  0.58  0.39
+100     0.28  0.51  0.58  0.37
+
+== fraction of runs with regret<=2 at fixed n (not first-hit; non-monotone allowed):
+ours_v3_knownS
+lift_d    0     10    20    50
+n                             
+10      0.04  0.00  0.00  0.00
+20      0.10  0.14  0.12  0.06
+30      0.22  0.14  0.18  0.14
+40      0.64  0.58  0.72  0.58
+50      0.86  0.84  0.94  0.76
+60      0.94  0.90  0.96  0.94
+70      0.98  0.98  1.00  0.96
+80      1.00  0.98  1.00  0.98
+90      0.98  0.98  1.00  0.98
+100     1.00  0.98  1.00  1.00
+sim_design_composite_v3_knownS
+lift_d    0     10    20    50
+n                             
+10      0.20  0.00  0.02  0.00
+20      0.18  0.08  0.04  0.00
+30      0.68  0.48  0.20  0.10
+40      0.92  0.88  0.78  0.62
+50      0.98  0.94  0.90  0.82
+60      1.00  0.96  0.88  0.84
+70      1.00  0.98  0.94  0.92
+80      1.00  1.00  0.96  0.98
+90      1.00  1.00  0.96  1.00
+100     1.00  1.00  0.96  1.00
+pbo_v3_knownS
+lift_d    0     10    20    50
+n                             
+10      0.02  0.00  0.00  0.00
+20      0.12  0.00  0.00  0.00
+30      0.52  0.06  0.00  0.00
+40      0.90  0.30  0.02  0.00
+50      1.00  0.56  0.08  0.00
+60      1.00  0.80  0.26  0.00
+70      1.00  0.84  0.36  0.00
+80      1.00  0.88  0.48  0.00
+90      1.00  0.92  0.58  0.02
+100     1.00  0.90  0.56  0.00
+
+RE35 extra +0.074 sensitivity, eps=2 native: {'bope': '1/50 inf', 'bope_then_pick': '1/50 inf', 'bope_then_refine_knownS': '47/50 40.0', 'ours_v2_beta1': '48/50 40.0', 'ours_v3': '49/50 50.0', 'ours_v3_knownS': '50/50 40.0', 'ours_v3_sparse': '33/50 60.0', 'pbo_v2_beta1': '50/50 40.0', 'pbo_v3': '50/50 40.0', 'pbo_v3_knownS': '50/50 30.0', 'pbo_v3_sparse': '46/50 40.0', 'sim_design_composite_v3': '50/50 40.0', 'sim_design_composite_v3_knownS': '50/50 30.0', 'sim_design_composite_v3_sparse': '45/50 40.0'}
+
+N_S at n=10 and n=100 vs 2(d+1), SD told:
+               NS     d  2(d+1)
+lift_d n                       
+0      10    18.2   5.6    13.2
+       100   54.9   5.6    13.2
+10     10    27.0  10.0    22.0
+       100   65.0  10.0    22.0
+20     10    47.0  20.0    42.0
+       100   85.5  20.0    42.0
+50     10   107.0  50.0   102.0
+       100  150.6  50.0   102.0
+
+== Task 2: n=100 regret == final regret? True
+cells x seeds per method: {'bope': 50, 'bope_then_pick': 50, 'bope_then_refine_knownS': 50, 'ours_v2_beta1': 50, 'ours_v3': 50, 'ours_v3_knownS': 50, 'ours_v3_sparse': 50, 'pbo_v2_beta1': 50, 'pbo_v3': 50, 'pbo_v3_knownS': 50, 'pbo_v3_sparse': 50, 'sim_design_composite_v3': 50, 'sim_design_composite_v3_knownS': 50, 'sim_design_composite_v3_sparse': 50}
+ours_v3_knownS                   {'RE34': np.float64(0.61), 'RE35': np.float64(0.41), 'RE41': np.float64(0.3), 'RE42': np.float64(1.38), 'RE61': np.float64(0.44)} pooled 0.63
+sim_design_composite_v3_knownS   {'RE34': np.float64(0.5), 'RE35': np.float64(0.39), 'RE41': np.float64(0.38), 'RE42': np.float64(1.35), 'RE61': np.float64(0.62)} pooled 0.65
+pbo_v3_knownS                    {'RE34': np.float64(6.37), 'RE35': np.float64(4.57), 'RE41': np.float64(5.43), 'RE42': np.float64(6.89), 'RE61': np.float64(3.4)} pooled 5.33
+bope_then_refine_knownS          {'RE34': np.float64(1.36), 'RE35': np.float64(0.54), 'RE41': np.float64(1.22), 'RE42': np.float64(3.37), 'RE61': np.float64(0.76)} pooled 1.45
+bope                             {'RE34': np.float64(14.52), 'RE35': np.float64(9.82), 'RE41': np.float64(14.96), 'RE42': np.float64(36.73), 'RE61': np.float64(17.24)} pooled 18.65
+pbo_v3                           {'RE34': np.float64(7.17), 'RE35': np.float64(4.92), 'RE41': np.float64(6.29), 'RE42': np.float64(7.04), 'RE61': np.float64(4.15)} pooled 5.91
+ours_v3                          {'RE34': np.float64(4.47), 'RE35': np.float64(3.2), 'RE41': np.float64(4.51), 'RE42': np.float64(4.91), 'RE61': np.float64(2.06)} pooled 3.83
+sim_design_composite_v3          {'RE34': np.float64(4.45), 'RE35': np.float64(3.02), 'RE41': np.float64(5.59), 'RE42': np.float64(5.46), 'RE61': np.float64(3.35)} pooled 4.37
+pbo_v3_knownS - ours_v3_knownS: {'RE34': '+5.75±0.42', 'RE35': '+4.16±0.36', 'RE41': '+5.13±0.16', 'RE42': '+5.51±0.33', 'RE61': '+2.95±0.26', 'Pooled': '+4.70±0.15 (10/10 >0)'}
+pbo_v3_knownS - sim_design_composite_v3_knownS: {'RE34': '+5.87±0.41', 'RE35': '+4.17±0.45', 'RE41': '+5.04±0.28', 'RE42': '+5.53±0.29', 'RE61': '+2.77±0.26', 'Pooled': '+4.68±0.16 (10/10 >0)'}
+sim_design_composite_v3_knownS - ours_v3_knownS: {'RE34': '-0.12±0.13', 'RE35': '-0.02±0.16', 'RE41': '+0.09±0.18', 'RE42': '-0.02±0.08', 'RE61': '+0.18±0.15', 'Pooled': '+0.02±0.08 (6/10 >0)'}
+bope_then_refine_knownS - sim_design_composite_v3_knownS: {'RE34': '+0.86±0.41', 'RE35': '+0.15±0.23', 'RE41': '+0.83±0.34', 'RE42': '+2.01±0.57', 'RE61': '+0.14±0.22', 'Pooled': '+0.80±0.16 (10/10 >0)'}
+pbo_v3 - pbo_v3_knownS: {'RE34': '+0.80±0.33', 'RE35': '+0.35±0.56', 'RE41': '+0.86±0.22', 'RE42': '+0.16±0.56', 'RE61': '+0.76±0.39', 'Pooled': '+0.59±0.17 (9/10 >0)'}
+ours_v3 - ours_v3_knownS: {'RE34': '+3.86±0.23', 'RE35': '+2.79±0.23', 'RE41': '+4.21±0.25', 'RE42': '+3.53±0.51', 'RE61': '+1.62±0.26', 'Pooled': '+3.20±0.15 (10/10 >0)'}
+sim_design_composite_v3 - sim_design_composite_v3_knownS: {'RE34': '+3.95±0.46', 'RE35': '+2.63±0.38', 'RE41': '+5.20±0.28', 'RE42': '+4.10±0.83', 'RE61': '+2.73±0.22', 'Pooled': '+3.72±0.28 (10/10 >0)'}
+pbo_v3 - sim_design_composite_v3: {'RE34': '+2.72±0.48', 'RE35': '+1.90±0.41', 'RE41': '+0.70±0.50', 'RE42': '+1.58±1.11', 'RE61': '+0.80±0.21', 'Pooled': '+1.54±0.28 (10/10 >0)'}
+pbo_v3 - ours_v3: {'RE34': '+2.69±0.44', 'RE35': '+1.72±0.43', 'RE41': '+1.78±0.35', 'RE42': '+2.14±0.59', 'RE61': '+2.09±0.31', 'Pooled': '+2.08±0.19 (10/10 >0)'}
+sim_design_composite_v3 - ours_v3: {'RE34': '-0.02±0.45', 'RE35': '-0.18±0.47', 'RE41': '+1.08±0.37', 'RE42': '+0.55±1.01', 'RE61': '+1.29±0.29', 'Pooled': '+0.54±0.32 (6/10 >0)'}
+D_SD pairs >0: 50 / 50 min 1.49
+D_SD problem-level mean 4.68 t95 hw 1.54
+Wilcoxon exact one-sided p 0.0009765625
+SD told counts d=50 {'N_S': 150.64, 'N_O': 0.0, 'N_D': 100.0}
+SD not told counts d=50 {'N_S': 151.74, 'N_O': 0.0, 'N_D': 100.0}
+SD told N_O over all held-out runs: max 0
+
+== Task 3
+cells per dir/method (told SD): {'BOPE-probs': 4, 'lifted': 20, 'lifted-RE33': 3, 'truss-1': 7, 'truss-conf': 6}
+cells per dir/method (told ours): {'BOPE-probs': 4, 'lifted': 20, 'lifted-RE33': 3, 'truss-1': 7, 'truss-conf': 6}
+-- SD: pairs 460; cells 40; NaN rmse_h in pairs 0
+               val  rmse_h  rmse_gh
+group                              
+BOPE-probs   0.068   0.009    2.471
+lifted       1.147   0.015    1.779
+lifted-RE33  0.610   0.016    1.720
+truss-1     -0.344   0.164    5.197
+truss-conf  -0.332   0.146    3.774
+{'BOPE-probs': 4, 'lifted': 20, 'lifted-RE33': 3, 'truss-1': 7, 'truss-conf': 6}
+  all incl RE33  n=40 rho(rmse_h,val)=-0.59 rho(rmse_gh,val)=-0.61 p_h=0.000
+  all excl RE33  n=37 rho(rmse_h,val)=-0.59 rho(rmse_gh,val)=-0.59 p_h=0.000
+  lifted         n=20 rho(rmse_h,val)=-0.48 rho(rmse_gh,val)=-0.71 p_h=0.034
+  truss-1        n= 7 rho(rmse_h,val)=+0.79 rho(rmse_gh,val)=+0.46 p_h=0.036
+  truss-conf     n= 6 rho(rmse_h,val)=-0.49 rho(rmse_gh,val)=-0.09 p_h=0.329
+  BOPE-probs     n= 4 rho(rmse_h,val)=+0.20 rho(rmse_gh,val)=+0.40 p_h=0.800
+  lifted rho(d,val)=+0.94 rho(d,rmse_h)=-0.37
+  rmse_h range lifted+BOPE 0.002 0.065 truss 0.131 0.462
+-- PM: pairs 340; cells 34; NaN rmse_h in pairs 0
+                val  rmse_h  rmse_gh
+group                               
+BOPE-probs   -0.118   0.008    1.862
+lifted        1.332   0.017    1.512
+lifted-RE33   0.619   0.012    1.114
+truss-1     -29.291   0.183    5.209
+{'BOPE-probs': 4, 'lifted': 20, 'lifted-RE33': 3, 'truss-1': 7}
+  all incl RE33  n=34 rho(rmse_h,val)=-0.42 rho(rmse_gh,val)=-0.67 p_h=0.013
+  all excl RE33  n=31 rho(rmse_h,val)=-0.44 rho(rmse_gh,val)=-0.65 p_h=0.013
+  lifted         n=20 rho(rmse_h,val)=-0.40 rho(rmse_gh,val)=-0.51 p_h=0.081
+  truss-1        n= 7 rho(rmse_h,val)=-0.79 rho(rmse_gh,val)=-0.50 p_h=0.036
+  BOPE-probs     n= 4 rho(rmse_h,val)=+0.40 rho(rmse_gh,val)=-0.40 p_h=0.600
+  lifted rho(d,val)=+0.85 rho(d,rmse_h)=-0.39
+  rmse_h range lifted+BOPE 0.002 0.103 truss 0.139 1.0

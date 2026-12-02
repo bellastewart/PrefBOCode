@@ -1,0 +1,68 @@
+[
+ {
+  "file": "/global/u2/i/istewart/prefBO/results_v5/tasks/K1_heldout_core.tasks",
+  "runs": 1840,
+  "core_hours": 56.2921875,
+  "longest_run_min": 5.433333333333334,
+  "node_wall_min": 45.20870535714286,
+  "per_method": {
+   "sim_design_composite_v3": 230,
+   "ours_v3": 230,
+   "sim_design_composite_v3_knownS": 230,
+   "ours_v3_knownS": 230,
+   "ours_v2_beta1": 230,
+   "pbo_v3_knownS": 230,
+   "pbo_v3": 230,
+   "pbo_v2_beta1": 230
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/results_v5/tasks/K2_heldout_bope.tasks",
+  "runs": 460,
+  "core_hours": 65.0111111111111,
+  "longest_run_min": 18.716666666666665,
+  "node_wall_min": 51.43650793650794,
+  "per_method": {
+   "bope": 230,
+   "bope_then_pick": 230
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/results_v5/tasks/K3_breadth_noregression.tasks",
+  "runs": 420,
+  "core_hours": 7.655555555555556,
+  "longest_run_min": 1.653125,
+  "node_wall_min": 10.468253968253968,
+  "per_method": {
+   "ours_v3_knownS": 140,
+   "sim_design_composite_v3_knownS": 140,
+   "pbo_v3_knownS": 140
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/results_v5/tasks/K4_optional_sparse.tasks",
+  "runs": 690,
+  "core_hours": 26.732465277777777,
+  "longest_run_min": 5.4,
+  "node_wall_min": 24.094618055555554,
+  "per_method": {
+   "ours_v3_sparse": 230,
+   "sim_design_composite_v3_sparse": 230,
+   "pbo_v3_sparse": 230
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/results_v5/tasks/K5_residual_CODE_baselines.tasks",
+  "runs": 460,
+  "core_hours": 11.511111111111111,
+  "longest_run_min": 3.1666666666666665,
+  "node_wall_min": 13.222222222222223,
+  "per_method": {
+   "residual_two_phase_lin": 230,
+   "residual_two_phase_trueg": 230
+  }
+ },
+ {
+  "total_runs": 3870
+ }
+]

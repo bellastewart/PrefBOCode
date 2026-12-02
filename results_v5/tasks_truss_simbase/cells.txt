@@ -1,0 +1,6 @@
+--problem TRUSS120 --g chebyshev --a bump --a-coords 0 1 2 --held-back none --lam 3.58 --target-err 0.3 --budget 100 --checkpoint-every 10
+--problem TRUSS120 --g chebyshev --a bump --a-coords 60 61 62 --held-back none --lam 1.03 --target-err 0.3 --budget 100 --checkpoint-every 10
+--problem TRUSS72 --g chebyshev --a bump --a-coords 0 4 12 --held-back none --lam 0.747 --target-err 0.3 --budget 100 --checkpoint-every 10
+--problem TRUSS72 --g chebyshev --a bump --a-coords 16 18 22 --held-back none --lam 3.4 --target-err 0.3 --budget 100 --checkpoint-every 10
+--problem TRUSS25 --g chebyshev --a bump --a-coords 0 1 5 --held-back none --lam 0.891 --target-err 0.3 --budget 100 --checkpoint-every 10
+--problem TRUSS25 --g chebyshev --a bump --a-coords 9 11 13 --held-back none --lam 2.27 --target-err 0.3 --budget 100 --checkpoint-every 10

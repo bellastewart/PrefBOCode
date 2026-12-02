@@ -1,0 +1,1104 @@
+
+
+Efficient Controller Learning from Human Preferences and Numerical Data via Multi-Modal Surrogate Models
+
+Skip to main content
+
+      Report GitHub Issue
+      ×
+
+      Title:
+
+Content selection saved. Describe the issue below:
+
+      Description:
+
+      Submit without GitHub
+      Submit in GitHub
+
+    Why HTML?
+
+      Report Issue
+
+      Back to Abstract
+
+      Download PDF
+
+      Contents
+
+      Reading mode
+
+      Colour theme
+
+Abstract
+
+I Introduction
+
+II Problem formulation
+
+III Gaussian Processes & Bayesian Optimization
+
+III-A Basics of Gaussian Process Regression
+
+III-A1 Numerical observations
+
+III-A2 Preference observations
+
+III-B Multi-Fidelity Gaussian Processes
+
+III-B1 Intrinsic Coregionalization Model (ICM)
+
+III-B2 Autoregressive Model (AR1)
+
+III-C Bayesian Optimization
+
+III-D Multi-Fidelity Bayesian Optimization
+
+IV Multi-Modal Multi-Fidelity Surrogates Combining Preferential and Numerical Data
+
+IV-A Multi-Modal ICM Surrogates
+
+IV-B Multi-Modal AR1 GP Surrogates
+
+V Example: Personalized Automated Driving
+
+VI Conclusion
+
+References
+
+    License: arXiv.org perpetual non-exclusive license
+
+arXiv:2603.24138v1 [cs.LG] 25 Mar 2026
+
+Efficient Controller Learning from Human Preferences and 
+
+Numerical Data via Multi-Modal Surrogate Models
+
+Lukas Theiner
+
+Affiliation: Control and Cyber-Physical Systems Laboratory, Technical University of Darmstadt, Darmstadt, Germany, {rolf.findeisen, lukas.theiner, maik.pfefferkorn, sebastian.hirt}@iat.tu-darmstadt.de
+
+Maik Pfefferkorn
+
+Affiliation: Control and Cyber-Physical Systems Laboratory, Technical University of Darmstadt, Darmstadt, Germany, {rolf.findeisen, lukas.theiner, maik.pfefferkorn, sebastian.hirt}@iat.tu-darmstadt.de
+
+Yongpeng Zhao
+
+Affiliation: Control and Cyber-Physical Systems Laboratory, Technical University of Darmstadt, Darmstadt, Germany, {rolf.findeisen, lukas.theiner, maik.pfefferkorn, sebastian.hirt}@iat.tu-darmstadt.de
+
+Affiliation: Volkswagen AG, Wolfsburg, Germany, yongpeng.zhao@volkswagen.de
+
+Sebastian Hirt
+
+Affiliation: Control and Cyber-Physical Systems Laboratory, Technical University of Darmstadt, Darmstadt, Germany, {rolf.findeisen, lukas.theiner, maik.pfefferkorn, sebastian.hirt}@iat.tu-darmstadt.de
+
+Rolf Findeisen
+††thanks: This work was supported by Volkswagen AG.
+Affiliation: Control and Cyber-Physical Systems Laboratory, Technical University of Darmstadt, Darmstadt, Germany, {rolf.findeisen, lukas.theiner, maik.pfefferkorn, sebastian.hirt}@iat.tu-darmstadt.de
+
+Abstract
+
+Tuning control policies manually to meet high-level objectives is often time-consuming.
+Bayesian optimization provides a data-efficient framework for automating this process using numerical evaluations of an objective function. However, many systems — particularly those involving humans — require optimization based on subjective criteria.
+Preferential Bayesian optimization addresses this by learning from pairwise comparisons instead of quantitative measurements, but relying solely on preference data can be inefficient.
+We propose a multi-fidelity, multi-modal Bayesian optimization framework that integrates low-fidelity numerical data with high-fidelity human preferences.
+Our approach employs Gaussian process surrogate models with both hierarchical, autoregressive and non-hierarchical, coregionalization-based structures, enabling efficient learning from mixed-modality data.
+We illustrate the framework by tuning an autonomous vehicle’s trajectory planner, showing that combining numerical and preference data significantly reduces the need for experiments involving the human decision maker while effectively adapting driving style to individual preferences.
+
+©2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, including reprinting/republishing this material for advertising or promotional purposes, collecting new collected works for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.
+
+I Introduction
+
+Control policies, derived from either traditional methods or optimization-based approaches such as model predictive control (MPC), often require tuning to meet higher-level objectives.
+This tuning process is often performed manually by experts, which can be time-consuming, costly, and error-prone.
+More recently, there has been a growing interest in methods that automate the learning of controller parameters to optimize closed-loop performance [1, 2, 3, 4, 5, 6, 7].
+While various approaches have been proposed to address this challenge, Bayesian optimization (BO) [8] has gained particular attention, especially in settings where data collection is expensive or limited.
+BO offers a data-efficient, black-box optimization framework that operates on a user-defined higher-level objective function and employs data-driven surrogate models, typically Gaussian processes (GPs) [9], to guide the search for optimal controller parameters.
+In doing so, it can significantly reduce the number of costly closed-loop experiments required while effectively improving control performance.
+
+In some applications, however, defining a suitable objective function for the higher-level goal is not straightforward.
+This challenge arises particularly in systems that directly interact with humans, where the user’s subjective perception becomes the decisive performance criterion.
+Examples include assistive devices such as exoskeletons and rehabilitation robots [10], collaborative robotic systems [11], and automated driving applications [12, 13].
+For such cases, preferential Bayesian optimization (PBO) [14] provides a promising alternative.
+PBO extends classical Bayesian optimization by constructing its surrogate model not from quantitative evaluations of an objective function, but from qualitative user feedback in the form of pairwise preference comparisons [15, 16].
+This allows optimization to be guided by subjective assessments of performance, making it particularly suitable for scenarios involving humans.
+
+However, learning controller parameters solely from preference data can be inefficient in practice, since each preference query conveys much less information than a numerical evaluation.
+Consequently, a large number of closed-loop experiments with a human decision maker may be required, especially in high-dimensional parameter spaces.
+Motivated by these challenges, we generalize and extend previous approaches by proposing a systematic framework for using multiple information sources, including those that provide preferential feedback.
+
+Classical Bayesian optimization methods, which rely exclusively on numerical evaluations of the objective function, have been extensively studied in the context of multiple information sources [17, 18, 19, 20].
+A common category of these methods is multi-fidelity approaches, in which one or more lower-fidelity sources are available alongside the main objective function. Such sources are typically cheaper to evaluate but provide only an approximate assessment of the objective.
+These settings arise frequently, for example, when a costly real-world experiment can be supplemented by a cheaper simulation that does not perfectly match real-world conditions.
+For instance, a hierarchical GP surrogate model structure was employed in [21, 22] to combine simulation and real-world data for vehicle controller tuning.
+Similarly, policy tuning for robotic systems using both simulation and experimental data has been investigated in [23], where, however, the GP surrogate model does not impose a hierarchical relationship between the sources.
+Several other multi-fidelity Bayesian optimization methods have been adapted to address settings where auxiliary information sources exhibit varying or poor quality [24, 25, 26].
+
+In this work, we build on established multi-fidelity approaches by considering hierarchical and non-hierarchical surrogate model structures that incorporate multiple information sources.
+Our framework extends classical multi-fidelity optimization to scenarios where the available sources differ not only in fidelity but also in modality, including those that provide preferential feedback rather than numerical evaluations.
+Specifically, we develop multi-modal GP models to integrate numerical and preferential data.
+These models are based on both hierarchical, autoregressive structures and non-hierarchical, coregionalization-based structures.
+We discuss computational aspects related to model training and inference and describe their application within BO to optimize higher-level objectives using both numerical and preferential data.
+Finally, we demonstrate our proposed approach in the context of tuning a trajectory planner for autonomous driving.
+In this setting, numerical data act as low-fidelity information, derived from a fixed-structure, approximate performance measure, while preferential data serve as high-fidelity information, obtained directly from human drivers or passengers.
+
+The remainder of this article is organized as follows.
+In Section II, we formalize the considered setting.
+Section III introduces Gaussian process models based on numerical or preferential data and provides an overview of classical multi-fidelity model structures, along with a brief introduction to Bayesian optimization.
+In Section IV, we propose multi-fidelity GP models that integrate both numerical and preferential data for use in PBO.
+Section V presents an application of the proposed models to trajectory planning for autonomous driving within the PBO framework. Finally, we conclude in Section VI.
+
+II Problem formulation
+
+We consider a controlled dynamical system
+
+ | 
+ |  $x_{t+1}=f\big(x_{t},u_{t}),\;u_{t}=\pi_{\xi}(x_{t})$ 
+ | 
+ | (1)
+
+with state  $x_{t}\in\mathcal{X}\subset\mathbb{R}^{n_{\mathrm{x}}}$ , input  $u_{t}\in\mathcal{U}\subset\mathbb{R}^{n_{\mathrm{u}}}$ , and time index  $t\in\mathbb{N}$ .
+The system dynamics are described by a function  $f:\mathcal{X}\times\mathcal{U}\rightarrow\mathcal{X}$ , and the system is controlled by a parameterized policy  $\pi_{\xi}:\mathcal{X}\rightarrow\mathcal{U}$ , where  $\xi\in\mathcal{I}\subset\mathbb{R}^{n_{\xi}}$  denotes the adjustable parameters.
+Applying the control policy  $\pi_{\xi}$  in the closed loop for  $T\in\mathbb{N}$  steps from an initial state  $x_{0}$  generates a closed-loop trajectory  $\tau(\xi,x_{0})=(\{x_{t}\}_{t\in[0,\dots,T]},\{u_{t}\}_{t\in[0,\dots,T-1]})$ .
+
+The dynamical system interacts with a human decision maker, who evaluates the performance of the closed-loop trajectory  $\tau(\xi,x_{0})$  for a given parameter set  $\xi$  according to a latent, unknown objective function
+
+ | 
+ |  $G:\mathbb{R}^{n_{\xi}}\rightarrow\mathbb{R},\xi\mapsto G(\xi).$ 
+ | 
+ | (2)
+
+The goal is to identify parameters  $\xi$  that optimize this latent objective function, which reflects the decision maker’s preferences. To this end, the decision maker can be queried to express pairwise preferences between two parameter configurations  $(\xi_{a},\xi_{b})$  after observing the corresponding system behaviors.
+Since each query requires a physical experiment involving the human, the total number of queries is limited by the experimental budget, making data-efficient learning of the optimal parameters essential.
+To improve data efficiency, an additional information source
+
+ | 
+ |  $\hat{G}:\mathbb{R}^{n_{\xi}}\rightarrow\mathbb{R},\xi\mapsto\hat{G}(\xi)$ 
+ | 
+ | (3)
+
+is assumed to be available.
+This may include, for example, a simulation model of the controlled dynamical system (1) and an approximation of the decision maker’s evaluation process (2).
+While system models are commonly available in control design, modeling the decision maker depends on the application context and may reflect characteristic human behavior or factors such as comfort, cognitive effort, or perceived safety, based on simulated or measured quantities.
+To improve data efficiency, the outputs of the additional information source (3) are assumed to be correlated with the original objective function (2).
+
+The approach presented herein generalizes naturally to multiple additional information sources; for simplicity of presentation, we restrict the analysis to one such source.
+The considered setting is visualized in Figure 1.
+
+ $f(x_{t},u_{t})$  $\pi_{\xi}(x_{t})$  $x_{t}$  $u_{t}$ 
+
+High-fidelity Experiment $f(x_{t},u_{t})$  $\pi_{\xi}(x_{t})$  $x_{t}$  $u_{t}$ 
+
+Low-fidelity Simulation
+
+ $\hat{G}$  $\tau(\xi,x_{0})$  $\hat{\tau}(\xi,x_{0})$ 
+
+Multi-Modal Multi-Fidelity
+Bayesian Optimization
+ $\xi_{a},\xi_{b}$  $\xi$ 
+
+ $\hat{G}(\xi)$ 
+
+Fig. 1: Structure of the proposed multi-modal multi-fidelity BO framework. Due to the human decision maker, the high-fidelity experiment only returns preferential data. The additional information source provides low-fidelity numerical evaluations.
+
+III Gaussian Processes & Bayesian Optimization
+
+To optimize the high-level objective, we employ Bayesian optimization, which utilizes a surrogate model of the objective function — commonly a Gaussian process.
+This section therefore outlines the fundamentals of Gaussian process modeling, covering both the standard regression setting and the case where a latent function is inferred solely from preferential observations.
+In addition, we summarize two established approaches for constructing Gaussian process models that integrate multiple numerical information sources, and conclude with a brief overview of Bayesian optimization.
+
+III-A Basics of Gaussian Process Regression
+
+Gaussian processes generalize the concept of Gaussian random vectors to infinite-dimensional function spaces and are commonly interpreted as Gaussian probability distributions over functions.
+Formally, a GP is denoted by
+
+ | 
+ |  $\displaystyle g(\xi)\sim\mathcal{GP}\left(m_{\theta}(\xi),k_{\theta}(\xi,\xi^{\prime})\right),$ 
+ | 
+ | (4)
+
+and defines a collection of random variables  $\{g(\xi)\mid\xi\in\mathcal{I}\subseteq\mathbb{R}^{n_{\mathrm{\xi}}}\}$ , indexed by  $\xi$ , any finite number of which are jointly Gaussian distributed [9].
+A Gaussian process model is fully defined by the prior mean function  $m_{\theta}:\mathbb{R}^{n_{\mathrm{\xi}}}\rightarrow\mathbb{R},\xi\mapsto\mathbb{E}\left[g(\xi)\right]$  and the prior covariance function  $k_{\theta}:\mathbb{R}^{n_{\mathrm{\xi}}}\times\mathbb{R}^{n_{\mathrm{\xi}}}\rightarrow\mathbb{R},(\xi,\xi^{\prime})\mapsto\mathbb{C}\mathrm{ov}\left[g(\xi),g(\xi^{\prime})\right]$ , which both depend on a set of hyperparameters  $\theta$ .
+
+Given fixed hyperparameters  $\theta$ , evaluating (4) at a finite set of inputs  $(\xi_{1},\ldots,\xi_{d})$  yields a multivariate Gaussian distribution  $(g(\xi_{1}),\ldots,g(\xi_{d}))\sim\mathcal{N}(\mu,\Sigma)$  with mean vector  $\mu$ , with entries  $[\mu]_{i}=m_{\theta}(\xi_{i})$ , and covariance matrix  $\Sigma$ , with entries  $[\Sigma]_{ij}=k_{\theta}(\xi_{i},\xi_{j})$ .
+
+In the context of Bayesian optimization, Gaussian processes are commonly used as surrogate models of the unknown objective function.
+More generally, Gaussian processes are used to probabilistically model an unknown function  $G(\xi):\mathbb{R}^{n_{\mathrm{\xi}}}\rightarrow\mathbb{R}$  based on a finite set of prior observations.
+Specifically, we rely on a data set  $\mathcal{D}=(\Xi,\mathcal{O})$ , where  $\Xi\in\mathbb{R}^{n_{\mathrm{\Xi}}\times n_{\mathrm{\xi}}}$  is the input matrix with rows  $[\Xi]_{i:}=\xi_{i}^{\top}$  and  $\mathcal{O}$  denotes corresponding observations related to the function.
+Notably, the nature of  $\mathcal{O}$  depends on whether the Gaussian process model  $g$  of  $G$  is constructed from numerical or preferential data; this distinction will be elaborated upon shortly.
+The objective is to leverage the available data together with the prior model introduced in (4) to make informed predictions of the unobserved function values  $\mathbf{g}_{*}=[G(\xi_{*,1}),\dots,G(\xi_{*,n_{*}})]^{\top}$  at test locations  $\Xi_{*},\;[\Xi_{*}]_{i:}=\xi_{*,i}^{\top}$ , which are jointly distributed with the latent function values  $\mathbf{g}=[G(\xi_{1}),\dots,G(\xi_{n_{\Xi}})]^{\top}$  at training inputs  $\Xi$ .
+
+To this end, given a data set  $\mathcal{D}$  of observations of the underlying function  $G$ , we aim to infer the data-informed posterior distribution  $p\left(\mathbf{g}_{*}\mid\mathcal{D},\Xi_{*}\right)$ .
+To achieve this, we consider the conditional Gaussian distribution
+
+ | 
+ | 
+ |  $\displaystyle\mathbf{g}_{*}\mid\Xi,\mathbf{g},\Xi_{*},\theta\sim\mathcal{N}(\mu_{\mathbf{g}_{*}\mid\mathbf{g}},\Sigma_{\mathbf{g}_{*}\mid\mathbf{g}}),\quad\text{where}$ 
+ | 
+ | (5)
+
+ | 
+ | 
+ |  $\displaystyle\mu_{\mathbf{g}_{*}\mid\mathbf{g}}=m_{\theta}(\Xi_{*})+k_{\theta}(\Xi_{*},\Xi)k_{\theta}(\Xi,\Xi)^{-1}(\mathbf{g}-m_{\theta}(\Xi)),$ 
+ | 
+
+ | 
+ | 
+ |  $\displaystyle\Sigma_{\mathbf{g}_{*}\mid\mathbf{g}}=\!k_{\theta}(\Xi_{*},\Xi_{*})\!-\!k_{\theta}(\Xi_{*},\Xi)k_{\theta}(\Xi,\Xi)^{-1}k_{\theta}(\Xi,\Xi_{*}).$ 
+ | 
+
+Here,  $m_{\theta}(A)$  denotes the vector with entries  $[m_{\theta}]_{i}=m_{\theta}([A]_{i:})$ , and  $k_{\theta}(A,B)$  denotes the covariance matrix with entries  $[k_{\theta}(A,B)]_{ij}=k_{\theta}([A]_{i:}^{\top},[B]_{j:}^{\top})$  for  $A,B\in\{\Xi,\Xi_{*}\}$ .
+
+We further consider the likelihood  $p\left(\mathcal{O}\mid\mathbf{g},\theta\right)$ , which quantifies the probability of observations  $\mathcal{O}$  given the latent function values  $\mathbf{g}$  under a Gaussian process model with hyperparameters  $\theta$ .
+In general, the hyperparameters may also be treated as uncertain, with a prior distribution  $\theta\sim p\left(\theta\right)$ .
+Applying Bayes’ theorem, the posterior model is given by
+
+ | 
+ |  $p\left(\mathbf{g}_{*}\mid\mathcal{D},\Xi_{*}\right)\propto\iint p\left(\mathbf{g}_{*}\mid\Xi,\mathbf{g},\Xi_{*},\theta\right)\,p\left(\mathcal{O}\mid\mathbf{g},\theta\right)\\
+p\left(\mathbf{g}\mid\Xi,\theta\right)\,p\left(\theta\right)\,\mathrm{d}\mathbf{g}\,\mathrm{d}\theta.$ 
+ | 
+ | (6)
+
+The mean of the posterior distribution (6) provides an estimate of the unknown function values  $G(\xi_{*,1}),\dots,G(\xi_{*,n_{*}})$ , while its (co-)variance quantifies the associated prediction uncertainty.
+
+III-A1 Numerical observations
+
+In many settings, Gaussian process models are trained on numerical data.
+In such cases, the observations  $\mathcal{O}$  are the target vector  $\mathbf{y}$  consisting of noisy evaluations of the underlying function, i.e.,  $[\mathbf{y}]_{i}=G(\xi_{i})+\varepsilon_{i}$ , where the noise terms  $\varepsilon_{i}$  are typically assumed to be independent and identically distributed Gaussian random variables,  $\varepsilon_{i}\sim\mathcal{N}(0,\sigma_{\mathrm{n}}^{2})$ , with zero mean and variance  $\sigma_{\mathrm{n}}^{2}$ .
+This assumption implies a Gaussian likelihood  $p\left(\mathcal{O}\mid\mathbf{g},\theta\right)$ .
+
+Moreover, in most applications, a point estimate  $\theta^{*}$ , obtained, e.g., via evidence maximization or cross-validation, is typically used [9].
+Combined with the Gaussian likelihood assumption, this leads to a posterior  $p\left(\mathbf{g}_{*}\mid\mathcal{D},\Xi_{*},\theta^{*}\right)$  that is itself Gaussian and can be expressed
+in closed-form
+
+ | 
+ | 
+ |  $\displaystyle\mathbf{g}_{*}\mid\mathcal{D},\Xi_{*},\theta^{*}\sim\mathcal{N}(m^{+}_{\theta^{*}}(\Xi_{*}),k^{+}_{\theta^{*}}(\Xi_{*},\Xi_{*})),~~\text{where}$ 
+ | 
+
+ | 
+ | 
+ |  $\displaystyle m^{+}_{\theta^{*}}(\Xi_{*})=m_{\theta^{*}}(\Xi_{*})+k_{\theta^{*}}(\Xi_{*},\Xi)\Sigma_{\mathbf{y}}^{-1}(\mathbf{y}-m_{\theta^{*}}(\Xi)),$ 
+ | 
+ | (7)
+
+ | 
+ | 
+ |  $\displaystyle k^{+}_{\theta^{*}}(\Xi_{*},\Xi_{*})\!=\!k_{\theta^{*}}(\Xi_{*},\Xi_{*})\!-\!k_{\theta^{*}}(\Xi_{*},\Xi)\Sigma_{\mathbf{y}}^{-1}k_{\theta^{*}}(\Xi,\Xi_{*}),$ 
+ | 
+
+with  $\Sigma_{\mathbf{y}}=k_{\theta^{*}}(\Xi,\Xi)+\sigma_{\mathrm{n}}^{2}\mathbb{I}$  denoting the covariance matrix of the observations  $\mathbf{y}$ .
+
+In settings with non-Gaussian noise or uncertain hyperparameters  $\theta\sim p\left(\theta\right)$ , approximations are typically required to obtain a closed-form posterior [9], or alternatively, the posterior can be estimated directly using Markov-chain Monte-Carlo (MCMC) methods to evaluate either the fully Bayesian posterior  $p\left(\mathbf{g}_{*}\mid\mathcal{D},\Xi_{*}\right)$  in (6) or the conditional posterior  $p\left(\mathbf{g}_{*}\mid\mathcal{D},\Xi_{*},\theta^{*}\right)$ , depending on whether a fixed or marginal treatment of hyperparameters is adopted.
+
+III-A2 Preference observations
+
+In preference learning with Gaussian processes [15], the latent function is modeled based on preference observations in the form of pairwise comparisons.
+Instead of noisy evaluations of the underlying function, the observations  $\mathcal{O}$  are in the form of a set of  $n_{\mathcal{C}}$  comparisons  $\mathcal{C}=\{(i_{k},j_{k})\mid k\in\{1,\ldots,n_{\mathcal{C}}\}\}$ , where  $i_{k},j_{k}\in\{1,\dots,n_{\Xi}\}$  and  $i_{k}\neq j_{k}$ . Within the set  $\mathcal{C}$ , each tuple  $(i_{k},j_{k})$  represents one comparative judgment by the decision maker.
+In particular, the  $k^{\text{th}}$  tuple  $(i_{k},j_{k})$  means that the decision maker preferred  $\xi_{i_{k}}$  over  $\xi_{j_{k}}$ .
+A common modeling assumption is that comparisons are based on the value of a latent objective function, contaminated with Gaussian noise.
+This implies the so-called probit likelihood function
+
+ | 
+ |  $p\left((i,j)\mid g(\xi_{i}),g(\xi_{j})\right)=\iint\mathbf{1}_{\{g(\xi_{i})+\varepsilon_{i}\geq g(\xi_{j})+\varepsilon_{j}\}}(\varepsilon_{i},\varepsilon_{j})\,\\
+p(\varepsilon_{i})\,p(\varepsilon_{j})\,\mathrm{d}\varepsilon_{i}\,\mathrm{d}\varepsilon_{j},$ 
+ | 
+ | (8)
+
+where  $\mathbf{1}_{A}$  denotes the indicator function for the set  $A$  and  $\varepsilon_{i},\varepsilon_{j}$  are independent and identically distributed random variables  $\varepsilon_{i},\varepsilon_{j}\sim\mathcal{N}(0,\sigma_{\mathrm{n}}^{2})$ .
+Hence, the distribution  $p\left((i,j)\mid g(\xi_{i}),g(\xi_{j})\right)$  admits the closed-form expression
+
+ | 
+ |  $p\left((i,j)\mid g(\xi_{i}),g(\xi_{j})\right)=\Phi\left(\frac{g(\xi_{i})-g(\xi_{j})}{\sqrt{2\sigma_{\mathrm{n}}^{2}}}\right),$ 
+ | 
+ | (9)
+
+where  $\Phi$  is the cumulative distribution function of the standard normal distribution.
+Notably, unlike with numerical observations, the posterior distribution for preferential data is not Gaussian, even if the hyperparameters are known.
+It can either be approximated as Gaussian using the Laplace approximation [15, 9] or estimated via sampling-based approaches, such as MCMC methods.
+
+To obtain a sampling-based approximation of the posterior (6), we first generate  $S$  posterior samples of the latent function values at training locations and hyperparameters,  $(\mathbf{g}^{(s)},\theta^{(s)})\sim p(\mathbf{g},\theta\mid\mathcal{D})$ , for  $s=1,\dots,S$ . 
+
+Next, for each sample, we compute the conditional distribution of the test point,  $\mathbf{g}_{*}\mid\Xi,\mathbf{g}^{(s)},\xi_{*},\theta^{(s)}$ , as defined in (5).
+Finally, resampling from these conditional distributions yields posterior predictive samples of  $\mathbf{g}_{*}$ .
+
+III-B Multi-Fidelity Gaussian Processes
+
+Traditional Gaussian process regression, as discussed earlier, is designed to model data from a single, typically high-fidelity, source and assumes that all observations are of consistent quality.
+However, in many practical applications, acquiring high-fidelity data, such as through physical experiments or real-world testing, can be costly, time-intensive, or constrained by logistical limitations.
+
+To mitigate the reliance on expensive data, low-fidelity simulations are often employed as a complementary, less resource-intensive alternative.
+This introduces the challenge of integrating heterogeneous data sources with differing levels of fidelity, which has led to the development of extended GP regression frameworks for multi-fidelity settings [27].
+
+In the following, we provide a concise summary of two established strategies to model multiple data sources  $G_{h}(\xi),\;h\in\{1,\ldots,H\}$  through a collection of GPs  $g_{h}(\xi),\;h\in\{1,\dots,H\}$ .
+Importantly, these methods impose a correlation between the GP models, allowing for information transfer between them.
+
+III-B1 Intrinsic Coregionalization Model (ICM)
+
+A common approach to constructing surrogate models that integrate multiple information sources is the use of coregionalization [28, 20], as also employed in multi-output Gaussian process regression [29].
+In this framework, each information source is modeled as a separate but correlated Gaussian process  $g_{h}$ , where dependencies are induced through a shared set of  $H$  latent Gaussian processes,
+
+ | 
+ |  $u_{i}(\xi)\sim\mathcal{GP}\bigl(m(\xi),k(\xi,\xi^{\prime})\bigr),\quad i\in\{1,\dots,H\},$ 
+ | 
+ | (10)
+
+that all share a common kernel function  $k$  but are mutually independent.
+Each model  $g_{h}$  is a linear combination of the latent processes,
+
+ | 
+ |  $g_{h}(\xi)=\sum_{i=1}^{H}a_{h,i}\,u_{i}(\xi),\quad h\in\{1,\dots,H\},$ 
+ | 
+ | (11)
+
+with coefficients  $a_{h,i}\in\mathbb{R}$  that determine how strongly output  $h$  depends on latent process  $i$ .
+Using the mutual independence of the latent GPs, the prior cross-covariance between  $g_{h}$  and  $g_{h^{\prime}}$  can be derived as
+
+ | 
+ |  $\displaystyle\mathbb{C}\mathrm{ov}\left[g_{h}(\xi),g_{h^{\prime}}(\xi^{\prime})\right]$ 
+ |  $\displaystyle=\sum_{i=1}^{H}a_{h,i}a_{h^{\prime},i}\,k(\xi,\xi^{\prime})$ 
+ | 
+ | (12)
+
+ | 
+ | 
+ |  $\displaystyle=[B]_{hh^{\prime}}\,k(\xi,\xi^{\prime}),$ 
+ | 
+ | (13)
+
+where the coregionalization matrix  $B=AA^{\top}$  has entries  $[A]_{hi}=a_{h,i}$ .
+This symmetric positive semi-definite matrix captures the inter-output correlations induced by the latent mixing structure, and its entries are inferred jointly with the kernel hyperparameters [20].
+
+The ICM can equivalently be viewed as a standard Gaussian process defined over an augmented input space  $\tilde{\mathcal{I}}=\mathcal{I}\times\{1,\dots,H\}$ ,
+with the corresponding augmented kernel
+
+ | 
+ |  $\tilde{k}\big((\xi,h),(\xi^{\prime},h^{\prime})\big)=[B]_{hh^{\prime}}\,k(\xi,\xi^{\prime}).$ 
+ | 
+ | (14)
+
+Inference in this formulation proceeds analogously to the single-output GP described in Section III-A1.
+
+III-B2 Autoregressive Model (AR1)
+
+Secondly, we also utilize the autoregressive (AR1) model introduced in [17], which establishes a Gaussian process prior for each fidelity level and models their interdependencies through a recursive, linear structure.
+
+Let  $G_{h}(\xi),\;h=1,\ldots,H$  represent a sequence of models of  $G$  with increasing fidelity.
+Each model’s output is captured by a separate GP  $g_{h}$ , defined analogously to (4).
+
+Specifically, at the base fidelity level  $h=1$  (lowest fidelity), we define a standard Gaussian process model
+
+ | 
+ |  $\displaystyle g_{1}(\xi)\sim\mathcal{GP}\bigl(m_{1}(\xi),k_{1}(\xi,\xi^{\prime})\bigr).$ 
+ | 
+ | (15)
+
+For subsequent fidelity levels  $h=2,\ldots,H$ , the model is recursively defined via
+
+ | 
+ |  $\displaystyle\left\{\begin{array}[]{l}g_{h}(\xi)={\rho_{h-1}}g_{h-1}(\xi)+\delta_{h}(\xi),\\
+g_{h-1}(\xi)\perp\delta_{h}(\xi),\\
+\end{array}\right.$ 
+ | 
+
+where the correction term  $\delta_{h}$  is itself modeled as an independent ( $\perp$ ) Gaussian process
+ $\delta_{h}(\xi)\sim\mathcal{GP}\bigl(m_{\delta_{h}}(\xi),k_{\delta_{h}}(\xi,\xi^{\prime})\bigr)$ .
+In this formulation, the parameters  $\rho_{h-1}$  govern the linear dependence between successive fidelity levels.
+Due to the closure of Gaussian processes under linear transformations, the additive form in (III-B2) ensures that all higher fidelity models  $g_{h}$ ,  $h=2,\ldots,H$ , are themselves Gaussian processes.
+
+As in the single-fidelity case (Section III-A1), closed-form posteriors are possible under Gaussian noise and fixed hyperparameters, whereas non-Gaussian noise or uncertain hyperparameters necessitate approximation or MCMC-based Bayesian inference.
+
+III-C Bayesian Optimization
+
+We apply Bayesian optimization to address the optimization problem
+
+ | 
+
+ | 
+ |  $\displaystyle\xi^{*}=\arg\min_{\xi\in\mathcal{I}}G(\xi),$ 
+ | 
+ | (18a)
+
+where  $G:\mathbb{R}^{n_{\mathrm{\xi}}}\to\mathbb{R},\xi\mapsto G(\xi)$  is a black-box function and  $\xi^{*}$  denotes its global minimizer within the feasible set  $\mathcal{I}$ .
+Unlike classical optimization methods that require dense evaluations of the objective, BO seeks to minimize the number of function evaluations by sequentially selecting the most informative sampling points.
+This is particularly advantageous when the true objective  $G$  is unknown and expensive to evaluate.
+To this end, BO relies on surrogate models of the objective  $G$  — most commonly Gaussian processes — which are updated iteratively as new observations are gathered.
+Specifically, in each iteration  $n\in\mathbb{N}$ , BO proceeds in two main steps:
+
+1) 
+
+Select a query point  $\xi_{n}$  and evaluate the objective function — which in the controller tuning case involves running a closed-loop experiment — to obtain a new data tuple  $(\xi_{n},G(\xi_{n}))$ , and
+
+2) 
+
+update the GP surrogate, including hyperparameters, using the augmented data set  $\mathcal{D}_{n+1}=(\Xi_{n+1},\mathbf{y}_{n+1})$ , where  $\Xi_{n+1}\leftarrow[\Xi_{n}^{\top},\xi_{n}]^{\top}$  and  $\mathbf{y}_{n+1}\leftarrow[\mathbf{y}_{n}^{\top},G(\xi_{n})]^{\top}$ .
+
+For Preferential Bayesian optimization (PBO), with observations in the form of pairwise comparisons, the steps are:
+
+1) 
+
+Select a pair of query points  $(\xi_{i_{n}},\xi_{j_{n}})$  and query the decision maker — by running two closed-loop experiments — to obtain a new data tuple  $(\xi_{i_{n}},\xi_{j_{n}},c_{n})$ , where  $c_{n}=(i_{n},j_{n})$  if  $\xi_{i_{n}}$  is preferred over  $\xi_{j_{n}}$  and  $c_{n}=(j_{n},i_{n})$  otherwise, and
+
+2) 
+
+update the GP surrogate, including hyperparameters, using the augmented data set  $\mathcal{D}_{n+1}=(\Xi_{n+1},\mathcal{C}_{n+1})$ , where  $\Xi_{n+1}\leftarrow[\Xi_{n}^{\top},\xi_{i_{n}},\xi_{j_{n}}]^{\top}$  and  $\mathcal{C}_{n+1}\leftarrow\mathcal{C}_{n}\cup\{c_{n}\}$ .
+
+To steer the selection of the query points  $\xi_{n}$  toward the global minimizer  $\xi^{*}$ , BO relies on an acquisition function  $\alpha_{\mathrm{BO}}$ .
+This function uses the current GP surrogate for  $G$  to quantify the utility of evaluating a candidate point, effectively balancing exploration of uncertain regions with exploitation of promising areas.
+At each iteration  $n$ , the next point to evaluate is selected by maximizing this acquisition function:
+
+ | 
+ |  $\displaystyle\xi_{n}=\arg\max_{\xi\in\mathcal{I}}\alpha_{\mathrm{BO}}(\xi;\mathcal{D}_{n}),$ 
+ | 
+ | (19)
+
+where  $\alpha_{\mathrm{BO}}:\mathbb{R}^{n_{\mathrm{\xi}}}\to\mathbb{R},\xi\mapsto\alpha_{\mathrm{BO}}(\xi;\mathcal{D}_{n})$ .
+For an overview of commonly used acquisition functions in the standard setting with numerical observations, we refer the reader to [8].
+
+In preferential Bayesian optimization, a pair of points for the next comparison is selected instead:
+
+ | 
+ |  $\displaystyle(\xi_{i_{n}},\xi_{j_{n}})=\arg\max_{(\xi,\xi^{\prime})\in\mathcal{I}^{2}}\alpha_{\mathrm{PBO}}(\xi,\xi^{\prime};\mathcal{D}_{n}),$ 
+ | 
+ | (20)
+
+where  $\alpha_{\mathrm{PBO}}:\mathbb{R}^{n_{\mathrm{\xi}}}\times\mathbb{R}^{n_{\mathrm{\xi}}}\to\mathbb{R},(\xi,\xi^{\prime})\mapsto\alpha_{\mathrm{PBO}}(\xi,\xi^{\prime};\mathcal{D}_{n})$ .
+A widely used pairwise acquisition function is the expected utility of the best option (EUBO) [30, 31]. For a summary of alternative acquisition functions in the preferential setting, see [31] and the references therein.
+
+III-D Multi-Fidelity Bayesian Optimization
+
+In multi-fidelity Bayesian optimization, a surrogate model incorporating data from all information sources is used to improve data efficiency with respect to the main, high-fidelity source.
+Depending on the application context, two distinct strategies can be employed.
+The first strategy employs cost-aware acquisition functions to dynamically select the most informative and cost-effective fidelity at each iteration [18, 20, 24].
+The second strategy organizes the optimization into distinct phases, starting with exploration on low-fidelity data and transitioning to high-fidelity evaluations in later stages [21, 22].
+In this phased approach, exploration-oriented acquisition functions — such as the integral predictive variance (IPV) [32] — should be used during the low-fidelity phase, as demonstrated by [21].
+
+IV Multi-Modal Multi-Fidelity Surrogates Combining Preferential and Numerical Data
+
+Multi-fidelity methods for Bayesian optimization aim to reduce the reliance on expensive data by utilizing additional lower-fidelity data sources.
+Prior work was limited to combining data sources providing numerical evaluations of the objective function.
+In this section, we extend these approaches by integrating both numerical and preferential observations of different fidelities into a unified multi-modal, multi-fidelity surrogate model.
+For clarity of exposition, the following discussion considers two fidelity levels ( $H=2$ ), without loss of generality.
+Specifically, the high-fidelity level ( $h=2$ ) corresponds to pairwise comparisons of (2) and is denoted by superscript  $\mathrm{hf}$ .
+The low-fidelity level ( $h=1$ ) corresponds to numerical observations of (3) and is denoted by superscript  $\mathrm{lf}$ .
+As discussed earlier, this setting captures scenarios in which controller or system parameters are learned according to human preferences, while an available system model and approximate, numerically tractable decision criterion are leveraged to minimize the need for human-involved experiments.
+
+IV-A Multi-Modal ICM Surrogates
+
+We begin by discussing the implications of incorporating multi-modal data for the application of the ICM (cf. Section III-B1) as a multi-fidelity surrogate.
+For clarity of exposition, we treat the ICM as a standard GP  $\tilde{g}$  defined over an augmented input space and equipped with an augmented kernel  $\tilde{k}$ , as in (14).
+The problem thus reduces to conditioning a GP simultaneously on numerical and preference observations.
+
+We denote the augmented high-fidelity and low-fidelity inputs by  $\tilde{\xi}_{i}^{\mathrm{hf}}\,{=}\,(\xi_{i}^{\mathrm{hf}},1)$  and  $\tilde{\xi}_{i}^{\mathrm{lf}}\,{=}\,(\xi_{i}^{\mathrm{lf}},2)$ , respectively.
+Assuming conditional independence of all observations given the latent function values  $\mathbf{\tilde{g}}=[(\mathbf{\tilde{g}}^{\mathrm{hf}})^{\top},(\mathbf{\tilde{g}}^{\mathrm{lf}})^{\top}]^{\top}$ , where
+ $\mathbf{\tilde{g}}^{\mathrm{hf}}=[\tilde{g}(\tilde{\xi}_{1}^{\mathrm{hf}}),\dots,\tilde{g}(\tilde{\xi}_{n_{\mathrm{\Xi,hf}}}^{\mathrm{hf}})]^{\top}$ 
+and
+ $\mathbf{\tilde{g}}^{\mathrm{lf}}=[\tilde{g}(\tilde{\xi}_{1}^{\mathrm{lf}}),\dots,\tilde{g}(\tilde{\xi}_{n_{\mathrm{\Xi,lf}}}^{\mathrm{lf}})]^{\top}$ , the joint likelihood factorizes as
+
+ | 
+ |  $p(\mathcal{D}\mid\mathbf{g})=\prod_{(i,j)\in\mathcal{C}^{\mathrm{hf}}}\Phi\left(\frac{\tilde{g}(\tilde{\xi}^{\mathrm{hf}}_{i})-\tilde{g}(\tilde{\xi}^{\mathrm{hf}}_{j})}{\sqrt{2\sigma_{\mathrm{n}}^{2}}}\right)\\
+\cdot\prod_{(\xi_{i}^{\mathrm{lf}},y_{i}^{\mathrm{lf}})\in\mathcal{D}^{\mathrm{lf}}}\mathcal{N}\left(y_{i}^{\mathrm{lf}};\;\tilde{g}(\tilde{\xi}^{\mathrm{lf}}_{i}),\sigma_{\mathrm{n}}^{2}\right),$ 
+ | 
+ | (21)
+
+where preference observations are incorporated through the probit likelihood (9) and numerical observations through a Gaussian likelihood.
+As the joint likelihood is non-Gaussian, the posterior must be approximated, as in the single-fidelity preference GP case (Section III-A2).
+Specifically, we employ MCMC-based approximations.
+
+For the two-fidelity problem, we adopt the coregionalization matrix
+
+ | 
+ |  $B=\begin{bmatrix}\sigma_{\mathrm{hf}}^{2}&\rho\,\sigma_{\mathrm{hf}}\sigma_{\mathrm{lf}}\\
+\rho\,\sigma_{\mathrm{hf}}\sigma_{\mathrm{lf}}&\sigma_{\mathrm{lf}}^{2}\end{bmatrix},$ 
+ | 
+ | (22)
+
+where  $\rho\in[0,1)$  and  $\sigma_{\mathrm{hf}},\sigma_{\mathrm{lf}}\in\mathbb{R}^{+}$  are hyperparameters.
+This ensures that  $B$  is positive definite.
+
+We place a  $\operatorname{Beta}(\alpha,\beta)$  prior on  $\rho$  with  $\alpha>\beta$ , biasing the distribution toward values near  $1$  to promote information transfer from low to high fidelity when only low-fidelity data have been collected.
+
+IV-B Multi-Modal AR1 GP Surrogates
+
+In contrast to the intrinsic coregionalization approach, the AR1 scheme (cf. Section III-B2) incorporates data of different modalities hierarchically through a two-step process.
+We first condition a standard GP (4) on the numerical low-fidelity observations in the dataset  $\mathcal{D}^{\mathrm{lf}}$  to obtain the low-fidelity model  $g^{\mathrm{lf}}(\xi)$ .
+Next, we use the low-fidelity GP model to predict the mean and variance at the inputs  $\Xi^{\mathrm{hf}}$ , where high-fidelity comparative evaluations were performed.
+For sampling-based inference via MCMC methods, these predicted statistics are computed empirically.
+
+The high-fidelity model, which integrates both numerical and preferential data, is then expressed as
+
+ | 
+ |  $g^{\mathrm{hf}}(\xi)=g^{\mathrm{lf}}(\xi)+\delta(\xi),$ 
+ | 
+ | (23)
+
+where  $\delta$  is a preference-based GP, and, in contrast to (III-B2), we omit the scaling parameter  $\rho$ .
+This omission is justified because the scale of  $g^{\mathrm{hf}}$  is negligible when conditioned only on comparative data, making  $\rho$  redundant with the scaling parameter of the  $\delta$ -GP kernel.
+
+It remains to infer the hyperparameters of the  $\delta$ -GP, as well as the vector of latent values  $\bm{\delta}$ , where  $[\bm{\delta}]_{i}=\delta(\xi^{\mathrm{hf}}_{i}),\,i=1,\dots,n_{\Xi}^{\mathrm{hf}}$  using MCMC sampling from the joint posterior
+
+ | 
+ |  $p(\bm{\delta},\theta\mid\mathcal{D}^{\mathrm{hf}})\propto p(\mathcal{D}^{\mathrm{hf}}\mid\bm{\delta},\theta)\;p(\bm{\delta}\mid\theta)\;p(\theta),$ 
+ | 
+ | (24)
+
+where  $p(\theta)$  is the prior over hyperparameters,  $p(\bm{\delta}\mid\theta)$  is the zero-mean GP prior, and  $p(\mathcal{D}^{\mathrm{hf}}\mid\bm{\delta},\theta)$  is the likelihood of the observed preference relations in  $\mathcal{D}^{\mathrm{hf}}$ .
+The likelihood for each comparison  $c=(i,j)\in C^{\mathrm{hf}}$  is computed as
+
+ | 
+ |  $p(c\mid\delta(\xi^{\mathrm{hf}}_{i}),\delta(\xi^{\mathrm{hf}}_{j}))=\\
+\iiint\mathbf{1}_{\{g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{i})+\delta(\xi^{\mathrm{hf}}_{i})+\varepsilon_{i}\geq g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{j})+\delta(\xi^{\mathrm{hf}}_{j})+\varepsilon_{j}\}}(\varepsilon_{i},\varepsilon_{j},\mathbf{g}^{\mathrm{lf}})\\
+p\big(g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{i}),g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{j})\big)\,p(\varepsilon_{i})\,p(\varepsilon_{j})\,\mathrm{d}\varepsilon_{i}\,\mathrm{d}\varepsilon_{j}\,\mathrm{d}\mathbf{g}^{\mathrm{lf}},$ 
+ | 
+ | (25)
+
+where  $\varepsilon_{i},\varepsilon_{j}\sim\mathcal{N}(0,\sigma_{\mathrm{n}}^{2})$  represent independent additive noise accounting for inconsistencies in human decisions, and  $\sigma_{\mathrm{n}}$  is a hyperparameter of the model.
+By introducing  $\eta=g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{j})-g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{i})+\varepsilon_{j}-\varepsilon_{i}$  with  $\eta\sim\mathcal{N}(\mathbb{E}\left[g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{j})\right]-\mathbb{E}\left[g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{i})\right],\mathbb{C}\mathrm{ov}\left[g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{j})-g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{i})\right]+2\sigma_{\mathrm{n}}^{2})$ , (25) simplifies to
+
+ | 
+ |  $p(c\mid\delta(\xi^{\mathrm{hf}}_{i}),\delta(\xi^{\mathrm{hf}}_{j}))=\int\mathbf{1}_{\{\delta(\xi^{\mathrm{hf}}_{i})-\delta(\xi^{\mathrm{hf}}_{j})\geq\eta\}}(\eta)p(\eta)\,\mathrm{d}\eta\\
+=\Phi\left(\frac{\delta(\xi^{\mathrm{hf}}_{i})+\mathbb{E}\left[g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{i})\right]-\delta(\xi^{\mathrm{hf}}_{j})-\mathbb{E}\left[g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{j})\right]}{\sqrt{\mathbb{C}\mathrm{ov}\left[g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{j})-g^{\mathrm{lf}}(\xi^{\mathrm{hf}}_{i})\right]+2\sigma_{\mathrm{n}}^{2})}}\right),$ 
+ | 
+ | (26)
+
+where  $\Phi$ , as previously, denotes the cumulative distribution function of the standard normal distribution.
+
+Finally, we compute the posterior distribution under the multi-modal AR1 model using MCMC methods, as described in Section III-A2.
+
+V Example: Personalized Automated Driving
+
+While automated driving systems can be designed mainly based on clearly defined, numerically tractable objectives — such as minimizing travel time, reducing energy consumption, or maintaining desired safe distances from other vehicles — they often must also account for more subjective goals, including passenger comfort [33], perceived safety, or driving style.
+
+In this work, we focus on the task of tuning an automated driving system according to individual passenger preferences, building on our previous study [13].
+The system employs an optimization-based trajectory planner followed by a trajectory tracking controller.
+At each planning stage  $k$ , the planned trajectory  $\hat{\tau}^{*}_{k}$  is obtained as the solution of an optimal control problem.
+For details regarding the vehicle model and the formulation of the optimal control problem, we refer the reader to [13].
+
+To adapt the driving style to individual preferences, we learn parameters of the trajectory planner — specifically, the weights of the cost function of the underlying optimal control problem — using multi-modal multi-fidelity BO, as illustrated in Figure 1.
+In particular, we optimize the weights associated with positive and negative longitudinal acceleration, lateral acceleration, longitudinal jerk, and lateral jerk, resulting in  $n_{\xi}=5$  parameters.
+
+Fig. 2: Left: Black and green areas show the  $2\sigma$  credible intervals of the heteroscedastic Gaussian processes modeling observed human driver trajectories. The black model, trained on a range of drivers, serves as a low-fidelity model, while the green model, trained on one driver, is utilized to simulate high-fidelity preferences of a passenger for method evaluation. In each comparison, the simulated passenger prefers the trajectory that better aligns with the green model. Right: Overview of the track layout.
+
+To facilitate sample-efficient learning, we construct a low-fidelity model of the human decision-making process from observed trajectories of human drivers.
+Specifically, we proceed as in our previous work [13], and model the range of observed velocity profiles using a heteroscedastic GP [34], see
+the black shaded area in Figure 2.
+The resulting low-fidelity model of the human decision-making process is then expressed as the likelihood of a simulated trajectory under this probabilistic model.
+This low-fidelity model provides a numerical approximation of human preferences, which can be combined with high-fidelity preferential feedback in the proposed multi-modal multi-fidelity BO framework.
+
+In the following, we evaluate our method using a simulated passenger, where the true objective function underlying their preferences is known.
+This is necessary for a quantitative evaluation using regret as a performance measure. Regret plots cannot be generated in realistic settings, where the true objective guiding the preferences is unknown.
+High-fidelity preferential feedback is modeled using a heteroscedastic GP trained on a distinct set of trajectories from a single driver, as indicated by the green shaded area in Figure 2.
+
+To evaluate our proposed multi-modal multi-fidelity surrogates, we compare (i) standard preferential BO using a preferential GP surrogate model (cf. Section III-A2), (ii) multi-modal multi-fidelity BO based on the proposed multi-modal ICM surrogate (cf. Section IV-A), and (iii) multi-modal multi-fidelity BO based on the proposed multi-modal AR1 surrogate (cf. Section IV-B).
+For the multi-modal methods, the optimization is split into a low-fidelity phase, where numerical observations of the low-fidelity objective are collected, and a high-fidelity phase, where the high-fidelity objective is optimized based on preferential feedback.
+
+All three procedures use the expected utility of the best option (EUBO) acquisition function [31] to propose new comparison candidates during the high-fidelity phase.
+The multi-fidelity methods additionally employ the integral predictive variance (IPV) acquisition function [32] during the first 80 episodes of the low-fidelity phase, followed by 20 episodes using expected improvement (EI) [8].
+This choice is consistent with the strategy outlined in Section III-D, which involves mainly using exploration-intensive acquisition functions during the low-fidelity phase.
+
+For all methods, posterior samples are drawn using the Pyro [35] implementation of the NUTS algorithm [36], an extension of the Hamiltonian Monte Carlo (HMC) MCMC algorithm.
+
+Fig. 3: Regret of the recommended parameters  $\xi^{*}_{n}$  — obtained by maximizing the posterior mean of the surrogate model — after each episode of the BO procedure. Shaded areas show the total range observed over five trials. Regret is computed using the true objective function  $G(\xi)$  underlying the preferences of the simulated passenger.
+
+Figure 3 shows the regret of the three procedures over the course of the optimization runs.
+Regret is computed as the difference in performance between the trajectory induced by the best parameter recommendation after each episode — obtained by maximizing the posterior mean of the surrogate — and the best possible trajectory under the known objective.
+Both proposed multi-fidelity methods clearly outperform the single-fidelity preferential Bayesian optimization, benefiting from successful information transfer from the preceding low-fidelity evaluations.
+
+In fact, the single-fidelity baseline requires approximately 10 to 15 high-fidelity episodes to reach regret scores that the proposed multi-modal multi-fidelity models achieve solely with low-fidelity data, before observing a single high-fidelity preference.
+Since each high-fidelity episode corresponds to a pair of closed-loop experiments, this corresponds to 20 to 30 closed-loop experiments.
+
+In our evaluation, the autoregressive (AR1) structure achieves more consistent results and outperforms the ICM.
+We conjecture that this is due to the simpler and hierarchical correlation structure of the AR1 model, which naturally aligns with our setting.
+In contrast, the correlation between fidelities in the ICM is more sensitive to variability in hyperparameter inference, which may lead to inconsistent performance across episodes.
+This arises from the fact that the ICM does not a priori assume a hierarchical relation between the data sources, but treats them on equal footing.
+The correlation structure must therefore be inferred from the data via hyperparameter estimation of the coregionalization matrix.
+While this provides greater flexibility in modeling complex correlations compared to the AR1 model, accurately identifying the correlation structure from limited data can be challenging.
+
+Fig. 4: Trajectories sampled during the high-fidelity phases of each method, aggregated across all five experimental trials.
+
+Finally, a similar trend can be observed when comparing the parameters queried by each method in every episode, rather than just the regret of the best recommendation over the episodes.
+We emphasize that, in human-involved controller tuning, performance across all sampled comparisons is important: the human decision maker may experience discomfort when evaluating inferior parameterizations.
+Consequently, following our previous work [13], we also examine the trajectories resulting from the parameters sampled across all high-fidelity episodes.
+As shown in Figure 4, the results indicate that the multi-fidelity structure significantly focuses the preference queries and reduces frequent sampling of inferior parameters.
+
+VI Conclusion
+
+Efficiently tuning controllers based on human preferences requires integrating additional information sources to minimize costly human feedback.
+This work presents a framework for multi-modal, multi-fidelity Bayesian optimization that integrates numerical and preferential data to enable efficient learning of controller parameters.
+Extending classical multi-fidelity Gaussian process formulations, we propose two surrogate model structures — a coregionalization-based model and a hierarchical autoregressive AR1 model — capable of jointly representing numerical evaluations and pairwise preference feedback.
+Both surrogate structures facilitate information transfer across fidelities and modalities, thereby substantially improving data efficiency in settings where high-fidelity human feedback is limited.
+
+The framework is demonstrated on a personalized automated driving task, where controller parameters are adapted to individual passenger preferences.
+The results indicate that both multi-modal, multi-fidelity surrogate models outperform standard preference-only Bayesian optimization by achieving faster and more consistent adaptation of the driving style.
+Among the two approaches, the AR1 structure exhibits particularly robust performance, suggesting that hierarchical formulations offer advantages when combining heterogeneous data modalities.
+
+Finally, although demonstrated in automated driving, the proposed framework is general in nature and directly applicable to a wide range of controller tuning tasks involving human preferences, including exoskeletons, assistive robotics, autonomous driving, and other human-centered applications.
+
+References
+
+[1]
+A. Marco, P. Hennig, J. Bohg, S. Schaal, and S. Trimpe (2016)
+
+Automatic LQR tuning based on Gaussian process global optimization.
+
+In IEEE Int. Conf. Robot. and Autom.,
+
+pp. 270–277.
+
+External Links: Document
+
+Cited by: §I.
+
+[2]
+F. Berkenkamp, A. P. Schoellig, and A. Krause (2016)
+
+Safe controller optimization for quadrotors with Gaussian processes.
+
+In IEEE Int. Conf. Robot. and Autom.,
+
+pp. 491–496.
+
+External Links: Document
+
+Cited by: §I.
+
+[3]
+D. Piga, M. Forgione, S. Formentin, and A. Bemporad (2019)
+
+Performance-oriented model learning for data-driven MPC design.
+
+IEEE Control Syst. Lett. 3 (3), pp. 577–582.
+
+External Links: Document
+
+Cited by: §I.
+
+[4]
+S. Hirt, M. Pfefferkorn, A. Mesbah, and R. Findeisen (2024)
+
+Stability-informed Bayesian optimization for MPC cost function learning.
+
+IFAC-PapersOnLine 58 (18), pp. 208–213.
+
+External Links: Document
+
+Cited by: §I.
+
+[5]
+S. Hirt, M. Pfefferkorn, and R. Findeisen (2024)
+
+Safe and stable closed-loop learning for neural-network-supported model predictive control.
+
+In IEEE Conf. Decis. Control,
+
+pp. 4764–4770.
+
+External Links: Document
+
+Cited by: §I.
+
+[6]
+P. Holzmann, M. Pfefferkorn, J. Peters, and R. Findeisen (2024)
+
+Learning energy-efficient trajectory planning for robotic manipulators using Bayesian optimization.
+
+In Eur. Control Conf.,
+
+pp. 1374–1379.
+
+External Links: Document
+
+Cited by: §I.
+
+[7]
+S. Hirt, L. Theiner, M. Pfefferkorn, and R. Findeisen (2025)
+
+A hierarchical surrogate model for efficient multi-task parameter learning in closed-loop control.
+
+In IEEE Conf. Decis. Control,
+
+pp. 4578–4585.
+
+External Links: Document
+
+Cited by: §I.
+
+[8]
+R. Garnett (2023)
+
+Bayesian Optimization.
+
+ Cambridge Univers. Press.
+
+Cited by: §I,
+§III-C,
+§V.
+
+[9]
+C. E. Rasmussen and C. K. I. Williams (2006)
+
+Gaussian processes for machine learning.
+
+ MIT Press.
+
+Cited by: §I,
+§III-A1,
+§III-A1,
+§III-A2,
+§III-A.
+
+[10]
+K. A. Ingraham, M. Tucker, A. D. Ames, E. J. Rouse, and M. K. Shepherd (2023)
+
+Leveraging user preference in the design and evaluation of lower-limb exoskeletons and prostheses.
+
+Curr. Opin. Biomed. Eng. 28, pp. 100487.
+
+External Links: Document
+
+Cited by: §I.
+
+[11]
+L. Roveda, L. Mantovani, M. Maccarini, F. Braghin, and D. Piga (2023)
+
+Optimal physical human–robot collaborative controller with user-centric tuning.
+
+Control Eng. Pract. 139, pp. 105621.
+
+External Links: Document
+
+Cited by: §I.
+
+[12]
+M. Zhu, A. Bemporad, and D. Piga (2021)
+
+Preference-based MPC calibration.
+
+In Eur. Control Conf.,
+
+pp. 638–645.
+
+External Links: Document
+
+Cited by: §I.
+
+[13]
+L. Theiner, S. Hirt, A. Steinke, and R. Findeisen (2025)
+
+Exploiting prior knowledge in preferential learning of individualized autonomous vehicle driving styles.
+
+In Eur. Control Conf.,
+
+pp. 2217–2222.
+
+External Links: Document
+
+Cited by: §I,
+§V,
+§V,
+§V.
+
+[14]
+J. González, Z. Dai, A. Damianou, and N. D. Lawrence (2017)
+
+Preferential Bayesian optimization.
+
+In Int. Conf. Mach. Learn.,
+
+pp. 1282–1291.
+
+Cited by: §I.
+
+[15]
+W. Chu and Z. Ghahramani (2005)
+
+Preference learning with Gaussian processes.
+
+In Int. Conf. Mach. Learn.,
+
+pp. 137–144.
+
+External Links: Document
+
+Cited by: §I,
+§III-A2,
+§III-A2.
+
+[16]
+E. Brochu, N. d. Freitas, and A. Ghosh (2007)
+
+Active preference learning with discrete choice data.
+
+In Adv. Neural Inf. Process. Syst.,
+
+Vol. 20, pp. 409–416.
+
+Cited by: §I.
+
+[17]
+M. C. Kennedy and A. O’Hagan (2000)
+
+Predicting the output from a complex computer code when fast approximations are available.
+
+Biometrika 87 (1), pp. 1–13.
+
+Cited by: §I,
+§III-B2.
+
+[18]
+M. Poloczek, J. Wang, and P. Frazier (2017)
+
+Multi-information source optimization.
+
+In Adv. Neural Inf. Process. Syst.,
+
+Vol. 30.
+
+Cited by: §I,
+§III-D.
+
+[19]
+A. I. J. Forrester, A. Sóbester, and A. J. Keane (2007)
+
+Multi-fidelity optimization via surrogate modelling.
+
+Proc. R. Soc. A 463, pp. 3251–3269.
+
+Cited by: §I.
+
+[20]
+K. Swersky, J. Snoek, and R. P. Adams (2013)
+
+Multi-Task Bayesian optimization.
+
+In Adv. Neural Inf. Process. Syst.,
+
+Vol. 26.
+
+Cited by: §I,
+§III-B1,
+§III-B1,
+§III-D.
+
+[21]
+Y. Zhao, M. Pfefferkorn, M. Templer, and R. Findeisen (2025)
+
+Efficient learning of vehicle controller parameters via multi-fidelity Bayesian optimization: from simulation to experiment.
+
+In IEEE Intell. Veh. Symp.,
+
+pp. 1697–1704.
+
+Cited by: §I,
+§III-D.
+
+[22]
+Y. Zhao, M. Pfefferkorn, M. Templer, D. Töpfer, and R. Findeisen (2026)
+
+Cautious learning of vehicle controller parameters via constrained multi-fidelity Bayesian optimization.
+
+In Eur. Control Conf.,
+
+Cited by: §I,
+§III-D.
+
+[23]
+S. He, A. von Rohr, D. Baumann, J. Xiang, and S. Trimpe (2025)
+
+Simulation-aided policy tuning for black-box robot learning.
+
+IEEE Trans. Robot. 41, pp. 2533–2548.
+
+External Links: Document
+
+Cited by: §I.
+
+[24]
+M. Nobar, J. Keller, A. Forino, J. Lygeros, and A. Rupenyan (2026)
+
+Guided multi-fidelity Bayesian optimization for data-driven controller tuning with digital twins.
+
+IEEE Robot. Autom. Lett.  ().
+
+Note: to be published
+
+External Links: Document
+
+Cited by: §I,
+§III-D.
+
+[25]
+M. Fan, B. Yoon, E. Dougherty, N. Urban, F. Alexander, R. Arróyave, and X. Qian (2024)
+
+Multi-fidelity Bayesian optimization with multiple information sources of input-dependent fidelity.
+
+In Conf. Uncert. Artif. Intell.,
+
+pp. 1271–1293.
+
+Cited by: §I.
+
+[26]
+P. Mikkola, J. Martinelli, L. Filstroff, and S. Kaski (2023)
+
+Multi-fidelity Bayesian optimization with unreliable information sources.
+
+In Int. Conf. Artif. Intell. Stat.,
+
+pp. 7425–7454.
+
+Cited by: §I.
+
+[27]
+L. Brevault, M. Balesdent, and A. Hebbal (2020)
+
+Overview of Gaussian process based multi-fidelity techniques with variable relationship between fidelities, application to aerospace systems.
+
+Aerosp. Sci. Technol. 107, pp. 106339.
+
+External Links: Document
+
+Cited by: §III-B.
+
+[28]
+E. V. Bonilla, K. M. A. Chai, and C. K. I. Williams (2007)
+
+Multi-task Gaussian process prediction.
+
+In Adv. Neural Inf. Process. Syst.,
+
+Vol. 20, pp. 153–160.
+
+Cited by: §III-B1.
+
+[29]
+M. A. Álvarez, L. Rosasco, and N. D. Lawrence (2012)
+
+Kernels for vector-valued functions: a review.
+
+Found. Trends Mach. Learn. 4 (3).
+
+Cited by: §III-B1.
+
+[30]
+Z. J. Lin, R. Astudillo, P. Frazier, and E. Bakshy (2022)
+
+Preference exploration for efficient Bayesian optimization with multiple outcomes.
+
+In Int. Conf. Artif. Intell. Stat.,
+
+pp. 4235–4258.
+
+Cited by: §III-C.
+
+[31]
+R. Astudillo, Z. J. Lin, E. Bakshy, and P. Frazier (2023)
+
+qEUBO: a decision-theoretic acquisition function for preferential Bayesian optimization.
+
+In Int. Conf. Artif. Intell. Stat.,
+
+pp. 1093–1114.
+
+Cited by: §III-C,
+§V.
+
+[32]
+S. Seo, M. Wallat, T. Graepel, and K. Obermayer (2000)
+
+Gaussian process regression: active data selection and test point rejection.
+
+In IEEE-INNS-ENNS Int. Joint Conf. Neural Networks,
+
+Vol. 3, pp. 241–246.
+
+External Links: Document
+
+Cited by: §III-D,
+§V.
+
+[33]
+A. Steinke (2025)
+
+Optimizing motion comfort in automated driving: motion sickness reduction and augmented trajectory planning.
+
+Ph.D. Thesis, Technische Universität Darmstadt, Darmstadt.
+
+External Links: Document
+
+Cited by: §V.
+
+[34]
+K. Kersting, C. Plagemann, P. Pfaff, and W. Burgard (2007)
+
+Most likely heteroscedastic Gaussian process regression.
+
+In Int. Conf. Mach. Learn.,
+
+pp. 393–400.
+
+Cited by: §V.
+
+[35]
+E. Bingham, J. P. Chen, M. Jankowiak, F. Obermeyer, N. Pradhan, T. Karaletsos, R. Singh, P. Szerlip, P. Horsfall, and N. D. Goodman (2019)
+
+Pyro: deep universal probabilistic programming.
+
+J. Mach. Learn. Res. 20 (28), pp. 1–6.
+
+Cited by: §V.
+
+[36]
+M. D. Homan and A. Gelman (2014)
+
+The No-U-turn sampler: adaptively setting path lengths in Hamiltonian Monte Carlo.
+
+J. Mach. Learn. Res. 15 (1), pp. 1593–1623.
+
+Cited by: §V.
+
+    Experimental support, please
+    view the build logs
+    for errors. Generated by
+
+        L
+        A
+        T
+        E
+
+      xml
+
+    .
+
+Instructions for reporting errors
+
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+
+Click the "Report Issue" (
+
+          ) button, located in the page header.
+
+Tip: You can select the relevant text first, to include it in your report.
+
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+
+        We gratefully acknowledge support from our major funders,
+        member institutions, ,
+        and all contributors.
+
+        About ·
+        Help ·
+        Contact ·
+        Subscribe ·
+        Copyright ·
+        Privacy ·
+        Accessibility ·
+        Operational Status (opens in new tab)
+

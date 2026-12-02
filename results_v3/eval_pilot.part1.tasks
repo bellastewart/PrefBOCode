@@ -1,0 +1,14 @@
+--problem CRE31 --g chebyshev --a held_back --lam 4 --constrained --target-err 0.3 --method ours_v2_beta1 --seed 0 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE31 --g chebyshev --a held_back --lam 4 --constrained --target-err 0.3 --method sim_design_composite_v2_beta1 --seed 0 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE32 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 1 --constrained --target-err 0.3 --method pbo_v2_beta1_feasoracle --seed 0 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE24 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 2 --constrained --target-err 0.3 --method pbo_eubo --seed 0 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE31 --g chebyshev --a held_back --lam 4 --constrained --target-err 0.3 --method pbo_v2_beta1 --seed 1 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE32 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 1 --constrained --target-err 0.3 --method ours_v2_beta1 --seed 1 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE32 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 1 --constrained --target-err 0.3 --method sim_design_composite_v2_beta1 --seed 1 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE24 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 2 --constrained --target-err 0.3 --method pbo_v2_beta1_feasoracle --seed 1 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE31 --g chebyshev --a held_back --lam 4 --constrained --target-err 0.3 --method pbo_eubo --seed 2 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE32 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 1 --constrained --target-err 0.3 --method pbo_v2_beta1 --seed 2 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE24 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 2 --constrained --target-err 0.3 --method ours_v2_beta1 --seed 2 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE24 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 2 --constrained --target-err 0.3 --method sim_design_composite_v2_beta1 --seed 2 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE31 --g chebyshev --a held_back --lam 4 --constrained --target-err 0.3 --method bope --seed 1 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval
+--problem CRE32 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 1 --constrained --target-err 0.3 --method oracle --seed 0 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval

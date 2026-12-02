@@ -1,0 +1,44 @@
+audit: 20 logs, 2 task(s) in /pscratch/sd/i/istewart/prefbo_runs/v2_E5_da4_NS10d
+
+[WARN] A. Ground truth (U, regret, optimum, reference levels)
+   WARN RE37/chebyshev/bump[0,1,2,3]/lam=1/lift20/err=0.3/b150: boundary optimum — 11/20 coordinates of x* on a bound; best cube corner has regret 5.7 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   NA   the lift matrix is not in the logs (field to add: `lift_matrix`)
+   NA   RE37/chebyshev/bump[0,1,2,3]/lam=1/lift20/err=0.3/b150: LIFTED ground truth is verified against pmpbo's matrix only — the matrix is not in the logs and its random stream is not fixed by the written definition; it was read from the code snapshot bdad7f6e3f9c (the audit's replica of the generator differs from it by 0.0e+00)
+   NA   RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b150: LIFTED ground truth is verified against pmpbo's matrix only — the matrix is not in the logs and its random stream is not fixed by the written definition; it was read from the code snapshot bdad7f6e3f9c (the audit's replica of the generator differs from it by 0.0e+00)
+   PASS × 25
+
+[WARN] B. Simulated human (calibration, orientation, dependence, query quality)
+   WARN RE37/chebyshev/bump[0,1,2,3]/lam=1/lift20/err=0.3/b150: for 1 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b150: for 1 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   PASS × 6
+
+[PASS] C. Information access and budgets
+   NA   λ-invariance of methods without design comparisons: no such method was run independently at two values of λ in this directory
+   PASS × 4
+
+[WARN] D. Completeness, balance, mixtures
+   WARN method ours_v2_beta1: its configuration differs between the tasks of this directory (fields ['n_init_sim']; one configuration per task) — rows of different tasks are not the same method setting
+   WARN run options vary within the directory: {'n_init_sim': ['200', '500']}
+   PASS × 7
+
+[WARN] E. Model health
+   WARN RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b150: amplitude shrinkage at the final checkpoint for 1 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   NA   hyperparameter bounds/priors are not logged: pile-up at the directory-wide extreme is used as a proxy for 'at bound'
+   NA   identical-queries-across-λ: only one λ per method in this directory
+   NA   fields absent from the logs that would make model-health checks direct: `hyperparameters` (kernel hyperparameters after every fit, with their bounds/priors); `fit_log` (per-fit convergence flag, iterations, gradient norm); `env` (OMP/MKL thread env, hostname, device)
+   PASS × 1
+
+[NA  ] F. Determinism (reruns)
+   NA   determinism not checked in this invocation (use --rerun K --code-dir DIR)
+   PASS × 0
+
+[WARN] G. Statistics (independent recomputation)
+   WARN 2 different tasks in this directory share λ = 1 (RE37/chebyshev/bump[0,1,2,3]/lam=1/lift20/err=0.3/b150; RE37/chebyshev/bump[0,1,2,3]/lam=1/lift50/err=0.3/b150): a summary or figure keyed by (λ, method) would overwrite or pool runs of different tasks — check the project's summary with --diff-summary
+   NA   no project summary given (--diff-summary FILE): the audit's tables were not diffed against the project's
+   PASS × 1
+
+[NA  ] H. Metamorphic tests on the code
+   NA   metamorphic tests not run in this invocation (use --meta --code-dir DIR, or --meta-only)
+   PASS × 0
+
+AUDIT WARN: 0 FAIL, 0 CANNOT AUDIT, 7 WARN. Report: reports/v2E/v2_E5_da4_NS10d.md

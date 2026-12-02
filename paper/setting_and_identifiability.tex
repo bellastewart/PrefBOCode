@@ -1,0 +1,2029 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Draft of: problem setting, identifiability (P1), separation from
+% outcome-only methods (T2a), separation from simulator-free preferential BO
+% (T2b), and the role of outcome comparisons.
+% Revision 3 (2026-11-30), after referee reports notes/05, notes/08, notes/10.
+% Plain article class for now; to be ported to the ICML 2027 template.
+% Citation status is recorded entry by entry in the bibliography.
+% ---------------------------------------------------------------------------
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\Hx}{\cH_{x}}
+\newcommand{\Hy}{\cH_{y}}
+\newcommand{\Ha}{\cH_{a}}
+\newcommand{\kx}{k_{x}}
+\newcommand{\ky}{k_{y}}
+\newcommand{\ka}{k_{a}}
+\newcommand{\kpa}{\kappa_{a}}
+\newcommand{\Bh}{B_{h}}
+\newcommand{\Bg}{B_{g}}
+\newcommand{\Ba}{B_{a}}
+\newcommand{\cS}{c_{\mathrm{S}}}
+\newcommand{\cO}{c_{\mathrm{O}}}
+\newcommand{\cD}{c_{\mathrm{D}}}
+\newcommand{\NS}{N_{\mathrm{S}}}
+\newcommand{\NO}{N_{\mathrm{O}}}
+\newcommand{\ND}{N_{\mathrm{D}}}
+\newcommand{\sS}{\mathsf{S}}
+\newcommand{\sO}{\mathsf{O}}
+\newcommand{\sD}{\mathsf{D}}
+\newcommand{\sA}{\mathsf{A}}
+\newcommand{\Ber}{\mathrm{Ber}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\xhat}{\hat{x}}
+\newcommand{\Tsep}{\Theta_{\mathrm{sep}}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+\title{Preferential Bayesian Optimization with Partially Measurable Preferences:\\
+Setting, Identifiability, and Separations (theory draft, revision 3)}
+\author{Draft of 2026-11-30 --- not for circulation}
+\date{}
+
+\begin{document}
+\emergencystretch=2em
+\maketitle
+
+\noindent\textbf{Status legend.} Statements labelled Lemma/Proposition/Theorem/Corollary are
+proved in full in this file. Statements labelled Fact are classical results that we use and
+cite but do not reprove; the verification status of each is recorded in the bibliography.
+Statements labelled Conjecture or ``conditional'' are \emph{not} proved here.
+Section~\ref{sec:open} lists the remaining doubts.
+
+\tableofcontents
+
+% ===========================================================================
+\section{Problem setting}\label{sec:setting}
+% ===========================================================================
+
+\subsection{Objects}
+
+Let $\cX\subset\R^{d}$ be a compact design space and $\cY\subset\R^{m}$ a compact outcome
+region. For a continuous positive semi-definite kernel $k$ on a compact set $Z$ we write
+$\cH_k(Z)$ for its reproducing-kernel Hilbert space (RKHS), $\|\cdot\|_{k}$ for its norm, and
+\[
+  d_k(z,z') \;:=\; \|k(\cdot,z)-k(\cdot,z')\|_{k}
+  \;=\;\sqrt{k(z,z)-2k(z,z')+k(z',z')}
+\]
+for the \emph{kernel (pseudo-)metric}; $\diam_k(A):=\sup_{z,z'\in A}d_k(z,z')$ for $A\subseteq Z$.
+We fix three kernels: $\kx$ on $\cX$, $\ky$ on $\cY$, and $\ka$ on $\cX$, and abbreviate
+$\Hx:=\cH_{\kx}(\cX)$, $\Hy:=\cH_{\ky}(\cY)$, $\Ha:=\cH_{\ka}(\cX)$.
+
+An \emph{instance} is a triple $\theta=(h,g,a)$ where
+\begin{itemize}[leftmargin=2em]
+\item $h=(h_1,\dots,h_m):\cX\to\R^{m}$ is the vector of \emph{measured outcomes};
+\item $g:\cY\to\R$ is the \emph{trade-off utility} over outcomes;
+\item $a:\cX\to\R$ is the \emph{unmeasured part} of the utility.
+\end{itemize}
+The \emph{total utility} of the instance and its optimal value are
+\begin{equation}\label{eq:U}
+  U_\theta(x)\;:=\;g\bigl(h(x)\bigr)+a(x),\qquad
+  U_\theta^{\star}:=\max_{x\in\cX}U_\theta(x),\qquad
+  \cX^{\star}_\theta:=\argmax_{x\in\cX}U_\theta(x).
+\end{equation}
+(The maximum exists under Assumption~\ref{ass:rkhs} because $U_\theta$ is continuous; see
+Lemma~\ref{lem:rkhs}. The maximiser need not be unique, so $\cX^\star_\theta$ is a set.)
+We write $\sigma(u):=1/(1+e^{-u})$ for the logistic link and $\logit:=\sigma^{-1}$.
+
+\subsection{Three query types}
+
+The learner interacts with the instance sequentially through three kinds of queries.
+\begin{center}
+\begin{tabular}{llll}
+\hline
+Query & Input & Response & Cost\\
+\hline
+Simulation ($\sS$) & $x\in\cX$ & $z=h(x)+\varepsilon\in\R^{m}$ & $\cS$\\
+Outcome comparison ($\sO$) & $(y,y')\in\cY\times\cY$ & $\Ber\bigl(\sigma(g(y)-g(y'))\bigr)$ & $\cO$\\
+Design comparison ($\sD$) & $(x,x')\in\cX\times\cX$ & $\Ber\bigl(\sigma(U_\theta(x)-U_\theta(x'))\bigr)$ & $\cD$\\
+\hline
+\end{tabular}
+\end{center}
+A response $1$ to an outcome comparison means ``$y\succ y'$''; a response $1$ to a design
+comparison means ``$x\succ x'$''. Thus
+\begin{equation}\label{eq:BT}
+  \P(y\succ y')=\sigma\bigl(g(y)-g(y')\bigr),\qquad
+  \P(x\succ x')=\sigma\bigl(U_\theta(x)-U_\theta(x')\bigr).
+\end{equation}
+The outcome profiles $y,y'$ in an outcome comparison are \emph{arbitrary} points of $\cY$: they
+need not have been simulated, and need not be achievable (i.e.\ need not lie in $h(\cX)$).
+The costs $\cS,\cO,\cD>0$ are known. In this paper both comparison types are answered by a
+(simulated) human, so $\cO$ and $\cD$ are both human costs; we keep them separate because a
+holistic design comparison is typically harder for a person than a comparison of outcome
+profiles.
+
+\subsection{Assumptions}
+
+\begin{assumption}[Regularity: known RKHSs and norm bounds]\label{ass:rkhs}
+The kernels $\kx,\ky,\ka$ are known, continuous, positive semi-definite, and normalised so
+that $\sup_z k(z,z)\le 1$. The constants $\Bh,\Bg,\Ba\ge 0$ are known, and
+\[
+  h_j\in\Hx,\ \ \|h_j\|_{\kx}\le \Bh\ \ (j=1,\dots,m),\qquad
+  g\in\Hy,\ \ \|g\|_{\ky}\le \Bg,\qquad
+  a\in\Ha,\ \ \|a\|_{\ka}\le \Ba .
+\]
+Moreover the outcome region contains every achievable outcome: $h(\cX)\subseteq\cY$.
+\end{assumption}
+
+\begin{assumption}[Lipschitz trade-off]\label{ass:lip}
+$g$ is $L$-Lipschitz on $\cY$ with respect to the Euclidean norm, with $L$ known:
+$|g(y)-g(y')|\le L\|y-y'\|_2$ for all $y,y'\in\cY$.
+\end{assumption}
+
+\begin{assumption}[Additivity]\label{ass:add}
+The decision-maker's utility for a design is $U_\theta(x)=g(h(x))+a(x)$ as in \eqref{eq:U}.
+Equivalently: there is an \emph{extended utility} $V(y,q):=g(y)+q$ on $\cY\times\R$,
+where $q\in\R$ is the level of the unmeasured qualities expressed in utility units, and a
+design $x$ is valued as the pair $(h(x),a(x))$, i.e.\ $U_\theta(x)=V\bigl(h(x),a(x)\bigr)$.
+\end{assumption}
+
+\begin{assumption}[Ceteris paribus outcome judgments]\label{ass:cp}
+An outcome comparison $(y,y')\in\cY\times\cY$ asks the decision-maker to compare two
+hypothetical alternatives that have outcome profiles $y$ and $y'$ and the \emph{same} level
+$q$ of the unmeasured qualities (``assume both are equally easy to make''). The response is
+$\Ber\bigl(\sigma(V(y,q)-V(y',q))\bigr)$ with $V$ the extended utility of
+Assumption~\ref{ass:add}. Concretely, we assume all three of the following.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Same trade-off function.} The function $g$ governing outcome comparisons in
+  \eqref{eq:BT} is the same $g$ that enters $U_\theta$ in \eqref{eq:U}.
+\item \emph{Hypothetical profiles.} \eqref{eq:BT} holds for every $(y,y')\in\cY\times\cY$,
+  including profiles outside $h(\cX)$.
+\item \emph{No leakage of unmeasured qualities.} The law of the response depends on the
+  query only through $(y,y')$. In particular, if $y=h(x)$ and $y'=h(x')$ are the (predicted or
+  simulated) outcomes of actual designs, the response does not depend on $a(x)$, $a(x')$.
+\end{enumerate}
+\end{assumption}
+
+Under additivity the common level $q$ cancels, $V(y,q)-V(y',q)=g(y)-g(y')$, which is why
+\eqref{eq:BT} does not mention $q$. The next lemma shows that this cancellation is
+\emph{equivalent} to additive separability: Assumption~\ref{ass:add} is exactly the condition
+under which a ceteris paribus question has an answer that does not depend on the unstated
+common level. (In measurable multi-attribute value theory this property is, we believe,
+called \emph{difference independence} \cite{dyersarin1979}; see also \cite{keeney1976}.
+Neither reference has been opened; the lemma is self-contained.)
+
+\begin{lemma}[Ceteris paribus questions are well posed iff the utility is additive]\label{lem:cp}
+Let $Q$ be a nonempty set and $V:\cY\times Q\to\R$ an arbitrary extended utility. Suppose a
+ceteris paribus comparison of $y$ and $y'$ at common level $q$ is answered with probability
+$\sigma(V(y,q)-V(y',q))$. The following are equivalent:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item for every $y,y'\in\cY$ the response probability does not depend on $q\in Q$;
+\item there are functions $g:\cY\to\R$ and $b:Q\to\R$ with $V(y,q)=g(y)+b(q)$ for all $(y,q)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(ii)$\Rightarrow$(i): $V(y,q)-V(y',q)=g(y)-g(y')$.
+(i)$\Rightarrow$(ii): since $\sigma$ is injective, (i) says $V(y,q)-V(y',q)$ does not depend
+on $q$. Fix $y_0\in\cY$, $q_0\in Q$ and set $g(y):=V(y,q_0)-V(y_0,q_0)$, $b(q):=V(y_0,q)$. Then
+$V(y,q)-V(y_0,q)=V(y,q_0)-V(y_0,q_0)=g(y)$, i.e.\ $V(y,q)=g(y)+b(q)$.
+\end{proof}
+
+\noindent Given (ii), one may reparametrise the unmeasured level as $b(q)$, which is the
+normalisation $V(y,q)=g(y)+q$ used in Assumption~\ref{ass:add}. Thus a general
+$U=G(h(x),a(x))$ with interactions is incompatible with Assumption~\ref{ass:cp} unless the
+question specifies the common level $q$; we leave that extension to future work.
+
+\begin{assumption}[Noise]\label{ass:noise}
+Let $\mathcal{F}_{t-1}$ be the $\sigma$-field generated by the learner's internal randomness
+and all queries and responses before round $t$, together with the query of round $t$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Simulation noise.} If round $t$ is a simulation of $x_t$, then
+  $z_t=h(x_t)+\varepsilon_t$ where, conditionally on $\mathcal{F}_{t-1}$, $\varepsilon_t$ has
+  law $\nu_{x_t}$; here $(\nu_x)_{x\in\cX}$ is a fixed measurable family of probability
+  measures on $\R^{m}$ with mean zero and $\sigma_{\sS}$-sub-Gaussian coordinates
+  ($\int e^{\lambda e_j}\,\nu_x(de)\le e^{\lambda^{2}\sigma_{\sS}^{2}/2}$ for all
+  $\lambda\in\R$, $j\le m$). The family $(\nu_x)$ does not depend on $(g,a)$. The constant $\sigma_{\sS}$ (or an upper bound on it) is known to the learner.
+\item \emph{Comparison noise.} If round $t$ is an outcome (resp.\ design) comparison, then
+  conditionally on $\mathcal{F}_{t-1}$ the response is Bernoulli with the success probability
+  in \eqref{eq:BT}. In particular, responses are conditionally independent given the queries,
+  and the decision-maker's preferences do not change over time.
+\end{enumerate}
+\end{assumption}
+
+\begin{assumption}[Optional: constraints]\label{ass:con}
+Constraints, if present, are additional measured outcomes: $c=(c_1,\dots,c_p):\cX\to\R^{p}$ with
+$c_i\in\Hx$, $\|c_i\|_{\kx}\le \Bh$, observed through the simulation query jointly with $h$,
+and the feasible set is $\{x:c(x)\le 0\}$, assumed nonempty. Then $U^\star_\theta$,
+$\cX^\star_\theta$ and the regret below are defined over the feasible set. \emph{No result in
+this file uses Assumption~\ref{ass:con}}; all statements below are for the unconstrained problem.
+\end{assumption}
+
+We denote by $\Theta$ the set of instances satisfying
+Assumptions~\ref{ass:rkhs}--\ref{ass:add}:
+\[
+  \Theta:=\Bigl\{(h,g,a):\ \|h_j\|_{\kx}\le\Bh\ \forall j,\ h(\cX)\subseteq\cY,\
+  \|g\|_{\ky}\le\Bg,\ \Lip(g)\le L,\ \|a\|_{\ka}\le\Ba\Bigr\}.
+\]
+
+Several results below (never Proposition~\ref{prop:P1} or Theorem~\ref{thm:T2a}) use the
+following structural hypothesis, which formalises ``the unmeasured part depends on few design
+variables''.
+
+\begin{assumption}[Low-dimensional unmeasured part on known coordinates]\label{ass:KA}
+There are a \emph{known} index set $\sA\subseteq\{1,\dots,d\}$ with $|\sA|=d_a$ and a continuous
+positive semi-definite kernel $\kpa$ on $\cX_{\sA}:=\{x_{\sA}:x\in\cX\}\subset\R^{d_a}$ with
+$\sup\kpa\le1$ such that $\ka(x,x')=\kpa(x_{\sA},x'_{\sA})$.
+\end{assumption}
+
+We record the elementary RKHS facts used repeatedly.
+
+\begin{lemma}[Basic RKHS facts]\label{lem:rkhs}
+Let $k$ be a continuous positive semi-definite kernel on a compact set $Z$ and
+$f\in\cH_k(Z)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $|f(z)|\le\|f\|_k\sqrt{k(z,z)}$ and $|f(z)-f(z')|\le\|f\|_k\,d_k(z,z')$ for all $z,z'$.
+\item $d_k$ is continuous on $Z\times Z$; hence $f$ is continuous, and for every $\eta>0$
+  there is a finite set $\cN_\eta\subseteq Z$ with $\min_{u\in\cN_\eta}d_k(z,u)\le\eta$ for
+  all $z\in Z$. The same holds for the maximum of finitely many kernel metrics on $Z$.
+\item For $B\ge 0$ and $z,z'\in Z$,
+  $\ \sup\{f(z)-f(z'):\|f\|_k\le B\}=B\,d_k(z,z')$. If $d_k(z,z')>0$ the supremum is attained
+  by $f_{z,z'}:=B\,\bigl(k(\cdot,z)-k(\cdot,z')\bigr)/d_k(z,z')$, which has $\|f_{z,z'}\|_k=B$.
+\item Under Assumption~\ref{ass:KA}, $d_{\ka}(x,x')=d_{\kpa}(x_{\sA},x'_{\sA})$, and every
+  $a\in\Ha$ has the form $a(x)=\tilde a(x_{\sA})$ with
+  $|\tilde a(u)-\tilde a(u')|\le\|a\|_{\ka}d_{\kpa}(u,u')$ and $|\tilde a|\le\|a\|_{\ka}$.
+  Conversely, if $\tilde a\in\cH_{\kpa}(\cX_{\sA})$ then $x\mapsto\tilde a(x_{\sA})$ belongs to
+  $\Ha$ with $\ka$-norm at most $\|\tilde a\|_{\kpa}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By the reproducing property, $f(z)=\langle f,k(\cdot,z)\rangle_k$ and
+$f(z)-f(z')=\langle f,k(\cdot,z)-k(\cdot,z')\rangle_k$; apply Cauchy--Schwarz and
+$\|k(\cdot,z)\|_k^{2}=k(z,z)$.
+(b) $d_k^{2}(z,z')=k(z,z)-2k(z,z')+k(z',z')$ is continuous because $k$ is, and vanishes on the
+diagonal. Continuity of $f$ follows from (a). The map $z\mapsto k(\cdot,z)$ from $Z$ to
+$\cH_k(Z)$ is continuous (its modulus is $d_k$), so its image is compact, hence totally
+bounded, and a totally bounded set has finite nets with centres in the set; this gives
+$\cN_\eta$. For finitely many kernels apply the same argument to the map into the product of
+the RKHSs with the maximum norm.
+(c) ``$\le$'' is (a). If $d_k(z,z')=0$ both sides are $0$. Otherwise
+$\|f_{z,z'}\|_k=B$ and
+$f_{z,z'}(z)-f_{z,z'}(z')=B\|k(\cdot,z)-k(\cdot,z')\|_k^{2}/d_k(z,z')=B\,d_k(z,z')$.
+(d) The identity for $d_{\ka}$ is immediate from the formula for $d_k^2$. If
+$x_{\sA}=x'_{\sA}$ then $d_{\ka}(x,x')=0$ and $a(x)=a(x')$ by (a), so $\tilde a$ is well
+defined on $\cX_{\sA}$; the two bounds are (a) again. For the converse,
+$\ka(x,x')=\langle\Phi(x),\Phi(x')\rangle$ with $\Phi(x):=\kpa(\cdot,x_{\sA})\in\cH_{\kpa}$ and
+$\tilde a(x_{\sA})=\langle\tilde a,\Phi(x)\rangle$; apply Fact~\ref{fact:feature} below.
+\end{proof}
+
+\noindent In particular, under Assumption~\ref{ass:rkhs}, $h$, $g$, $a$ and $U_\theta$ are
+continuous, so the maxima in \eqref{eq:U} exist; moreover $|h_j|\le\Bh$, $|g|\le\Bg$,
+$|a|\le\Ba$.
+
+\subsection{Learners and performance measures}
+
+\begin{definition}[Learner]\label{def:learner}
+Let $\cA\subseteq\{\sS,\sO,\sD\}$ be a set of allowed query types. An \emph{$\cA$-learner}
+consists of (i) an internal random seed $\omega$ with law $\mu$ on a standard Borel space,
+independent of everything else; (ii) for each round $t\ge1$ a measurable \emph{query rule}
+mapping $(\omega,o_1,\dots,o_{t-1})$ to a query $q_t$ of a type in $\cA$, where $o_s$ is the
+response to $q_s$; (iii) a \emph{stopping time} $\tau$ with respect to the filtration generated
+by $(\omega,o_1,\dots,o_t)_{t\ge0}$ and a measurable \emph{recommendation} $\xhat\in\cX$
+depending only on $(\omega,o_1,\dots,o_\tau)$. A learner with \emph{budget} $n$ is one with
+$\tau\equiv n$. For an instance $\theta$ (and the fixed noise family of
+Assumption~\ref{ass:noise}) we write $\P_\theta$, $\E_\theta$ for the joint law of
+$(\omega,o_1,o_2,\dots)$, which is well defined by the Ionescu-Tulcea theorem. $\NS,\NO,\ND$
+denote the (possibly random) numbers of simulation, outcome-comparison and
+design-comparison rounds $t\le\tau$.
+\end{definition}
+
+Randomised learners are thus allowed; a deterministic learner is the case where $\mu$ is a
+point mass.
+
+\paragraph{Performance measures.}
+\begin{itemize}[leftmargin=2em]
+\item \emph{Simple regret} of a recommendation: $r_\theta(\xhat):=U^\star_\theta-U_\theta(\xhat)\ge0$.
+  It is invariant under adding a constant to $U_\theta$.
+\item \emph{$(\epsilon,\delta)$-correctness.} A learner is \emph{$(\epsilon,\delta)$-correct on
+  $\Theta'\subseteq\Theta$} if for every $\theta\in\Theta'$, $\P_\theta(\tau<\infty)=1$ and
+  $\P_\theta\bigl(r_\theta(\xhat)\le\epsilon\bigr)\ge1-\delta$.
+\item \emph{Sample complexity:} the triple $(\NS,\NO,\ND)$. Our upper bounds are for learners
+  with deterministic, or deterministically bounded, counts; our lower bounds are on the \emph{expectation} of a count under a
+  specified instance of the class (hence also on its worst-case value).
+\item \emph{Total cost:} $\cS\NS+\cO\NO+\cD\ND$. \emph{Human effort:} $\NO+\ND$.
+\end{itemize}
+
+\subsection{Two special cases}\label{sec:special}
+
+\paragraph{Fully measured preferences ($a\equiv0$).}
+If $\Ba=0$ then $U_\theta=g\circ h$: the composite setting of preference exploration
+(BOPE~\cite{lin2022bope}). Design comparisons are then unnecessary: by
+Proposition~\ref{prop:P1}(ii)(a) below, simulations and outcome comparisons identify
+$g\circ h$ up to an additive constant, provided the graph of compared outcome pairs connects
+$h(\cX)$.
+
+\paragraph{No simulator ($m=0$).}
+If there are no measured outcomes, we take $\cY$ to be a single point, so that $g$ is a
+constant, simulations and outcome comparisons carry no information, and
+$U_\theta=a+\mathrm{const}$ with $a\in\Ha$: standard preferential BO on $\cX$ with kernel $\ka$
+\cite{xu2024principled,kayal2025bohf}. Only design comparisons remain.
+
+% ===========================================================================
+\section{Identifiability (P1)}\label{sec:ident}
+% ===========================================================================
+
+Identifiability concerns what could be learned from \emph{unlimited} data. We therefore
+replace samples by the population quantities they estimate.
+
+\begin{definition}[Population experiments and identification]\label{def:ident}
+For $\theta=(h,g,a)\in\Theta$ define
+\[
+  P^{\sO}_\theta(y,y'):=\sigma\bigl(g(y)-g(y')\bigr),\quad (y,y')\in\cY^2;\qquad
+  P^{\sD}_\theta(x,x'):=\sigma\bigl(U_\theta(x)-U_\theta(x')\bigr),\quad (x,x')\in\cX^2 .
+\]
+Let $Q_{\sO}\subseteq\cY^{2}$ and $Q_{\sD}\subseteq\cX^{2}$ be sets of pairs on which
+comparisons may be asked. An \emph{experiment} is a subset
+$\mathcal{E}\subseteq\{\sS,\ \sO(Q_{\sO}),\ \sD(Q_{\sD})\}$. Two instances $\theta,\theta'$ are
+\emph{$\mathcal{E}$-equivalent}, written $\theta\sim_{\mathcal{E}}\theta'$, if every query
+available in $\mathcal{E}$ has the same response law under $\theta$ and $\theta'$, that is:
+if $\sS\in\mathcal{E}$ then the law of $h(x)+\varepsilon$, $\varepsilon\sim\nu_x$, equals that
+of $h'(x)+\varepsilon$ for every $x$; if $\sO(Q_{\sO})\in\mathcal{E}$ then
+$P^{\sO}_\theta=P^{\sO}_{\theta'}$ on $Q_{\sO}$; if $\sD(Q_{\sD})\in\mathcal{E}$ then
+$P^{\sD}_\theta=P^{\sD}_{\theta'}$ on $Q_{\sD}$. A functional $\psi$ on $\Theta$ is
+\emph{identified by $\mathcal{E}$} if $\theta\sim_{\mathcal{E}}\theta'$ implies
+$\psi(\theta)=\psi(\theta')$.
+\end{definition}
+
+\noindent Because $\nu_x$ has mean zero, $\sS$-equivalence holds iff $h=h'$ on $\cX$. Because
+$\sigma$ is a bijection from $\R$ onto $(0,1)$, knowing a comparison probability is the same
+as knowing the corresponding utility difference: $g(y)-g(y')=\logit P^{\sO}_\theta(y,y')$ and
+$U_\theta(x)-U_\theta(x')=\logit P^{\sD}_\theta(x,x')$. Any learner's transcript law depends on
+$\theta$ only through the response laws, so no learner restricted to the queries in
+$\mathcal{E}$ can distinguish $\mathcal{E}$-equivalent instances, with any amount of data.
+
+For a set of pairs $Q\subseteq Z^{2}$ let $G(Q)$ be the undirected graph on $Z$ in which
+$z,z'$ are adjacent iff $(z,z')\in Q$ or $(z',z)\in Q$.
+
+\begin{definition}[Overlap condition]\label{def:overlap}
+Fix $h$ with $h(\cX)\subseteq\cY$. We say that \emph{$(\ky,\ka)$ overlap along $h$} if there
+exist a Lipschitz function $\delta\in\Hy$ and a constant $c\in\R$ such that
+$\delta\circ h+c\in\Ha$ and $\delta\circ h$ is not constant on $\cX$.
+\end{definition}
+
+\begin{proposition}[P1: identifiability]\label{prop:P1}
+Assume \ref{ass:rkhs}--\ref{ass:noise}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \textbf{Simulations and design comparisons alone: $U$ is identified, $(g,a)$ is not.}
+ Let $\mathcal{E}_{\sS\sD}=\{\sS,\sD(\cX^{2})\}$.
+ \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em]
+ \item For $\theta=(h,g,a)$ and $\theta'=(h',g',a')$ in $\Theta$:
+   $\ \theta\sim_{\mathcal{E}_{\sS\sD}}\theta'$ iff $h=h'$ and $U_\theta-U_{\theta'}$ is constant
+   on $\cX$; equivalently, iff $h=h'$ and there is $c\in\R$ with
+   \begin{equation}\label{eq:equiv}
+     a'-a \;=\;(g-g')\circ h+c\quad\text{on }\cX .
+   \end{equation}
+   Consequently $h$, the function $U_\theta$ up to an additive constant, the set of maximisers
+   $\cX^\star_\theta$, and the regret function $r_\theta(\cdot)$ are identified by
+   $\mathcal{E}_{\sS\sD}$.
+ \item \emph{(Non-identifiability of the decomposition.)} Suppose $(\ky,\ka)$ overlap along
+   $h$, with $(\delta,c)$ as in Definition~\ref{def:overlap}. Then for every
+   $\theta=(h,g,a)\in\Theta$ with $\|g\|_{\ky}<\Bg$, $\Lip(g)<L$, $\|a\|_{\ka}<\Ba$ there is
+   $t_0>0$ such that for all $0<|t|\le t_0$,
+   \[
+     \theta_t:=\bigl(h,\ g+t\delta,\ a-t(\delta\circ h+c)\bigr)\in\Theta,\qquad
+     \theta_t\sim_{\mathcal{E}_{\sS\sD}}\theta,
+   \]
+   while $g+t\delta-g$ is not constant on $h(\cX)$ and $a-t(\delta\circ h+c)-a$ is not constant
+   on $\cX$. In particular, if $\Bg,L,\Ba>0$, then with
+   $t:=\min\{\Bg/\|\delta\|_{\ky},\,L/\Lip(\delta),\,\Ba/\|\delta\circ h+c\|_{\ka}\}>0$, the
+   two instances
+   \begin{equation}\label{eq:explicit-pair}
+     \theta^{(1)}=\bigl(h,\ t\delta,\ 0\bigr),\qquad
+     \theta^{(2)}=\bigl(h,\ 0,\ t(\delta\circ h+c)\bigr)
+   \end{equation}
+   belong to $\Theta$, are $\mathcal{E}_{\sS\sD}$-equivalent, and attribute the \emph{entire}
+   non-constant utility $t\,\delta\circ h$ to the measured part in one case and to the
+   unmeasured part in the other. Neither $g$ (even restricted to $h(\cX)$ and modulo
+   constants) nor $a$ (even modulo constants) is identified by $\mathcal{E}_{\sS\sD}$.
+ \item \emph{(Converse.)} If for the given $h$ every function of the form $\delta\circ h+c$
+   with $\delta\in\Hy$, $c\in\R$ that belongs to $\Ha$ is constant on $\cX$, then
+   $\theta\sim_{\mathcal{E}_{\sS\sD}}\theta'$ implies that $a-a'$ is constant on $\cX$ and
+   $g-g'$ is constant on $h(\cX)$.
+ \end{enumerate}
+\item \textbf{Adding outcome comparisons: $g$ and $a$ are identified up to constants.}
+ \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em]
+ \item \emph{(What outcome comparisons identify.)} Let $Q_{\sO}\subseteq\cY^{2}$. For
+   $\theta,\theta'\in\Theta$: $P^{\sO}_\theta=P^{\sO}_{\theta'}$ on $Q_{\sO}$ iff $g-g'$ is
+   constant on every connected component of $G(Q_{\sO})$. In particular, if
+   $Q_{\sO}\supseteq\cY_0\times\cY_0$ for some $\cY_0\subseteq\cY$, then $g$ restricted to
+   $\cY_0$ is identified up to one additive constant, with
+   $g(y)-g(y')=\logit P^{\sO}_\theta(y,y')$ for $y,y'\in\cY_0$; and outcome comparisons say
+   nothing about differences of $g$ between distinct components.
+ \item \emph{(Full identification.)} Let
+   $\mathcal{E}=\{\sS,\sO(Q_{\sO}),\sD(Q_{\sD})\}$ and suppose that $h(\cX)$ is contained in a
+   single connected component $C$ of $G(Q_{\sO})$ and that $G(Q_{\sD})$ is connected (e.g.\
+   $Q_{\sO}=\cY^{2}$, $Q_{\sD}=\cX^{2}$). Then, for $\theta,\theta'\in\Theta$,
+   $\theta\sim_{\mathcal{E}}\theta'$ if and only if
+   \begin{gather*}
+     h=h',\qquad a-a'\equiv c_2\ \text{on }\cX\ \text{for some }c_2\in\R,\\
+     g-g'\ \text{is constant on each connected component of }G(Q_{\sO})
+   \end{gather*}
+   (we write $c_1$ for its value on $C$).
+   Hence $h$, $g|_{C}$ modulo constants, $a$ modulo constants, $U_\theta$ modulo constants,
+   $\cX^\star_\theta$ and $r_\theta(\cdot)$ are identified. If moreover
+   $(h(x),h(x'))\in Q_{\sO}$ and $(x,x')\in Q_{\sD}$, then explicitly
+   \begin{equation}\label{eq:a-formula}
+     a(x)-a(x')=\logit P^{\sD}_\theta(x,x')-\logit P^{\sO}_\theta\bigl(h(x),h(x')\bigr).
+   \end{equation}
+ \item \emph{(The constants.)} With $c_1,c_2$ as in (b): if $C=\cY$ and the constant function
+   $1$ does not belong to $\Hy$, then $c_1=0$ ($g$ is identified exactly); if $1\notin\Ha$
+   then $c_2=0$.
+ \item \emph{(Coverage is needed for $g\circ h$.)} Let $\mathcal{E}_{\sS\sO}=\{\sS,\sO(Q_{\sO})\}$
+   and suppose there is a Lipschitz $\delta\in\Hy$ that is constant on every connected
+   component of $G(Q_{\sO})$ but such that $\delta\circ h$ is not constant on $\cX$. Then
+   $g\circ h$ modulo constants is not identified by $\mathcal{E}_{\sS\sO}$: for every
+   $\theta=(h,g,a)\in\Theta$ with $\|g\|_{\ky}<\Bg$, $\Lip(g)<L$ and all small $|t|>0$,
+   $(h,g+t\delta,a)\in\Theta$ is $\mathcal{E}_{\sS\sO}$-equivalent to $\theta$.
+ \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(i)(a).} As noted after Definition~\ref{def:ident}, $\sS$-equivalence is $h=h'$.
+Since $\sigma$ is injective, $P^{\sD}_\theta=P^{\sD}_{\theta'}$ on $\cX^{2}$ iff
+$U_\theta(x)-U_\theta(x')=U_{\theta'}(x)-U_{\theta'}(x')$ for all $x,x'$, i.e.\ iff
+$(U_\theta-U_{\theta'})(x)=(U_\theta-U_{\theta'})(x')$ for all $x,x'$, i.e.\ iff
+$U_\theta-U_{\theta'}$ is constant. When $h=h'$,
+$U_\theta-U_{\theta'}=(g-g')\circ h+a-a'$, and this equals a constant $-c$ iff \eqref{eq:equiv}
+holds. Finally, $\cX^\star_\theta$ and $r_\theta(x)=\max U_\theta-U_\theta(x)$ are unchanged
+when a constant is added to $U_\theta$.
+
+\emph{(i)(b).} Let $\delta,c$ be as in Definition~\ref{def:overlap}; then $\delta\ne0$ in
+$\Hy$, $\Lip(\delta)\in(0,\infty)$ (a function with $\Lip(\delta)=0$ is constant, which would
+make $\delta\circ h$ constant), and $\delta\circ h+c\neq 0$ in $\Ha$. Membership in $\Theta$:
+$\|g+t\delta\|_{\ky}\le\|g\|_{\ky}+|t|\|\delta\|_{\ky}\le\Bg$,
+$\Lip(g+t\delta)\le\Lip(g)+|t|\Lip(\delta)\le L$, and
+$\|a-t(\delta\circ h+c)\|_{\ka}\le\|a\|_{\ka}+|t|\|\delta\circ h+c\|_{\ka}\le\Ba$ as soon as
+\[
+ |t|\le t_0:=\min\Bigl\{\tfrac{\Bg-\|g\|_{\ky}}{\|\delta\|_{\ky}},\
+ \tfrac{L-\Lip(g)}{\Lip(\delta)},\ \tfrac{\Ba-\|a\|_{\ka}}{\|\delta\circ h+c\|_{\ka}}\Bigr\}>0 .
+\]
+The outcome map $h$ is unchanged, so $h(\cX)\subseteq\cY$ still holds. Equivalence: with
+$g'=g+t\delta$, $a'=a-t(\delta\circ h+c)$ we have $a'-a=(g-g')\circ h-tc$, which is
+\eqref{eq:equiv}; apply (a). Non-constancy: $g'-g=t\delta$ and $\delta\circ h$ is not constant
+on $\cX$, so $\delta$ is not constant on $h(\cX)$; and $a'-a=-t(\delta\circ h+c)$ is not
+constant. For \eqref{eq:explicit-pair}: $t>0$ because $\Bg,L,\Ba>0$ and the three
+denominators are finite and positive; $\theta^{(1)}$ has $\|t\delta\|_{\ky}\le\Bg$,
+$\Lip(t\delta)\le L$, and unmeasured part $0$; $\theta^{(2)}$ has trade-off $0$ and
+$\|t(\delta\circ h+c)\|_{\ka}\le\Ba$; and
+$U_{\theta^{(2)}}-U_{\theta^{(1)}}=tc$ is constant, so (a) applies. The last sentence follows
+because $\theta^{(1)}\sim\theta^{(2)}$ while their trade-offs differ by the function $t\delta$,
+non-constant on $h(\cX)$, and their unmeasured parts differ by a non-constant function.
+
+\emph{(i)(c).} If $\theta\sim_{\mathcal{E}_{\sS\sD}}\theta'$, then by (a) $h=h'$ and
+$a'-a=(g-g')\circ h+c$. The left side lies in $\Ha$ and the right side has the form
+$\delta\circ h+c$ with $\delta=g-g'\in\Hy$; by hypothesis it is constant on $\cX$. So $a'-a$
+is constant on $\cX$, hence so is $(g-g')\circ h$, i.e.\ $g-g'$ is constant on $h(\cX)$.
+
+\emph{(ii)(a).} Since $\sigma$ is injective, $P^{\sO}_\theta=P^{\sO}_{\theta'}$ on $Q_{\sO}$
+iff $g(y)-g(y')=g'(y)-g'(y')$, i.e.\ $(g-g')(y)=(g-g')(y')$, for all $(y,y')\in Q_{\sO}$, i.e.\
+iff $g-g'$ takes equal values at the two endpoints of every edge of $G(Q_{\sO})$. A function
+takes equal values at the endpoints of every edge iff it is constant along every finite path,
+iff it is constant on every connected component. If $Q_{\sO}\supseteq\cY_0^{2}$ then $\cY_0$
+lies in one component, and the formula is the inversion of $\sigma$.
+
+\emph{(ii)(b).} ``$\Rightarrow$'': $h=h'$ from $\sS$. By (a), $g-g'$ is constant on each
+component of $G(Q_{\sO})$; let $c_1$ be its value on $C$. Since $h(\cX)\subseteq C$,
+$(g-g')\circ h\equiv c_1$ on $\cX$. As in (i)(a) but along edges of $G(Q_{\sD})$:
+$U_\theta-U_{\theta'}$ takes equal values at the endpoints of each edge, hence is a constant
+$c_3$ on $\cX$ because $G(Q_{\sD})$ is connected. Therefore
+$a-a'=U_\theta-U_{\theta'}-(g-g')\circ h\equiv c_3-c_1=:c_2$.
+``$\Leftarrow$'': $\sS$-equivalence holds since $h=h'$; $P^{\sO}_\theta=P^{\sO}_{\theta'}$ on
+$Q_{\sO}$ by (a); and $U_\theta-U_{\theta'}=(g-g')\circ h+(a-a')\equiv c_1+c_2$ on $\cX$, so
+$P^{\sD}_\theta=P^{\sD}_{\theta'}$ on all of $\cX^{2}$, in particular on $Q_{\sD}$. The
+identified functionals are those invariant under the equivalence: $h$; $g|_C$ and $a$ up to
+constants; $U_\theta$ up to a constant, hence $\cX^\star_\theta$ and $r_\theta$. Formula
+\eqref{eq:a-formula} is
+$a(x)-a(x')=[U_\theta(x)-U_\theta(x')]-[g(h(x))-g(h(x'))]$ with both brackets expressed through
+$\logit$.
+
+\emph{(ii)(c).} $g-g'\in\Hy$ and $g-g'\equiv c_1$ on $\cY$. If $c_1\ne0$ then
+$1=(g-g')/c_1\in\Hy$, a contradiction. The same argument applies to $a-a'\in\Ha$.
+
+\emph{(ii)(d).} $(h,g+t\delta,a)\in\Theta$ for
+$|t|\le\min\{(\Bg-\|g\|_{\ky})/\|\delta\|_{\ky},(L-\Lip(g))/\Lip(\delta)\}$, exactly as in
+(i)(b). It is $\sS$-equivalent to $\theta$ (same $h$) and $\sO(Q_{\sO})$-equivalent by (a),
+because $t\delta$ is constant on components. But $(g+t\delta)\circ h-g\circ h=t\,\delta\circ h$
+is not constant.
+\end{proof}
+
+\subsubsection*{When does the overlap condition hold?}
+
+\begin{example}[Overlap: a measured outcome can masquerade as an unmeasured quality]\label{ex:overlap1}
+Suppose $\Hx\subseteq\Ha$ as sets (e.g.\ $\ka=\kx$) and, for some $j$, the coordinate function
+$\pi_j:y\mapsto y_j$ belongs to $\Hy$ (e.g.\ $\ky$ is the linear kernel
+$\ky(y,y')=\langle y,y'\rangle/\max_{u\in\cY}\|u\|^{2}$), and $h_j$ is not constant. Then
+$\delta=\pi_j$ is $1$-Lipschitz, $\delta\circ h=h_j\in\Hx\subseteq\Ha$, and the overlap
+condition holds with $c=0$. The pair \eqref{eq:explicit-pair} reads
+$\theta^{(1)}=(h,\ t\,y_j,\ 0)$ and $\theta^{(2)}=(h,\ 0,\ t\,h_j)$: ``the decision-maker values
+outcome $j$ with weight $t$'' versus ``the decision-maker is indifferent to all measured
+outcomes but values an unmeasured quality that happens to coincide with $t\,h_j(x)$''. No
+amount of simulation and design-comparison data separates the two.
+\end{example}
+
+\begin{example}[Overlap with a low-dimensional unmeasured part]\label{ex:overlap2}
+Let $\cX=[0,1]^{d}$, $m=1$, $\cY=[0,1]$, let $\varkappa$ be a continuous kernel on $[0,1]$ such
+that $\varkappa(\cdot,y_0)$ is Lipschitz and non-constant for some $y_0$ (e.g.\ the squared
+exponential kernel), $\ky=\varkappa$, $\ka(x,x')=\varkappa(x_1,x_1')$ (the unmeasured part depends
+on the first design variable only, $d_a=1$), and $h(x)=x_1$. For $h$ to be admissible we need
+$x\mapsto x_1$ in the $\Bh$-ball of $\Hx$; e.g.\ for the normalised linear kernel
+$\kx(x,x')=\langle x,x'\rangle/d$ one has $\|x\mapsto x_1\|_{\kx}=\sqrt d$, so this requires
+$\Bh\ge\sqrt d$. Then $\delta=\varkappa(\cdot,y_0)\in\Hy$ and
+$\delta\circ h(x)=\varkappa(x_1,y_0)=\ka\bigl(x,(y_0,0,\dots,0)\bigr)$, so
+$\delta\circ h\in\Ha$ and the overlap condition holds.
+\end{example}
+
+\begin{example}[No overlap: the decomposition can be identified without outcome comparisons]\label{ex:nooverlap}
+Let $\cX=[0,1]^{2}$, let $h$ depend on $x_1$ only, and $\ka(x,x')=\varkappa(x_2,x_2')$. Every
+element of $\Ha$ is a function of $x_2$ only (Lemma~\ref{lem:rkhs}(d)), whereas every
+$\delta\circ h+c$ is a function of $x_1$ only. A function on $[0,1]^{2}$ that depends on $x_1$
+only and on $x_2$ only is constant. Hence the hypothesis of Proposition~\ref{prop:P1}(i)(c)
+holds and $(g|_{h(\cX)},a)$ is identified modulo constants from simulations and design
+comparisons alone.
+\end{example}
+
+\begin{remark}[Scope of the overlap condition]\label{rem:overlap-scope}
+Examples~\ref{ex:overlap1}--\ref{ex:nooverlap} show that non-identifiability of $(g,a)$ from
+$\{\sS,\sD\}$ is a property of the triple $(\ky,\ka,h)$ and is neither universal nor
+exceptional. We have \emph{not} determined whether the overlap condition holds for the
+combination most common in practice, squared exponential $\ky$ and $\ka=\kx$ squared
+exponential with generic $h\in\Hx^{m}$ (this would need a composition-closure property of
+Gaussian RKHSs that we have not verified); see Section~\ref{sec:open}.
+\end{remark}
+
+\begin{remark}[Where $g$ is pinned down, and why $\cY\supseteq h(\cX)$ matters]\label{rem:coverage}
+By (ii)(a), outcome comparisons identify $g$ only on the region of $\cY$ on which they are
+asked, and only within connected components of the comparison graph. For the algorithm this
+has two consequences. (1) The outcome pairs queried must eventually cover (a neighbourhood
+in $\cY$ of) the outcomes $h(x)$ of the candidate designs; since predicted outcomes lie in
+confidence boxes around $h(x)$ that may protrude from $h(\cX)$, the region $\cY$ on which
+Assumption~\ref{ass:cp} is imposed must contain those boxes (clipping boxes to $\cY$ is
+legitimate since $h(\cX)\subseteq\cY$). (2) The RKHS structure may extend identification
+beyond the queried region --- for instance, if every element of $\Hy$ is real-analytic on a
+connected open neighbourhood of $\cY$ and $\cY_0$ has nonempty interior, then the hypothesis of
+(ii)(d) fails for every $\delta$ and $g$ is determined on all of $\cY$ up to a constant by
+unique continuation (we believe this is the case for the squared exponential kernel
+\cite{steinwart2006gaussian}; \emph{not verified at source}) --- but such extrapolation is not
+quantitatively stable and we do not rely on it. For kernels whose RKHS contains compactly
+supported bump functions of arbitrarily small support (e.g.\ Mat\'ern; see
+Lemma~\ref{lem:bump}) and $Q_{\sO}=\cY_0^{2}$, the hypothesis of (ii)(d) is satisfied whenever
+$h(\cX)$ meets both $\cY_0$ and the complement of its closure (take $\delta$ a bump centred at
+a point of $h(\cX)\setminus\overline{\cY_0}$ with support disjoint from $\cY_0$), so coverage
+is genuinely necessary.
+\end{remark}
+
+\subsection{What P1 does and does not say about the need for three query types}\label{sec:honest}
+
+\textbf{Identifiability does not by itself motivate the three-query algorithm.} We state
+precisely what follows from Proposition~\ref{prop:P1} and what does not; the positive case
+for outcome comparisons is made in Section~\ref{sec:roleO} and rests on cost and on the
+number of \emph{design} comparisons, not on identifiability and not on the order of total
+human effort.
+
+\paragraph{Not claimed: an identifiability barrier.} Non-identifiability of $(g,a)$ is not an
+obstacle to optimisation. By (i)(a), simulations and design comparisons identify $U_\theta$ up
+to a constant and therefore the maximisers and the regret of every design. Indeed design
+comparisons \emph{alone} identify $U_\theta$ up to a constant.
+
+\paragraph{Not claimed: a $d$-dependent human cost without outcome comparisons.} A learner
+that has the simulator and asks design comparisons only does not pay for the design dimension
+$d$ in human effort. Three statements of increasing strength support this.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{Complexity} (Proposition~\ref{prop:composite}, proved): once $h$ is known the
+  candidate utilities form a ball in the RKHS of $K_h=\ky(h(\cdot),h(\cdot))+\ka$, whose
+  information gain is at most $\gamma(\ky)+\gamma(\ka)$.
+\item \emph{A learner} (Proposition~\ref{prop:naive}(b), proved): under
+  Assumption~\ref{ass:KA} an explicit, naive $\{\sS,\sD\}$-learner is $(\epsilon,\delta)$-correct
+  on all of $\Theta$ with a number of design comparisons that depends on
+  $(m,\cY,L,\kpa,d_a,\Ba,\Bg)$ and $\epsilon,\delta$ only.
+\item \emph{Rates} (conditional on the companion file \texttt{main\_theorem.tex}, whose main
+  theorem states the same conclusion; \emph{not proved here}): the total human effort
+  $\NO+\ND$ of a three-query learner and the number $\ND$ of a composite-aware
+  $\{\sS,\sD\}$-learner are of the same order, governed by $\gamma(\ky)+\gamma(\ka)$.
+  Consistently with this, Proposition~\ref{prop:ND}(a) (proved) shows that on a nonparametric
+  class \emph{every} learner, with all three query types, needs total human effort
+  $\Omega(\epsilon^{-(2+m/\max\{\nu_y,1\})})$.
+\end{enumerate}
+The $d$-dependence of human effort is a property of \emph{simulator-free} preferential BO
+(Theorem~\ref{thm:sep}(ii)).
+
+For a kernel $k$ on $Z$, $\lambda>0$ and $n\in\mathbb{N}$ let
+$\gamma_n(k;Z):=\max_{z_1,\dots,z_n\in Z}\tfrac12\log\det\bigl(I_n+\lambda^{-1}[k(z_i,z_j)]_{i,j}\bigr)$
+be the maximal information gain.
+
+\begin{fact}[RKHS of a feature-map kernel; \cite{steinwart2008svm}, Theorem 4.21]\label{fact:feature}
+Let $W$ be a Hilbert space, $\Phi:Z\to W$, and $K(z,z'):=\langle\Phi(z),\Phi(z')\rangle_W$. Then
+$\cH_K(Z)=\{z\mapsto\langle w,\Phi(z)\rangle_W:w\in W\}$ and
+$\|f\|_{K}=\min\{\|w\|_W:f=\langle w,\Phi(\cdot)\rangle_W\}$.
+\end{fact}
+
+\begin{proposition}[Complexity of the composite class with known $h$]\label{prop:composite}
+Assume \ref{ass:rkhs}. Fix $h$ with $h(\cX)\subseteq\cY$ and define the kernel
+$K_h(x,x'):=\ky\bigl(h(x),h(x')\bigr)+\ka(x,x')$ on $\cX$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item For every $\theta=(h,g,a)\in\Theta$: $U_\theta\in\cH_{K_h}(\cX)$ and
+  $\|U_\theta\|_{K_h}^{2}\le\|g\|_{\ky}^{2}+\|a\|_{\ka}^{2}\le\Bg^{2}+\Ba^{2}$.
+\item For all $n$ and $\lambda>0$:
+  $\ \gamma_n(K_h;\cX)\le\gamma_n(\ky;h(\cX))+\gamma_n(\ka;\cX)\le\gamma_n(\ky;\cY)+\gamma_n(\ka;\cX)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Take $W=\Hy\oplus\Ha$ and $\Phi(x)=\bigl(\ky(\cdot,h(x)),\ka(\cdot,x)\bigr)$. Then
+$\langle\Phi(x),\Phi(x')\rangle_W=K_h(x,x')$ and, by the reproducing property,
+$\langle(g,a),\Phi(x)\rangle_W=g(h(x))+a(x)=U_\theta(x)$. Fact~\ref{fact:feature} gives
+$U_\theta\in\cH_{K_h}(\cX)$ with $\|U_\theta\|_{K_h}\le\|(g,a)\|_W$.
+
+(b) Fix $x_1,\dots,x_n\in\cX$ and let $A:=\lambda^{-1}[\ky(h(x_i),h(x_j))]$,
+$B:=\lambda^{-1}[\ka(x_i,x_j)]$, both symmetric positive semi-definite. We claim
+$\det(I+A+B)\le\det(I+A)\det(I+B)$. Indeed, with $M:=(I+A)^{-1/2}$,
+$\det(I+A+B)=\det(I+A)\det(I+MBM)$. The eigenvalues of $MBM=(MB^{1/2})(B^{1/2}M)$
+coincide, with multiplicity, with those of $B^{1/2}M^{2}B^{1/2}=B^{1/2}(I+A)^{-1}B^{1/2}$, and
+$B^{1/2}(I+A)^{-1}B^{1/2}\preceq B$ because $(I+A)^{-1}\preceq I$. By the Courant--Fischer
+min--max principle the ordered eigenvalues of $B^{1/2}(I+A)^{-1}B^{1/2}$ are dominated by those
+of $B$, so $\det(I+MBM)=\prod_i(1+\lambda_i(MBM))\le\prod_i(1+\lambda_i(B))=\det(I+B)$. Taking
+$\tfrac12\log$:
+$\tfrac12\log\det(I+A+B)\le\tfrac12\log\det(I+A)+\tfrac12\log\det(I+B)
+\le\gamma_n(\ky;h(\cX))+\gamma_n(\ka;\cX)$, where the last step uses that $A$ is
+$\lambda^{-1}$ times the $\ky$-kernel matrix of the $n$ points $h(x_i)\in h(\cX)$. Maximise
+over $x_1,\dots,x_n$.
+\end{proof}
+
+\begin{remark}[Caveats on Proposition~\ref{prop:composite}]\label{rem:composite-caveats}
+(1) It is a statement about a complexity measure for \emph{known} $h$, not an algorithm or a
+regret bound. (2) $K_h(x,x)\le2$; to match a normalisation $k\le1$ use $K_h/2$ with norm bound
+$\sqrt{2(\Bg^2+\Ba^2)}$. (3) $\gamma(\ka;\cX)$ is free of $d$ only if $\ka$ has
+low-dimensional structure such as Assumption~\ref{ass:KA}; for a generic kernel on all $d$
+coordinates it depends on $d$ for every learner. (4) Regret analyses that take a union bound
+over a finite design set carry a factor $\log|\cX|$, which for a net of a $d$-dimensional set
+is of order $d$; avoiding it requires netting the $(m+d_a)$-dimensional image
+$\{(h(x),x_{\sA})\}$ (as the naive learner of Proposition~\ref{prop:naive}(b) does) or a
+uniform confidence bound. This point is from report \texttt{notes/08}; the companion file
+treats it.
+\end{remark}
+
+% ===========================================================================
+\section{Separation from outcome-only methods (T2a)}\label{sec:T2a}
+% ===========================================================================
+
+Methods of BOPE type use simulations and outcome comparisons only; in our terminology they
+are $\{\sS,\sO\}$-learners (Definition~\ref{def:learner}). The next theorem shows that every
+such learner, however much data it collects and whatever it knows about $(h,g)$, has a
+regret floor determined by the unmeasured part; Corollary~\ref{cor:T2a}(g) shows that the
+floor is tight up to a factor $2$ for \emph{every} $(h,g)$.
+
+For $(h,g)$ satisfying \ref{ass:rkhs}--\ref{ass:lip} write $f:=g\circ h$,
+$f^\star:=\max_{\cX}f$, $M_f:=\argmax_{\cX}f$, and let
+\[
+  s(x):=f^\star-f(x)\ \ge 0
+\]
+be the suboptimality of design $x$ \emph{in measured utility}. Define the \emph{blind-spot gap}
+\begin{equation}\label{eq:Delta}
+  \Delta_{a}(h,g)\;:=\;\max_{x_1,x_2\in\cX}\Bigl[\Ba\,d_{\ka}(x_1,x_2)-s(x_1)-s(x_2)\Bigr].
+\end{equation}
+The maximum exists because $d_{\ka}$ and $s$ are continuous (Lemma~\ref{lem:rkhs}) and $\cX$ is
+compact; and $\Delta_a(h,g)\ge0$ (take $x_1=x_2\in M_f$).
+
+\begin{theorem}[T2a: regret floor without design comparisons]\label{thm:T2a}
+Assume \ref{ass:rkhs}--\ref{ass:noise}. Fix any $(h,g)$ satisfying
+\ref{ass:rkhs}--\ref{ass:lip}, and let $\Delta:=\Delta_a(h,g)$ be as in \eqref{eq:Delta}.
+There exists $a^\star\in\Ha$ with $\|a^\star\|_{\ka}\le\Ba$ such that, with
+$\theta_{+}:=(h,g,a^\star)$ and $\theta_{-}:=(h,g,-a^\star)$ (both in $\Theta$), every
+$\{\sS,\sO\}$-learner --- randomised or not, adaptive or not, with any finite or infinite
+number of queries, and even if it is told $h$, $g$ and $a^\star$ in advance (but not the
+sign) --- satisfies
+\begin{equation}\label{eq:T2a}
+  \max_{\theta\in\{\theta_+,\theta_-\}}\E_\theta\bigl[r_\theta(\xhat)\bigr]\ \ge\ \frac{\Delta}{2}
+  \qquad\text{and}\qquad
+  \max_{\theta\in\{\theta_+,\theta_-\}}\P_\theta\Bigl(r_\theta(\xhat)\ge\frac{\Delta}{2}\Bigr)\ \ge\ \frac12 .
+\end{equation}
+In particular, if $\Delta>0$, no $\{\sS,\sO\}$-learner is $(\epsilon,\delta)$-correct on
+$\Theta$ for any $\epsilon<\Delta/2$ and $\delta<1/2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: choice of $a^\star$.} Let $(x_1,x_2)$ attain the maximum in \eqref{eq:Delta}.
+If $d_{\ka}(x_1,x_2)=0$ put $a^\star:=0$; otherwise put
+$a^\star:=\Ba\,(\ka(\cdot,x_1)-\ka(\cdot,x_2))/d_{\ka}(x_1,x_2)$. By Lemma~\ref{lem:rkhs}(c),
+$\|a^\star\|_{\ka}\le\Ba$ and in both cases
+\begin{equation}\label{eq:astar}
+  a^\star(x_1)-a^\star(x_2)=\Ba\,d_{\ka}(x_1,x_2).
+\end{equation}
+Since $\|{-a^\star}\|_{\ka}=\|a^\star\|_{\ka}$ and $(h,g)$ is unchanged,
+$\theta_\pm\in\Theta$.
+
+\emph{Step 2: the two regrets cannot both be small.} Write $U_\pm=f\pm a^\star$ and
+$r_\pm(x)=\max U_\pm-U_\pm(x)$. For every $x\in\cX$,
+\begin{align*}
+  r_+(x)+r_-(x)
+  &=\max_{\cX}(f+a^\star)+\max_{\cX}(f-a^\star)-2f(x)\\
+  &\ge\bigl[f(x_1)+a^\star(x_1)\bigr]+\bigl[f(x_2)-a^\star(x_2)\bigr]-2f^\star
+   \qquad(\text{since }f(x)\le f^\star)\\
+  &=\Ba\,d_{\ka}(x_1,x_2)-s(x_1)-s(x_2)=\Delta ,
+\end{align*}
+using \eqref{eq:astar} and the definition of $s$.
+
+\emph{Step 3: the learner's recommendation has the same law under $\theta_+$ and
+$\theta_-$.} Under either instance the joint law of $(\omega,o_1,o_2,\dots)$ is built
+(Ionescu-Tulcea) from the seed law $\mu$ and the sequence of conditional response laws given
+the past. The seed law and the query rules are those of the learner and do not depend on the
+instance. If the round-$t$ query is a simulation of $x$, the conditional response law is that
+of $h(x)+\varepsilon$, $\varepsilon\sim\nu_x$ (Assumption~\ref{ass:noise}(a)), which involves
+only $h$ and the fixed family $(\nu_x)$. If it is an outcome comparison $(y,y')$, the
+conditional response law is $\Ber(\sigma(g(y)-g(y')))$ (Assumptions~\ref{ass:cp}
+and~\ref{ass:noise}(b)), which involves only $g$. Neither involves the unmeasured part. Hence
+all transition kernels coincide under $\theta_+$ and $\theta_-$, and by the uniqueness part of
+the Ionescu-Tulcea theorem $\P_{\theta_+}=\P_{\theta_-}=:\P$ as laws of
+$(\omega,o_1,o_2,\dots)$. As $\xhat$ is a measurable function of $(\omega,o_1,o_2,\dots)$, it
+has the same law under both instances.
+
+\emph{Step 4: conclusion.} By Steps 2 and 3,
+$\E_{\theta_+}[r_+(\xhat)]+\E_{\theta_-}[r_-(\xhat)]=\E[r_+(\xhat)+r_-(\xhat)]\ge\Delta$, so one
+of the two expectations is at least $\Delta/2$. Likewise, by Step 2 the events
+$\{r_+(\xhat)\ge\Delta/2\}$ and $\{r_-(\xhat)\ge\Delta/2\}$ cover the whole probability space,
+so $\P(r_+(\xhat)\ge\Delta/2)+\P(r_-(\xhat)\ge\Delta/2)\ge1$ and one of the two probabilities
+is at least $1/2$; by Step 3 these are $\P_{\theta_+}(r_{\theta_+}(\xhat)\ge\Delta/2)$ and
+$\P_{\theta_-}(r_{\theta_-}(\xhat)\ge\Delta/2)$. If a learner were $(\epsilon,\delta)$-correct
+with $\epsilon<\Delta/2$, both probabilities would be at most $\delta<1/2$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Explicit floors and tightness]\label{cor:T2a}
+In the setting of Theorem~\ref{thm:T2a}:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{(Ties in measured utility.)} $\Delta_a(h,g)\ge\Ba\,\diam_{\ka}(M_f)$.
+\item \emph{(Flat measured utility.)} If $g\circ h$ is constant on $\cX$ (e.g.\ $g$ constant,
+  or $h$ constant), then $\Delta_a(h,g)=\Ba\,\diam_{\ka}(\cX)$.
+\item \emph{(Squared exponential $\ka$.)} If
+  $\ka(x,x')=\exp(-\|x-x'\|_2^{2}/(2\ell^{2}))$, then
+  \[
+    d_{\ka}(x,x')=\sqrt{2\bigl(1-e^{-\|x-x'\|_2^{2}/(2\ell^{2})}\bigr)},
+  \]
+  so in case (b), writing $D$ for the Euclidean diameter of $\cX$, the floor $\Delta/2$ is
+  $\tfrac{\Ba}{2}\sqrt{2(1-e^{-D^{2}/(2\ell^{2})})}$, which tends to
+  $\Ba/\sqrt2$ as $D/\ell\to\infty$.
+\item \emph{(Near-ties.)} For every $x_0\in M_f$ and $x\in\cX$,
+  $\Delta_a(h,g)\ge\Ba\,d_{\ka}(x_0,x)-s(x)$. In particular $\Delta_a(h,g)>0$ as soon as
+  $s(x)<\Ba\,d_{\ka}(x_0,x)$ for some $x$.
+\item \emph{(Curvature form.)} Let $\lambda_f>0$. If there are $x_0\in M_f$ and $x\in\cX$ with
+  $r:=d_{\ka}(x_0,x)$ and $s(x)\le\tfrac{\lambda_f}{2}\,r^{2}$, then
+  $\Delta_a(h,g)\ge\Ba r-\tfrac{\lambda_f}{2}r^{2}$. In particular, if this holds for a point at
+  kernel distance exactly $r=\Ba/\lambda_f$ (which requires $\Ba/\lambda_f\le\diam_{\ka}(\cX)$),
+  then $\Delta_a(h,g)\ge\Ba^{2}/(2\lambda_f)$ and the floor in \eqref{eq:T2a} is at least
+  $\Ba^{2}/(4\lambda_f)$; if it holds only for some $r\le\Ba/\lambda_f$, then
+  $\Delta_a(h,g)\ge\Ba r/2$.
+\item \emph{(When the gap vanishes.)} $\Delta_a(h,g)\le\Ba\diam_{\ka}(\cX)$, and
+  $\Delta_a(h,g)=0$ if and only if $s(x)\ge\Ba\,d_{\ka}(x_0,x)$ for all $x\in\cX$ and some
+  (equivalently, every) $x_0\in M_f$. In that case every $x_0\in M_f$ maximises $U_\theta$ for
+  every $a$ in the $\Ba$-ball.
+\item \emph{(Tightness within a factor $2$, for every $(h,g)$.)} For every $x_0\in M_f$,
+  \[
+    \sup_{\|a\|_{\ka}\le\Ba}r_{(h,g,a)}(x_0)=\max_{x\in\cX}\bigl[\Ba\,d_{\ka}(x_0,x)-s(x)\bigr]\ \le\ \Delta_a(h,g),
+  \]
+  and more generally $\sup_{\|a\|_{\ka}\le\Ba}r_{(h,g,a)}(\xhat)\le\Delta_a(h,g)+2s(\xhat)$ for
+  every $\xhat\in\cX$. Consequently the worst-case (over the $\Ba$-ball) expected regret of
+  the best outcome-only rule with full knowledge of $(h,g)$ lies in
+  $[\Delta_a(h,g)/2,\ \Delta_a(h,g)]$, and for every $\epsilon',\delta>0$ there is an
+  $\{\sS,\sO\}$-learner with finite sample size whose regret is at most
+  $\Delta_a(h,g)+2\epsilon'$ with probability at least $1-\delta$ on every instance of
+  $\Theta$ (by Proposition~\ref{prop:naive}(a) applied to the class with $\Ba=0$, i.e.\ with
+  $\ka$ replaced by the zero kernel, for which Assumption~\ref{ass:KA} holds trivially).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Restrict the maximum in \eqref{eq:Delta} to $x_1,x_2\in M_f$, where $s=0$.
+(b) Then $s\equiv0$; the supremum defining $\diam_{\ka}(\cX)$ is attained by continuity and
+compactness.
+(c) Direct computation with $\ka(x,x)=1$; $d_{\ka}$ is increasing in $\|x-x'\|_2$.
+(d) Take $(x_1,x_2)=(x,x_0)$ in \eqref{eq:Delta} and use $s(x_0)=0$.
+(e) By (d), $\Delta_a\ge\Ba r-s(x)\ge\Ba r-\tfrac{\lambda_f}{2}r^{2}$; for $r=\Ba/\lambda_f$ this is
+$\Ba^{2}/(2\lambda_f)$, and for $r\le\Ba/\lambda_f$ it is at least $\Ba r-\tfrac12\Ba r$.
+(f) The upper bound holds since $s\ge0$. If $\Delta_a=0$ then by (d),
+$\Ba d_{\ka}(x_0,x)-s(x)\le0$ for all $x$ and every $x_0\in M_f$. Conversely, if
+$s(x)\ge\Ba d_{\ka}(x_0,x)$ for all $x$ and one $x_0\in M_f$, the triangle inequality gives
+$\Ba d_{\ka}(x_1,x_2)\le\Ba d_{\ka}(x_1,x_0)+\Ba d_{\ka}(x_0,x_2)\le s(x_1)+s(x_2)$, so
+$\Delta_a\le0$. In that case, for every $a$ in the ball,
+$U_\theta(x_0)-U_\theta(x)=s(x)+a(x_0)-a(x)\ge s(x)-\Ba d_{\ka}(x_0,x)\ge0$ by
+Lemma~\ref{lem:rkhs}(a).
+(g) For any $\xhat$ and $a$,
+$r_{(h,g,a)}(\xhat)=\max_x[f(x)+a(x)]-f(\xhat)-a(\xhat)=\max_x[a(x)-a(\xhat)-s(x)]+s(\xhat)$.
+Taking the supremum over the ball and exchanging the two suprema, Lemma~\ref{lem:rkhs}(c)
+gives $\sup_a r_{(h,g,a)}(\xhat)=\max_x[\Ba d_{\ka}(\xhat,x)-s(x)]+s(\xhat)
+=\max_x[\Ba d_{\ka}(\xhat,x)-s(x)-s(\xhat)]+2s(\xhat)\le\Delta_a+2s(\xhat)$. For
+$\xhat=x_0\in M_f$, $s(x_0)=0$. The interval for the best outcome-only rule combines this
+with \eqref{eq:T2a} (the rule ``recommend $x_0\in M_f$'' is available to a learner that knows
+$(h,g)$). For the last claim, run the three-query learner of Proposition~\ref{prop:naive}(a)
+with $\Ba$ replaced by $0$ and accuracy $\epsilon'$: it uses no design comparisons, its
+transcript law does not depend on $a$ (Step 3 above), and applied to the instance $(h,g,0)$
+its guarantee reads $s(\xhat)\le\epsilon'$ with probability at least $1-\delta$.
+\end{proof}
+
+\begin{remark}[Interpretation]\label{rem:T2a-interp}
+(1) \emph{Exact ties can occur but are not the rule.} When $d>m$ and $y^\star$ is a regular
+value of $h$, the fibre $h^{-1}(y^\star)$ has positive dimension and
+Corollary~\ref{cor:T2a}(a) gives a floor. But in the standard multi-objective situation $g$
+is monotone, the optimal outcome lies on the boundary of $h(\cX)$, where the Jacobian of $h$
+drops rank, and the fibre can be a single point: e.g.\ $d=2$, $m=1$,
+$h(x)=-\|x-x_0\|^{2}$, $g$ increasing, has the unique maximiser $x_0$ and
+$\diam_{\ka}(M_f)=0$.
+(2) \emph{Near-ties are the generic mechanism.} At a smooth interior maximiser $x_0$ of the
+measured utility, $s$ grows quadratically while the kernel distance grows linearly, so
+designs at kernel distance of order $\Ba/\lambda_f$ from $x_0$ (with $\lambda_f$ the curvature of
+$s$ in the $\ka$-metric) are nearly optimal in measured
+utility yet can differ by $\Ba\cdot\Ba/\lambda_f$ in unmeasured utility.
+Corollary~\ref{cor:T2a}(e) quantifies this: \emph{the floor is of order (size of the
+unmeasured part)$^{2}$ divided by the curvature of the measured utility in the $\ka$-metric.}
+(3) \emph{The floor can vanish, and then there really is none}
+(Corollary~\ref{cor:T2a}(f)): when the measured utility has a sharp peak dominating $\Ba$
+(e.g.\ a linear $g\circ h$ on a cube maximised at a vertex, with small $\Ba$), the maximiser of
+$g\circ h$ maximises $U_\theta$ for every admissible $a$. Theorem~\ref{thm:T2a} is therefore
+necessarily a statement about the pair $(h,g)$ and necessarily minimax in $a$ (for $a=0$
+there is no floor).
+(4) \emph{What the theorem adds beyond the obvious.} That a learner that cannot observe $a$
+cannot optimise $a$ is nearly tautological; the content is the explicit, instance-dependent
+value $\Delta_a(h,g)$ and its tightness within a factor $2$ for every $(h,g)$
+(Corollary~\ref{cor:T2a}(g)). The exact minimax constant in $[\tfrac12,1]$ is not determined.
+\end{remark}
+
+\begin{remark}[Positive counterpart: no floor with design comparisons]\label{rem:T2a-positive}
+The floor is caused by the absence of design comparisons, not by the difficulty of the
+problem: under Assumption~\ref{ass:KA}, Proposition~\ref{prop:naive} (proved) gives
+$\{\sS,\sO,\sD\}$- and $\{\sS,\sD\}$-learners that are $(\epsilon,\delta)$-correct on all of
+$\Theta$ for \emph{every} $\epsilon>0$. The main theorem of the companion file
+\texttt{main\_theorem.tex} is intended to give the same conclusion with sharp rates and
+without Assumption~\ref{ass:KA}.
+\end{remark}
+
+% ===========================================================================
+\section{Tools for the lower bounds}\label{sec:tools}
+% ===========================================================================
+
+\begin{lemma}[Divergence decomposition]\label{lem:div}
+Consider a learner with a fixed budget of $n$ queries interacting with two environments $E$,
+$E'$. Suppose that for every query $q$ the response law $p_E(\cdot\mid q)$ is absolutely
+continuous with respect to $p_{E'}(\cdot\mid q)$, with density $\ell(q,\cdot)$ jointly
+measurable in $(q,o)$, and let $\P_E,\P_{E'}$ be the laws of the transcript
+$\tau_n=(\omega,o_1,\dots,o_n)$. Then $\P_E\ll\P_{E'}$ with
+$\frac{d\P_E}{d\P_{E'}}(\tau_n)=\prod_{t=1}^{n}\ell(q_t,o_t)$, and
+\[
+  \KL(\P_E\,\|\,\P_{E'})=\E_E\Bigl[\sum_{t=1}^{n}\KL\bigl(p_E(\cdot\mid q_t)\,\|\,p_{E'}(\cdot\mid q_t)\bigr)\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+By induction on $n$. For $n=0$ the transcript is $\omega\sim\mu$ under both. Suppose the
+density formula holds for $n-1$ with $\Lambda_{n-1}:=\prod_{t<n}\ell(q_t,o_t)$. The query $q_n$
+is a measurable function of $\tau_{n-1}$. For bounded measurable $F$,
+\begin{align*}
+\E_E[F(\tau_{n-1},o_n)]
+&=\E_E\Bigl[\int F(\tau_{n-1},o)\,p_E(do\mid q_n)\Bigr]
+ =\E_{E'}\Bigl[\Lambda_{n-1}\int F(\tau_{n-1},o)\,\ell(q_n,o)\,p_{E'}(do\mid q_n)\Bigr]\\
+&=\E_{E'}\bigl[\Lambda_{n-1}\,\ell(q_n,o_n)\,F(\tau_{n-1},o_n)\bigr],
+\end{align*}
+which is the density formula for $n$. Then
+$\KL(\P_E\|\P_{E'})=\E_E[\log\Lambda_n]=\sum_{t}\E_E[\log\ell(q_t,o_t)]$: each term is well
+defined in $(-\infty,\infty]$ because the negative part is integrable: writing
+$\ell_t:=\ell(q_t,o_t)$,
+$\E_E[(\log\ell_t)^{-}]=\E_{E'}[\Lambda_{t-1}\,\ell_t(\log\ell_t)^{-}]\le e^{-1}\,\E_{E'}[\Lambda_{t-1}]=e^{-1}$
+(since $u(\log u)^{-}\le1/e$ for $u\ge0$). Conditioning on $\tau_{t-1}$,
+$\E_E[\log\ell(q_t,o_t)\mid\tau_{t-1}]=\KL(p_E(\cdot\mid q_t)\|p_{E'}(\cdot\mid q_t))\ge0$.
+\end{proof}
+
+\begin{lemma}[Bernoulli comparisons: KL is at most quadratic in the logit gap]\label{lem:kl}
+For all $u,v\in\R$,
+$\ \KL\bigl(\Ber(\sigma(u))\,\|\,\Ber(\sigma(v))\bigr)\le(u-v)^{2}/8$. In particular
+$\KL(\Ber(\tfrac12)\|\Ber(\sigma(v)))=\log\cosh(v/2)\le v^{2}/8$ and
+$\KL(\Ber(\sigma(u))\|\Ber(\sigma(-u)))=u\tanh(u/2)\le u^{2}/2$.
+\end{lemma}
+\begin{proof}
+Let $A(t):=\log(1+e^{t})$, so $A'=\sigma$ and $A''=\sigma(1-\sigma)\le\tfrac14$. Since
+$\log\sigma(t)=t-A(t)$ and $\log(1-\sigma(t))=-A(t)$,
+$\KL=\sigma(u)(u-v)-A(u)+A(v)=A(v)-A(u)-A'(u)(v-u)$, the Bregman divergence of $A$, which
+by Taylor's theorem is at most $\tfrac18(u-v)^{2}$. The closed forms: for $u=0$,
+$A(v)-\log2-v/2=\log\bigl((e^{v/2}+e^{-v/2})/2\bigr)$; for $v=-u$,
+$\sigma(u)\cdot2u-A(u)+A(-u)=2u\sigma(u)-u=u\tanh(u/2)$, using $A(u)-A(-u)=u$.
+\end{proof}
+
+We use Pinsker's inequality in the form $|P(A)-Q(A)|\le\sqrt{\KL(P\|Q)/2}$ for every event $A$.
+
+\begin{lemma}[Needle lemma]\label{lem:needle}
+Let $\cA$ be a set of query types, $M\ge2$, $\epsilon>0$, $\delta\in(0,\tfrac14]$, and let
+$\theta_0,\theta_1,\dots,\theta_M$ be instances. For a query $q$ of a type in $\cA$ let
+$p_j(\cdot\mid q)$ be its response law under $\theta_j$ and
+$J(q):=\{j\ge1:\ p_j(\cdot\mid q)\ne p_0(\cdot\mid q)\}$. Assume:
+\begin{enumerate}[label=\textup{(N\arabic*)},leftmargin=2.8em]
+\item $|J(q)|\le2$ for every query $q$;
+\item for every $q$ and $j\in J(q)$, $p_0(\cdot\mid q)\ll p_j(\cdot\mid q)$ with a jointly
+  measurable density, and $\KL\bigl(p_0(\cdot\mid q)\,\|\,p_j(\cdot\mid q)\bigr)\le\epsilon^{2}/2$;
+\item there are pairwise disjoint measurable sets $G_1,\dots,G_M\subseteq\cX$ such that
+  $r_{\theta_j}(x)\le\epsilon$ implies $x\in G_j$, for every $j\ge1$;
+\item there is a query $q_\varnothing$ of a type in $\cA$ with $J(q_\varnothing)=\varnothing$.
+\end{enumerate}
+Then every $\cA$-learner that is $(\epsilon,\delta)$-correct on $\{\theta_1,\dots,\theta_M\}$
+satisfies
+\[
+  \E_{\theta_0}\bigl[N_{\mathrm{inf}}\bigr]\ \ge\ \frac{M}{8\,\epsilon^{2}},\qquad
+  N_{\mathrm{inf}}:=\#\{t\le\tau:\ J(q_t)\ne\varnothing\}
+\]
+(the number of \emph{informative} rounds before stopping; the expectation may be infinite).
+\end{lemma}
+\begin{proof}
+Fix $n\in\mathbb{N}$ and consider the budget-$n$ learner $\mathcal{L}_n$ that copies the given
+learner in rounds $t\le\min\{\tau,n\}$, asks $q_\varnothing$ in rounds $\tau<t\le n$, and
+recommends $\xhat^{(n)}:=\xhat$ if $\tau\le n$ and a fixed $x_0$ otherwise. This is a valid
+learner because $\tau$ is a stopping time. Let $\P^{n}_j$ be the law of its transcript under
+$\theta_j$, $A_j:=\{\xhat^{(n)}\in G_j\}$, and
+$N^{(n)}_j:=\#\{t\le\min\{\tau,n\}:\ j\in J(q_t)\}$.
+
+By (N3) and correctness,
+$\P^{n}_j(A_j)\ge\P_{\theta_j}(\tau\le n,\ r_{\theta_j}(\xhat)\le\epsilon)\ge1-\delta-\P_{\theta_j}(\tau>n)$.
+The $A_j$ are pairwise disjoint, so $\sum_{j\ge1}\P^{n}_0(A_j)\le1$. By Lemma~\ref{lem:div}
+and (N2) (rounds with $j\notin J(q_t)$, including all rounds after $\tau$, contribute zero),
+$\KL(\P^{n}_0\|\P^{n}_j)\le\tfrac{\epsilon^{2}}{2}\E_{\theta_0}[N^{(n)}_j]$. By (N1) every
+informative round is counted in at most two of the $N^{(n)}_j$, so
+$\sum_{j\ge1}N^{(n)}_j\le2N_{\mathrm{inf}}$. Pinsker's inequality, summation over $j$ and the
+Cauchy--Schwarz inequality give
+\[
+  M(1-\delta)-\sum_{j=1}^{M}\P_{\theta_j}(\tau>n)\ \le\ 1+\frac\epsilon2\sum_{j=1}^{M}\sqrt{\E_{\theta_0}[N^{(n)}_j]}
+  \ \le\ 1+\frac\epsilon2\sqrt{2M\,\E_{\theta_0}[N_{\mathrm{inf}}]} .
+\]
+Let $n\to\infty$: the finite sum on the left tends to $0$ because $\tau<\infty$ almost surely
+under each $\theta_j$, $j\ge1$. Since $M\ge2$ and $\delta\le\tfrac14$,
+$M(1-\delta)-1\ge M/4>0$, hence
+$\E_{\theta_0}[N_{\mathrm{inf}}]\ge2(M/4)^{2}/(M\epsilon^{2})=M/(8\epsilon^{2})$.
+\end{proof}
+
+\paragraph{Mat\'ern kernels and bump functions.}
+For $\nu>0$, $\ell>0$ and $p\in\mathbb{N}$ let $k^{(p)}_{\nu,\ell}$ be the Mat\'ern kernel on
+$\R^{p}$,
+$k^{(p)}_{\nu,\ell}(x,x')=\frac{2^{1-\nu}}{\Gamma(\nu)}\bigl(\sqrt{2\nu}\,\rho/\ell\bigr)^{\nu}
+K_\nu\bigl(\sqrt{2\nu}\,\rho/\ell\bigr)$ with $\rho=\|x-x'\|_2$ and $K_\nu$ the modified Bessel
+function of the second kind; $k^{(p)}_{\nu,\ell}(x,x)=1$.
+
+\begin{fact}[Fourier characterisation of a stationary RKHS on $\R^{p}$; restriction]\label{fact:fourier}
+Let $K$ be a continuous integrable positive-definite function on $\R^{p}$ with isotropic,
+radially non-increasing Fourier transform (the standing assumptions of \cite{bull2011}, which
+Mat\'ern kernels satisfy), $k(x,x')=K(x-x')$, and $\hat f(\xi):=\int f(x)e^{-2\pi i\langle\xi,x\rangle}dx$.
+\emph{(a)} \cite{bull2011}, Lemma~1 (attributed there to Parzen (1963), with proof in
+\cite{wendland2004}, Section 10.2): $\cH_k(\R^{p})$ is the space of real continuous $f\in L^{2}(\R^{p})$ for which
+$\|f\|^{2}_{\cH_k(\R^{p})}=\int|\hat f(\xi)|^{2}/\hat K(\xi)\,d\xi$ is finite.
+\emph{(b)} \cite{bull2011}, Lemma~2 (attributed there to \cite{aronszajn1950}, Section 1.5):
+for $Z\subseteq\R^{p}$, $\cH_k(Z)$ consists of the restrictions $f|_Z$ of
+$f\in\cH_k(\R^{p})$, and $\|f|_Z\|_{\cH_k(Z)}\le\|f\|_{\cH_k(\R^{p})}$.
+\emph{(c)} Mat\'ern spectral density (\cite{rasmussen2006}, Eq.~(4.15)): for
+$K=k^{(p)}_{\nu,\ell}$,
+$\hat K(\xi)=c_{\mathrm M}\,(\alpha^{2}+4\pi^{2}\|\xi\|^{2})^{-(\nu+p/2)}$ with
+$\alpha^{2}:=2\nu/\ell^{2}$ and
+$c_{\mathrm M}=2^{p}\pi^{p/2}\Gamma(\nu+p/2)(2\nu)^{\nu}/(\Gamma(\nu)\ell^{2\nu})$.
+\end{fact}
+
+\begin{lemma}[Norm of a rescaled bump; cf.\ \cite{bull2011}, Section~A.2 and \cite{cai2021lower}, Lemma~4]\label{lem:bump}
+Let $\varphi(u):=\exp\bigl(1-\frac{1}{1-\|u\|_2^{2}}\bigr)$ for $\|u\|_2<1$ and $\varphi(u):=0$
+otherwise; $\varphi\in C_c^\infty(\R^{p})$, $0\le\varphi\le1$, $\varphi(0)=1$,
+$\{\varphi>0\}$ is the open unit ball, and $\Lambda_\varphi:=\Lip(\varphi)<\infty$. Let
+$C_\varphi=C_\varphi(p,\nu,\ell):=\|\varphi\|_{\cH_{k}(\R^{p})}$ for $k=k^{(p)}_{\nu,\ell}$. Then
+$C_\varphi<\infty$ and for every $w\in(0,1]$, $c\in\R^{p}$ and $Z\subseteq\R^{p}$, the
+function $\varphi_{c,w}:=\varphi((\cdot-c)/w)$ satisfies
+\[
+  \bigl\|\varphi_{c,w}|_Z\bigr\|_{\cH_{k}(Z)}\ \le\ C_\varphi\,w^{-\nu},\qquad
+  \Lip(\varphi_{c,w})=\Lambda_\varphi/w .
+\]
+\end{lemma}
+\begin{proof}
+$\varphi$ is a Schwartz function, hence so is $\hat\varphi$, and the integral in
+Fact~\ref{fact:fourier}(a) with the density (c) is finite; so $C_\varphi<\infty$. Next,
+$\widehat{\varphi_{c,w}}(\xi)=w^{p}e^{-2\pi i\langle\xi,c\rangle}\hat\varphi(w\xi)$, so with
+$s:=\nu+p/2$ and the substitution $u=w\xi$,
+\begin{align*}
+\|\varphi_{c,w}\|^{2}_{\cH_{k}(\R^{p})}
+&=\frac{w^{2p}}{c_{\mathrm M}}\int|\hat\varphi(w\xi)|^{2}(\alpha^{2}+4\pi^{2}\|\xi\|^{2})^{s}d\xi
+ =\frac{w^{p}}{c_{\mathrm M}}\int|\hat\varphi(u)|^{2}\bigl(\alpha^{2}+4\pi^{2}\|u\|^{2}/w^{2}\bigr)^{s}du\\
+&\le\frac{w^{p-2s}}{c_{\mathrm M}}\int|\hat\varphi(u)|^{2}(\alpha^{2}+4\pi^{2}\|u\|^{2})^{s}du
+ =w^{-2\nu}C_\varphi^{2},
+\end{align*}
+where the inequality uses
+$\alpha^{2}+4\pi^{2}\|u\|^{2}/w^{2}=w^{-2}(w^{2}\alpha^{2}+4\pi^{2}\|u\|^{2})\le
+w^{-2}(\alpha^{2}+4\pi^{2}\|u\|^{2})$ for $w\le1$, and $p-2s=-2\nu$. Restrict to $Z$ by
+Fact~\ref{fact:fourier}(b). The Lipschitz constant scales by $1/w$.
+\end{proof}
+
+\noindent\emph{Attribution.} The compactly supported spatial bump and its $w^{-\nu}$ norm
+scaling go back to Bull \cite{bull2011} and were used for noisy kernelised bandits by Cai and
+Scarlett \cite{cai2021lower}. We checked Cai and Scarlett's Lemma~4 in the arXiv source; it
+places the construction in Bull's Section~A.2 and derives the norm bound from Bull's Lemma~5.
+Bull's Lemma~5, which we also checked, is a \emph{lengthscale-change} bound
+($\|f\|^{2}_{\cH_{t\theta}}\le C''t^{2\nu}\|f\|^{2}_{\cH_\theta}$ for $t\ge1$), not the bump lemma
+itself; we did not read his Section~A.2. The earlier
+lower bound of Scarlett, Bogunovic and Cevher \cite{scarlett2017lower} uses a different
+construction (a bump in the frequency domain, with spatial tails). Our proof of
+Lemma~\ref{lem:bump} is self-contained given Fact~\ref{fact:fourier} and gives the constant
+$1$ in front of $C_\varphi w^{-\nu}$.
+
+\begin{lemma}[Packing by needles]\label{lem:packing}
+Let $k=k^{(p)}_{\nu,\ell}$, $Z\subseteq\R^{p}$, and suppose $Z\supseteq z_0+[0,\varrho]^{p}$
+for some $z_0$ and $\varrho\in(0,1]$. Let $B>0$, $\epsilon>0$, $L\in(0,\infty]$ and
+\begin{equation}\label{eq:w}
+  w:=\max\Bigl\{\Bigl(\frac{2C_\varphi\,\epsilon}{B}\Bigr)^{1/\nu},\ \frac{2\Lambda_\varphi\,\epsilon}{L}\Bigr\}
+  \qquad(\text{second term }0\text{ if }L=\infty),
+\end{equation}
+and assume $w\le\varrho/4$. Then there are $M:=\lfloor\varrho/(2w)\rfloor^{p}\ge\max\{(\varrho/(4w))^{p},\,2^{p}\}$ points
+$c_1,\dots,c_M\in z_0+[0,\varrho]^{p}$ such that the open balls $R_j:=B(c_j,w)$ are pairwise
+disjoint and contained in $z_0+[0,\varrho]^{p}$, and the functions
+$f_j:=2\epsilon\,\varphi_{c_j,w}|_Z$ satisfy: $\|f_j\|_{\cH_k(Z)}\le B$; $\Lip(f_j)\le L$;
+$0\le f_j\le2\epsilon$; $f_j(c_j)=2\epsilon$; $\{f_j>0\}=R_j\cap Z=R_j$.
+\end{lemma}
+\begin{proof}
+$N:=\lfloor\varrho/(2w)\rfloor\ge2$ and $N\ge\varrho/(4w)$ (because $\lfloor u\rfloor\ge u/2$
+for $u\ge1$). For $i\in\{1,\dots,N\}^{p}$ let $c_i:=z_0+((2i_1-1)w,\dots,(2i_p-1)w)$. Distinct
+centres differ by at least $2w$ in some coordinate, so the open balls of radius $w$ are
+pairwise disjoint; each coordinate of $c_i-z_0$ lies in $[w,(2N-1)w]\subseteq[w,\varrho-w]$,
+so the balls lie in the cube. By Lemma~\ref{lem:bump} (with $w\le\varrho/4\le1$),
+$\|f_j\|\le2\epsilon C_\varphi w^{-\nu}\le B$ and $\Lip(f_j)\le2\epsilon\Lambda_\varphi/w\le L$
+by the two terms of \eqref{eq:w}. The remaining properties are those of $\varphi$.
+\end{proof}
+
+\noindent As $\epsilon\to0$ with everything else fixed, $w\asymp\epsilon^{1/\max\{\nu,1\}}$ when
+$L<\infty$ and $w\asymp\epsilon^{1/\nu}$ when $L=\infty$; hence
+$M\asymp\epsilon^{-p/\max\{\nu,1\}}$, resp.\ $\epsilon^{-p/\nu}$.
+
+\begin{lemma}[Kernel metric of a Mat\'ern kernel; covering numbers of a cube]\label{lem:matern-metric}
+\emph{(a)} Let $k=k^{(p)}_{\nu,\ell}$ with $\nu\ne1$ and $\beta:=\min\{\nu,1\}$. There is a constant
+$C_k=C_k(p,\nu,\ell)<\infty$ such that $d_k(u,u')\le C_k\|u-u'\|_2^{\beta}$ for all
+$u,u'\in\R^{p}$.
+\emph{(b)} If a pseudo-metric $\varrho$ on $[0,1]^{p}$ satisfies
+$\varrho(u,u')\le C\|u-u'\|_2^{\beta}$ with $\beta\in(0,1]$, then for every $\eta>0$ there is an
+$\eta$-net of $[0,1]^{p}$ for $\varrho$ with at most
+$\bigl\lceil\tfrac{\sqrt p}{2}(C/\eta)^{1/\beta}\bigr\rceil^{p}$ points.
+\end{lemma}
+\begin{proof}
+(a) Write $K$ for the stationary form of $k$ and $x:=u-u'$. $K$ and $\hat K$ are integrable and
+$K$ is continuous, so by Fourier inversion $K(x)=\int\hat K(\xi)\cos(2\pi\langle\xi,x\rangle)d\xi$
+and $\int\hat K=K(0)=1$; hence
+$d_k(u,u')^{2}=2(1-K(x))=2\int\hat K(\xi)\bigl(1-\cos(2\pi\langle\xi,x\rangle)\bigr)d\xi$. By
+Fact~\ref{fact:fourier}(c), $\hat K(\xi)\le c'\|\xi\|^{-(2\nu+p)}$ with
+$c':=c_{\mathrm M}(4\pi^{2})^{-(\nu+p/2)}$. Let $\omega_p$ be the surface area of the unit sphere.
+
+\emph{Case $\nu>1$.} $1-\cos t\le t^{2}/2$ gives
+$d_k(u,u')^{2}\le4\pi^{2}\|x\|^{2}\int\hat K(\xi)\|\xi\|^{2}d\xi$, and the integral is finite:
+it is at most $\int_{\|\xi\|\le1}\hat K+c'\omega_p\int_1^\infty r^{1-2\nu}dr\le1+c'\omega_p/(2\nu-2)$.
+
+\emph{Case $\nu<1$.} If $\|x\|>1$ then $d_k^{2}\le 4\le4\|x\|^{2\nu}$ (as $|K|\le1$). Let
+$\|x\|\le1$ and $R:=1/\|x\|\ge1$. Using $1-\cos t\le\min\{2,t^{2}/2\}$,
+\[
+ 1-K(x)\le2\pi^{2}\|x\|^{2}\int_{\|\xi\|\le R}\hat K(\xi)\|\xi\|^{2}d\xi+2\int_{\|\xi\|>R}\hat K(\xi)d\xi .
+\]
+The second integral is at most $c'\omega_p\int_R^\infty r^{-2\nu-1}dr=c'\omega_pR^{-2\nu}/(2\nu)$.
+The first is at most $\int_{\|\xi\|\le1}\hat K+c'\omega_p\int_1^{R}r^{1-2\nu}dr\le
+1+c'\omega_pR^{2-2\nu}/(2-2\nu)$. Therefore
+$1-K(x)\le2\pi^{2}\|x\|^{2}+c'\omega_p\bigl(\tfrac{\pi^{2}}{1-\nu}+\tfrac1\nu\bigr)\|x\|^{2\nu}
+\le C'\|x\|^{2\nu}$, since $\|x\|^{2}\le\|x\|^{2\nu}$.
+
+(b) Let $n:=\lceil\tfrac{\sqrt p}{2}(C/\eta)^{1/\beta}\rceil$ and take the centres of the $n^{p}$
+cubic cells of side $1/n$. Every point of the cube is within Euclidean distance
+$\sqrt p/(2n)$ of a centre, hence within $\varrho$-distance $C(\sqrt p/(2n))^{\beta}\le\eta$.
+\end{proof}
+
+\noindent For $\nu=1$ the bound in (a) holds with any $\beta<1$ (there is a logarithmic
+correction); we do not use that case. The squared exponential kernel with lengthscale $\ell$
+satisfies $d_k\le\|\cdot\|_2/\ell$ because $1-e^{-t}\le t$.
+
+% ===========================================================================
+\section{Separations between the four classes of learners}\label{sec:T2b}
+% ===========================================================================
+
+We compare four classes of learners: simulator-free preferential BO ($\{\sD\}$, or more
+generously $\{\sO,\sD\}$); outcome-only methods of BOPE type ($\{\sS,\sO\}$); composite-aware
+design-only methods with the simulator ($\{\sS,\sD\}$); and three-query methods
+($\{\sS,\sO,\sD\}$). Section~\ref{sec:naive} proves upper bounds for the last two by explicit
+naive learners. Section~\ref{sec:single} states the separation on a single instance class.
+Section~\ref{sec:roleO} states what can and cannot be said for outcome comparisons.
+
+\subsection{Upper bounds: naive learners with dimension-free human effort}\label{sec:naive}
+
+Under Assumption~\ref{ass:KA} we use the following covering numbers (all finite, by
+compactness and Lemma~\ref{lem:rkhs}(b)): $N_{\cY}(\eta)$, the smallest cardinality of a subset
+of $\cY$ that is an $\eta$-net of $\cY$ in the Euclidean norm; $N_{\sA}(\eta)$, the same for
+$\cX_{\sA}$ in the metric $d_{\kpa}$; $N_{\cX}(\eta)$, the same for $\cX$ in the metric
+$\rho:=\max\{d_{\kx},d_{\ka}\}$. Only $N_{\cX}$ depends on the design dimension $d$ and on
+$\kx$. We also write $\kappa(D):=2+2\cosh(D)=1/(\sigma(D)\sigma(-D))$.
+
+\begin{lemma}[Estimating a logit from repeated comparisons]\label{lem:clip}
+Let $D>0$, $p=\sigma(u)$ with $|u|\le D$, and let $\hat p$ be the mean of $n$ i.i.d.\
+$\Ber(p)$ variables. Put $\tilde p:=\min\{\max\{\hat p,\sigma(-D)\},\sigma(D)\}$. Then for
+$t>0$, with probability at least $1-2e^{-2nt^{2}}$,
+$\ |\logit\tilde p-u|\le\kappa(D)\,t$.
+\end{lemma}
+\begin{proof}
+By Hoeffding's inequality $|\hat p-p|\le t$ with the stated probability. Clipping to an
+interval containing $p$ does not increase the distance to $p$, so $|\tilde p-p|\le t$. On
+$[\sigma(-D),\sigma(D)]$ the derivative of $\logit$ is $1/(q(1-q))\le1/(\sigma(D)\sigma(-D))=\kappa(D)$.
+\end{proof}
+
+\begin{proposition}[Naive learners]\label{prop:naive}
+Assume \ref{ass:rkhs}--\ref{ass:noise} and \ref{ass:KA}, with $L>0$ and $\Bh>0$. Let
+$\epsilon>0$, $\delta\in(0,1)$, $\eta:=\epsilon/\bigl(5(L\sqrt m\,\Bh+\Ba)\bigr)$,
+$\kappa_{\sO}:=\kappa(2\Bg)$, $\kappa_{\sD}:=\kappa(2\Bg+2\Ba)$, and (if $\Ba>0$)
+$N_{\sA}:=N_{\sA}(\epsilon/(10\Ba))$; if $\Ba=0$ put $N_{\sA}:=1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textbf{Three-query learner.} There is an $\{\sS,\sO,\sD\}$-learner that is
+  $(\epsilon,\delta)$-correct on $\Theta$ with deterministic sample sizes, where
+  $N_{\cY}:=N_{\cY}(\epsilon/(60L))$ and $P:=N_{\cX}(\eta)+N_{\sA}$,
+  \begin{align*}
+   \NO&=(N_{\cY}-1)\Bigl\lceil\frac{1800\,\kappa_{\sO}^{2}}{\epsilon^{2}}\log\frac{6N_{\cY}}{\delta}\Bigr\rceil,
+   \qquad
+   \ND=(N_{\sA}-1)\Bigl\lceil\frac{50\,\kappa_{\sD}^{2}}{\epsilon^{2}}\log\frac{6N_{\sA}}{\delta}\Bigr\rceil,\\
+   \NS&=P\,\Bigl\lceil\frac{7200\,\sigma_{\sS}^{2}L^{2}m}{\epsilon^{2}}\log\frac{6mP}{\delta}\Bigr\rceil .
+  \end{align*}
+  In particular $\ND=0$ if $\Ba=0$.
+\item \textbf{Composite-aware design-only learner.} There is an $\{\sS,\sD\}$-learner that
+  is $(\epsilon,\delta)$-correct on $\Theta$ with, where $N'_{\cY}:=N_{\cY}(\epsilon/(20L))$,
+  \[
+   \ND\le N'_{\cY}N_{\sA}\Bigl\lceil\frac{50\,\kappa_{\sD}^{2}}{\epsilon^{2}}\log\frac{4N'_{\cY}N_{\sA}}{\delta}\Bigr\rceil,
+   \qquad
+   \NS=N_{\cX}(\eta)\Bigl\lceil\frac{3200\,\sigma_{\sS}^{2}L^{2}m}{\epsilon^{2}}\log\frac{4mN_{\cX}(\eta)}{\delta}\Bigr\rceil .
+  \]
+\item \textbf{Simulator-free learner} (Assumption~\ref{ass:KA} not needed). There is a
+  $\{\sD\}$-learner that is $(\epsilon,\delta)$-correct on $\Theta$ with
+  \[
+   \ND=(N_{\cX}(\eta)-1)\Bigl\lceil\frac{50\,\kappa_{\sD}^{2}}{\epsilon^{2}}\log\frac{2N_{\cX}(\eta)}{\delta}\Bigr\rceil .
+  \]
+\end{enumerate}
+In (a) and (b) the human effort $\NO+\ND$ depends on the problem only through
+$(\epsilon,\delta,L,\Bg,\Ba)$, the outcome region $\cY\subset\R^{m}$ and the
+$d_a$-dimensional kernel $\kpa$; it does not depend on $d$ or on $\kx$. \emph{The
+$d$-dependent part of the sample complexity is paid in simulations}, through $N_{\cX}(\eta)$
+in $\NS$. In (c) the same factor $N_{\cX}(\eta)$ multiplies the number of design comparisons.
+\end{proposition}
+
+\begin{proof}
+\emph{Common notation.} Let $\cC\subseteq\cX$ be an $\eta$-net of $\cX$ for $\rho$ with
+$|\cC|=N_{\cX}(\eta)$. Let $\cN_{\sA}\subseteq\cX_{\sA}$ be an $\eta_{\sA}$-net for $d_{\kpa}$
+with $\eta_{\sA}:=\epsilon/(10\Ba)$ and $|\cN_{\sA}|=N_{\sA}$ (a single arbitrary point if
+$\Ba=0$), and $\pi_{\sA}:\cX_{\sA}\to\cN_{\sA}$ a nearest-point map. For $u\in\cN_{\sA}$ fix
+a design $x^{u}\in\cX$ with $x^{u}_{\sA}=u$. By Lemma~\ref{lem:rkhs}(d), $a(x)=\tilde a(x_{\sA})$
+and $|\tilde a(u)-\tilde a(u')|\le\Ba d_{\kpa}(u,u')$. For a simulated design $p$, $\bar h(p)$
+is the average of its simulation responses, and
+$e_h:=\max_{p,j}|\bar h_j(p)-h_j(p)|$ over simulated designs; thus
+$\|\bar h(p)-h(p)\|_2\le\sqrt m\,e_h$. Let $x^\star\in\cX^\star_\theta$ and $x^\circ\in\cC$ with
+$\rho(x^\star,x^\circ)\le\eta$. Since $|h_j(x^\star)-h_j(x^\circ)|\le\Bh\eta$ and
+$|a(x^\star)-a(x^\circ)|\le\Ba\eta$ (Lemma~\ref{lem:rkhs}(a)),
+\begin{equation}\label{eq:netloss}
+  U_\theta(x^\star)-U_\theta(x^\circ)\le L\sqrt m\,\Bh\eta+\Ba\eta=\epsilon/5 .
+\end{equation}
+
+\medskip\noindent\emph{(a) The learner.}
+\emph{Step 1 (outcome comparisons).} Let $\cN_{\cY}\subseteq\cY$ be a Euclidean
+$\eta_{\cY}$-net of $\cY$ with $\eta_{\cY}:=\epsilon/(60L)$, $|\cN_{\cY}|=N_{\cY}$; fix
+$v_0\in\cN_{\cY}$. For each $v\ne v_0$ ask the outcome comparison $(v,v_0)$
+$n_{\sO}:=\lceil1800\kappa_{\sO}^{2}\epsilon^{-2}\log(6N_{\cY}/\delta)\rceil$ times; let
+$\hat g(v):=\logit\tilde p_v$ with $\tilde p_v$ the empirical frequency clipped to
+$[\sigma(-2\Bg),\sigma(2\Bg)]$, and $\hat g(v_0):=0$. For $z\in\R^{m}$ let $\pi_{\cY}(z)$ be a
+point of $\cN_{\cY}$ nearest to $z$ and $\hat g(z):=\hat g(\pi_{\cY}(z))$.
+\emph{Step 2 (simulations).} Simulate every design in $\cC\cup\{x^{u}:u\in\cN_{\sA}\}$ exactly
+$n_{\sS}:=\lceil7200\sigma_{\sS}^{2}L^{2}m\epsilon^{-2}\log(6mP/\delta)\rceil$ times.
+\emph{Step 3 (design comparisons).} Fix $u_0\in\cN_{\sA}$. For each $u\ne u_0$ ask the design
+comparison $(x^{u},x^{u_0})$
+$n_{\sD}:=\lceil50\kappa_{\sD}^{2}\epsilon^{-2}\log(6N_{\sA}/\delta)\rceil$ times; let
+$\tilde p_u$ be the frequency clipped to $[\sigma(-2\Bg-2\Ba),\sigma(2\Bg+2\Ba)]$ and
+\[
+  \hat a(u):=\logit\tilde p_u-\bigl[\hat g(\bar h(x^{u}))-\hat g(\bar h(x^{u_0}))\bigr],\qquad\hat a(u_0):=0 .
+\]
+\emph{Step 4.} Recommend $\xhat\in\argmax_{c\in\cC}\hat U(c)$,
+$\hat U(c):=\hat g(\bar h(c))+\hat a(\pi_{\sA}(c_{\sA}))$.
+All queries are chosen before any response is seen (the learner is non-adaptive), so the
+responses to a repeated query are i.i.d.
+
+\emph{Good event.} Let $t_{\sO}:=\epsilon/(60\kappa_{\sO})$,
+$t_{\sD}:=\epsilon/(10\kappa_{\sD})$. Since $|g(v)-g(v_0)|\le2\Bg$ and
+$|U_\theta(x)-U_\theta(x')|\le2\Bg+2\Ba$, Lemma~\ref{lem:clip} and union bounds give, each with
+probability at least $1-\delta/3$ (by the choices of $n_{\sO},n_{\sD}$):
+\[
+  e_{\sO}:=\max_{v\in\cN_{\cY}}\bigl|\hat g(v)-(g(v)-g(v_0))\bigr|\le\frac{\epsilon}{60},\qquad
+  e_{\sD}:=\max_{u\in\cN_{\sA}}\bigl|\logit\tilde p_u-(U_\theta(x^{u})-U_\theta(x^{u_0}))\bigr|\le\frac{\epsilon}{10}.
+\]
+Each coordinate average is $\sigma_{\sS}/\sqrt{n_{\sS}}$-sub-Gaussian around its mean, so
+$\P(|\bar h_j(p)-h_j(p)|>\zeta)\le2e^{-n_{\sS}\zeta^{2}/(2\sigma_{\sS}^{2})}$; with
+$\zeta:=\epsilon/(60L\sqrt m)$ and a union bound over $mP$ pairs $(p,j)$, $e_h\le\zeta$ with
+probability at least $1-\delta/3$. We work on the intersection of the three events.
+
+\emph{Property (G).} For $y\in\cY$ and $z\in\R^{m}$: a nearest net point to $z$ is at least
+as close as the net point nearest to $y$, so $\|\pi_{\cY}(z)-z\|\le\|z-y\|+\eta_{\cY}$ and
+$\|\pi_{\cY}(z)-y\|\le2\|z-y\|+\eta_{\cY}$. As $\pi_{\cY}(z),y\in\cY$ and $g$ is $L$-Lipschitz
+on $\cY$,
+\begin{equation}\label{eq:G}
+  \bigl|\hat g(z)-(g(y)-g(v_0))\bigr|\le e_{\sO}+L\eta_{\cY}+2L\|z-y\|_2 .
+\end{equation}
+With $z=\bar h(p)$, $y=h(p)$:
+$|\hat g(\bar h(p))-g(h(p))+g(v_0)|\le e_{\sO}+L\eta_{\cY}+2L\sqrt m\,e_h\le
+\tfrac\epsilon{60}+\tfrac\epsilon{60}+\tfrac\epsilon{30}=:E_1=\tfrac{\epsilon}{15}$ for every
+simulated $p$.
+
+\emph{Error of $\hat a$ and $\hat U$.} Since
+$U_\theta(x^{u})-U_\theta(x^{u_0})=g(h(x^{u}))-g(h(x^{u_0}))+\tilde a(u)-\tilde a(u_0)$,
+$|\hat a(u)-(\tilde a(u)-\tilde a(u_0))|\le e_{\sD}+2E_1$ for all $u\in\cN_{\sA}$. For $c\in\cC$,
+$|\tilde a(c_{\sA})-\tilde a(\pi_{\sA}(c_{\sA}))|\le\Ba\eta_{\sA}$, so
+\[
+  \bigl|\hat U(c)-\bigl(U_\theta(c)-g(v_0)-\tilde a(u_0)\bigr)\bigr|\le E_1+(e_{\sD}+2E_1)+\Ba\eta_{\sA}
+  \le\frac{3\epsilon}{15}+\frac{\epsilon}{10}+\frac{\epsilon}{10}=\frac{2\epsilon}{5}=:E .
+\]
+\emph{Regret.} With $\bar c:=g(v_0)+\tilde a(u_0)$:
+$U_\theta(\xhat)\ge\hat U(\xhat)+\bar c-E\ge\hat U(x^\circ)+\bar c-E\ge U_\theta(x^\circ)-2E$, and
+by \eqref{eq:netloss}, $r_\theta(\xhat)\le\epsilon/5+4\epsilon/5=\epsilon$. The sample sizes
+are as stated.
+
+\medskip\noindent\emph{(b) The learner.} Let $\cN'_{\cY}$ be a Euclidean $\eta'_{\cY}$-net of
+$\cY$, $\eta'_{\cY}:=\epsilon/(20L)$, $|\cN'_{\cY}|=N'_{\cY}$, with nearest-point map
+$\pi'_{\cY}$ on $\R^{m}$. \emph{Step 1.} Simulate every $c\in\cC$ exactly
+$n'_{\sS}:=\lceil3200\sigma_{\sS}^{2}L^{2}m\epsilon^{-2}\log(4m|\cC|/\delta)\rceil$ times.
+\emph{Step 2.} Give each $c\in\cC$ the key
+$\mathrm{key}(c):=(\pi'_{\cY}(\bar h(c)),\pi_{\sA}(c_{\sA}))\in\cN'_{\cY}\times\cN_{\sA}$ and choose one
+representative in $\cC$ for each key that occurs; let $\mathcal{R}$ be the set of
+representatives, $|\mathcal{R}|\le N'_{\cY}N_{\sA}$, and fix $\varrho_0\in\mathcal{R}$.
+\emph{Step 3.} For each $\varrho\in\mathcal{R}\setminus\{\varrho_0\}$ ask the design comparison
+$(\varrho,\varrho_0)$
+$n'_{\sD}:=\lceil50\kappa_{\sD}^{2}\epsilon^{-2}\log(4N'_{\cY}N_{\sA}/\delta)\rceil$ times and
+let $\hat U(\varrho):=\logit\tilde p_\varrho$ (clipped as in (a)), $\hat U(\varrho_0):=0$.
+\emph{Step 4.} Recommend $\xhat\in\argmax_{\varrho\in\mathcal{R}}\hat U(\varrho)$.
+
+\emph{Analysis.} As in (a), with probability at least $1-\delta/2$, $e_h\le\epsilon/(40L\sqrt m)$.
+The set $\mathcal{R}$ is a function of the simulation responses; conditionally on them, the
+comparison responses for each pair are i.i.d., so by Lemma~\ref{lem:clip} with
+$t=\epsilon/(10\kappa_{\sD})$ and a union bound over at most $N'_{\cY}N_{\sA}$ pairs, with
+conditional probability at least $1-\delta/2$,
+$|\hat U(\varrho)-(U_\theta(\varrho)-U_\theta(\varrho_0))|\le\epsilon/10$ for all
+$\varrho\in\mathcal{R}$. On both events: let $\varrho^\circ\in\mathcal{R}$ be the
+representative of $\mathrm{key}(x^\circ)$. For any $c\in\cC$,
+$\|\bar h(c)-\pi'_{\cY}(\bar h(c))\|\le\|\bar h(c)-h(c)\|+\eta'_{\cY}\le\sqrt m\,e_h+\eta'_{\cY}$
+(because $h(c)\in\cY$), so two designs with the same key satisfy
+$\|h(\varrho^\circ)-h(x^\circ)\|_2\le4\sqrt m\,e_h+2\eta'_{\cY}$ and
+$d_{\kpa}(\varrho^\circ_{\sA},x^\circ_{\sA})\le2\eta_{\sA}$. Hence
+\[
+  U_\theta(x^\circ)-U_\theta(\varrho^\circ)\le L(4\sqrt m\,e_h+2\eta'_{\cY})+2\Ba\eta_{\sA}
+  \le\frac{\epsilon}{10}+\frac{\epsilon}{10}+\frac{\epsilon}{5}=\frac{2\epsilon}{5},
+\]
+and $U_\theta(\xhat)\ge U_\theta(\varrho^\circ)-2\cdot\tfrac{\epsilon}{10}$. With
+\eqref{eq:netloss}, $r_\theta(\xhat)\le\tfrac\epsilon5+\tfrac{2\epsilon}5+\tfrac\epsilon5\le\epsilon$.
+
+\medskip\noindent\emph{(c)} The net $\cC$ and the bound \eqref{eq:netloss} do not use the
+simulator or Assumption~\ref{ass:KA}. Fix $c_0\in\cC$; for each $c\in\cC\setminus\{c_0\}$ ask the
+design comparison $(c,c_0)$
+$\lceil50\kappa_{\sD}^{2}\epsilon^{-2}\log(2|\cC|/\delta)\rceil$ times, let
+$\hat U(c):=\logit\tilde p_c$ (clipped to $[\sigma(-2\Bg-2\Ba),\sigma(2\Bg+2\Ba)]$),
+$\hat U(c_0):=0$, and recommend a maximiser of $\hat U$ over $\cC$. By Lemma~\ref{lem:clip} with
+$t=\epsilon/(10\kappa_{\sD})$ and a union bound, with probability at least $1-\delta$,
+$|\hat U(c)-(U_\theta(c)-U_\theta(c_0))|\le\epsilon/10$ for all $c$; then
+$U_\theta(\xhat)\ge U_\theta(x^\circ)-\epsilon/5$ and $r_\theta(\xhat)\le2\epsilon/5$.
+\end{proof}
+
+\begin{remark}[How large are these bounds; linear trade-offs]\label{rem:naive-rates}
+(1) If $\cY=[-\Bh,\Bh]^{m}$ a grid gives
+$N_{\cY}(\eta)\le\lceil\Bh\sqrt m/\eta\rceil^{m}$. If $d_{\kpa}(u,u')\le\|u-u'\|_2/\ell_a$ (true
+for the squared exponential kernel with lengthscale $\ell_a$, since $1-e^{-t}\le t$) and
+$\cX_{\sA}=[0,1]^{d_a}$, then $N_{\sA}(\eta)\le\lceil\sqrt{d_a}/(2\ell_a\eta)\rceil^{d_a}$. More generally, if
+$d_{\kpa}\le C_a\|\cdot\|_2^{\beta_a}$ with $\beta_a\in(0,1]$ (Mat\'ern $\kpa$ with $\nu_a\ne1$:
+$\beta_a=\min\{\nu_a,1\}$, by Lemma~\ref{lem:matern-metric}), then
+$N_{\sA}(\eta)=O(\eta^{-d_a/\beta_a})$. Thus,
+up to logarithms, the three-query learner has $\NO=\tilde O(\epsilon^{-(2+m)})$,
+$\ND=\tilde O(\epsilon^{-(2+d_a/\beta_a)})$, and the design-only learner with simulator has
+$\ND=\tilde O(\epsilon^{-(2+m+d_a/\beta_a)})$.
+
+\emph{Simulations.} If moreover $\cX=[0,1]^{d}$ and $d_{\kx}\le C_x\|\cdot\|_2^{\beta_x}$ (Mat\'ern
+$\kx$ with $\nu\ne1$: $\beta_x=\min\{\nu,1\}$), then
+$\rho=\max\{d_{\kx},d_{\ka}\}\le\max\{C_x,C_a\}\|\cdot\|_2^{\min\{\beta_x,\beta_a\}}$ for
+$\|\cdot\|_2\le1$, so by Lemma~\ref{lem:matern-metric}(b) (whose proof uses the H\"older bound only at distances at most $1$ once $n\ge\sqrt d/2$)
+$N_{\cX}(\eta)=O(\eta^{-d/\min\{\beta_x,\beta_a\}})$ and
+\[
+  \NS=\tilde O\bigl(\epsilon^{-(2+d/\min\{\beta_x,\beta_a\})}\bigr)
+  \qquad\bigl(\ =\tilde O(\epsilon^{-(2+d)})\ \text{for Mat\'ern }\nu>1\text{ and Lipschitz }d_{\kpa}\bigr)
+\]
+for both learners with simulator; the simulator-free learner (c) has
+$\ND=\tilde O(\epsilon^{-(2+d/\min\{\beta_x,\beta_a\})})$. \emph{Note that for $\nu>1$ the proved
+simulation count $\epsilon^{-(2+d)}$ exceeds the number $\epsilon^{-(2+d/\nu)}$ of comparisons
+that a simulator-free learner needs by Theorem~\ref{thm:sep}(ii).} The naive learner does not
+remove the $d$-dependence; it moves it from the human to the simulator, and it does so
+wastefully. (We expect that $\tilde O(\epsilon^{-(2+d/\nu)})$ simulations suffice, the
+nonparametric regression rate; this is \emph{not proved here and not verified}.) In terms of
+total query count, or of total cost with any fixed $\cS>0$, the proved bounds for the
+three-query learner are asymptotically \emph{worse} than the simulator-free lower bound; the
+claims of this section concern human effort only. These exponents are those of Lipschitz classes: the
+naive learners ignore smoothness, and (b) nets the $(m+d_a)$-dimensional image jointly
+instead of exploiting additivity. They are existence results for $d$-free human effort, not
+rate-optimal procedures; the constants $\kappa_{\sO},\kappa_{\sD}$ are exponential in
+$\Bg,\Ba$. At moderate accuracy the bounds do not even favour the three-query learner over
+the design-only one: the referee's evaluation (\texttt{notes/10}, m10; not re-derived by us)
+finds bound (a) on $\NO+\ND$ about three times bound (b) on $\ND$ for unit parameters,
+$m=3$, $d_a=1$, $\epsilon=0.5$. The ordering of (a) and (b) is asymptotic.
+
+(2) \emph{Linear $g$.} Suppose $\cY=[-\Bh,\Bh]^{m}$ and the class is restricted to
+$g(y)=\langle\beta,y\rangle$ with $\|\beta\|_2\le1$ (so $L=1$). Then Step 1 of (a) can be
+replaced by: for $j=1,\dots,m$ ask the outcome comparison $(\Bh e_j,-\Bh e_j)$
+$n:=\lceil112.5\,m^{2}\kappa(2\Bh)^{2}\epsilon^{-2}\log(6m/\delta)\rceil$ times, let
+$\hat b_j:=\logit(\tilde p_j)/(2\Bh)$ (clipping to $[\sigma(-2\Bh),\sigma(2\Bh)]$), let
+$\hat\beta$ be the Euclidean projection of $\hat b$ on the unit ball, and
+$\hat g(z):=\langle\hat\beta,z\rangle$. Indeed the success probability is
+$\sigma(2\Bh\beta_j)$, so by Lemma~\ref{lem:clip} with $t=\epsilon/(15m\kappa(2\Bh))$ and a
+union bound, with probability at least $1-\delta/3$,
+$\max_j|\hat b_j-\beta_j|\le\kappa(2\Bh)t/(2\Bh)=\epsilon/(30m\Bh)$; projection onto a convex
+set containing $\beta$ does not increase the distance, so
+$\|\hat\beta-\beta\|_2\le\sqrt m\cdot\epsilon/(30m\Bh)$ and, for $y\in\cY$, $z\in\R^{m}$,
+$|\hat g(z)-g(y)|\le\|\hat\beta\|_2\|z-y\|_2+\|\hat\beta-\beta\|_2\|y\|_2\le\|z-y\|_2+\epsilon/30$.
+This is \eqref{eq:G} with $e_{\sO}+L\eta_{\cY}$ replaced by $\epsilon/30$ (and $g(v_0)$ by $0$),
+and the rest of the proof is unchanged. Hence
+$\NO=m\lceil112.5\,m^{2}\kappa(2\Bh)^{2}\epsilon^{-2}\log(6m/\delta)\rceil=\tilde O(m^{3}\epsilon^{-2})$.
+\end{remark}
+
+\subsection{The separation on a single instance class}\label{sec:single}
+
+\begin{definition}[The class $\Tsep$]\label{def:sep}
+Let $\cX=[0,1]^{d}$, $m\ge1$, $\cY=[-\Bh,\Bh]^{m}$ with $\Bh>0$, and
+\begin{itemize}[leftmargin=2em]
+\item $\kx=k^{(d)}_{\nu,\ell}$ (Mat\'ern) restricted to $[0,1]^{d}$;
+\item $\ka$ as in Assumption~\ref{ass:KA} with $\cX_{\sA}=[0,1]^{d_a}$, $\Ba>0$ and
+  $\diam_{\kpa}([0,1]^{d_a})>0$;
+\item $\ky,\Bg,L$ such that $L\ge1$ and the coordinate function $\pi_1:y\mapsto y_1$
+  satisfies $\|\pi_1\|_{\ky}\le\Bg$. (Example: the normalised linear kernel
+  $\ky(y,y')=\langle y,y'\rangle/(m\Bh^{2})$, for which
+  $\|\langle\beta,\cdot\rangle\|_{\ky}=\|\beta\|_2\sqrt m\,\Bh$, with $\Bg\ge\sqrt m\,\Bh$. Any
+  kernel of the form $\tfrac12(\text{that linear kernel})+\tfrac12k'$ also qualifies, with
+  $\Bg\ge\sqrt{2m}\,\Bh$.)
+\end{itemize}
+$\Tsep$ is the class $\Theta$ for these choices. For the linear kernel we also consider
+$\Theta_{\mathrm{lin}}:=\{(h,\langle\beta,\cdot\rangle,a)\in\Tsep:\|\beta\|_2\le1\}$ (with $L=1$).
+\end{definition}
+
+\begin{theorem}[T2: separation on a single class]\label{thm:sep}
+Assume \ref{ass:rkhs}--\ref{ass:noise} in the setting of Definition~\ref{def:sep}. The
+following hold on $\Tsep$, and also on $\Theta_{\mathrm{lin}}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \textbf{No design comparisons $\Rightarrow$ a constant regret floor.} For every
+  $\{\sS,\sO\}$-learner there is an instance of the class on which
+  $\E[r(\xhat)]\ge\tfrac12\Ba\diam_{\kpa}([0,1]^{d_a})$; no such learner is
+  $(\epsilon,\delta)$-correct for any $\epsilon<\tfrac12\Ba\diam_{\kpa}([0,1]^{d_a})$ and
+  $\delta<\tfrac12$.
+\item \textbf{No simulator $\Rightarrow$ the exponent of $1/\epsilon$ grows with $d$.} Let
+  $C_\varphi=C_\varphi(d,\nu,\ell)$, $\delta\in(0,\tfrac14]$ and $\epsilon>0$ with
+  \begin{equation}\label{eq:regime}
+    \epsilon\ \le\ \epsilon_{\max}:=\frac{4^{-\nu}\,\Bh}{2\,C_\varphi(d,\nu,\ell)} .
+  \end{equation}
+  Every $\{\sO,\sD\}$-learner (in particular every $\{\sD\}$-learner) that is
+  $(\epsilon,\delta)$-correct on the class satisfies, for the instance
+  $\theta_0=(0,\pi_1,0)$,
+  \begin{equation}\label{eq:lower}
+    \E_{\theta_0}[\ND]\ \ge\ \frac{M}{8\,\epsilon^{2}},\qquad
+    M:=\Bigl\lfloor\frac{1}{2w}\Bigr\rfloor^{d}\ \ge\ 4^{-d}\Bigl(\frac{\Bh}{2C_\varphi\,\epsilon}\Bigr)^{d/\nu},
+    \qquad w:=\Bigl(\frac{2C_\varphi\,\epsilon}{\Bh}\Bigr)^{1/\nu},
+  \end{equation}
+  however many outcome comparisons it asks. That is,
+  $\ND=\Omega\bigl(\epsilon^{-2}(\Bh/\epsilon)^{d/\nu}\bigr)$ as $\epsilon\to0$ with
+  $d,\nu,\ell$ fixed.
+\item \textbf{Three query types $\Rightarrow$ consistent, with human effort free of $d$; the
+  $d$-dependent cost is paid in simulations.}
+  For every $\epsilon>0$, $\delta\in(0,1)$ the learner of Proposition~\ref{prop:naive}(a) is
+  $(\epsilon,\delta)$-correct on the class, with $\NO$, $\ND$ and $\NS$ as stated there (on
+  $\Theta_{\mathrm{lin}}$: with $\NO$ as in Remark~\ref{rem:naive-rates}(2)). $\NO$ and $\ND$ do
+  not depend on $d$, $\nu$ or $\ell$. $\NS$ does: $\NS=\tilde O(\epsilon^{-(2+d)})$ if $\nu>1$
+  and $d_{\kpa}$ is Lipschitz (Remark~\ref{rem:naive-rates}(1)).
+\item \textbf{Simulator and design comparisons only $\Rightarrow$ also consistent with
+  human effort free of $d$.} The learner of Proposition~\ref{prop:naive}(b) is
+  $(\epsilon,\delta)$-correct on the class with $\ND$ and $\NS$ as stated there.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Apply Theorem~\ref{thm:T2a} with $h\equiv0$ and $g\equiv0$ (i.e.\ $\beta=0$), which are
+admissible: then $g\circ h$ is constant and by Corollary~\ref{cor:T2a}(b) and
+Lemma~\ref{lem:rkhs}(d), $\Delta_a=\Ba\diam_{\ka}(\cX)=\Ba\diam_{\kpa}([0,1]^{d_a})$. The
+instances $(0,0,\pm a^\star)$ belong to $\Tsep$ and to $\Theta_{\mathrm{lin}}$.
+
+(ii) By \eqref{eq:regime}, $w\le\tfrac14$. Apply Lemma~\ref{lem:packing} with $p=d$,
+$Z=[0,1]^{d}$, $z_0=0$, $\varrho=1$, $B=\Bh$, $L=\infty$: we obtain $f_1,\dots,f_M$ with
+$\|f_j\|_{\kx}\le\Bh$, $0\le f_j\le2\epsilon$, $f_j(c_j)=2\epsilon$ and disjoint supports
+$R_j$. Put $f_0:=0$ and $\theta_j:=((f_j,0,\dots,0),\pi_1,0)$, $j=0,\dots,M$. These are in the
+class: $2\epsilon=f_j(c_j)\le\|f_j\|_{\kx}\le\Bh$ (Lemma~\ref{lem:rkhs}(a)), so
+$h(\cX)\subseteq\cY$; $\|\pi_1\|_{\ky}\le\Bg$, $\Lip(\pi_1)=1\le L$; $a=0$. We have
+$U_{\theta_j}=f_j$. We verify the hypotheses of Lemma~\ref{lem:needle} for
+$\cA=\{\sO,\sD\}$. An outcome comparison $(y,y')$ has response law $\Ber(\sigma(y_1-y'_1))$
+under every $\theta_j$, so $J=\varnothing$. A design comparison $(x,x')$ has law
+$\Ber(\sigma(f_j(x)-f_j(x')))$ under $\theta_j$ and $\Ber(\tfrac12)$ under $\theta_0$; these
+differ only if $x\in R_j$ or $x'\in R_j$, and since the $R_j$ are disjoint this happens for at
+most two indices: (N1). All laws have full support on $\{0,1\}$ and, by
+Lemma~\ref{lem:kl}, the divergence is at most $(2\epsilon)^{2}/8=\epsilon^{2}/2$: (N2).
+$r_{\theta_j}(x)=2\epsilon-f_j(x)\le\epsilon$ implies $f_j(x)>0$, i.e.\ $x\in G_j:=R_j$: (N3).
+The design comparison $(x_0,x_0)$ has law $\Ber(\tfrac12)$ under all instances: (N4).
+Informative rounds are design comparisons, so $N_{\mathrm{inf}}\le\ND$ and
+Lemma~\ref{lem:needle} gives \eqref{eq:lower}; the bound on $M$ is from
+Lemma~\ref{lem:packing}.
+
+(iii), (iv) Proposition~\ref{prop:naive} applies to $\Theta\supseteq\Tsep\supseteq\Theta_{\mathrm{lin}}$;
+for $\Theta_{\mathrm{lin}}$ see Remark~\ref{rem:naive-rates}(2).
+\end{proof}
+
+\begin{corollary}[When Theorem~\ref{thm:sep} separates three-query from simulator-free learners]\label{cor:sep}
+In the setting of Theorem~\ref{thm:sep}, suppose $d_{\kpa}\le C_a\|\cdot\|_2^{\beta_a}$ on
+$[0,1]^{d_a}$ with $\beta_a\in(0,1]$ (squared exponential $\kpa$: $\beta_a=1$; Mat\'ern $\kpa$
+with $\nu_a\ne1$: $\beta_a=\min\{\nu_a,1\}$), and let
+\[
+  e_3:=\max\{m,\ d_a/\beta_a\}\ \ \text{on }\Tsep,\qquad e_3:=d_a/\beta_a\ \ \text{on }\Theta_{\mathrm{lin}}\ (d_a\ge1).
+\]
+Then, for fixed $\delta\in(0,\tfrac14]$ and $\epsilon\to0$, the three-query learner of
+Theorem~\ref{thm:sep}(iii) has human effort $\NO+\ND=O(\epsilon^{-(2+e_3)}\log(1/\epsilon))$,
+while every $(\epsilon,\delta)$-correct simulator-free learner has
+$\E_{\theta_0}[\ND]=\Omega(\epsilon^{-(2+d/\nu)})$. Consequently:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item if $d/\nu>e_3$, every simulator-free learner needs polynomially more human comparisons
+  than the three-query learner as $\epsilon\to0$;
+\item if $d/\nu\le e_3$, Theorem~\ref{thm:sep} does \emph{not} show that the three-query learner
+  needs fewer comparisons (e.g.\ $d=4$, $\nu=\tfrac52$, $m=2$: $2+d/\nu=3.6<4=2+m$).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:matern-metric}(b) (for $\cY=[-\Bh,\Bh]^{m}$ after the affine rescaling
+$y=\Bh(2u-1)$, i.e.\ with $C=2\Bh$, $\beta=1$), $N_{\cY}(\epsilon/(60L))\le\lceil60L\Bh\sqrt m/\epsilon\rceil^{m}$
+and $N_{\sA}(\epsilon/(10\Ba))\le\lceil\tfrac{\sqrt{d_a}}{2}(10\Ba C_a/\epsilon)^{1/\beta_a}\rceil^{d_a}$.
+Insert these in Proposition~\ref{prop:naive}(a), resp.\ use $\NO=O(m^{3}\epsilon^{-2}\log(m/\delta))$
+from Remark~\ref{rem:naive-rates}(2) on $\Theta_{\mathrm{lin}}$. The lower bound is
+\eqref{eq:lower}.
+\end{proof}
+
+\begin{remark}[Caveats on Corollary~\ref{cor:sep}]\label{rem:sep-caveats}
+(1) \emph{The condition $d/\nu>\max\{m,d_a/\beta_a\}$ is an artefact of the naive upper bound.}
+With rate-optimal learners we expect the condition
+$d/\nu>\max\{m/\nu_y,\ d_a/\nu_a\}$ (for Mat\'ern $\ky,\kpa$); this is the content of the
+companion file and is \emph{not proved here}.
+(2) \emph{The crossover accuracy is astronomically small for the constants we prove.} Take
+$d=4$, $\nu=\tfrac52$, $\ell=1$ ($C_\varphi\approx473.5$), $m=d_a=1$,
+$\Bh=\Bg=\Ba=1$, squared exponential $\kpa$ with $\ell_a=1$, $L=1$, $\delta=0.1$. Then
+$\kappa(2)\approx9.52$, $\kappa(4)\approx56.6$; the lower bound \eqref{eq:lower} is
+$\approx\epsilon^{-3.6}/(7.4\times10^{6})$, while the upper bound is dominated by
+$\ND\approx8.0\times10^{5}\,\epsilon^{-3}\log(300/\epsilon)$ on $\Theta_{\mathrm{lin}}$ and by
+$\NO\approx9.8\times10^{6}\,\epsilon^{-3}\log(3600/\epsilon)$ for general $g$. Solving
+numerically (our computation), the lower bound exceeds the upper bound only for
+$\epsilon\lesssim5\times10^{-25}$ on $\Theta_{\mathrm{lin}}$ and
+$\epsilon\lesssim6\times10^{-27}$ for general $g$. (The referee's script in
+\texttt{notes/10} tests powers $10^{-5k}$ and reports $10^{-25}$ and $10^{-30}$, consistent
+with these values.) \emph{Corollary~\ref{cor:sep} is a statement about exponents; it says
+nothing at any accuracy of practical interest.}
+(3) \emph{The simulator removes only the $d/\nu$ term.} Every learner, with or without the
+simulator, needs $\Omega(\epsilon^{-(2+d_a/\nu_a)})$ design comparisons to learn a Mat\'ern $a$
+(Proposition~\ref{prop:ND}(d)).
+(4) \emph{Human effort only.} See Remark~\ref{rem:naive-rates}(1): the simulation count of the
+naive learner is $\tilde O(\epsilon^{-(2+d)})$.
+\end{remark}
+
+\paragraph{The four classes of learners.} Orders as $\epsilon\to0$ of the \emph{proved} bounds,
+on $\Tsep$ with $\nu>1$ and Lipschitz $d_{\kpa}$ unless a different class is named. Upper
+bounds are those of the naive learners (existence results, not rate-optimal).
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\small
+\begin{tabular}{p{2.1cm}p{4.3cm}p{2.3cm}p{5.4cm}}
+\hline
+Learner class & Human effort (proved) & Simulations & Limitation (proved)\\
+\hline
+$\{\sD\}$, $\{\sO,\sD\}$\newline simulator-free
+ & $\ND=\tilde O(\epsilon^{-(2+d)})$\newline (Prop.~\ref{prop:naive}(c))
+ & $0$
+ & $\ND=\Omega(\epsilon^{-(2+d/\nu)})$ (Thm.~\ref{thm:sep}(ii); asymptotic, minimax)\\
+$\{\sS,\sO\}$\newline BOPE type
+ & $\NO=\tilde O(\epsilon^{-(2+m)})$ to reach regret $\Delta_a(h,g)+\epsilon$ (Cor.~\ref{cor:T2a}(g))
+ & $\tilde O(\epsilon^{-(2+d)})$
+ & regret $\ge\tfrac12\Delta_a(h,g)$ on some instance; on $\Tsep$ a floor
+   $\tfrac12\Ba\diam_{\kpa}$ (Thm.~\ref{thm:sep}(i))\\
+$\{\sS,\sD\}$\newline composite-aware
+ & $\ND=\tilde O(\epsilon^{-(2+m+d_a)})$\newline (Thm.~\ref{thm:sep}(iv))
+ & $\tilde O(\epsilon^{-(2+d)})$
+ & all human effort at price $\cD$. On the class of Prop.~\ref{prop:ND} (Mat\'ern $\ky$):
+   $\ND=\Omega(\epsilon^{-(2+m/\max\{\nu_y,1\})})$. On the class of Prop.~\ref{prop:amp}:
+   $\ND\ge4(1-2\delta)^{2}/\osc(h)^{2}$\\
+$\{\sS,\sO,\sD\}$\newline this paper
+ & $\NO=\tilde O(\epsilon^{-(2+m)})$,\newline $\ND=\tilde O(\epsilon^{-(2+d_a)})$\newline (Thm.~\ref{thm:sep}(iii))
+ & $\tilde O(\epsilon^{-(2+d)})$
+ & On the class of Prop.~\ref{prop:ND}:
+   $\NO+\ND=\Omega(\epsilon^{-(2+m/\max\{\nu_y,1\})})$ and, for Mat\'ern $\kpa$,
+   $\ND=\Omega(\epsilon^{-(2+d_a/\nu_a)})$\\
+\hline
+\end{tabular}
+\end{center}
+\noindent Reading: the simulator-free learner pays for $d$ in human comparisons; the three
+learners with simulator pay for $d$ in simulations. Among the latter, the outcome-only learner
+is inconsistent, and the other two differ in \emph{which} comparisons carry the $g$-share of the
+human effort (Section~\ref{sec:roleO}), not in its order.
+
+\begin{remark}[Reading Theorem~\ref{thm:sep}(ii) correctly]\label{rem:lower-scope}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{It is asymptotic in $\epsilon$, with constants that deteriorate geometrically
+  in $d$.} What is proved is the exponent: $\ND\gtrsim\epsilon^{-(2+d/\nu)}$ as $\epsilon\to0$
+  for fixed $(d,\nu,\ell)$. The bound is only valid for $\epsilon\le\epsilon_{\max}$ in
+  \eqref{eq:regime}, and both $\epsilon_{\max}$ and the constant
+  $4^{-d}(\Bh/(2C_\varphi))^{d/\nu}$ depend on $d$ through $C_\varphi(d,\nu,\ell)$. Numerical
+  evaluation of the Fourier integral defining $C_\varphi$ (ours, radial quadrature;
+  confirmed by the independent computation in \texttt{notes/10}; \texttt{notes/05} lists $39.0$
+  instead of $36.2$ for $(d,\nu)=(2,\tfrac52)$, which appears to be an error there) gives, for
+  $\ell=1$: $C_\varphi\approx2.27$ $(d{=}1,\nu{=}\tfrac32)$, $9.20$ $(d{=}1,\nu{=}\tfrac52)$,
+  $36.2$ $(d{=}2,\nu{=}\tfrac52)$, $44.6$ $(d{=}4,\nu{=}\tfrac32)$ and $473$
+  $(d{=}4,\nu{=}\tfrac52)$, i.e.\ growth by a factor of roughly $3$ to $4$ per dimension.
+  For $\nu=\tfrac52$, $\ell=1$, $d=4$ this means
+  $\epsilon_{\max}\approx3.3\times10^{-5}\,\Bh$; at $\epsilon=\epsilon_{\max}$ the packing
+  has only $M=2^{d}=16$ needles and the bound reads $\E[\ND]\ge1.8\times10^{9}/\Bh^{2}$, while
+  for $\epsilon>\epsilon_{\max}$ it says nothing. \emph{At the accuracies of any realistic experiment with a
+  unit lengthscale the theorem is void}; we make no claim that the right side of
+  \eqref{eq:lower} increases with $d$ at a fixed $\epsilon$. (These numbers are numerical
+  estimates, not proved bounds.)
+\item \emph{It is a minimax statement over the full $d$-dimensional ball.} It says nothing
+  about any particular instance, and in particular nothing about instances in which $h$
+  ignores some ``padded'' coordinates: a simulator-free method with automatic relevance
+  determination could adapt to those. The dimension-sweep experiment with inactive padded
+  variables is therefore \emph{not} an illustration of Theorem~\ref{thm:sep}(ii); it is
+  evidence about specific baselines.
+\item \emph{Relation to the literature.} For scalar (Gaussian-noise) feedback the rate
+  $\Omega(\epsilon^{-2}(B/\epsilon)^{d/\nu})$ is due to \cite{scarlett2017lower}, with the
+  spatial-bump proof and the $\log(1/\delta)$ factor in \cite{cai2021lower}. For preference
+  feedback, Kayal et al.\ \cite{kayal2025bohf} prove the matching upper bound
+  $\tilde O(\epsilon^{-(2+d/\nu)})$ and remark (their Remark~4.6, checked in the arXiv v1
+  source) that because the scalar lower bound assumes Gaussian noise ``a formal comparison is
+  not strictly valid'' and that they present the connection ``as an informal justification of
+  the tightness'' of their bounds. (Their regret is the preference-probability gap
+  $\P(x^\star\succ\xhat)-\tfrac12=\tfrac12\tanh(\tfrac12(U^\star-U(\xhat)))$, about a quarter of
+  our utility gap when the gap is small; the orders in $\epsilon$ are the same.) Theorem~\ref{thm:sep}(ii) closes that gap: it is a lower
+  bound under Bradley--Terry feedback itself, obtained by computing the Bernoulli divergence
+  directly (there is no black-box reduction from the scalar bound). It should be presented
+  as a short adaptation of \cite{bull2011,cai2021lower}, not as a headline result. Neither
+  referee report found a prior statement; the search was not exhaustive.
+\item \emph{Possible refinements, not done.} A $\log(1/\delta)$ factor (replace Pinsker by
+  the transportation lemma of Kaufmann et al., as in \cite{cai2021lower}); squared
+  exponential $\kx$ (needs the frequency-domain construction of \cite{scarlett2017lower},
+  since compactly supported bumps are not in that RKHS).
+\end{enumerate}
+\end{remark}
+
+\subsection{What outcome comparisons are for}\label{sec:roleO}
+
+Theorem~\ref{thm:sep}(iii)--(iv) and Section~\ref{sec:honest} show that outcome comparisons
+are \emph{not} needed for consistency or for $d$-free human effort, and
+Proposition~\ref{prop:ND}(a) shows that they cannot reduce the order of total human effort
+spent on learning $g$. What they do is \emph{reallocate} that effort to a cheaper kind of
+question. In one sentence (Proposition~\ref{prop:ND}): \emph{every learner must spend
+$\Omega(\epsilon^{-(2+m/\max\{\nu_y,1\})})$ comparisons on the trade-off $g$; without outcome
+comparisons all of them are design comparisons at price $\cD$, with outcome comparisons they
+can all be outcome comparisons at price $\cO$, leaving $\tilde O(\epsilon^{-(2+d_a)})$ design
+comparisons for the unmeasured part; the order of $\NO+\ND$ is unchanged.} This is a cost
+story. It needs, outside the mathematics, a reason to believe $\cO<\cD$ for real
+decision-makers, and it must be tested against the composite-aware $\{\sS,\sD\}$ baseline.
+
+\paragraph{(a) Cost.} What is \emph{proved} here:
+\begin{itemize}[leftmargin=2em]
+\item In the setting of Proposition~\ref{prop:ND} with $\Ba=0$: every $\{\sS,\sD\}$-learner has
+  expected human cost at least $\cD\,M_y/(8\epsilon^{2})$, whereas the three-query learner of
+  Proposition~\ref{prop:naive}(a) built for $\Ba=0$ has human cost $\cO\NO$ with
+  $\NO=\tilde O(\epsilon^{-(2+m)})$. For $\nu_y\le1$ both are of order $\epsilon^{-(2+m)}$ up
+  to a logarithm, and this exponent is tight for total human effort on that class. The
+  constants, however, are far apart: for $m=1$, $\nu_y\le1$ and unit parameters
+  ($w=2\Lambda_\varphi\epsilon$ with $\Lambda_\varphi\approx2.17$, the value computed in
+  \texttt{notes/10}),
+  $M_y/(8\epsilon^{2})\approx\varrho\,\epsilon^{-3}/69$ against
+  $\NO\approx9.8\times10^{6}\epsilon^{-3}\log(3600/\epsilon)$, so the proved bounds favour the
+  three-query learner only if $\cO/\cD\lesssim10^{-9}/\log(1/\epsilon)$. \emph{As proved, this
+  is not a usable cost comparison}; it shows only that the two exponents agree.
+\item Proposition~\ref{prop:amp} (signal amplification): a cost ratio of
+  $\cO\log(1/\delta)/\Bh^{2}$ against $\cD/\osc(h)^{2}$, with moderate constants.
+\end{itemize}
+What is \emph{conditional}: at the level of rates, total human cost
+$\cO\gamma^{y}+\cD\gamma^{a}$ for the three-query method against $\cD(\gamma^{y}+\gamma^{a})$
+for the composite-aware design-only method (companion file, proposition on cost-weighted
+allocation; a comparison of upper bounds). For $\nu_y>1$ the naive learner's $\NO$ is not
+rate-optimal and the exponents of the two proved bounds differ.
+
+\paragraph{(b) Signal amplification.} An outcome comparison may be asked about hypothetical
+profiles far apart in $\cY$, whereas a design comparison only reveals utility differences
+between achievable designs. This is a constant-factor (cost) effect, not a rate effect.
+
+\begin{proposition}[Signal amplification]\label{prop:amp}
+Let $m=1$, $\cY=[-\Bh,\Bh]$, $\ky(y,y')=yy'/\Bh^{2}$, $\Bg\ge\Bh$, $L\ge1$, and
+$g_w(y):=wy$ for $w\in\{-1,+1\}$. Assume \ref{ass:rkhs}--\ref{ass:noise}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{(With outcome comparisons.)} For every $\epsilon>0$, $\delta\in(0,1)$ there is an
+  $\{\sS,\sO\}$-learner that is $(\epsilon,\delta)$-correct on
+  $\{(h,g_w,0):\|h\|_{\kx}\le\Bh,\ w=\pm1\}$ with
+  \[
+    \NO=\Bigl\lceil\frac{2\log(2/\delta)}{\tanh^{2}(\Bh)}\Bigr\rceil
+    \le\Bigl\lceil\frac{2\log(2/\delta)}{\tanh^{2}(1)\,\min\{\Bh,1\}^{2}}\Bigr\rceil,\qquad
+    \NS=|\cN_\eta|\Bigl\lceil\frac{18\,\sigma_{\sS}^{2}}{\epsilon^{2}}\log\frac{4|\cN_\eta|}{\delta}\Bigr\rceil ,
+  \]
+  where $\cN_\eta$ is a finite $\eta$-net of $\cX$ for $d_{\kx}$, $\eta=\epsilon/(3\Bh)$.
+  $\NO$ does not depend on $\epsilon$ or on $h$.
+\item \emph{(Without outcome comparisons.)} Fix any $h$ with $\|h\|_{\kx}\le\Bh$ and
+  $\rho:=\osc(h)=\max h-\min h>0$, and let $\epsilon<\rho/2$, $\delta<\tfrac12$. Every
+  $\{\sS,\sD\}$-learner that is $(\epsilon,\delta)$-correct on the two instances
+  $\theta_\pm=(h,g_{\pm1},0)$ --- even knowing $h$ --- satisfies
+  \[
+    \E_{\theta_+}[\ND]\ \ge\ \frac{4\,(1-2\delta)^{2}}{\osc(h)^{2}} .
+  \]
+\end{enumerate}
+Thus learning the direction of the trade-off costs $O(\log(1/\delta)/\Bh^{2})$ outcome
+comparisons (for $\Bh\le1$) against $\Omega(1/\osc(h)^{2})$ design comparisons: outcome
+comparisons amplify the signal by the squared ratio of the range of $\cY$ to the range of
+achievable outcomes. For a fixed $h$ neither number grows as $\epsilon\to0$.
+\end{proposition}
+\begin{proof}
+(a) \emph{Learner.} Ask the outcome comparison $(\Bh,-\Bh)$ $n:=\NO$ times; $\hat w:=+1$ if at
+least half of the responses are $1$, else $-1$. Simulate each $u\in\cN_\eta$
+$n_{\sS}:=\lceil18\sigma_{\sS}^{2}\epsilon^{-2}\log(4|\cN_\eta|/\delta)\rceil$ times, with average
+$\bar z(u)$; recommend $\xhat\in\argmax_{u\in\cN_\eta}\hat w\,\bar z(u)$.
+\emph{Analysis.} The comparison responses are i.i.d.\ $\Ber(p)$, $p=\sigma(2w\Bh)$, with
+$|p-\tfrac12|=\sigma(2\Bh)-\tfrac12=\tfrac12\tanh(\Bh)$. By Hoeffding,
+$\P(\hat w\ne w)\le\exp(-2n\cdot\tfrac14\tanh^{2}\Bh)\le\delta/2$. Since $\tanh$ is concave on
+$[0,\infty)$ and increasing, $\tanh(\Bh)\ge\tanh(1)\min\{\Bh,1\}$. Each $\bar z(u)-h(u)$ is
+$\sigma_{\sS}/\sqrt{n_{\sS}}$-sub-Gaussian, so by a union bound
+$|\bar z(u)-h(u)|\le\epsilon/3$ for all $u\in\cN_\eta$ with probability at least $1-\delta/2$.
+On both events, with $x^\star\in\argmax wh$ and $u^\circ\in\cN_\eta$,
+$d_{\kx}(x^\star,u^\circ)\le\eta$, so that $|h(x^\star)-h(u^\circ)|\le\Bh\eta=\epsilon/3$:
+$wh(\xhat)\ge\hat w\bar z(\xhat)-\tfrac\epsilon3\ge\hat w\bar z(u^\circ)-\tfrac\epsilon3
+\ge wh(u^\circ)-\tfrac{2\epsilon}3\ge wh(x^\star)-\epsilon$.
+
+(b) $U_{\theta_\pm}=\pm h$, so $r_{\theta_+}(x)=\max h-h(x)$, $r_{\theta_-}(x)=h(x)-\min h$ and
+$r_{\theta_+}+r_{\theta_-}\equiv\rho>2\epsilon$: the events $\{r_{\theta_+}(\xhat)\le\epsilon\}$
+and $\{r_{\theta_-}(\xhat)\le\epsilon\}$ are disjoint. Fix $n$ and truncate the learner at
+budget $n$ as in the proof of Lemma~\ref{lem:needle}, using as dummy query the design
+comparison $(x_0,x_0)$. Let $A:=\{\tau\le n,\ r_{\theta_+}(\xhat)\le\epsilon\}$. Then
+$\P_{\theta_+}(A)\ge1-\delta-\P_{\theta_+}(\tau>n)$ and
+$\P_{\theta_-}(A)\le\P_{\theta_-}(r_{\theta_-}(\xhat)>\epsilon)\le\delta$. In
+Lemma~\ref{lem:div}, simulation rounds contribute zero (their law depends only on $h$ and
+$(\nu_x)$), dummy rounds contribute zero, and a design comparison $(x,x')$ contributes
+$\KL(\Ber(\sigma(u))\|\Ber(\sigma(-u)))\le u^{2}/2\le\rho^{2}/2$ with $u=h(x)-h(x')$
+(Lemma~\ref{lem:kl}). Pinsker gives
+$1-2\delta-\P_{\theta_+}(\tau>n)\le\sqrt{\rho^{2}\,\E_{\theta_+}[\ND]/4}$; let $n\to\infty$.
+\end{proof}
+
+\paragraph{(c) Substitution of outcome comparisons for design comparisons when the trade-off is
+nonparametric.}
+The next proposition makes precise, and corrects in one respect (the Lipschitz constraint on
+$g$ changes the exponent when $\nu_y<1$), the claim of report \texttt{notes/08} about the
+number of \emph{design} comparisons. It is a statement about reallocation between the two
+comparison types, not about total human effort: part (a) is the lower bound on $\NO+\ND$ for
+every learner. It needs an outcome map whose image contains a cube; the lemma exhibits one.
+
+\begin{lemma}[An admissible outcome map onto a cube]\label{lem:cube}
+Let $\cX=[0,1]^{d}$ with $d\ge m$, $\kx=k^{(d)}_{\nu,\ell}$ restricted to $\cX$, $\Bh>0$ and
+$\cY\supseteq[-\Bh,\Bh]^{m}$. Fix $\chi\in C_c^\infty(\R^{d})$ with $\chi=1$ on $[0,1]^{d}$, let
+$\psi_j(x):=x_j\chi(x)$, $c_\psi:=\max_{j\le m}\|\psi_j\|_{\cH_{k}(\R^{d})}$ for
+$k=k^{(d)}_{\nu,\ell}$, and $t:=\min\{1,\Bh/c_\psi\}$. Then $c_\psi<\infty$, and
+\[
+  h^\circ(x):=t\,(x_1,\dots,x_m),\qquad x\in[0,1]^{d},
+\]
+satisfies $\|h^\circ_j\|_{\kx}\le\Bh$, $h^\circ(\cX)=[0,t]^{m}\subseteq\cY$.
+\end{lemma}
+\begin{proof}
+$\psi_j\in C_c^\infty(\R^{d})$ is a real Schwartz function, so the integral in
+Fact~\ref{fact:fourier}(a) with the density (c) is finite: $c_\psi<\infty$. On $[0,1]^{d}$,
+$t\psi_j=h^\circ_j$, so by Fact~\ref{fact:fourier}(b)
+$\|h^\circ_j\|_{\kx}\le t\|\psi_j\|_{\cH_k(\R^{d})}\le tc_\psi\le\Bh$. The image of the cube under
+$x\mapsto t(x_1,\dots,x_m)$ is $[0,t]^{m}$, and $t\le\Bh$ by Lemma~\ref{lem:rkhs}(a) applied to
+$h^\circ_j$ at $x=(1,\dots,1)$, so $[0,t]^{m}\subseteq[-\Bh,\Bh]^{m}\subseteq\cY$.
+\end{proof}
+
+\noindent We did not compute $c_\psi$ (it depends on the choice of $\chi$ and on
+$(d,\nu,\ell)$); we expect it to grow with $d$ as $C_\varphi$ does, which shrinks $\varrho=t$
+and hence the non-void regime of Proposition~\ref{prop:ND} when $\Bh$ is fixed. Unchecked.
+
+\begin{proposition}[Comparison counts with a Mat\'ern trade-off: reallocation, not reduction]\label{prop:ND}
+Assume \ref{ass:rkhs}--\ref{ass:noise} and \ref{ass:KA}, let $\ky=k^{(m)}_{\nu_y,\ell_y}$
+restricted to $\cY$, $\Bg>0$, $L>0$, and let $h^\circ$ be an admissible outcome map
+($\|h^\circ_j\|_{\kx}\le\Bh$, $h^\circ(\cX)\subseteq\cY$) whose image contains a cube:
+$h^\circ(\cX)\supseteq y_0+[0,\varrho]^{m}$, $\varrho\in(0,1]$. (For $\cX=[0,1]^{d}$, $d\ge m$,
+Mat\'ern $\kx$ and $\cY=[-\Bh,\Bh]^{m}$, Lemma~\ref{lem:cube} provides one with $y_0=0$,
+$\varrho=\min\{1,\Bh/c_\psi\}$.) Let
+$\Theta^\circ:=\{(h^\circ,g,a)\in\Theta\}$ and $\Theta^\circ_0:=\{(h^\circ,g,0)\in\Theta\}$. Let
+$\epsilon>0$, $\delta\in(0,\tfrac14]$, let $w$ be as in \eqref{eq:w} with
+$(p,\nu,B)=(m,\nu_y,\Bg)$ and $C_\varphi=C_\varphi(m,\nu_y,\ell_y)$, assume $w\le\varrho/4$, and
+let $M_y:=\lfloor\varrho/(2w)\rfloor^{m}\ge(\varrho/(4w))^{m}$, so that
+$M_y\asymp\epsilon^{-m/\max\{\nu_y,1\}}$ as $\epsilon\to0$. Write $\theta_0:=(h^\circ,0,0)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{(Total human effort, any learner.)} Every $\{\sS,\sO,\sD\}$-learner that is
+  $(\epsilon,\delta)$-correct on $\Theta^\circ_0$ --- even knowing $h^\circ$ and that $a=0$ ---
+  has $\E_{\theta_0}[\NO+\ND]\ge M_y/(8\epsilon^{2})
+  =\Omega\bigl(\epsilon^{-(2+m/\max\{\nu_y,1\})}\bigr)$.
+\item \emph{(Without outcome comparisons, all of it is design comparisons.)} Every
+  $\{\sS,\sD\}$-learner that is $(\epsilon,\delta)$-correct on $\Theta^\circ_0$ has
+  $\E_{\theta_0}[\ND]\ge M_y/(8\epsilon^{2})$.
+\item \emph{(With outcome comparisons, the $g$-share can be paid in outcome comparisons.)}
+  The learner of Proposition~\ref{prop:naive}(a) is $(\epsilon,\delta)$-correct on
+  $\Theta^\circ$ with $\NO=\tilde O(\epsilon^{-(2+m)})$ and
+  $\ND=(N_{\sA}-1)\lceil50\kappa_{\sD}^{2}\epsilon^{-2}\log(6N_{\sA}/\delta)\rceil$,
+  $N_{\sA}=N_{\sA}(\epsilon/(10\Ba))$; thus $\ND=\tilde O(\epsilon^{-(2+d_a/\beta_a)})$ if
+  $d_{\kpa}\le C_a\|\cdot\|_2^{\beta_a}$ on $\cX_{\sA}=[0,1]^{d_a}$ (in particular
+  $\tilde O(\epsilon^{-(2+d_a)})$ for a Lipschitz kernel metric). For the class with $\Ba=0$,
+  the learner \emph{built for that class} has $\ND=0$. (The learner built for $\Ba>0$ is not
+  adaptive: on an instance with $a=0$ it still asks all its design comparisons.)
+\item \emph{(Design comparisons are still needed for $a$, by any learner.)} If
+  $\kpa=k^{(d_a)}_{\nu_a,\ell_a}$ on $\cX_{\sA}=[0,1]^{d_a}$ and
+  $2\epsilon\,C_\varphi(d_a,\nu_a,\ell_a)/\Ba\le4^{-\nu_a}$, every $\{\sS,\sO,\sD\}$-learner
+  that is $(\epsilon,\delta)$-correct on $\Theta^\circ$ has
+  $\E_{\theta_0}[\ND]\ge M_a/(8\epsilon^{2})$ with
+  $M_a\ge4^{-d_a}\bigl(\Ba/(2C_\varphi\epsilon)\bigr)^{d_a/\nu_a}$. (This part does not use the
+  cube hypothesis on $h^\circ$.)
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a), (b) Apply Lemma~\ref{lem:packing} with $p=m$, $Z=\cY$, $z_0=y_0$, $B=\Bg$ and the given
+$L$: we get $g_1,\dots,g_{M_y}$ on $\cY$ with $\|g_j\|_{\ky}\le\Bg$, $\Lip(g_j)\le L$,
+$0\le g_j\le2\epsilon$, $g_j(c_j)=2\epsilon$, and disjoint supports $R_j\subseteq
+y_0+[0,\varrho]^{m}\subseteq h^\circ(\cX)$. Let $\theta_j:=(h^\circ,g_j,0)\in\Theta^\circ_0$ and
+$g_0:=0$. We verify (N1)--(N4) for $\cA=\{\sS,\sO,\sD\}$. Simulations have the same law under
+all $\theta_j$ (same $h^\circ$): $J=\varnothing$, which also gives (N4). An outcome comparison
+$(y,y')$ has law $\Ber(\sigma(g_j(y)-g_j(y')))$, which differs from $\Ber(\tfrac12)$ only if
+$y\in R_j$ or $y'\in R_j$; a design comparison $(x,x')$ has law
+$\Ber(\sigma(g_j(h^\circ(x))-g_j(h^\circ(x'))))$, which differs from $\Ber(\tfrac12)$ only if
+$h^\circ(x)\in R_j$ or $h^\circ(x')\in R_j$. By disjointness of the $R_j$, $|J(q)|\le2$ in both
+cases (N1), and the logit gaps are at most $2\epsilon$, so (N2) holds by Lemma~\ref{lem:kl}.
+Since $c_j\in h^\circ(\cX)$, $U^\star_{\theta_j}=2\epsilon$, and
+$r_{\theta_j}(x)\le\epsilon$ implies $g_j(h^\circ(x))>0$, i.e.\
+$x\in G_j:=(h^\circ)^{-1}(R_j)$; these sets are disjoint and measurable ($h^\circ$ is
+continuous): (N3). Informative rounds are comparisons, so
+$N_{\mathrm{inf}}\le\NO+\ND$, and Lemma~\ref{lem:needle} gives (a). For an
+$\{\sS,\sD\}$-learner $\NO=0$, which gives (b).
+
+(c) Proposition~\ref{prop:naive}(a), since $\Theta^\circ\subseteq\Theta$; the orders are from Remark~\ref{rem:naive-rates}(1) and Lemma~\ref{lem:matern-metric}.
+
+(d) Apply Lemma~\ref{lem:packing} with $p=d_a$, $Z=[0,1]^{d_a}$, $z_0=0$, $\varrho=1$,
+$B=\Ba$, $L=\infty$ (there is no Lipschitz constraint on $a$): needles $\tilde a_j$ on
+$[0,1]^{d_a}$ with $\|\tilde a_j\|_{\kpa}\le\Ba$ and disjoint supports $R_j$. By
+Lemma~\ref{lem:rkhs}(d), $a_j(x):=\tilde a_j(x_{\sA})$ has $\|a_j\|_{\ka}\le\Ba$. Let
+$\theta_j:=(h^\circ,0,a_j)\in\Theta^\circ$, $a_0:=0$. Simulations and outcome comparisons have
+the same law under all $\theta_j$ ($g=0$, same $h^\circ$). A design comparison $(x,x')$ has
+logit $\tilde a_j(x_{\sA})-\tilde a_j(x'_{\sA})$, nonzero only if $x_{\sA}\in R_j$ or
+$x'_{\sA}\in R_j$. (N1)--(N4) follow as before with $G_j:=\{x:x_{\sA}\in R_j\}$, and
+informative rounds are design comparisons.
+\end{proof}
+
+\begin{remark}[What Proposition~\ref{prop:ND} does and does not show]\label{rem:ND-status}
+\emph{Proved.}
+(1) \emph{$\Ba=0$ (the BOPE setting): a relabelling.} On $\Theta^\circ_0$ a design comparison
+$(x,x')$ has law $\Ber(\sigma(g(h^\circ(x))-g(h^\circ(x'))))$, which is exactly the law of the
+outcome comparison $(h^\circ(x),h^\circ(x'))$, and the hard needles sit inside $h^\circ(\cX)$.
+So ``$\{\sS,\sD\}$ needs $M_y/(8\epsilon^{2})$ design comparisons'' and ``the three-query learner
+needs $\ND=0$'' describe the same questions under two names. The statement is about which
+price is paid, not about information.
+(2) \emph{$\Ba>0$: reallocation with content.} On the same class $\Theta^\circ$, every learner
+spends $\Omega(\epsilon^{-(2+m/\max\{\nu_y,1\})})$ comparisons on $g$ (part (a)); a
+$\{\sS,\sD\}$-learner must pay all of them as design comparisons (part (b)); the three-query
+learner can pay them as outcome comparisons and then needs only
+$\tilde O(\epsilon^{-(2+d_a/\beta_a)})$ design comparisons (part (c)). Hence the number of
+\emph{design} comparisons is polynomially smaller with outcome comparisons whenever
+$m/\max\{\nu_y,1\}>d_a/\beta_a$ (e.g.\ $m=3$, $\nu_y=2$, $d_a=1$, Lipschitz $d_{\kpa}$), while the
+order of $\NO+\ND$ is not improved.
+(3) \emph{Tightness of the exponents.} For $\nu_y\le1$ and $\Ba=0$ the total-effort exponent
+$2+m$ is tight (lower bound (a), upper bound $\NO=\tilde O(\epsilon^{-(2+m)})$). For Mat\'ern
+$\kpa$ with $\nu_a<1$ the design-comparison exponent $2+d_a/\nu_a$ of the three-query learner
+is tight: Lemma~\ref{lem:matern-metric} gives $\beta_a=\nu_a$, so (c) gives
+$\ND=\tilde O(\epsilon^{-(2+d_a/\nu_a)})$, matching (d). (The referee of \texttt{notes/10}
+observed this numerically; Lemma~\ref{lem:matern-metric} proves the kernel-metric bound it
+needs. Our revision-2 sentence that the naive learner does not attain this exponent was wrong
+for $\nu_a<1$.)
+
+\emph{Where the proof stops.} For $\nu_a>1$ the naive learner gives $2+d_a$ against the lower
+bound $2+d_a/\nu_a$ of (d); closing this gap needs a learner that exploits smoothness beyond
+Lipschitz. The companion file \texttt{main\_theorem.tex} contains a corollary (on the number
+of design comparisons when outcome comparisons are used; Corollary~4.10 in its current
+numbering) claiming $\ND=\tilde O(\epsilon^{-(2+d_a/\nu_a)})$ for $\nu_a>d_a$, $\nu_y>m$. It is
+under separate review; \emph{we cross-reference it as conditional and do not rely on it}.
+Likewise a matching upper bound for $\{\sS,\sD\}$-learners with smooth kernels is not proved
+here.
+
+\emph{Correction to \texttt{notes/08}, Section 5.5.} The exponent $2+m/\nu_y$ stated there
+for the design-only lower bound ignores Assumption~\ref{ass:lip}: needles of height
+$2\epsilon$ and width $w$ have Lipschitz constant of order $\epsilon/w$, which is bounded as
+$\epsilon\to0$ only if $w\gtrsim\epsilon$; for $\nu_y<1$ this constraint binds and the exponent
+is $2+m$, not $2+m/\nu_y$ (and $2+m$ cannot be improved, by (3)). The claim is correct as
+stated for $\nu_y\ge1$.
+\end{remark}
+
+\begin{conjecture}[Sharp reallocation for smooth $\kpa$]\label{conj:ND}
+In the setting of Proposition~\ref{prop:ND} with $\kpa=k^{(d_a)}_{\nu_a,\ell_a}$, $\nu_a>1$ and
+$\nu_y\ge1$, there is a three-query learner with
+$\ND=\tilde O(\epsilon^{-(2+d_a/\nu_a)})$ on $\Theta^\circ$, so that outcome comparisons
+reduce the number of design comparisons polynomially whenever $m/\nu_y>d_a/\nu_a$ (the order
+of $\NO+\ND$ being unchanged). For $\nu_a<1$ the corresponding statement is proved
+(Remark~\ref{rem:ND-status}(3)).
+\end{conjecture}
+
+\paragraph{(d) Separate identification of $g$ and $a$.} By
+Proposition~\ref{prop:P1}(i)(b),(ii)(b), under overlap any output that requires a consistent
+estimate of $g$ on $h(\cX)$ or of $a$ --- a reusable trade-off model, an interpretable
+``manufacturability'' model --- requires outcome comparisons. This is a modelling benefit,
+proved as an identifiability statement; it is not a statement about regret.
+
+\subsection{Remaining work on the separations}\label{sec:T2b-disc}
+
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Sharp upper bounds.} Proposition~\ref{prop:naive} gives $d$-free human effort
+  with Lipschitz-type exponents. Rates governed by information gains are the business of the
+  main theorem (companion file).
+\item \emph{General $\ky$ in Theorem~\ref{thm:sep}(ii).} The proof needs one admissible $g$
+  for which $g\circ f_j$ are needles; we used $g=\pi_1$. For kernels whose RKHS does not
+  contain a linear function (e.g.\ squared exponential), any fixed $g_0$ in the $\Bg$-ball
+  that is strictly increasing in $y_1$ near $0$ should work, with changed constants. Not
+  written out.
+\item \emph{Padding with inactive variables} gives no minimax separation
+  (Remark~\ref{rem:lower-scope}(2)); a sparsity-type lower bound of order
+  $d_0\log(d/d_0)/\epsilon^{2}$ for selecting $d_0$ active coordinates is a conjecture we have
+  not attempted.
+\item \emph{Squared exponential $\kx$}, \emph{$\log(1/\delta)$ factors}, \emph{cumulative
+  regret}: not done.
+\end{enumerate}
+
+% ===========================================================================
+\section{Open issues}\label{sec:open}
+% ===========================================================================
+
+The following doubts remain after the second adversarial pass.
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Every separation in this file is a relocation of sample complexity between
+  query types with different prices.} Simulator-free versus three-query: the $d$-dependent
+  part moves from human comparisons to simulations (Theorem~\ref{thm:sep},
+  Corollary~\ref{cor:sep}). With versus without outcome comparisons: the $g$-share moves from
+  design to outcome comparisons (Proposition~\ref{prop:ND}). The only statement that is not
+  of this kind is T2a (no design comparisons $\Rightarrow$ a regret floor). The paper's story
+  is therefore a cost story; it needs an argument that simulations are cheaper than human
+  answers and that $\cO<\cD$, and the composite-aware $\{\sS,\sD\}$ baseline in the
+  experiments (expected to be flat in $d$ as well, by Theorem~\ref{thm:sep}(iv)).
+\item \textbf{Corollary~\ref{cor:sep} needs $d/\nu>\max\{m,d_a/\beta_a\}$ and is purely
+  asymptotic}: for the worked example the crossover is at
+  $\epsilon\approx5\times10^{-25}$ ($\Theta_{\mathrm{lin}}$) or $6\times10^{-27}$ (general $g$).
+  The expected sharp condition $d/\nu>\max\{m/\nu_y,d_a/\nu_a\}$ is not proved.
+\item \textbf{The naive learners are wasteful in simulations}: $\NS=\tilde O(\epsilon^{-(2+d)})$
+  for $\nu>1$, more than the $\epsilon^{-(2+d/\nu)}$ comparisons of the simulator-free lower
+  bound. That $\tilde O(\epsilon^{-(2+d/\nu)})$ simulations suffice is expected but neither
+  proved nor verified. In total query count the proved three-query bound is worse than the
+  simulator-free lower bound.
+\item \textbf{The upper bounds in Theorem~\ref{thm:sep}(iii)--(iv) are existence results},
+  with Lipschitz-type exponents and constants exponential in $\Bg+\Ba$ (about three orders of
+  magnitude of slack in the referee's Monte Carlo, \texttt{notes/10}). They require
+  Assumption~\ref{ass:KA} (known active coordinates of $a$) and a known $\sigma_{\sS}$.
+\item \textbf{Theorem~\ref{thm:sep}(ii) is asymptotic}
+  (Remark~\ref{rem:lower-scope}(1)): void above
+  $\epsilon_{\max}$ ($3.3\times10^{-5}\Bh$ for $d=4$, $\nu=\tfrac52$, $\ell=1$); $d$-dependence
+  proved only in the exponent. The values of $C_\varphi$ are numerical estimates.
+\item \textbf{Proposition~\ref{prop:ND}.} The cube map is now exhibited
+  (Lemma~\ref{lem:cube}), but $c_\psi$ (hence $\varrho$ and the non-void regime) was not
+  computed. For $\Ba=0$ the statement is a relabelling
+  (Remark~\ref{rem:ND-status}(1)). The cost comparison in Section~\ref{sec:roleO}(a) is
+  unusable as proved (constant of order $10^{-9}$).
+\item \textbf{Conjecture~\ref{conj:ND}} ($\nu_a>1$) is open; the companion file's corollary on
+  $\ND$ is under separate review and is not relied upon. Lemma~\ref{lem:matern-metric} excludes
+  $\nu=1$.
+\item \textbf{P1(i): non-identifiability is conditional} on the overlap condition; overlap is
+  not verified for SE/SE or Mat\'ern/Mat\'ern kernels with generic $h$.
+\item \textbf{P1(ii) is population-level only}; identification of $g$ on $h(\cX)$ requires the
+  outcome-comparison graph to connect $h(\cX)$.
+\item \textbf{T2a is instance-dependent} and can be zero (Corollary~\ref{cor:T2a}(f)); the
+  minimax constant in $[\tfrac12,1]$ is open. T2a relies on Assumption~\ref{ass:noise}(a)
+  (noise law independent of $a$) and Assumption~\ref{ass:cp}(c) (no leakage).
+\item \textbf{Cited facts.} Fact~\ref{fact:fourier}(a),(b) and Bull's Lemma~5 were checked in
+  the arXiv source of \cite{bull2011}; the primary sources \cite{wendland2004},
+  \cite{aronszajn1950} (and Parzen 1963) were not opened, and Bull's Section~A.2 was not read.
+  Fact~\ref{fact:fourier}(c): the equation number in \cite{rasmussen2006} is unverified; the
+  formula was checked numerically. Fact~\ref{fact:feature}: theorem number not verified
+  (not opened). The two properties attributed to \cite{steinwart2006gaussian} are unverified
+  and used only in a remark. \cite{dyersarin1979,keeney1976} unverified.
+  \cite{scarlett2017lower} relies on \texttt{notes/05}.
+\item \textbf{$\cY$ versus predicted outcomes.} Predicted outcome vectors must be projected to
+  $\cY$ (the naive learner does this through the nearest-net-point map). The Lipschitz
+  constant of $g$ is with respect to $\|\cdot\|_2$, whence the factors $\sqrt m$.
+\item \textbf{Link function.} Proposition~\ref{prop:P1} and Theorem~\ref{thm:T2a} hold for
+  any strictly increasing bijective link. Lemma~\ref{lem:kl} and everything in
+  Section~\ref{sec:T2b} use the logistic form. Ties are not modelled.
+\item \textbf{Constraints} (Assumption~\ref{ass:con}) are stated but unused.
+  \textbf{Cumulative regret} is not treated.
+\end{enumerate}
+
+% ===========================================================================
+% Bibliography. Status of each entry is stated in the comment and, where it
+% matters, in the entry itself.
+% "Verified (source)" = the drafting agent read the statement in the arXiv
+% LaTeX source on 2026-11-30. "Per notes/05" = verified by the referee, not
+% by the drafting agent. Everything else is unverified.
+% ===========================================================================
+\begin{thebibliography}{99}
+
+\bibitem{aronszajn1950}
+% NOT OPENED. Section 1.5 (restriction) as attributed by Bull 2011, Lemma 2
+% (verified in Bull's source) and by Scarlett et al. 2017 (per notes/05).
+N.~Aronszajn. Theory of reproducing kernels. \emph{Trans.\ Amer.\ Math.\ Soc.}, 68(3), 1950.
+[\textbf{primary source not opened; section number as cited by \cite{bull2011}}]
+
+\bibitem{benyahmed2026complexity}
+% Per notes/05 and notes/08: contains no kernelised lower bound. Not opened
+% by the drafting agent. Currently not cited in the text.
+Ben Yahmed, Abeille, Calauz\`enes. On the complexity of preference-based bandits.
+arXiv:2609.39351, 2026. [\textbf{per referee reports; not opened}]
+
+\bibitem{bull2011}
+% VERIFIED (arXiv source 1101.3501): Lemma 1 (Fourier characterisation, FT
+% convention exp(-2 pi i <x,xi>), norm^2 = int |f^|^2 / K^), Lemma 2
+% (restriction; attributed to Aronszajn Sec. 1.5), Lemma 5 (norm scaling
+% t^{2 nu} under LENGTHSCALE change -- not the bump lemma). Section A.2 (bump
+% construction, per Cai-Scarlett) NOT read. Journal data from Cai-Scarlett's
+% .bbl, confirmed at jmlr.org per notes/10.
+A.~D.~Bull. Convergence rates of efficient global optimization algorithms.
+\emph{J.\ Mach.\ Learn.\ Res.}, 12:2879--2904, 2011. [verified in arXiv source 1101.3501]
+
+\bibitem{cai2021lower}
+% VERIFIED (arXiv source 2008.08757): Lemma 4 = bounded-support (spatial bump)
+% construction with ||g||_k <= c_1 (2 eps/h(0)) w^{-nu} ||h||_k, attributed to
+% Bull 2011 Sec. A.2 / Lemma 5. Theorem statements per notes/05.
+X.~Cai and J.~Scarlett. On lower bounds for standard and robust Gaussian process bandit
+optimization. ICML 2021. [Lemma~4 verified in arXiv source 2008.08757]
+
+\bibitem{dyersarin1979}
+% UNVERIFIED (suggested by notes/05 from memory): difference independence.
+J.~S.~Dyer and R.~K.~Sarin. Measurable multiattribute value functions.
+\emph{Operations Research}, 27(4), 1979. [\textbf{unverified}]
+
+\bibitem{kayal2025bohf}
+% VERIFIED (arXiv v1 source 2505.23673): the remark following the
+% kernel-specific corollary; numbered Remark 4.6 by the source's shared
+% counter. Quoted phrases checked verbatim. PMLR version not opened.
+A.~Kayal, S.~Vakili, L.~Toni, D.~Shiu, A.~Bernacchia. Bayesian optimization from human
+feedback: near-optimal regret bounds. ICML 2025. [Remark~4.6 verified in arXiv v1 source]
+
+\bibitem{keeney1976}
+% UNVERIFIED.
+R.~L.~Keeney and H.~Raiffa. \emph{Decisions with Multiple Objectives: Preferences and Value
+Tradeoffs}. Wiley, 1976. [\textbf{unverified}]
+
+\bibitem{lin2022bope}
+% Venue AISTATS 2022 per notes/10 (arXiv listing); not checked by the drafting agent.
+Z.~J.~Lin, R.~Astudillo, P.~I.~Frazier, E.~Bakshy. Preference exploration for efficient
+Bayesian optimization with multiple outcomes. AISTATS 2022.
+[\textbf{venue per \texttt{notes/10}; not checked by us}]
+
+\bibitem{rasmussen2006}
+% Equation number (4.15) UNVERIFIED (PDF text not extractable here). The
+% formula itself was checked numerically by the drafting agent (d=1, nu=3/2)
+% and matches the form quoted by Scarlett et al. per notes/05.
+C.~E.~Rasmussen and C.~K.~I.~Williams. \emph{Gaussian Processes for Machine Learning}. MIT
+Press, 2006. [\textbf{equation number unverified; formula checked numerically}]
+
+\bibitem{scarlett2017lower}
+% Per notes/05 (not opened by the drafting agent): Theorem 1 gives
+% Omega(eps^-2 (B/eps)^{d/nu}) for Matern with Gaussian noise; construction
+% is a frequency-domain bump.
+J.~Scarlett, I.~Bogunovic, V.~Cevher. Lower bounds on regret for noisy Gaussian process
+bandit optimization. COLT 2017. [per \texttt{notes/05}; not opened by us]
+
+\bibitem{steinwart2006gaussian}
+% UNVERIFIED: (i) nonzero constants not in the Gaussian RKHS on sets with
+% nonempty interior; (ii) analyticity. Used only in Remark rem:coverage.
+I.~Steinwart, D.~Hush, C.~Scovel. An explicit description of the reproducing kernel Hilbert
+spaces of Gaussian RBF kernels. \emph{IEEE Trans.\ Inform.\ Theory}, 52(10), 2006.
+[\textbf{unverified}]
+
+\bibitem{steinwart2008svm}
+% Theorem 4.21: confirmed through secondary citations only (notes/05).
+I.~Steinwart and A.~Christmann. \emph{Support Vector Machines}. Springer, 2008.
+[\textbf{not opened; theorem number unverified}]
+
+\bibitem{wendland2004}
+% NOT OPENED. Section 10.2 as attributed by Bull 2011 (verified in Bull's
+% source). The earlier draft's "Theorem 10.12" is unverified and was dropped.
+H.~Wendland. \emph{Scattered Data Approximation}. Cambridge University Press, 2004.
+[\textbf{primary source not opened; section as cited by \cite{bull2011}}]
+
+\bibitem{xu2024principled}
+% Per notes/05: upper bounds only. Not opened by the drafting agent.
+W.~Xu, W.~Wang, Y.~Jiang, B.~Svetozarevic, C.~N.~Jones. Principled preferential Bayesian
+optimization. ICML 2024. [per \texttt{notes/05}]
+
+\end{thebibliography}
+
+\end{document}

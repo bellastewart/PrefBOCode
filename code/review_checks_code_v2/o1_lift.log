@@ -1,0 +1,56 @@
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=0|pad=None|lift=10,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=0|pad=None|lift=20,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=0|pad=None|lift=50,0
++0.0000 s  +6.939e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=1|pad=None|lift=10,0
++0.0000 s  +1.388e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=1|pad=None|lift=20,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE33", "target_err": 0.3}|lam=1|pad=None|lift=50,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=10,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=50,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=10,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=50,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=10,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=20,0
++0.0000 s  +1.110e-16  {"a": "bump", "a_K": 2, "a_coords": [0, 1, 2, 3], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=50,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=10,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=50,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=10,0
++0.0000 s  +5.551e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=50,0
++0.0000 s  +8.327e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=10,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=50,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=4|pad=None|lift=10,0
++0.0000 s  +5.551e-17  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=4|pad=None|lift=20,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=4|pad=None|lift=50,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=10,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=50,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=10,0
+-0.0000 s  -2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=50,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=10,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=20,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=50,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=4|pad=None|lift=10,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=4|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [0], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=4|pad=None|lift=50,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=10,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=50,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=10,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=50,0
++0.0000 s  +2.776e-17  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=10,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=20,0
++0.0000 s  +0.000e+00  {"a": "bump", "a_K": 2, "a_coords": [1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=2|pad=None|lift=50,0
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=10,0
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=20,0
++0.0000 s  +2.776e-17  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=50,0
++nan s  +nan  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=0|pad=None|lift=6,0
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=10,0
++0.0000 s  +5.551e-17  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=20,0
++0.0000 s  +0.000e+00  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=50,0
++nan s  +nan  {"a": "held_back", "a_K": 2, "a_coords": [0, 1], "g": "chebyshev", "g_params": {}, "held_back": -1, "problem": "RE37", "target_err": 0.3}|lam=1|pad=None|lift=6,0

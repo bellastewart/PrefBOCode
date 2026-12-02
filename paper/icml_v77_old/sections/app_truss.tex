@@ -1,0 +1,258 @@
+\subsection{BOPE's problems and trusses (second pre-registered study)}\label{app:exp-truss}
+
+\paragraph{Design.} The study was registered before any method run of it (only one smoke run
+of a few comparisons per new task wrapper preceded the registration). All arms were frozen: the
+method code is byte-identical to the code of the held-out study; only task-side files were
+added. Ten seeds, exact one-sided Wilcoxon signed-rank tests over seeds (smallest attainable
+$p=0.001$), Holm over problems where stated. 1{,}430 runs, none missing, none stopped early;
+rescoring reproduces every logged regret. Arms: \emph{ours} (\ours, told $\Ss$), \emph{PBO}
+(matched preference-only BO, told $\Ss$), \emph{\oursSD} (ours without outcome comparisons,
+told $\Ss$), the same three not told $\Ss$, the earlier version of our method and of matched PBO
+(as in the breadth study), BOPE, PBO-EUBO, BOPE's restricted PBO-TS baseline, and BO on the
+true utility (oracle). $D$ = PBO minus ours (positive: ours better).
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \emph{Block A, BOPE's setting.} Vehicle safety ($d=5$, $m=3$; piecewise-linear and
+  Kumaraswamy-product utilities) and car cab ($d=7$, $m=9$; piecewise-linear and linear), as in
+  BOPE's code; $a\equiv0$; 10\% of answers flipped at random, otherwise noise-free; 75
+  comparisons; simulations close to BOPE's count (41 and 69, BOPE 40 and 80). Regret in $s_\mathrm{ref}$, the
+  noise scale our 0.3 rule gives for the same $g\circ h$. Deviations from BOPE: sequential, not
+  batched, experiments; logistic instead of probit likelihood; 10 instead of 30 replications;
+  our BOPE uses EUBO-$\zeta$ with qLogNEI.
+\item \emph{Block B.} The same four cells plus the standard bump on design variables 1--3 at
+  matched weight (cost 10), our usual simulated engineer, 100 comparisons.
+\item \emph{Block C, trusses.} BOCoDe's 25-, 72- and 120-bar trusses, re-solved by a batched
+  direct-stiffness method that agrees with BOCoDe's solver to $10^{-14}$. Outcomes ($m=3$):
+  $-$weight, and $-$KS of the stress and of the displacement utilizations, where KS is the
+  Kreisselmeier--Steinhauser smooth maximum with $\rho=50$; BOCoDe's allowables and area bounds.
+  Primary cells (Chebyshev $g$): TRUSS25 ($d=25$), TRUSS72 ($72$), TRUSS120 ($120$), and the
+  designer's symmetry groupings TRUSS25g ($8$) and TRUSS72g ($16$), which share the parent's
+  normalization. Secondary: TRUSS72 and TRUSS120 with target-then-minimize. $a$ is the standard
+  bump on the areas of three members (the first of groups 0, 1, 2). The truss $g\circ h$ needs
+  14--15 directions to explain 99\% of $\mathbb{E}[\nabla\nabla^\top]$ at $d=25$--$72$ and 34 at $d=120$
+  (lifted tasks: 2--3); the tasks are as separable as the lifted ones (placing $x_\Ss$ at the
+  bump centre and optimizing the rest costs at most $0.023$).
+\end{itemize}
+
+\paragraph{Screening.} All seven truss cells pass the registered rule (cost, best corner,
+$\mathrm{sd}(U)/s$, independent optimum check). On TRUSS72 and TRUSS120 with Chebyshev $g$ the
+minimum cost over near-maximizers of $g\circ h$ is about 0 (a disclosed caveat, which only
+affects BOPE's reference regret). On TRUSS72 Chebyshev the screening's near-maximizer search
+found a design with $U$ above the cached optimum by $0.04$, by a direct evaluation of $U$; this
+lies outside the registered check, which passed. All regrets in that cell are therefore
+understated by at least $0.04$, against values of $3$--$134$; paired differences are unaffected.
+No other cell is affected.
+
+\begin{table}[h]
+\caption{Second pre-registered study: every criterion and its verdict. $D$ in noise scales
+($s_\mathrm{ref}$ in block A).}
+\label{tab:app-truss-verdicts}
+\begin{center}\small
+\begin{tabular}{@{}p{6.9cm}p{2.6cm}p{5.9cm}@{}}
+\toprule
+Prediction & Verdict & Number \\
+\midrule
+A1: BOPE's PBO-TS baseline $\ge1$ behind BOPE in $\ge3/4$ cells & NOT MET (refuted) & 0/4 cells; largest $+0.80\pm0.36$ (car cab pwl, $p=0.032$) \\
+A2: matched PBO closes half that gap & moot (A1 failed) & PBO $-$ BOPE pooled $-0.53\pm0.40$ \\
+A3: ours equivalent to BOPE ($\pm0.5$) & NOT MET & mean $|\Delta|$ $0.83$; TOST $p=0.053/0.001$; ours not worse ($p=0.84$) \\
+B1: BOPE $\ge7$ in every cell & MET & $10.2$--$21.8$; lowest seed $9.99$ \\
+B2: ours, PBO (not told $\Ss$) $\le1$; pooled $|\Delta|<0.5$ & NOT MET & ours $1.14$ on car cab pwl; PBO ahead $0.25\pm0.11$ \\
+B3: told $\Ss$, $0\le$ PBO $-$ ours $<0.5$; $|$ours $-$ \oursSD$|<0.5$ & NOT MET (sign); second part met & $-0.01\pm0.09$ (a tie); $0.22\pm0.09$ \\
+B4: PBO-TS $\ge1$ behind matched PBO & NOT MET & $+0.54\pm0.07$, 10/10 seeds, $p=0.001$ \\
+C1 (primary): pooled $D\ge1$, $p\le0.05$, $D>0$ on each truss & NOT MET (refuted) & $-43.0\pm16.1$; 0/10 seeds positive; $p=1.0$ \\
+C2: $D$ larger ungrouped than grouped & NOT MET & $-48.3\pm32.7$, $p=0.98$ \\
+C3: $g\circ h$ part of ours within 1 of BOPE's, every primary cell & NOT MET & gap $>1$ on TRUSS72g, 72, 120 \\
+C4: $|$ours $-$ \oursSD$|<0.5$ at $d\ge25$ & NOT MET (ours worse) & \oursSD\ better by $44.3\pm16.3$, 10/10 seeds \\
+C5 (secondary): not told $\Ss$, $0<D'<1$ & NOT MET (positive direction) & $D'=+1.87\pm0.47$, 10/10 seeds, $p=0.001$ \\
+Screening of the 7 truss cells & all pass & two Chebyshev cells with near-maximizer caveat \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{C5 is fragile.} C5 is a registered secondary prediction that failed in the positive
+direction; it is not a registered claim of advantage, and there is no multiplicity control. Its
+$+1.87$ rests on matched PBO (not told $\Ss$) being weak on TRUSS25 ($7.92$, against $4.81$ for the
+earlier PBO and $4.46$ for PBO told $\Ss$). Against the best preference-only arm not told $\Ss$
+per cell, ours is ahead by only $+0.68\pm0.45$ ($p=0.19$); against the earlier PBO, by
+$+0.76\pm0.45$ ($p=0.08$); \oursSD\ not told $\Ss$ is $0.79\pm0.39$ better than ours.
+
+\begin{table}[h]
+\caption{Blocks A and B, regret of the final recommendation (mean $\pm$ SE over 10 seeds).
+Block A in $s_\mathrm{ref}$ (oracle and best cube corner as references), block B in $s$. VS =
+vehicle safety, CC = car cab.}
+\label{tab:app-bope-ab}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc|cccc@{}}
+\toprule
+ & \multicolumn{4}{c|}{Block A ($a\equiv0$)} & \multicolumn{4}{c}{Block B (bump added)} \\
+Arm & VS pwl & VS kuma & CC pwl & CC lin & VS pwl & VS kuma & CC pwl & CC lin \\
+\midrule
+BOPE & $0.31\pm0.18$ & $0.31\pm0.16$ & $0.99\pm0.21$ & $1.77\pm1.17$ & $12.6\pm2.4$ & $21.8\pm3.0$ & $20.7\pm4.4$ & $10.2\pm0.2$ \\
+ours (not told $\Ss$) & $0.37\pm0.21$ & $0.31\pm0.15$ & $0.45\pm0.18$ & $0.44\pm0.21$ & $0.25\pm0.06$ & $0.55\pm0.20$ & $1.14\pm0.24$ & $0.49\pm0.14$ \\
+PBO (not told $\Ss$) & $0.14\pm0.04$ & $0.28\pm0.11$ & $0.71\pm0.24$ & $0.13\pm0.09$ & $0.22\pm0.06$ & $0.11\pm0.03$ & $0.89\pm0.19$ & $0.19\pm0.05$ \\
+ours & -- & -- & -- & -- & $0.59\pm0.12$ & $0.30\pm0.15$ & $1.26\pm0.24$ & $0.60\pm0.36$ \\
+PBO & -- & -- & -- & -- & $0.31\pm0.11$ & $0.35\pm0.07$ & $1.22\pm0.23$ & $0.84\pm0.24$ \\
+\oursSD\ & -- & -- & -- & -- & $0.38\pm0.11$ & $0.11\pm0.02$ & $0.98\pm0.22$ & $0.41\pm0.14$ \\
+PBO-EUBO & $0.45\pm0.23$ & $0.61\pm0.41$ & $1.08\pm0.23$ & $0.42\pm0.25$ & $1.43\pm0.49$ & $1.05\pm0.42$ & $1.85\pm0.30$ & $1.37\pm0.36$ \\
+PBO-TS (BOPE's) & $0.52\pm0.25$ & $0.12\pm0.08$ & $1.79\pm0.42$ & $0.73\pm0.27$ & $0.47\pm0.14$ & $0.32\pm0.07$ & $1.65\pm0.27$ & $1.14\pm0.42$ \\
+oracle & $0.05$ & $0.00$ & $0.06$ & $0.00$ & $0.00$ & $0.00$ & $0.18$ & $0.00$ \\
+best corner & $0.18$ & $0.00$ & $1.20$ & $0.00$ & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Blocks A and B.} In block A the optimum is a vertex of the cube in two cells and
+within $0.2\,s_\mathrm{ref}$ of one in a third, so the block cannot separate learning the
+trade-off from finding the right corner. On BOPE's own metric (true utility of the best
+evaluated design) every arm ends within about $1\,s_\mathrm{ref}$ of the optimum, and BOPE is
+ahead of its PBO-TS baseline in 3 of 4 cells by at most $0.5\,s_\mathrm{ref}$. We therefore do
+not say that BOPE's reported gap to PBO is absent: no gap reached the registered threshold of
+$1\,s_\mathrm{ref}$ ($0.06$--$0.45$ utility units, depending on the cell), PBO-TS trails BOPE on
+car cab pwl by $+0.80\pm0.36$ (7 of 10 seeds, $p=0.032$), and gaps below about $1\,s_\mathrm{ref}$
+cannot be resolved here. BOPE's CC-linear mean of $1.77$ is one large seed (median $0.26$); it
+drives A3's failure, and ours is better than BOPE on CC pwl ($-0.54\pm0.26$, $p=0.019$). In
+block B BOPE, which ignores $a$, loses at least $10$ everywhere; at native $d$ our method has no
+advantage over matched PBO.
+
+\begin{table}[h]
+\caption{Block C (trusses), regret of the final recommendation in $s$, mean $\pm$ SE over 10
+seeds (medians where the mean is driven by a few runs). $d$ in brackets; ttm =
+target-then-minimize (secondary). centre: regret of the centre of the design box.}
+\label{tab:app-truss}
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Arm & 25g (8) & 25 (25) & 72g (16) & 72 (72) & 120 (120) & 72 ttm & 120 ttm \\
+\midrule
+ours & $0.92\pm0.15$ & $3.83\pm0.64$ & $34.2\pm31.5$ (med $2.1$) & $134\pm49$ (med $61$) & $9.41\pm1.12$ & $600\pm194$ (med $489$) & $55.0\pm6.6$ \\
+PBO & $1.98\pm0.45$ & $4.46\pm0.36$ & $2.01\pm0.36$ & $5.90\pm0.67$ & $8.08\pm0.61$ & $26.0\pm0.9$ & $29.8\pm0.5$ \\
+\oursSD\ & $1.16\pm0.30$ & $6.11\pm1.97$ & $2.27\pm0.30$ & $3.58\pm0.31$ & $4.90\pm0.75$ & $16.6\pm0.6$ & $25.9\pm1.5$ \\
+ours, not told $\Ss$ & $1.27\pm0.14$ & $4.06\pm0.45$ & $2.77\pm0.43$ & $4.82\pm0.67$ & $5.57\pm0.97$ & $28.4\pm1.2$ & $25.7\pm0.6$ \\
+PBO, not told $\Ss$ & $2.19\pm0.53$ & $7.92\pm0.62$ & $2.03\pm0.70$ & $4.20\pm0.27$ & $7.95\pm0.50$ & $25.5\pm0.5$ & $31.5\pm0.5$ \\
+\oursSD, not told & $1.23\pm0.21$ & $4.57\pm0.33$ & $1.99\pm0.17$ & $3.23\pm0.36$ & $4.28\pm0.51$ & $21.8\pm1.3$ & $24.0\pm0.8$ \\
+earlier ours & $1.58\pm0.27$ & $4.69\pm0.45$ & $1.39\pm0.09$ & $3.54\pm0.27$ & $4.58\pm0.71$ & $20.0\pm1.0$ & $25.6\pm0.8$ \\
+earlier PBO & $2.20\pm0.58$ & $4.81\pm0.55$ & $1.66\pm0.19$ & $4.45\pm0.21$ & $7.48\pm0.53$ & $27.6\pm1.4$ & $31.6\pm0.5$ \\
+BOPE & $7.94\pm1.22$ & $9.53\pm1.74$ & $23.1\pm12.6$ & $71.2\pm63.7$ (med $8.6$) & $22.3\pm3.7$ & $416\pm163$ & $60.1\pm7.2$ \\
+centre & $9.26$ & $11.30$ & $17.97$ & $12.12$ & $16.78$ & $33.86$ & $36.11$ \\
+\midrule
+$D$ & $+1.06\pm0.46$ & $+0.63\pm0.72$ & $-32.2\pm31.5$ & $-128\pm48$ & $-1.33\pm1.51$ & $-574\pm193$ & $-25.1\pm6.5$ \\
+seeds ours better & 9/10 & 7/10 & 5/10 & 1/10 & 2/10 & 2/10 & 2/10 \\
+$p(D>0)$ & $0.014$ & $0.19$ & $0.81$ & $0.998$ & $0.84$ & $0.997$ & $0.997$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\end{table}
+
+\paragraph{Block C.} The primary test is refuted on each of its three registered conditions:
+$p>0.05$, pooled $D<1$, and $D\le0$ on two of three trusses. It does not hinge on the 72-bar
+cells: without TRUSS72, pooled $D=-0.35\pm0.84$ ($p=0.86$); TRUSS120 alone has median $D=-2.6$
+(2 of 10 seeds positive). Per-truss Holm-adjusted $p$: $0.56$, $1$, $1$. C2, C3 and C4 lean
+heavily on the 72-bar cells, so their magnitudes, not their signs, should be read with the task
+caveats below. Against the best preference-only arm per cell, $D=-43.8\pm16.2$. Being told
+$\Ss$ lowers our regret on TRUSS25g ($0.35$) and TRUSS25 ($0.23$) and raises it everywhere else
+($3.8$ on TRUSS120, $129$ on TRUSS72, $29$ on TRUSS120 ttm). Ours beats BOPE on TRUSS25g, 25
+and 120 (10 of 10 seeds each) but not on the 72-bar cells. One BOPE run had one model-fit
+failure and was kept.
+
+\paragraph{Task-construction disclosures.} (1)~\emph{Wide area bounds.} We use BOCoDe's bounds
+(TRUSS25 $0.1$--$3.4$, TRUSS72 $0.1$--$33.5$, TRUSS120 $0.775$--$20$\,in$^2$). On the 72-bar
+truss the range is 335:1 and the loads are small, so the structure is heavily over-designed over
+most of the box: the median peak stress utilization of uniform designs is $0.064$ and the median
+peak displacement utilization $0.027$. (2)~\emph{KS floor.} For small utilizations
+$\mathrm{KS}(r)\approx\max_j r_j+\log(n)/\rho$; with 72 members $\log(72)/50=0.086$, which exceeds the
+true peak stress over much of the box (cube centre: peak $0.011$, KS $0.089$). The outcome
+labelled ``peak stress'' is therefore mostly the KS constant there, and the percentile
+normalization stretches its lower tail: a design at 25\% of allowable stress already gets
+about $-3$ on the normalized scale, and the Chebyshev $g$ penalizes such values linearly. On 20{,}000
+uniform designs the normalized stress and displacement outcomes have medians $0.95$ and $0.88$
+(72\% and 43\% above $0.9$; 9\% and 2.5\% above $0.99$), with a lower tail reaching $-9.4$ at
+the all-lower-bound design and $-37$ at sparse designs. TRUSS120 shows the same feature in a
+milder form (lower bound $0.775$, tail to about $-1.5$). As a consequence, some of the failed
+recommendations are feasible trusses: for ours on TRUSS72 Chebyshev, 6 of 10 final
+recommendations are feasible (PBO 10/10, BOPE 9/10), and three of them weigh about half as much
+as the cube centre yet score worse than it. The regrets are correct under the registered $g$,
+which the simulated engineer uses; what fails is the reading of these cells as an engineer's
+utility on a real truss. (3)~\emph{TRUSS25 optimum infeasible.} The optimum of $U$ on TRUSS25
+violates BOCoDe's displacement limit ($127\%$ of $0.35$\,in), as do the cube centre and every
+final recommendation of ours, PBO (both told $\Ss$) and BOPE (0 of 10 feasible each); feasible
+designs exist (all areas at the upper bound: $65\%$). The registered Chebyshev $g$ trades the
+constraint away. These properties were not part of the registered screening, which tested
+effective dimension and unimodality of $g\circ h$ but not how learnable $h$ is; excluding cells
+now would be outcome-driven, so all verdicts stand. The minimum-weight optimum lying on the
+cliff (8 coordinates at the lower bound for Chebyshev, 52 for target-then-minimize) is the
+textbook sizing result, a case a preference-guided method should handle.
+
+\paragraph{Failure diagnosis.} An independent diagnosis rebuilt each run's final model from its
+log with the frozen code (outcome-GP hyperparameters reproduced exactly in 169 of 169 replays;
+re-maximizing the rebuilt posterior mean gives a recommendation of the same kind, though the
+regret can move, e.g.\ from 33 to 104, because the posterior mean is strongly multimodal), and
+an adversarial review tried to refute it. In summary: on the 72-bar truss, stress and
+displacement sit near the top of their range over most of the design box and fall off a steep
+cliff (tens of normalized units) as many member areas approach their lower bound, where the
+optimum lies. A stationary GP outcome model fitted to these step-like data rings: once a few
+simulations land on the cliff, it predicts physically unattainable, favourable stresses across
+much of the box. Outcome comparisons on such predicted profiles teach the utility model,
+correctly, that they would be desirable, and the search is drawn to low-weight designs whose
+true normalized stress or displacement outcomes are far below the model's prediction (some
+infeasible, some feasible but scored badly by the registered $g$). Told $\Ss$, our model has no design-space term in which
+design comparisons can record ``this design is bad'', so it does not recover: the final
+recommendation is worse than the centre of the box in 7 of 10 runs on both utilities (regret up
+to about 1600). Not told $\Ss$, the same failure occurs during the outcome-comparison stage, and
+the full design-space component learned from design comparisons then overrides the poisoned
+measured part (removing it from the final model brings the failure back in 19 of 20 runs).
+BOPE, which uses the same outcome model, fails in the same way under target-then-minimize. With
+the true simulator in place of the outcome model the failure disappears; this identifies the
+outcome model as the trigger but does not test the preference model, since simple fixed
+utilities do about as well there. The evidence:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \emph{No harness bug.} Logged simulation outputs equal the true $h$; the outcome GP's
+  posterior mean, recomputed by hand, agrees with BoTorch; its fitted constant mean is
+  pessimistic ($-3$ to $-8$ against a plateau at $1$), so there is no sign flip or inflated mean.
+\item \emph{The outcome model rings, globally, because of the cliff simulations.} The
+  stationary RBF GP interpolates step-like data (noise about $0.005$); weights of nearby cliff
+  points take both signs, and negative weights on very negative targets push the mean up. In one
+  TRUSS72 Chebyshev run the model predicts stress or displacement above $1.1$ (physical maximum
+  about $1.02$) at 41\% and 39\% of uniform designs; at the cube centre it predicts stress $4.2$--$5.8$
+  in four runs (truth $1.0$). Refitting without the cliff simulations removes the overshoot
+  (centre $0.92$; recommendations $0.5$--$0.85$), although the cliff is still missed. So a
+  simulation on the cliff does not only fail to correct the model elsewhere; it creates the
+  overshoot elsewhere.
+\item \emph{A feedback loop.} 53\% of the profiles shown in our outcome comparisons on TRUSS72
+  Chebyshev have predicted stress or displacement above $1.1$; the simulated engineer correctly
+  prefers them, so the learned $g$ rewards the overshoot. The search follows it, and the paced
+  simulations land on the cliff: 11.9\% (Chebyshev) and 16.6\% (ttm) of all our simulations are
+  cliff designs, against 2.0\% and 3.3\% for \oursSD, which asks no outcome comparisons on
+  predicted profiles. The recommendation swings between about 10 and 300 from checkpoint to
+  checkpoint and never settles; in failing runs over 95\% of the regret is in $g\circ h$.
+\item \emph{Why told $\Ss$ does not recover.} The told-$\Ss$ model is $\hat g(\hat h(x))+\hat a(x_\Ss)$:
+  design comparisons can change $\hat g$, as a function of $\hat h(x)$, and $\hat a$ on three
+  coordinates, so they cannot record that $\hat h$ is wrong at a design. 392 of 593 (Chebyshev)
+  and 494 of 605 (ttm) design comparisons contained a cliff design, which never won against a
+  non-cliff design. Final recommendations are worse than the cube centre in 7 of 10 runs on
+  TRUSS72 Chebyshev and on TRUSS72 ttm (and 8 of 10 on TRUSS120 ttm); the largest final regret
+  is $1612$ (TRUSS72 ttm), the next $1198$.
+\item \emph{Not told $\Ss$, ours recovers rather than avoids.} On TRUSS72 Chebyshev, 6 of 10
+  seeds have regret above 100 at 20 comparisons (128--456; a seventh peaks at 417 at 30); on
+  TRUSS72 ttm, 9 of 10 (up to 2035), several staying catastrophic until 40--60 comparisons.
+  The design-space component $\hat a$ on all 72 variables then overrides the poisoned measured
+  part: removing $\hat a$ from the final model brings the failure back in 9 of 10 seeds on
+  Chebyshev (up to 567) and 10 of 10 on ttm (1119--1953). On TRUSS72 our method not told $\Ss$
+  works because the design-space term overrides a harmful measured part, not because the outcome
+  model helps.
+\item \emph{BOPE.} BOPE fits its outcome model with the same code, so it is not an independent
+  check of the outcome model (its preference model and acquisition differ). On TRUSS72 Chebyshev
+  its mean of 71.2 is one seed (644; the other nine 3--12), with transient spikes in 5 of 10
+  trajectories; on TRUSS72 ttm its failure is broad (6 of 10 seeds above 50).
+\item \emph{True-$h$ counterfactual (diagnostic only, not a method).} Replacing $\hat h$ by the true $h$ in
+  the same final fitted preference model gives regret $4.7$, $13.5$, $0.4$ and $12.3$ on TRUSS72
+  Chebyshev, TRUSS72 ttm, TRUSS120 Chebyshev and TRUSS120 ttm (logged: $134$, $600$, $9.4$, $55$).
+  This shows that $\hat h$ is the trigger. It does not show that the preference part is adequate:
+  maximizing preference-free utilities of the true outcomes with the same search gives, for an
+  equal-weight sum, $7.7$, $12.0$, $28.9$ and $10.0$, i.e.\ as good or within 3 on three of the
+  four cells; only on TRUSS120 Chebyshev does the learned model beat every such null. $\hat g$,
+  trained on impossible profiles, is itself part of the mechanism. Whether our method would still
+  lose with a better-conditioned outcome scale (e.g.\ log utilizations) is untested; no rerun or
+  method change was made.
+\end{itemize}

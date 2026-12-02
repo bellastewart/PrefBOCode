@@ -1,0 +1,80 @@
+% Readable (2026-12-01, v3). Exact statements: tech_supplement, Section S2.5.
+\subsection{Unknown relevant variables}\label{NH:sec}
+
+\noindent\textbf{Recall.} Without A7, a design-comparison-only version of PM-MR has a bound that
+matches a lower bound for every learner only in an idealised regime; it has no $d$-free guarantee.
+
+\paragraph{The analysis does not need the relevant variables.} Without outcome comparisons, the proof of
+\cref{M:thm:main} never needs the first component of $\theta^\star$ to be the true $g$. It needs only
+that the residual $U-g'\circ\hhat$, for some admissible $g'$, splits into a part in the RKHS of $a$ and
+a bounded remainder; the remainder then plays the role of the simulation band.
+
+\begin{proposition}[Any split of the residual; \supp{Prop.~S2.31}]\label{NH:prop:split}
+Assume A1--A5 (not A7). Suppose that, with probability at least $1-\delta'$,
+$U-g'\circ\hhat=r_1+r_2$ with $\|g'\|_{\ky}\le\Bg$, $\|r_1\|_{\ka}\le\Ba$ and
+$2\sup|r_2|\le\wbar_{\rm in}$, where $g',r_1,r_2$ may depend on the simulation data. Run the
+design-comparison-only PM-MR with option (A) (finite candidate set, $R\ge2$) with band $\wbar_{\rm in}$ in place of $\wbar$. Then, with probability at
+least $1-\delta/2-\delta'$, \cref{M:thm:main} holds with $\theta^\star$ replaced by $(g',r_1)$ and
+$\wbar,\wbar^+$ by $\wbar_{\rm in}$; in particular, after burn-in and under (LOC),
+\[
+  U^\star_{\mathrm c}-U(\xhat)\ \le\ C_R\Bigl[\sqrt{\tfrac{\Ga(\ND)}{\ND}}+\sqrt{\tfrac{\Gy(\ND)}{\ND}}\Bigr]+A_R\,\wbar_{\rm in}.
+\]
+\end{proposition}
+
+\paragraph{Proof idea.} The proof of \cref{M:thm:main} uses $\theta^\star$ only through three facts:
+its norm is bounded, $\ip{\theta^\star}{\psihat(x,x')}$ is within $\wbar$ of $U(x)-U(x')$, and it is
+fixed given the past. All three hold for $(g',r_1)$ with $\wbar_{\rm in}$, because
+$\ip{(g',r_1)}{\psihat(x,x')}=U(x)-U(x')-[r_2(x)-r_2(x')]$.
+
+\noindent Taking $r_1=a$ gives \cref{M:thm:main} with $\NO=0$, where the outcome model's error must be
+made small by simulations. Absorbing the whole residual into $r_1$ removes the simulation term, but
+needs a valid norm bound on $a+g\circ h-g\circ\hhat$; for a poor $\hhat$ the only bound we have is of
+the order of the measured part, so the simulator then shows no advantage in the bound.
+
+\begin{proposition}[Without known relevant variables, no learner removes $d$ from the exponent; \supp{Prop.~S2.34}]\label{NH:prop:const}
+Let $\cX=[0,1]^d$, $d\ge m$, Mat\'ern kernels $\kx$ (smoothness $\nu_x$), $k_0$ (smoothness $\nu>1$) and
+$\ky$ (smoothness $\nu_y$) on $\cY=[-\Bh,\Bh]^m$, $L\ge1$, $y\mapsto y_1$ in the $\Bg$-ball, and
+let $\Theta_s$ be the instances with $\|a\|_{k_0}\le s\le1$ (A1--A5 hold, A7 does not). Let
+$\delta\le\frac14$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item \emph{(PM-MR, relevant variables unknown.)} Assume a polynomial information-gain bound for $k_0$ and $\ky$
+  (\supp{Assumption (IG)}), $\nu>d$, $\nu_y>m$, $\gamma^x(n)^2/n\to0$, and enough simulations that
+  $\wbar^+\le\min\{\epsilon/12,\ND^{-1/2}\}$. Run design-comparison-only PM-MR with option (A), two rounds, the kernel
+  $s^2k_0$ for $a$ (norm bound $1$), $\lambda=\lambda_{\sS}=1$, and a net over all $d$ variables with
+  $\eta=\epsilon/4$. For small $\epsilon$, with a burn-in independent of $s$, the refinement budget
+  below suffices for regret at most $\epsilon$ with probability at least $1-\delta$ on all of $\Theta_s$:
+  \[
+    \ND=\tilde O\bigl(s^{d/\nu}\epsilon^{-(2+d/\nu)}\bigr)+\tilde O\bigl(\epsilon^{-(2+m/\nu_y)}\bigr),
+  \]
+  where $\tilde O$ hides powers of $\log(1/\epsilon)$ and constants that depend on $d$, $m$, the
+  kernels, $\Bg$, $\Bh$, $L$ and $\delta$, but not on $s$.
+\item \emph{(Every learner with the simulator.)} If $\epsilon\le4^{-\nu}s/(2C_\varphi)$, every $(\epsilon,\delta)$-correct
+  learner on $\Theta_s$ needs $\E[\ND]\ge4^{-d}(s/(2C_\varphi\epsilon))^{d/\nu}/(8\epsilon^2)$; every one
+  without outcome comparisons also needs $\Omega(\epsilon^{-(2+m/\max\{\nu_y,1\})})$.
+\item \emph{(Every learner without the simulator)} needs the same with $(\Bh,\nu_x)$ in place of
+  $(s,\nu)$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Proof idea.} For (i), apply \cref{M:thm:main} with the net, taking split (a). Scaling the
+kernel of $a$ by $s^2$ divides norms by $s$ and can only lower information gains, so every burn-in and
+localisation requirement is implied by its $s=1$ version, and the constants do not depend on $s$. The
+key scaling is
+\[
+  \frac{\Ga(\ND)}{\ND}\ \lesssim\ s^{2p}\,\ND^{-(1-p)},\qquad p=\frac{d}{2\nu+d},
+\]
+up to logarithms, and solving for $\ND$ gives the first term ($2p/(1-p)=d/\nu$). The $g$-term gives the
+second. Parts (ii) and (iii) are the needle constructions of \cref{S:prop:ND}(c), with all $d$ variables
+treated as the relevant variables, and of \cref{S:thm:sep}(ii). So without known relevant variables, (i) and (ii) agree in the exponent
+$2+d/\nu$ and in the factor $s^{d/\nu}$; this needs $\nu>d$ and an accurate $\hhat$, which is not the
+regime of our truss experiments ($\nu=\frac52$, $d=25$--$120$).
+
+\begin{remark}[A floor of the bound with known relevant variables]\label{NH:rem:hintfloor}
+Under A7 every function in the RKHS of $a$ is constant when the relevant variables are fixed. So every
+admissible split in \cref{NH:prop:split} has $\wbar_{\rm in}$ at least the largest variation of
+$U-g'\circ\hhat$ between designs that share the relevant variables, minimised over admissible $g'$, and the bound keeps at least twice this
+value at every $\ND$. This is a floor of the bound and does not bound any learner's regret. It can be $0$, for example if
+$\hhat=\phi\circ h$ with $\phi$ invertible and $g\circ\phi^{-1}$ in the $\Bg$-ball. On the trusses the relevant part of $\hhat$'s error was not
+measured, and the diagnosis also used the variant with outcome comparisons, to which the proposition
+does not apply; we do not use this remark to explain the truss results.
+\end{remark}

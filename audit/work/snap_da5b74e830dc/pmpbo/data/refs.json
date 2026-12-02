@@ -1,0 +1,184 @@
+{
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.14056509173431955,
+  "bope_floor": 0.1485719173948951,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=10,0": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.0870420529460568,
+  "bope_floor": 0.16163021849073708,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=20,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 0.09283703412773567,
+  "bope_floor": 0.17508006463417605,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=50,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 0.09687724714301407,
+  "bope_floor": 0.17888249629430472,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.10069431275117241,
+  "bope_floor": 0.023695406877690006,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=10,0": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.07083801905592008,
+  "bope_floor": 0.030291296621446473,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=20,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 0.07105284480067067,
+  "bope_floor": 0.03206268512873084,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=50,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 0.07103083702766946,
+  "bope_floor": 0.030590799185150758,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.08649482708353104,
+  "bope_floor": 0.004859547066611403,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=0|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.029480004942887578,
+  "bope_floor": 0.0,
+  "s": 0.008429630845142462,
+  "sd_latent": 9.090339080801096
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=20": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.008429630845142462,
+  "sd_latent": 12.855680814639085
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=50": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.008429630845142462,
+  "sd_latent": 12.855680814639085
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.008429630845142462,
+  "sd_latent": 12.855680814639085
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0.3|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.009980625911839389,
+  "bope_floor": 0.005655939081487982,
+  "s": 0.016444728277104706,
+  "sd_latent": 4.864914214579501
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.029480004942887578,
+  "bope_floor": 0.0,
+  "s": 0.016444728277104706,
+  "sd_latent": 4.659742710070258
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None|lift=10,0": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.00017489251675725792,
+  "bope_floor": 0.0,
+  "s": 0.016444728277104706,
+  "sd_latent": 4.659742710070258
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None|lift=20,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 0.00014590534751440787,
+  "bope_floor": 0.0,
+  "s": 0.016444728277104706,
+  "sd_latent": 4.659742710070258
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None|lift=50,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 6.778894393028034e-05,
+  "bope_floor": 0.0,
+  "s": 0.016444728277104706,
+  "sd_latent": 4.659742710070258
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=20": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=50": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=10,0": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.00546614250145272,
+  "bope_floor": 0.1813367786947208,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=20,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 0.000163520863291855,
+  "bope_floor": 0.22906215118451723,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=50,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 8.233274846503047e-06,
+  "bope_floor": 0.23476388469640044,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=3|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.0,
+  "bope_floor": 0.5650917568782424,
+  "s": 0.016444728277104706,
+  "sd_latent": 14.73540027418764
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.4}|lam=1|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.037439179984751304,
+  "sd_latent": 2.894525028981018
+ }
+}

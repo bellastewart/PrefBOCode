@@ -1,0 +1,9 @@
+{
+ "file": "K6b_btr_knownS_o40.tasks",
+ "runs": 230,
+ "core_hours": 18.9,
+ "npar": 96,
+ "node_wall_min": 20,
+ "code": "v2_584c521_baselines4 (74a8875478106ae5)",
+ "note": "times taken from bope_then_refine_knownS (K6); the o40 arm was NOT timed at budget 100 on a lifted task (40 instead of 20 BOPE comparisons: expect somewhat longer)"
+}

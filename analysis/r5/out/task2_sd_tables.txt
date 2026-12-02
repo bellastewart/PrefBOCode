@@ -1,0 +1,28 @@
+== Table 3 reproduction (existing columns) + SD
+Problem | Ours | SD | PBO | BtR | BOPE | D(ours) | D_SD = PBO-SD | SD-ours | BtR-SD
+RE34 | 0.61 | 0.50 | 6.37 | 1.36 | 14.52 | +5.75+-0.42 | +5.87+-0.41 (10/10 seeds>0) | -0.12+-0.13 | +0.86+-0.41
+RE35 | 0.41 | 0.39 | 4.57 | 0.54 | 9.82 | +4.16+-0.36 | +4.17+-0.45 (10/10 seeds>0) | -0.02+-0.16 | +0.15+-0.23
+RE41 | 0.30 | 0.38 | 5.43 | 1.22 | 14.96 | +5.13+-0.16 | +5.04+-0.28 (10/10 seeds>0) | +0.09+-0.18 | +0.83+-0.34
+RE42 | 1.38 | 1.35 | 6.89 | 3.37 | 36.73 | +5.51+-0.33 | +5.53+-0.29 (10/10 seeds>0) | -0.02+-0.08 | +2.01+-0.57
+RE61 | 0.44 | 0.62 | 3.40 | 0.76 | 17.24 | +2.95+-0.26 | +2.77+-0.26 (10/10 seeds>0) | +0.18+-0.15 | +0.14+-0.22
+Pooled | 0.63 | 0.65 | 5.33 | 1.45 | 18.65 | +4.70+-0.15 | +4.68+-0.16 (10/10 seeds>0) | +0.02+-0.08 | +0.80+-0.16
+D_SD problem-level (n=5): mean 4.68, 95% t-interval half-width 1.54
+D_SD problem-seed pairs: 50/50 positive, smallest +1.49
+D_SD exact one-sided Wilcoxon over 10 seed means: p = 0.0010
+
+== Table 4 reproduction + SD row (pooled d=50)
+pbo_v3: 5.91
+pbo_v3_knownS: 5.33
+ours_v3: 3.83
+ours_v3_knownS: 0.63
+sim_design_composite_v3: 4.37
+sim_design_composite_v3_knownS: 0.65
+value of S for PBO: +0.59+-0.17 (9/10 seeds>0)
+value of S for Ours: +3.20+-0.15 (10/10 seeds>0)
+value of S for SD: +3.72+-0.28 (10/10 seeds>0)
+value of simulator (not told) PBO - sim_design_composite_v3: +1.54+-0.28 (10/10)
+value of simulator (told) PBO - sim_design_composite_v3_knownS: +4.68+-0.16 (10/10)
+value of simulator (not told (ours)) PBO - ours_v3: +2.08+-0.19 (10/10)
+value of simulator (told (ours)) PBO - ours_v3_knownS: +4.70+-0.15 (10/10)
+not told: SD - ours = +0.54+-0.32
+SD told costs at d=50 (mean per run): {'N_S': 150.64, 'N_O': 0.0, 'N_D': 100.0}

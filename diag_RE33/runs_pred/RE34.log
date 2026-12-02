@@ -1,0 +1,64 @@
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__pbo_v2_beta1__b60__s0.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__ours_v2_beta1__b60__s0.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__pbo_v2_beta1__b60__s1.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__ours_v2_beta1__b60__s1.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__pbo_v2_beta1__b60__s2.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__ours_v2_beta1__b60__s2.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__pbo_v2_beta1__b60__s3.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__ours_v2_beta1__b60__s3.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__pbo_v2_beta1__b60__s4.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__ours_v2_beta1__b60__s4.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__pbo_v2_beta1__b60__s5.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__ours_v2_beta1__b60__s5.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__pbo_v2_beta1__b60__s6.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__ours_v2_beta1__b60__s6.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__pbo_v2_beta1__b60__s7.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__ours_v2_beta1__b60__s7.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__pbo_v2_beta1__b60__s8.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__ours_v2_beta1__b60__s8.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__pbo_v2_beta1__b60__s9.json
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/global/u2/i/istewart/prefBO/diag_RE33/runs_pred/RE34_chebyshev_bump_lam1_L50_882f7a__ours_v2_beta1__b60__s9.json
+
+real	11m28.281s
+user	6m58.094s
+sys	3m16.402s

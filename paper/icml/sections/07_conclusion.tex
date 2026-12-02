@@ -1,0 +1,20 @@
+\section{Limitations and Conclusion}\label{sec:conclusion}
+
+\paragraph{Limitations.} Our study has several limitations. Because the engineer is simulated, we
+have not measured how real engineers answer outcome and design comparisons. In most tasks the
+unmeasured part is a single synthetic bump, and the positive evidence with known relevant variables comes from one
+lifting construction, so the results show what the methods can learn, while real unmeasured
+qualities may look different. The relevant variables are assumed to be correct, and on the trusses knowing them did not help. Our bounds are asymptotic,
+vacuous at the budgets we use and cover PM-MR and not the practical method, so they describe scaling only.
+Finally, the simulator methods need $2(d+1)+50$ simulations per run, about 150 at $d=50$ and 290 at $d=120$.
+The truss results cover three trusses, one load case and one registered $g$ with a synthetic $a$.
+At 10 to 20 comparisons other methods can have lower regret, and we tested embedded search only in a single HeSBO subspace.
+
+\paragraph{Conclusion.} Partially measurable preferences call for all three kinds of query, with
+simulations for the measured part and design comparisons for the rest. On both high-dimensional problem families we tested,
+the best instance of this framework had lower regret than both prior extremes. When the relevant variables
+are reliably known, we recommend our joint method, which reached a regret of 0.65 at $d=50$ on the
+lifted problems, against 5.33 for preference-only BO. Without them, on problems like the trusses, we
+recommend a two-phase schedule that learns the trade-off from outcome comparisons first. Future
+work includes studies with real engineers, learning the relevant variables, and outcome models that remain
+accurate on structures such as the 72-bar truss.

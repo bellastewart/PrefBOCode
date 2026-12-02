@@ -1,0 +1,99 @@
+\subsection{Trusses: first study (second pre-registered study)}\label{app:exp-truss}
+
+\paragraph{Design.} The study was registered before any method run of it; method code is
+byte-identical to that of the held-out study. Trusses: BOCoDe's 25-, 72- and 120-bar trusses,
+re-solved by a batched direct-stiffness method that agrees with BOCoDe's solver to $10^{-14}$.
+Outcomes ($m=3$): $-$weight and $-$KS (Kreisselmeier--Steinhauser smooth maximum, $\rho=50$) of the
+stress and of the displacement utilizations, with BOCoDe's allowables and area bounds. Primary
+cells (Chebyshev $g$): TRUSS25, TRUSS72, TRUSS120 and the symmetry groupings TRUSS25g ($d=8$)
+and TRUSS72g ($16$); secondary: TRUSS72 and TRUSS120 with target-then-minimize (ttm). $a$ is the
+bump on three member areas. Ten seeds; $D$ = PBO minus ours, both given $\Ss$ (positive: ours
+better). The same registration also covered BOPE's own two problems at native $d$ (vehicle
+safety, car cab), with and without the bump; there the only criterion met was that BOPE, which
+ignores $a$, has regret at least 7 higher when $a$ is present; the other criteria failed, with every
+difference at native $d$ below about 1.1 noise scales (\cref{tab:app-truss-verdicts}; details
+in the supplementary record).
+
+\begin{table}[!htb]
+\caption{Second pre-registered study: every criterion and its verdict. Blocks A/B: BOPE's
+problems at native $d$ (A: $a\equiv0$, regret in BOPE's noise convention; B: bump added).}
+\label{tab:app-truss-verdicts}
+\begin{center}\small
+\begin{tabular}{@{}p{6.9cm}p{2.6cm}p{5.9cm}@{}}
+\toprule
+Prediction & Verdict & Number \\
+\midrule
+A1: BOPE's PBO-TS baseline $\ge1$ worse than BOPE in $\ge3/4$ cells & NOT MET & 0/4 cells; largest $+0.80\pm0.36$ \\
+A2: matched PBO closes half that gap & moot & PBO $-$ BOPE pooled $-0.53\pm0.40$ \\
+A3: ours equivalent to BOPE ($\pm0.5$) & NOT MET & mean $|\Delta|$ $0.83$; ours not worse \\
+B1: BOPE $\ge7$ in every cell & MET & $10.2$--$21.8$ \\
+B2: ours, PBO (not given $\Ss$) $\le1$; pooled $|\Delta|<0.5$ & NOT MET & ours $1.14$ on one cell; PBO better by $0.25\pm0.11$ \\
+B3: given $\Ss$, $0\le$ PBO $-$ ours $<0.5$; $|$ours $-$ \oursSD$|<0.5$ & NOT MET (sign) & $-0.01\pm0.09$ (a tie); $0.22\pm0.09$ \\
+B4: PBO-TS $\ge1$ worse than matched PBO & NOT MET & $+0.54\pm0.07$ \\
+\midrule
+C1 (primary): pooled $D\ge1$, $p\le0.05$, $D>0$ on each truss & NOT MET (refuted) & $-43.0\pm16.1$; 0/10 seeds positive; $p=1.0$ \\
+C2: $D$ larger ungrouped than grouped & NOT MET & $-48.3\pm32.7$ \\
+C3: $g\circ h$ part of ours within 1 of BOPE's, every primary cell & NOT MET & gap $>1$ on TRUSS72g, 72, 120 \\
+C4: $|$ours $-$ \oursSD$|<0.5$ at $d\ge25$ & NOT MET (ours worse) & \oursSD\ better by $44.3\pm16.3$ \\
+C5 (secondary): not given $\Ss$, $0<D'<1$ & NOT MET (positive direction) & $D'=+1.87\pm0.47$, 10/10 seeds \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[!htb]
+\caption{First truss study (block C), regret of the final recommendation in noise scales, mean
+$\pm$ SE over 10 seeds (medians where a few runs dominate). $d$ in brackets. centre: regret of
+the centre of the design box.}
+\label{tab:app-truss}
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Arm & 25g (8) & 25 (25) & 72g (16) & 72 (72) & 120 (120) & 72 ttm & 120 ttm \\
+\midrule
+ours (\ours) & $0.92\pm0.15$ & $3.83\pm0.64$ & \shortstack{$34.2\pm31.5$\\(med $2.1$)} & \shortstack{$134\pm49$\\(med $61$)} & $9.41\pm1.12$ & \shortstack{$600\pm194$\\(med $489$)} & $55.0\pm6.6$ \\
+PBO & $1.98\pm0.45$ & $4.46\pm0.36$ & $2.01\pm0.36$ & $5.90\pm0.67$ & $8.08\pm0.61$ & $26.0\pm0.9$ & $29.8\pm0.5$ \\
+\oursSD\ & $1.16\pm0.30$ & $6.11\pm1.97$ & $2.27\pm0.30$ & $3.58\pm0.31$ & $4.90\pm0.75$ & $16.6\pm0.6$ & $25.9\pm1.5$ \\
+ours, not given $\Ss$ & $1.27\pm0.14$ & $4.06\pm0.45$ & $2.77\pm0.43$ & $4.82\pm0.67$ & $5.57\pm0.97$ & $28.4\pm1.2$ & $25.7\pm0.6$ \\
+PBO, not given $\Ss$ & $2.19\pm0.53$ & $7.92\pm0.62$ & $2.03\pm0.70$ & $4.20\pm0.27$ & $7.95\pm0.50$ & $25.5\pm0.5$ & $31.5\pm0.5$ \\
+\oursSD, not given & $1.23\pm0.21$ & $4.57\pm0.33$ & $1.99\pm0.17$ & $3.23\pm0.36$ & $4.28\pm0.51$ & $21.8\pm1.3$ & $24.0\pm0.8$ \\
+BOPE & $7.94\pm1.22$ & $9.53\pm1.74$ & $23.1\pm12.6$ & \shortstack{$71.2\pm63.7$\\(med $8.6$)} & $22.3\pm3.7$ & $416\pm163$ & $60.1\pm7.2$ \\
+centre & $9.26$ & $11.30$ & $17.97$ & $12.12$ & $16.78$ & $33.86$ & $36.11$ \\
+\midrule
+$D$ & $+1.06\pm0.46$ & $+0.63\pm0.72$ & $-32.2\pm31.5$ & $-128\pm48$ & $-1.33\pm1.51$ & $-574\pm193$ & $-25.1\pm6.5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Verdicts.} The primary test is refuted on each of its three registered conditions,
+and the 72-bar cells do not explain this alone. Without TRUSS72, pooled $D=-0.35\pm0.84$. Being given
+$\Ss$ lowers our regret on the two 25-bar cells and raises it on the other five. C5 failed in the
+positive direction but is fragile: it rests on matched PBO being weak on TRUSS25, and against the
+best preference-only arm per cell \ours\ not given $\Ss$ has lower regret by only $+0.68\pm0.45$
+($p=0.19$).
+
+\paragraph{Task properties (disclosed; not part of the registered screening).} (1)~On the
+72-bar truss the area range is 335:1 and the loads are small, so the structure is heavily
+over-designed over most of the box; stress and displacement sit near the top of their normalized
+range there and fall off a steep cliff as many areas approach their lower bound, where the
+minimum-weight optimum lies (the textbook sizing result). The KS constant and the percentile
+normalization amplify this. (2)~On TRUSS25 the optimum of $U$ violates BOCoDe's displacement
+limit, as does every final recommendation of ours, PBO and BOPE; the registered Chebyshev $g$
+trades the constraint away. (3)~On TRUSS72 and TRUSS120 the cheapest near-maximizer of $g\circ h$
+costs about 0 of the unmeasured part. Excluding cells now would be outcome-driven, so all
+verdicts stand.
+
+\paragraph{Failure diagnosis.} An independent diagnosis rebuilt each run's final model from its
+log and an adversarial review tried to refute it. A stationary GP outcome model fitted to the
+step-like 72-bar data rings: once a few simulations land on the cliff, it predicts physically
+unattainable, favourable stresses across much of the box. Outcome comparisons on such predicted
+profiles teach $\hat g$ to favour them (53\% of the profiles shown on TRUSS72 Chebyshev), and the
+paced simulations follow onto the cliff ($11.9\%$ of ours against $2.0\%$ for \oursSD). Given
+$\Ss$, the model $\hat g(\hat h(x))+\hat a(x_\Ss)$ cannot record that $\hat h$ is wrong at a design,
+so it does not recover: the recommendation is worse than the box centre in 7 of 10 runs on both
+72-bar utilities. Not given $\Ss$, the design-space component on all variables overrides the
+poisoned measured part (removing it brings the failure back in 19 of 20 runs). Replacing $\hat h$
+by the true $h$ in the final model removes the failure, which identifies $\hat h$ as the trigger;
+but simple fixed utilities of the true outcomes do about as well there, so $\hat g$, trained on
+impossible profiles, is part of the mechanism. No rerun or method change was made.

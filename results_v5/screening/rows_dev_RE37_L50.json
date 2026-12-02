@@ -1,0 +1,48 @@
+[
+ {
+  "problem": "RE37",
+  "g": "chebyshev",
+  "a": "bump",
+  "a_coords": [
+   0,
+   1,
+   2
+  ],
+  "lift_d": 50,
+  "d": 50,
+  "d_native": 4,
+  "m": 2,
+  "m_total": 3,
+  "s": 0.016444728277104706,
+  "std_g": 0.07662820270832489,
+  "c_a": 0.9656790599119218,
+  "differentiable": true,
+  "d_a": 3,
+  "eval_ms_single": 0.5803942680358887,
+  "eval_ms_batch4096": 5.536317825317383,
+  "gh_max": -0.1899866786377479,
+  "lam": 3.12,
+  "centre_s": 13.083507683432552,
+  "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=3.12|pad=None|lift=50,0",
+  "short": "RE37_chebyshev_bump_lam3.12_L50_3231d8",
+  "u_opt": -0.19387217133516466,
+  "sdU_s": 14.80152019853492,
+  "err_random": 0.027282668854976357,
+  "cost_s": 9.999021371866688,
+  "corner_s": 16.257209650758835,
+  "corner_exact": false,
+  "n_boundary": 23,
+  "boundary_share": 0.46,
+  "uopt_check_s": -6.734412238833656e-10,
+  "cost_min_s": 1.7340149633984034,
+  "cost_max_s": 40.78171057475056,
+  "n_near_starts": 7,
+  "matched": true,
+  "fails": [
+   "min cost over near-maximisers >= 3 s"
+  ],
+  "pass": false,
+  "screen_wall_s": 28.689433097839355,
+  "code_version": "584c521550c7dbea"
+ }
+]

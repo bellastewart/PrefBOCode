@@ -1,0 +1,86 @@
+{
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=7": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.029480004942887578,
+  "bope_floor": 0.0,
+  "s": 0.016444728277104706,
+  "sd_latent": 4.659742710070258
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.029480004942887578,
+  "bope_floor": 0.0,
+  "s": 0.016444728277104706,
+  "sd_latent": 4.659742710070258
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None|lift=10,0": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.00017489251675725792,
+  "bope_floor": 0.0,
+  "s": 0.016444728277104706,
+  "sd_latent": 4.659742710070258
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None|lift=20,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 0.00014590534751440787,
+  "bope_floor": 0.0,
+  "s": 0.016444728277104706,
+  "sd_latent": 4.659742710070258
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None|lift=50,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 6.778894393028034e-05,
+  "bope_floor": 0.0,
+  "s": 0.016444728277104706,
+  "sd_latent": 4.659742710070258
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=20": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=50": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=7": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.024943425501423422,
+  "bope_floor": 0.09483780583955764,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=10,0": {
+  "best_corner_exact": true,
+  "best_corner_regret": 0.00546614250145272,
+  "bope_floor": 0.1813367786947208,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=20,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 0.000163520863291855,
+  "bope_floor": 0.22906215118451723,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=50,0": {
+  "best_corner_exact": false,
+  "best_corner_regret": 8.233274846503047e-06,
+  "bope_floor": 0.23476388469640044,
+  "s": 0.016444728277104706,
+  "sd_latent": 6.5898713377505205
+ }
+}

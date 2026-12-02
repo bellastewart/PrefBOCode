@@ -1,0 +1,459 @@
+prereg sha256: ef0b4355c63172f16cb1dac3be26923256c6fac4c60dd35a0c2f796380da2fd2 OK
+script sha256: 892758177adbe28ee40af3af0d4383e39d20fb4ee3d4ddd651cd52e392d89213
+scipy 1.18.1 numpy 2.5.5
+
+== 1. Task files ==
+  N1_btr.tasks           120 lines
+  N2_residual.tasks      240 lines
+  N3a_fwm.tasks          120 lines
+  N3b_theiner.tasks      240 lines
+  distinct tasks: 720
+  task set = 6 arms x 6 cells x 20 seeds exactly
+  --out dirs: {'/pscratch/sd/i/istewart/prefbo_runs/v5_truss_simbase'}
+
+== 2. Load ==  baseline dir: 720 files, 720 runs parsed;  conf dir: 720 files, 720 runs parsed (6 arms)
+  baseline results missing vs tasks: 0  []
+  baseline results without task: 0  []
+  .failed files in output dir: 0 []
+  slurm log simb_N1_62357905.log                     FAILED/Killed/oom lines: 0
+  slurm log simb_N1_62357905.runs.err                FAILED/Killed/oom lines: 0
+  slurm log simb_N2_62357905.log                     FAILED/Killed/oom lines: 0
+  slurm log simb_N2_62357905.runs.err                FAILED/Killed/oom lines: 0
+  slurm log simb_N3_62357905.log                     FAILED/Killed/oom lines: 0
+  slurm log simb_N3a_62357905.log                    FAILED/Killed/oom lines: 0
+  slurm log simb_N3a_62357905.runs.err               FAILED/Killed/oom lines: 0
+  slurm log simb_N3b_62357905.log                    FAILED/Killed/oom lines: 0
+  slurm log simb_N3b_62357905.runs.err               FAILED/Killed/oom lines: 0
+  PM-PBO-SD logs in conf dir: 120 (expected 120)
+  data_sha256_before_launch.txt: present
+  data_sha256_after_runs.txt: absent
+  data_sha256_after.txt: absent
+  current data sha256 (v5_truss_simbase_resid): {'optima.json': '80182aa1021b70a0', 'outcome_ranges.json': 'e8f25b103c4d602d', 'refs.json': '868cf2ea04aa4ccf', 'task_stats.json': 'd03b83ee33887de9'}
+  current data sha256 (v5_truss_simbase_named): {'optima.json': '80182aa1021b70a0', 'outcome_ranges.json': 'e8f25b103c4d602d', 'refs.json': '868cf2ea04aa4ccf', 'task_stats.json': 'd03b83ee33887de9'}
+  cache check against before-launch record done
+
+== 3. Pairing: task_key, u_opt, s, x_opt identical across both directories and all arms ==
+  TRUSS25-R    runs=140 task_key=1 u_opt=1 s=1 x_opt=1 refs.s=1  u_opt=-0.05684301264163745 s=0.013144056025321897 centre=11.298 s  IDENTICAL
+  TRUSS25-H    runs=140 task_key=1 u_opt=1 s=1 x_opt=1 refs.s=1  u_opt=-0.054150780192324326 s=0.013144056025321897 centre=14.304 s  IDENTICAL
+  TRUSS72-R    runs=140 task_key=1 u_opt=1 s=1 x_opt=1 refs.s=1  u_opt=-0.0030419705100376026 s=0.016251158505050545 centre=12.123 s  IDENTICAL
+  TRUSS72-H    runs=140 task_key=1 u_opt=1 s=1 x_opt=1 refs.s=1  u_opt=-0.0021048616508106445 s=0.016251158505050545 centre=17.425 s  IDENTICAL
+  TRUSS120-R   runs=140 task_key=1 u_opt=1 s=1 x_opt=1 refs.s=1  u_opt=0.0003251915214802298 s=0.016521097478926217 centre=16.776 s  IDENTICAL
+  TRUSS120-H   runs=140 task_key=1 u_opt=1 s=1 x_opt=1 refs.s=1  u_opt=0.000296210300070163 s=0.016521097478926217 centre=12.318 s  IDENTICAL
+
+== 4. Validity (hash, budget 100, last checkpoint n_human=100, CLI method/seed, counts) ==
+  residual_two_phase_lin     valid 120/120  N_S [102, 196, 292]  N_O [0]  N_D [100]  hashes ['e679bc7ecea83808']
+  bope_then_refine           valid 120/120  N_S [102, 196, 292]  N_O [20]  N_D [80]  hashes ['e679bc7ecea83808']
+  theiner_ar1_lin            valid 120/120  N_S [102, 196, 292]  N_O [0]  N_D [100]  hashes ['8f7ab65da6dee973']
+  residual_two_phase_trueg   valid 120/120  N_S [102, 196, 292]  N_O [0]  N_D [100]  hashes ['e679bc7ecea83808']
+  theiner_ar1_trueg          valid 120/120  N_S [102, 196, 292]  N_O [0]  N_D [100]  hashes ['8f7ab65da6dee973']
+  fixed_weight_mobo          valid 120/120  N_S [102, 196, 292]  N_O [0]  N_D [0]  hashes ['e679bc7ecea83808']
+  sim_design_composite_v3    valid 120/120  N_S [102, 196, 290, 292]  N_O [0]  N_D [100]  hashes ['9f44b6cd13255cf5']
+  SD N_S per structure: {'TRUSS25': [102], 'TRUSS72': [196], 'TRUSS120': [290, 292]}
+
+== 5. REGISTERED TESTS (n = 100; Δ = regret(B) − regret(SD) in s; positive = SD better) ==
+
+  H1: residual_two_phase_lin vs SD   seeds 20 (dropped [])
+    P per seed: +4.32 +4.34 +4.58 +4.58 +2.76 +2.10 +9.42 +0.60 +6.06 +4.73 +6.23 +2.96 +2.20 +4.08 +7.65 +5.44 +2.42 +4.87 +2.55 +1.17
+  P_B1                           n=20 mean=+4.153 SE=0.485 t95=[+3.138,+5.168] t90=[+3.314,+4.992] HL=+4.110 HL95=[+3.139,+5.100](cov 0.952) HL90=[+3.329,+4.891](cov 0.903) median=+4.330 P>0: 20/20  p2s_exact=1.907e-06
+    cell means Δ: {'TRUSS25-R': '-1.041', 'TRUSS25-H': '-0.640', 'TRUSS72-R': '+1.352', 'TRUSS72-H': '+0.521', 'TRUSS120-R': '+11.364', 'TRUSS120-H': '+13.363'}  cells>0: 4/6  cells<0: 2/6
+    LOSO (structure-weighted mean Δ without X): {'TRUSS25': '+6.650', 'TRUSS72': '+5.762', 'TRUSS120': '+0.048'}
+
+  H2: bope_then_refine vs SD   seeds 20 (dropped [])
+    P per seed: -0.84 -1.49 -0.34 -1.13 -1.41 -1.68 -1.65 -2.07 +0.37 -0.79 -2.03 -1.35 -2.73 +0.60 -1.23 -0.44 -1.52 -1.37 +1.39 -2.19
+  P_B2                           n=20 mean=-1.096 SE=0.225 t95=[-1.568,-0.625] t90=[-1.486,-0.707] HL=-1.236 HL95=[-1.586,-0.640](cov 0.952) HL90=[-1.520,-0.786](cov 0.903) median=-1.362 P>0: 3/20  p2s_exact=0.0003948
+    cell means Δ: {'TRUSS25-R': '-1.043', 'TRUSS25-H': '-1.569', 'TRUSS72-R': '-0.636', 'TRUSS72-H': '-1.540', 'TRUSS120-R': '-0.854', 'TRUSS120-H': '-0.936'}  cells>0: 0/6  cells<0: 6/6
+    LOSO (structure-weighted mean Δ without X): {'TRUSS25': '-0.991', 'TRUSS72': '-1.100', 'TRUSS120': '-1.197'}
+
+  H3: theiner_ar1_lin vs SD   seeds 20 (dropped [])
+    P per seed: +12.12 +3.25 +7.09 +5.66 +4.52 +12.57 +5.61 +5.02 +9.93 +3.18 +5.56 +4.63 +1.58 +10.13 +6.84 +48.39 +10.21 +11.81 +5.34 +12.60
+  P_B3                           n=20 mean=+9.302 SE=2.194 t95=[+4.709,+13.895] t90=[+5.507,+13.096] HL=+7.710 HL95=[+5.451,+9.608](cov 0.952) HL90=[+5.661,+9.080](cov 0.903) median=+6.251 P>0: 20/20  p2s_exact=1.907e-06
+    cell means Δ: {'TRUSS25-R': '+0.550', 'TRUSS25-H': '+0.570', 'TRUSS72-R': '+16.829', 'TRUSS72-H': '+20.648', 'TRUSS120-R': '+10.054', 'TRUSS120-H': '+7.161'}  cells>0: 6/6  cells<0: 0/6
+    LOSO (structure-weighted mean Δ without X): {'TRUSS25': '+13.673', 'TRUSS72': '+4.584', 'TRUSS120': '+9.649'}
+
+  Holm over {H1,H2,H3}: raw {'H1': '1.907e-06', 'H2': '0.0003948', 'H3': '1.907e-06'}  adjusted {'H1': '5.722e-06', 'H3': '5.722e-06', 'H2': '0.0003948'}
+
+== VERDICTS ==
+  H1 (residual_two_phase_lin): SD BETTER   [adj p=5.722e-06, mean=+4.153 ± 0.485, cells>0 4/6, LOSO {'TRUSS25': '+6.65', 'TRUSS72': '+5.76', 'TRUSS120': '+0.05'}]
+     SD-better items (i)-(iv): ['PASS', 'PASS', 'PASS', 'PASS']
+     SD-worse  items (i)-(iv): ['FAIL', 'FAIL', 'FAIL', 'FAIL']
+     equivalence (adj p>0.05, HL90 in ±0.5, t90 in ±0.5): ['FAIL', 'FAIL', 'FAIL']
+  H2 (bope_then_refine): SD WORSE   [adj p=0.0003948, mean=-1.096 ± 0.225, cells>0 0/6, LOSO {'TRUSS25': '-0.99', 'TRUSS72': '-1.10', 'TRUSS120': '-1.20'}]
+     SD-better items (i)-(iv): ['FAIL', 'FAIL', 'FAIL', 'FAIL']
+     SD-worse  items (i)-(iv): ['PASS', 'PASS', 'PASS', 'PASS']
+     equivalence (adj p>0.05, HL90 in ±0.5, t90 in ±0.5): ['FAIL', 'FAIL', 'FAIL']
+  H3 (theiner_ar1_lin): SD BETTER   [adj p=5.722e-06, mean=+9.302 ± 2.194, cells>0 6/6, LOSO {'TRUSS25': '+13.67', 'TRUSS72': '+4.58', 'TRUSS120': '+9.65'}]
+     SD-better items (i)-(iv): ['PASS', 'PASS', 'PASS', 'PASS']
+     SD-worse  items (i)-(iv): ['FAIL', 'FAIL', 'FAIL', 'FAIL']
+     equivalence (adj p>0.05, HL90 in ±0.5, t90 in ±0.5): ['FAIL', 'FAIL', 'FAIL']
+
+== Missing-data bounds (only for tests with >= 1 dropped seed) ==
+  no seed dropped from any test; no imputation needed
+
+== 6. DESCRIPTIVE (registered §5; no tests) ==
+
+-- Structure-weighted P for every arm (n=100), incl. references (p-values not used for claims) --
+  P_B1 (residual_two_phase_lin)  n=20 mean=+4.153 SE=0.485 t95=[+3.138,+5.168] t90=[+3.314,+4.992] HL=+4.110 HL95=[+3.139,+5.100](cov 0.952) HL90=[+3.329,+4.891](cov 0.903) median=+4.330 P>0: 20/20
+  P_B2 (bope_then_refine)        n=20 mean=-1.096 SE=0.225 t95=[-1.568,-0.625] t90=[-1.486,-0.707] HL=-1.236 HL95=[-1.586,-0.640](cov 0.952) HL90=[-1.520,-0.786](cov 0.903) median=-1.362 P>0: 3/20
+  P_B3 (theiner_ar1_lin)         n=20 mean=+9.302 SE=2.194 t95=[+4.709,+13.895] t90=[+5.507,+13.096] HL=+7.710 HL95=[+5.451,+9.608](cov 0.952) HL90=[+5.661,+9.080](cov 0.903) median=+6.251 P>0: 20/20
+  P_R1 (residual_two_phase_trueg) n=20 mean=-0.841 SE=0.224 t95=[-1.309,-0.373] t90=[-1.228,-0.454] HL=-0.868 HL95=[-1.328,-0.419](cov 0.952) HL90=[-1.273,-0.460](cov 0.903) median=-0.962 P>0: 4/20
+  P_R2 (theiner_ar1_trueg)       n=20 mean=+4.763 SE=0.719 t95=[+3.259,+6.266] t90=[+3.520,+6.005] HL=+4.595 HL95=[+2.897,+6.244](cov 0.952) HL90=[+3.184,+6.035](cov 0.903) median=+4.220 P>0: 19/20
+  P_R3 (fixed_weight_mobo)       n=20 mean=+4.619 SE=0.396 t95=[+3.791,+5.447] t90=[+3.935,+5.303] HL=+4.692 HL95=[+3.740,+5.502](cov 0.952) HL90=[+3.916,+5.334](cov 0.903) median=+4.818 P>0: 20/20
+
+-- Per-cell Δ, n = 100 --
+  B1 residual_two_phase_lin (seeds 20)
+    TRUSS25-R    mean=  -1.041 SE= 0.299 median=  -0.931  SD wins= 3/20
+    TRUSS25-H    mean=  -0.640 SE= 0.591 median=  -0.217  SD wins= 8/20
+    TRUSS72-R    mean=  +1.352 SE= 0.496 median=  +0.825  SD wins=15/20
+    TRUSS72-H    mean=  +0.521 SE= 0.687 median=  +1.026  SD wins=13/20
+    TRUSS120-R   mean= +11.364 SE= 1.455 median= +11.018  SD wins=20/20
+    TRUSS120-H   mean= +13.363 SE= 1.387 median= +12.059  SD wins=20/20
+    R-only       structure-weighted mean=+3.892 SE=0.536 >0: 19/20
+    H-only       structure-weighted mean=+4.415 SE=0.525 >0: 20/20
+    struct TRUSS25  mean=-0.840 SE=0.336 >0: 6/20
+    struct TRUSS72  mean=+0.936 SE=0.431 >0: 14/20
+    struct TRUSS120 mean=+12.363 SE=1.337 >0: 20/20
+    LOSO: {'TRUSS25': '+6.650', 'TRUSS72': '+5.762', 'TRUSS120': '+0.048'}
+  B2 bope_then_refine (seeds 20)
+    TRUSS25-R    mean=  -1.043 SE= 0.400 median=  -1.289  SD wins= 4/20
+    TRUSS25-H    mean=  -1.569 SE= 0.437 median=  -1.243  SD wins= 5/20
+    TRUSS72-R    mean=  -0.636 SE= 0.276 median=  -0.632  SD wins= 5/20
+    TRUSS72-H    mean=  -1.540 SE= 0.539 median=  -0.835  SD wins= 4/20
+    TRUSS120-R   mean=  -0.854 SE= 0.646 median=  -0.707  SD wins= 7/20
+    TRUSS120-H   mean=  -0.936 SE= 0.564 median=  -1.476  SD wins= 7/20
+    R-only       structure-weighted mean=-0.844 SE=0.244 >0: 4/20
+    H-only       structure-weighted mean=-1.348 SE=0.300 >0: 4/20
+    struct TRUSS25  mean=-1.306 SE=0.298 >0: 4/20
+    struct TRUSS72  mean=-1.088 SE=0.324 >0: 3/20
+    struct TRUSS120 mean=-0.895 SE=0.552 >0: 6/20
+    LOSO: {'TRUSS25': '-0.991', 'TRUSS72': '-1.100', 'TRUSS120': '-1.197'}
+  B3 theiner_ar1_lin (seeds 20)
+    TRUSS25-R    mean=  +0.550 SE= 0.519 median=  +0.175  SD wins=11/20
+    TRUSS25-H    mean=  +0.570 SE= 0.586 median=  +0.563  SD wins=11/20
+    TRUSS72-R    mean= +16.829 SE= 6.769 median=  +8.755  SD wins=19/20
+    TRUSS72-H    mean= +20.648 SE= 6.643 median= +12.126  SD wins=19/20
+    TRUSS120-R   mean= +10.054 SE= 1.929 median=  +7.856  SD wins=20/20
+    TRUSS120-H   mean=  +7.161 SE= 0.877 median=  +6.483  SD wins=20/20
+    R-only       structure-weighted mean=+9.144 SE=2.368 >0: 20/20
+    H-only       structure-weighted mean=+9.460 SE=2.161 >0: 19/20
+    struct TRUSS25  mean=+0.560 SE=0.370 >0: 12/20
+    struct TRUSS72  mean=+18.738 SE=6.562 >0: 19/20
+    struct TRUSS120 mean=+8.608 SE=1.116 >0: 20/20
+    LOSO: {'TRUSS25': '+13.673', 'TRUSS72': '+4.584', 'TRUSS120': '+9.649'}
+  R1 residual_two_phase_trueg (seeds 20)
+    TRUSS25-R    mean=  -1.107 SE= 0.254 median=  -1.071  SD wins= 3/20
+    TRUSS25-H    mean=  -1.739 SE= 0.466 median=  -1.405  SD wins= 2/20
+    TRUSS72-R    mean=  -0.902 SE= 0.256 median=  -0.730  SD wins= 4/20
+    TRUSS72-H    mean=  -1.248 SE= 0.527 median=  -0.793  SD wins= 5/20
+    TRUSS120-R   mean=  +0.161 SE= 0.704 median=  -0.669  SD wins= 9/20
+    TRUSS120-H   mean=  -0.212 SE= 0.602 median=  -1.063  SD wins= 9/20
+    R-only       structure-weighted mean=-0.616 SE=0.239 >0: 4/20
+    H-only       structure-weighted mean=-1.066 SE=0.292 >0: 4/20
+    struct TRUSS25  mean=-1.423 SE=0.266 >0: 2/20
+    struct TRUSS72  mean=-1.075 SE=0.309 >0: 5/20
+    struct TRUSS120 mean=-0.025 SE=0.595 >0: 9/20
+    LOSO: {'TRUSS25': '-0.550', 'TRUSS72': '-0.724', 'TRUSS120': '-1.249'}
+  R2 theiner_ar1_trueg (seeds 20)
+    TRUSS25-R    mean=  +1.425 SE= 0.437 median=  +0.911  SD wins=16/20
+    TRUSS25-H    mean=  +2.345 SE= 1.091 median=  +1.976  SD wins=15/20
+    TRUSS72-R    mean=  +3.920 SE= 1.699 median=  +1.003  SD wins=12/20
+    TRUSS72-H    mean=  +8.642 SE= 2.716 median=  +4.857  SD wins=15/20
+    TRUSS120-R   mean=  +6.893 SE= 0.999 median=  +6.905  SD wins=19/20
+    TRUSS120-H   mean=  +5.351 SE= 0.705 median=  +5.703  SD wins=19/20
+    R-only       structure-weighted mean=+4.079 SE=0.719 >0: 18/20
+    H-only       structure-weighted mean=+5.446 SE=1.011 >0: 19/20
+    struct TRUSS25  mean=+1.885 SE=0.564 >0: 17/20
+    struct TRUSS72  mean=+6.281 SE=1.856 >0: 14/20
+    struct TRUSS120 mean=+6.122 SE=0.656 >0: 20/20
+    LOSO: {'TRUSS25': '+6.201', 'TRUSS72': '+4.003', 'TRUSS120': '+4.083'}
+  R3 fixed_weight_mobo (seeds 20)
+    TRUSS25-R    mean=  +3.833 SE= 0.955 median=  +3.195  SD wins=16/20
+    TRUSS25-H    mean=  +9.386 SE= 1.772 median=  +8.983  SD wins=19/20
+    TRUSS72-R    mean=  +2.669 SE= 0.530 median=  +3.088  SD wins=16/20
+    TRUSS72-H    mean=  +4.747 SE= 1.116 median=  +3.917  SD wins=18/20
+    TRUSS120-R   mean=  +6.676 SE= 1.646 median=  +6.312  SD wins=14/20
+    TRUSS120-H   mean=  +0.402 SE= 0.966 median=  -0.617  SD wins= 9/20
+    R-only       structure-weighted mean=+4.393 SE=0.607 >0: 20/20
+    H-only       structure-weighted mean=+4.845 SE=0.638 >0: 20/20
+    struct TRUSS25  mean=+6.610 SE=0.854 >0: 19/20
+    struct TRUSS72  mean=+3.708 SE=0.598 >0: 19/20
+    struct TRUSS120 mean=+3.539 SE=0.979 >0: 15/20
+    LOSO: {'TRUSS25': '+3.624', 'TRUSS72': '+5.074', 'TRUSS120': '+5.159'}
+
+-- n = 20 (descriptive only) --
+  P_B1 @20                       n=20 mean=+7.266 SE=1.068 t95=[+5.030,+9.501] t90=[+5.419,+9.112] HL=+6.889 HL95=[+4.590,+9.736](cov 0.952) HL90=[+5.068,+9.028](cov 0.903) median=+6.054 P>0: 20/20
+  P_B2 @20                       n=20 mean=+8.193 SE=3.837 t95=[+0.161,+16.225] t90=[+1.557,+14.828] HL=+4.597 HL95=[+2.415,+7.317](cov 0.952) HL90=[+2.660,+6.880](cov 0.903) median=+4.436 P>0: 15/20
+  P_B3 @20                       n=20 mean=+14.625 SE=4.414 t95=[+5.387,+23.864] t90=[+6.993,+22.257] HL=+8.859 HL95=[+5.726,+22.729](cov 0.952) HL90=[+6.425,+14.109](cov 0.903) median=+8.488 P>0: 19/20
+  P_R1 @20                       n=20 mean=-3.326 SE=0.459 t95=[-4.288,-2.365] t90=[-4.120,-2.532] HL=-3.323 HL95=[-4.329,-2.281](cov 0.952) HL90=[-4.185,-2.492](cov 0.903) median=-3.148 P>0: 1/20
+  P_R2 @20                       n=20 mean=+3.133 SE=1.587 t95=[-0.189,+6.455] t90=[+0.389,+5.877] HL=+1.967 HL95=[-0.093,+4.546](cov 0.952) HL90=[+0.213,+4.096](cov 0.903) median=+1.627 P>0: 14/20
+  P_R3 @20                       n=20 mean=-0.012 SE=0.396 t95=[-0.840,+0.816] t90=[-0.696,+0.672] HL=+0.114 HL95=[-0.848,+1.011](cov 0.952) HL90=[-0.677,+0.934](cov 0.903) median=+0.492 P>0: 14/20
+  B1 residual_two_phase_lin (seeds 20) @n=20
+    TRUSS25-R    mean=  -1.566 SE= 0.786 median=  -0.815  SD wins= 6/20
+    TRUSS25-H    mean=  +1.669 SE= 0.722 median=  +2.574  SD wins=14/20
+    TRUSS72-R    mean=  +2.700 SE= 1.941 median=  +1.530  SD wins=13/20
+    TRUSS72-H    mean=  +1.036 SE= 1.222 median=  +0.353  SD wins=11/20
+    TRUSS120-R   mean= +24.713 SE= 3.878 median= +23.113  SD wins=20/20
+    TRUSS120-H   mean= +15.040 SE= 2.269 median= +14.621  SD wins=18/20
+    R-only       structure-weighted mean=+8.616 SE=1.604 >0: 20/20
+    H-only       structure-weighted mean=+5.915 SE=1.021 >0: 18/20
+    struct TRUSS25  mean=+0.052 SE=0.609 >0: 9/20
+    struct TRUSS72  mean=+1.868 SE=1.281 >0: 12/20
+    struct TRUSS120 mean=+19.877 SE=2.450 >0: 20/20
+    LOSO: {'TRUSS25': '+10.872', 'TRUSS72': '+9.964', 'TRUSS120': '+0.960'}
+  B2 bope_then_refine (seeds 20) @n=20
+    TRUSS25-R    mean=  +5.357 SE= 1.856 median=  +5.173  SD wins=15/20
+    TRUSS25-H    mean= +10.664 SE= 1.732 median=  +8.877  SD wins=18/20
+    TRUSS72-R    mean= +11.524 SE=10.369 median=  -0.935  SD wins= 9/20
+    TRUSS72-H    mean= +14.703 SE=10.508 median=  -0.193  SD wins=10/20
+    TRUSS120-R   mean=  +6.953 SE= 2.435 median=  +6.030  SD wins=14/20
+    TRUSS120-H   mean=  -0.045 SE= 1.442 median=  -0.489  SD wins=10/20
+    R-only       structure-weighted mean=+7.945 SE=3.925 >0: 15/20
+    H-only       structure-weighted mean=+8.441 SE=3.845 >0: 17/20
+    struct TRUSS25  mean=+8.011 SE=1.517 >0: 18/20
+    struct TRUSS72  mean=+13.114 SE=10.393 >0: 9/20
+    struct TRUSS120 mean=+3.454 SE=1.640 >0: 13/20
+    LOSO: {'TRUSS25': '+8.284', 'TRUSS72': '+5.732', 'TRUSS120': '+10.562'}
+  B3 theiner_ar1_lin (seeds 20) @n=20
+    TRUSS25-R    mean=  -1.371 SE= 1.016 median=  -1.149  SD wins= 7/20
+    TRUSS25-H    mean=  +1.597 SE= 1.617 median=  -0.080  SD wins=10/20
+    TRUSS72-R    mean= +34.485 SE=14.334 median= +13.481  SD wins=16/20
+    TRUSS72-H    mean= +40.123 SE=12.573 median= +20.171  SD wins=18/20
+    TRUSS120-R   mean=  +8.483 SE= 2.148 median=  +7.454  SD wins=17/20
+    TRUSS120-H   mean=  +4.435 SE= 1.089 median=  +4.455  SD wins=17/20
+    R-only       structure-weighted mean=+13.865 SE=4.863 >0: 17/20
+    H-only       structure-weighted mean=+15.385 SE=4.112 >0: 17/20
+    struct TRUSS25  mean=+0.113 SE=1.119 >0: 9/20
+    struct TRUSS72  mean=+37.304 SE=13.332 >0: 18/20
+    struct TRUSS120 mean=+6.459 SE=1.282 >0: 16/20
+    LOSO: {'TRUSS25': '+21.882', 'TRUSS72': '+3.286', 'TRUSS120': '+18.708'}
+  R1 residual_two_phase_trueg (seeds 20) @n=20
+    TRUSS25-R    mean=  -3.303 SE= 0.955 median=  -3.131  SD wins= 2/20
+    TRUSS25-H    mean=  -2.172 SE= 0.525 median=  -2.009  SD wins= 3/20
+    TRUSS72-R    mean=  -3.648 SE= 0.739 median=  -3.305  SD wins= 2/20
+    TRUSS72-H    mean=  -5.552 SE= 0.696 median=  -5.062  SD wins= 1/20
+    TRUSS120-R   mean=  -2.038 SE= 1.426 median=  -0.284  SD wins= 9/20
+    TRUSS120-H   mean=  -3.244 SE= 1.066 median=  -2.282  SD wins= 5/20
+    R-only       structure-weighted mean=-2.996 SE=0.637 >0: 2/20
+    H-only       structure-weighted mean=-3.656 SE=0.470 >0: 1/20
+    struct TRUSS25  mean=-2.737 SE=0.560 >0: 1/20
+    struct TRUSS72  mean=-4.600 SE=0.534 >0: 0/20
+    struct TRUSS120 mean=-2.641 SE=1.000 >0: 4/20
+    LOSO: {'TRUSS25': '-3.621', 'TRUSS72': '-2.689', 'TRUSS120': '-3.669'}
+  R2 theiner_ar1_trueg (seeds 20) @n=20
+    TRUSS25-R    mean=  -0.585 SE= 0.872 median=  +0.761  SD wins=13/20
+    TRUSS25-H    mean=  +4.309 SE= 1.446 median=  +3.097  SD wins=14/20
+    TRUSS72-R    mean=  +3.989 SE= 3.449 median=  -1.903  SD wins= 8/20
+    TRUSS72-H    mean=  +9.364 SE= 5.253 median=  +2.489  SD wins=11/20
+    TRUSS120-R   mean=  +2.610 SE= 1.705 median=  +4.281  SD wins=14/20
+    TRUSS120-H   mean=  -0.890 SE= 1.265 median=  +0.426  SD wins=11/20
+    R-only       structure-weighted mean=+2.005 SE=1.472 >0: 11/20
+    H-only       structure-weighted mean=+4.261 SE=2.026 >0: 11/20
+    struct TRUSS25  mean=+1.862 SE=0.861 >0: 13/20
+    struct TRUSS72  mean=+6.676 SE=4.146 >0: 12/20
+    struct TRUSS120 mean=+0.860 SE=1.089 >0: 12/20
+    LOSO: {'TRUSS25': '+3.768', 'TRUSS72': '+1.361', 'TRUSS120': '+4.269'}
+  R3 fixed_weight_mobo (seeds 20) @n=20
+    TRUSS25-R    mean=  +0.208 SE= 1.319 median=  +0.975  SD wins=12/20
+    TRUSS25-H    mean=  +6.290 SE= 1.758 median=  +6.001  SD wins=14/20
+    TRUSS72-R    mean=  -1.391 SE= 0.741 median=  -0.669  SD wins= 9/20
+    TRUSS72-H    mean=  -2.035 SE= 1.139 median=  -3.473  SD wins= 5/20
+    TRUSS120-R   mean=  +0.892 SE= 1.577 median=  -0.240  SD wins=10/20
+    TRUSS120-H   mean=  -4.034 SE= 1.124 median=  -4.859  SD wins= 6/20
+    R-only       structure-weighted mean=-0.097 SE=0.682 >0: 9/20
+    H-only       structure-weighted mean=+0.073 SE=0.666 >0: 11/20
+    struct TRUSS25  mean=+3.249 SE=0.895 >0: 18/20
+    struct TRUSS72  mean=-1.713 SE=0.733 >0: 6/20
+    struct TRUSS120 mean=-1.571 SE=1.109 >0: 7/20
+    LOSO: {'TRUSS25': '-1.642', 'TRUSS72': '+0.839', 'TRUSS120': '+0.768'}
+
+-- Regret capped at cube-centre regret (n = 100) --
+  P_B1 capped                    n=20 mean=+2.675 SE=0.249 t95=[+2.154,+3.197] t90=[+2.244,+3.106] HL=+2.670 HL95=[+2.168,+3.252](cov 0.952) HL90=[+2.275,+3.183](cov 0.903) median=+2.627 P>0: 20/20
+  P_B2 capped                    n=20 mean=-1.096 SE=0.225 t95=[-1.568,-0.625] t90=[-1.486,-0.707] HL=-1.236 HL95=[-1.586,-0.640](cov 0.952) HL90=[-1.520,-0.786](cov 0.903) median=-1.362 P>0: 3/20
+  P_B3 capped                    n=20 mean=+5.041 SE=0.308 t95=[+4.396,+5.685] t90=[+4.508,+5.573] HL=+5.198 HL95=[+4.451,+5.727](cov 0.952) HL90=[+4.631,+5.660](cov 0.903) median=+5.275 P>0: 20/20
+  P_R1 capped                    n=20 mean=-0.841 SE=0.224 t95=[-1.309,-0.373] t90=[-1.228,-0.454] HL=-0.868 HL95=[-1.328,-0.419](cov 0.952) HL90=[-1.273,-0.460](cov 0.903) median=-0.962 P>0: 4/20
+  P_R2 capped                    n=20 mean=+3.732 SE=0.488 t95=[+2.710,+4.754] t90=[+2.888,+4.577] HL=+3.756 HL95=[+2.664,+4.840](cov 0.952) HL90=[+2.784,+4.681](cov 0.903) median=+3.305 P>0: 19/20
+  P_R3 capped                    n=20 mean=+3.708 SE=0.374 t95=[+2.924,+4.491] t90=[+3.061,+4.354] HL=+3.678 HL95=[+2.933,+4.547](cov 0.952) HL90=[+2.994,+4.427](cov 0.903) median=+3.635 P>0: 20/20
+  B1 residual_two_phase_lin (seeds 20) CAPPED
+    TRUSS25-R    mean=  -1.041 SE= 0.299 median=  -0.931  SD wins= 3/20
+    TRUSS25-H    mean=  -0.640 SE= 0.591 median=  -0.217  SD wins= 8/20
+    TRUSS72-R    mean=  +1.352 SE= 0.496 median=  +0.825  SD wins=15/20
+    TRUSS72-H    mean=  +0.521 SE= 0.687 median=  +1.026  SD wins=13/20
+    TRUSS120-R   mean=  +8.776 SE= 0.726 median=  +9.834  SD wins=20/20
+    TRUSS120-H   mean=  +7.083 SE= 0.384 median=  +7.143  SD wins=20/20
+    R-only       structure-weighted mean=+3.029 SE=0.342 >0: 19/20
+    H-only       structure-weighted mean=+2.321 SE=0.294 >0: 20/20
+    struct TRUSS25  mean=-0.840 SE=0.336 >0: 6/20
+    struct TRUSS72  mean=+0.936 SE=0.431 >0: 14/20
+    struct TRUSS120 mean=+7.930 SE=0.470 >0: 20/20
+    LOSO: {'TRUSS25': '+4.433', 'TRUSS72': '+3.545', 'TRUSS120': '+0.048'}
+  B2 bope_then_refine (seeds 20) CAPPED
+    TRUSS25-R    mean=  -1.043 SE= 0.400 median=  -1.289  SD wins= 4/20
+    TRUSS25-H    mean=  -1.569 SE= 0.437 median=  -1.243  SD wins= 5/20
+    TRUSS72-R    mean=  -0.636 SE= 0.276 median=  -0.632  SD wins= 5/20
+    TRUSS72-H    mean=  -1.540 SE= 0.539 median=  -0.835  SD wins= 4/20
+    TRUSS120-R   mean=  -0.854 SE= 0.646 median=  -0.707  SD wins= 7/20
+    TRUSS120-H   mean=  -0.936 SE= 0.564 median=  -1.476  SD wins= 7/20
+    R-only       structure-weighted mean=-0.844 SE=0.244 >0: 4/20
+    H-only       structure-weighted mean=-1.348 SE=0.300 >0: 4/20
+    struct TRUSS25  mean=-1.306 SE=0.298 >0: 4/20
+    struct TRUSS72  mean=-1.088 SE=0.324 >0: 3/20
+    struct TRUSS120 mean=-0.895 SE=0.552 >0: 6/20
+    LOSO: {'TRUSS25': '-0.991', 'TRUSS72': '-1.100', 'TRUSS120': '-1.197'}
+  B3 theiner_ar1_lin (seeds 20) CAPPED
+    TRUSS25-R    mean=  +0.550 SE= 0.519 median=  +0.175  SD wins=11/20
+    TRUSS25-H    mean=  +0.570 SE= 0.586 median=  +0.563  SD wins=11/20
+    TRUSS72-R    mean=  +6.007 SE= 0.738 median=  +6.918  SD wins=19/20
+    TRUSS72-H    mean=  +9.740 SE= 1.260 median= +11.468  SD wins=19/20
+    TRUSS120-R   mean=  +7.582 SE= 0.645 median=  +7.856  SD wins=20/20
+    TRUSS120-H   mean=  +5.795 SE= 0.593 median=  +5.703  SD wins=20/20
+    R-only       structure-weighted mean=+4.713 SE=0.290 >0: 20/20
+    H-only       structure-weighted mean=+5.368 SE=0.529 >0: 19/20
+    struct TRUSS25  mean=+0.560 SE=0.370 >0: 12/20
+    struct TRUSS72  mean=+7.873 SE=0.869 >0: 19/20
+    struct TRUSS120 mean=+6.689 SE=0.458 >0: 20/20
+    LOSO: {'TRUSS25': '+7.281', 'TRUSS72': '+3.624', 'TRUSS120': '+4.217'}
+  R1 residual_two_phase_trueg (seeds 20) CAPPED
+    TRUSS25-R    mean=  -1.107 SE= 0.254 median=  -1.071  SD wins= 3/20
+    TRUSS25-H    mean=  -1.739 SE= 0.466 median=  -1.405  SD wins= 2/20
+    TRUSS72-R    mean=  -0.902 SE= 0.256 median=  -0.730  SD wins= 4/20
+    TRUSS72-H    mean=  -1.248 SE= 0.527 median=  -0.793  SD wins= 5/20
+    TRUSS120-R   mean=  +0.161 SE= 0.704 median=  -0.669  SD wins= 9/20
+    TRUSS120-H   mean=  -0.212 SE= 0.602 median=  -1.063  SD wins= 9/20
+    R-only       structure-weighted mean=-0.616 SE=0.239 >0: 4/20
+    H-only       structure-weighted mean=-1.066 SE=0.292 >0: 4/20
+    struct TRUSS25  mean=-1.423 SE=0.266 >0: 2/20
+    struct TRUSS72  mean=-1.075 SE=0.309 >0: 5/20
+    struct TRUSS120 mean=-0.025 SE=0.595 >0: 9/20
+    LOSO: {'TRUSS25': '-0.550', 'TRUSS72': '-0.724', 'TRUSS120': '-1.249'}
+  R2 theiner_ar1_trueg (seeds 20) CAPPED
+    TRUSS25-R    mean=  +1.425 SE= 0.437 median=  +0.911  SD wins=16/20
+    TRUSS25-H    mean=  +1.886 SE= 0.739 median=  +1.976  SD wins=15/20
+    TRUSS72-R    mean=  +2.204 SE= 0.909 median=  +1.003  SD wins=12/20
+    TRUSS72-H    mean=  +5.750 SE= 1.579 median=  +4.857  SD wins=15/20
+    TRUSS120-R   mean=  +6.396 SE= 0.841 median=  +6.905  SD wins=19/20
+    TRUSS120-H   mean=  +4.732 SE= 0.607 median=  +4.980  SD wins=19/20
+    R-only       structure-weighted mean=+3.342 SE=0.503 >0: 18/20
+    H-only       structure-weighted mean=+4.123 SE=0.626 >0: 19/20
+    struct TRUSS25  mean=+1.655 SE=0.387 >0: 17/20
+    struct TRUSS72  mean=+3.977 SE=1.111 >0: 14/20
+    struct TRUSS120 mean=+5.564 SE=0.582 >0: 20/20
+    LOSO: {'TRUSS25': '+4.771', 'TRUSS72': '+3.610', 'TRUSS120': '+2.816'}
+  R3 fixed_weight_mobo (seeds 20) CAPPED
+    TRUSS25-R    mean=  +3.208 SE= 0.750 median=  +3.195  SD wins=16/20
+    TRUSS25-H    mean=  +5.963 SE= 0.966 median=  +5.934  SD wins=19/20
+    TRUSS72-R    mean=  +2.669 SE= 0.530 median=  +3.088  SD wins=16/20
+    TRUSS72-H    mean=  +4.662 SE= 1.073 median=  +3.917  SD wins=18/20
+    TRUSS120-R   mean=  +5.554 SE= 1.287 median=  +6.297  SD wins=14/20
+    TRUSS120-H   mean=  +0.189 SE= 0.846 median=  -0.617  SD wins= 9/20
+    R-only       structure-weighted mean=+3.810 SE=0.490 >0: 20/20
+    H-only       structure-weighted mean=+3.605 SE=0.500 >0: 19/20
+    struct TRUSS25  mean=+4.585 SE=0.490 >0: 19/20
+    struct TRUSS72  mean=+3.666 SE=0.585 >0: 19/20
+    struct TRUSS120 mean=+2.872 SE=0.800 >0: 15/20
+    LOSO: {'TRUSS25': '+3.269', 'TRUSS72': '+3.729', 'TRUSS120': '+4.125'}
+
+-- Mean regret (s) per arm and cell, n = 100 [n = 20], with the six notes/49 arms --
+  arm                                       TRUSS25-R        TRUSS25-H        TRUSS72-R        TRUSS72-H       TRUSS120-R       TRUSS120-H   mean(6)
+  sim_design_composite_v3               4.50 [  8.13]    4.86 [  7.95]    3.66 [  7.72]    4.04 [ 10.82]    5.85 [ 11.64]    5.23 [  9.67]     4.69
+  sim_design_composite_v3_knownS        4.58 [  9.52]    5.10 [ 11.40]    3.76 [  9.05]   21.60 [ 14.51]    6.28 [ 15.57]    6.05 [ 10.18]     7.89
+  pbo_v3                                6.44 [  8.40]    6.52 [  9.88]    4.76 [  8.69]    5.90 [ 11.20]    9.42 [ 11.31]    7.01 [  8.48]     6.67
+  pbo_v2_beta1                          5.13 [  8.35]    5.55 [  9.61]    4.16 [  7.86]    4.93 [ 10.48]    7.55 [ 11.50]    6.47 [  8.07]     5.63
+  pbo_v3_knownS                         5.93 [  9.79]    6.45 [ 10.01]    4.95 [ 10.45]    4.16 [ 14.06]    7.19 [ 13.82]    6.45 [  9.13]     5.86
+  ours_v3_knownS                        4.22 [ 14.32]    2.75 [ 22.99]   99.66 [152.22]   87.47 [165.42]    8.93 [ 25.52]   11.15 [ 16.85]    35.70
+  residual_two_phase_lin                3.46 [  6.56]    4.22 [  9.62]    5.01 [ 10.42]    4.56 [ 11.86]   17.22 [ 36.35]   18.60 [ 24.71]     8.84
+  bope_then_refine                      3.46 [ 13.49]    3.29 [ 18.62]    3.02 [ 19.24]    2.50 [ 25.52]    5.00 [ 18.59]    4.30 [  9.63]     3.60
+  theiner_ar1_lin                       5.05 [  6.76]    5.43 [  9.55]   20.49 [ 42.20]   24.69 [ 50.94]   15.91 [ 20.12]   12.40 [ 14.11]    13.99
+  residual_two_phase_trueg              3.40 [  4.83]    3.12 [  5.78]    2.76 [  4.07]    2.79 [  5.27]    6.02 [  9.60]    5.02 [  6.43]     3.85
+  theiner_ar1_trueg                     5.93 [  7.55]    7.20 [ 12.26]    7.58 [ 11.71]   12.68 [ 20.18]   12.75 [ 14.25]   10.59 [  8.78]     9.45
+  fixed_weight_mobo                     8.34 [  8.34]   14.24 [ 14.24]    6.33 [  6.33]    8.79 [  8.79]   12.53 [ 12.53]    5.64 [  5.64]     9.31
+  cube-centre regret (s):            11.30            14.30            12.12            17.43            16.78            12.32
+
+-- Regret split, final (mean over seeds, in s): g∘h part / a part --
+  sim_design_composite_v3      3.73/ 0.77    4.58/ 0.27    3.06/ 0.60    3.51/ 0.53    4.94/ 0.92    4.37/ 0.86
+  residual_two_phase_lin       3.09/ 0.37    3.95/ 0.26    4.20/ 0.81    4.03/ 0.53   15.12/ 2.10   15.76/ 2.83
+  bope_then_refine             3.05/ 0.41    2.86/ 0.43    2.15/ 0.88    2.17/ 0.33    4.07/ 0.93    3.08/ 1.21
+  theiner_ar1_lin              4.05/ 1.00    4.15/ 1.27   15.42/ 5.07   17.84/ 6.84   11.96/ 3.95   10.98/ 1.42
+  residual_two_phase_trueg     3.04/ 0.36    2.88/ 0.23    2.12/ 0.63    2.45/ 0.34    5.07/ 0.94    4.07/ 0.95
+  theiner_ar1_trueg            4.50/ 1.43    4.03/ 3.17    5.42/ 2.16    7.93/ 4.75   11.16/ 1.59    9.30/ 1.28
+  fixed_weight_mobo               n/a       n/a       n/a       n/a       n/a       n/a
+
+-- Counts N_S/N_O/N_D (verified above in §4) --
+  residual_two_phase_lin     TRUSS25  [(102, 0, 100)]
+  residual_two_phase_lin     TRUSS72  [(196, 0, 100)]
+  residual_two_phase_lin     TRUSS120 [(292, 0, 100)]
+  bope_then_refine           TRUSS25  [(102, 20, 80)]
+  bope_then_refine           TRUSS72  [(196, 20, 80)]
+  bope_then_refine           TRUSS120 [(292, 20, 80)]
+  theiner_ar1_lin            TRUSS25  [(102, 0, 100)]
+  theiner_ar1_lin            TRUSS72  [(196, 0, 100)]
+  theiner_ar1_lin            TRUSS120 [(292, 0, 100)]
+  residual_two_phase_trueg   TRUSS25  [(102, 0, 100)]
+  residual_two_phase_trueg   TRUSS72  [(196, 0, 100)]
+  residual_two_phase_trueg   TRUSS120 [(292, 0, 100)]
+  theiner_ar1_trueg          TRUSS25  [(102, 0, 100)]
+  theiner_ar1_trueg          TRUSS72  [(196, 0, 100)]
+  theiner_ar1_trueg          TRUSS120 [(292, 0, 100)]
+  fixed_weight_mobo          TRUSS25  [(102, 0, 0)]
+  fixed_weight_mobo          TRUSS72  [(196, 0, 0)]
+  fixed_weight_mobo          TRUSS120 [(292, 0, 0)]
+  sim_design_composite_v3    TRUSS25  [(102, 0, 100)]
+  sim_design_composite_v3    TRUSS72  [(196, 0, 100)]
+  sim_design_composite_v3    TRUSS120 [(290, 0, 100), (292, 0, 100)]
+
+-- Lifted-problem counterparts (other study; levels only, no pooling; d = 50, 10 seeds) --
+  notes/56 §5 (not told S): SD − residual_two_phase_lin = +1.784 ± 0.220 (SD 4.374 vs 2.590), 10/10 seeds SD worse
+  notes/56 §5 (not told S): SD − residual_two_phase_trueg = +2.230 ± 0.266 (SD 4.374 vs 2.144), 10/10 seeds SD worse
+  notes/37 §3.2 (not told S): theiner_ar1_lin R100 = 8.94, theiner_ar1_trueg R100 = 8.17 (vs SD 4.374 from notes/56; unpaired, different seeds/runs)
+  [B2, R3: no lifted not-told counterpart]
+  truss: SD − residual_two_phase_lin (sign flipped to match notes/56) = -4.153 ± 0.485
+  truss: SD − residual_two_phase_trueg (sign flipped to match notes/56) = +0.841 ± 0.224
+  truss: SD − theiner_ar1_lin (sign flipped to match notes/56) = -9.302 ± 2.194
+  truss: SD − theiner_ar1_trueg (sign flipped to match notes/56) = -4.763 ± 0.719
+
+-- Reference sentence numbers (n = 100) --
+  R1 residual_two_phase_trueg: structure-weighted level 3.850 s; paired Δ -0.841 ± 0.224; SD ahead 4/20
+  R2 theiner_ar1_trueg: structure-weighted level 9.454 s; paired Δ +4.763 ± 0.719; SD ahead 19/20
+  R3 fixed_weight_mobo: structure-weighted level 9.310 s; paired Δ +4.619 ± 0.396; SD ahead 20/20
+  SD structure-weighted level 4.691 s
+  B1 residual_two_phase_lin: structure-weighted level 8.844 s
+  B2 bope_then_refine: structure-weighted level 3.595 s
+  B3 theiner_ar1_lin: structure-weighted level 13.993 s
+  oracle clause selector: mean Δ_R1 = -0.841, mean Δ_R3 = +4.619 -> oracle clause A (an oracle reference ahead by > 0.5 s)
+
+== 7. EXPLORATORY (not registered) ==
+-- Per-structure mean regret (s), rank of each arm (1 = best) --
+  TRUSS25  SD=4.68(#4)  B1=3.84(#3)  B2=3.37(#2)  B3=5.24(#5)  R1=3.26(#1)  R2=6.56(#6)  R3=11.29(#7)
+  TRUSS72  SD=3.85(#3)  B1=4.79(#4)  B2=2.76(#1)  B3=22.59(#7)  R1=2.77(#2)  R2=10.13(#6)  R3=7.56(#5)
+  TRUSS120 SD=5.54(#3)  B1=17.91(#7)  B2=4.65(#1)  B3=14.15(#6)  R1=5.52(#2)  R2=11.67(#5)  R3=9.08(#4)
+-- Runs above cube-centre regret / max regret per arm and cell (cliff-type collapses) --
+  TRUSS25-R    (centre 11.30) SD  0>c max    6.4 | B1  0>c max    5.1 | B2  0>c max    6.3 | B3  0>c max   11.2 | R1  0>c max    4.1 | R2  0>c max   11.2 | R3  6>c max   17.2
+  TRUSS25-H    (centre 14.30) SD  0>c max   10.8 | B1  0>c max    6.9 | B2  0>c max    6.6 | B3  0>c max    8.1 | R1  0>c max    4.9 | R2  1>c max   23.5 | R3 10>c max   28.3
+  TRUSS72-R    (centre 12.12) SD  0>c max    5.5 | B1  0>c max   10.2 | B2  0>c max    5.0 | B3  9>c max  142.0 | R1  0>c max    4.6 | R2  3>c max   25.4 | R3  0>c max   10.0
+  TRUSS72-H    (centre 17.43) SD  0>c max   10.3 | B1  0>c max    9.2 | B2  0>c max    3.7 | B3  7>c max  139.0 | R1  0>c max    6.1 | R2  6>c max   38.4 | R3  1>c max   19.1
+  TRUSS120-R   (centre 16.78) SD  0>c max    9.4 | B1  7>c max   33.5 | B2  0>c max   12.0 | B3  3>c max   42.8 | R1  0>c max   12.9 | R2  2>c max   25.7 | R3  8>c max   26.9
+  TRUSS120-H   (centre 12.32) SD  0>c max    8.4 | B1 20>c max   32.5 | B2  0>c max   10.6 | B3 10>c max   17.5 | R1  0>c max    8.2 | R2  5>c max   17.0 | R3  2>c max   15.0
+-- TRUSS72: fraction of x_rec coordinates within 5%% of the lower bound (unit box assumed if x in [0,1]) --
+  TRUSS72-R    sim_design_composite_v3    mean frac x_rec<0.05: 0.110  (x_opt frac<0.05: 0.736; x range assumed [0,1])
+  TRUSS72-R    residual_two_phase_lin     mean frac x_rec<0.05: 0.121  (x_opt frac<0.05: 0.736; x range assumed [0,1])
+  TRUSS72-R    bope_then_refine           mean frac x_rec<0.05: 0.144  (x_opt frac<0.05: 0.736; x range assumed [0,1])
+  TRUSS72-R    theiner_ar1_lin            mean frac x_rec<0.05: 0.306  (x_opt frac<0.05: 0.736; x range assumed [0,1])
+  TRUSS72-R    residual_two_phase_trueg   mean frac x_rec<0.05: 0.147  (x_opt frac<0.05: 0.736; x range assumed [0,1])
+  TRUSS72-R    theiner_ar1_trueg          mean frac x_rec<0.05: 0.270  (x_opt frac<0.05: 0.736; x range assumed [0,1])
+  TRUSS72-R    fixed_weight_mobo          mean frac x_rec<0.05: 0.092  (x_opt frac<0.05: 0.736; x range assumed [0,1])
+  TRUSS72-H    sim_design_composite_v3    mean frac x_rec<0.05: 0.129  (x_opt frac<0.05: 0.681; x range assumed [0,1])
+  TRUSS72-H    residual_two_phase_lin     mean frac x_rec<0.05: 0.116  (x_opt frac<0.05: 0.681; x range assumed [0,1])
+  TRUSS72-H    bope_then_refine           mean frac x_rec<0.05: 0.147  (x_opt frac<0.05: 0.681; x range assumed [0,1])
+  TRUSS72-H    theiner_ar1_lin            mean frac x_rec<0.05: 0.324  (x_opt frac<0.05: 0.681; x range assumed [0,1])
+  TRUSS72-H    residual_two_phase_trueg   mean frac x_rec<0.05: 0.136  (x_opt frac<0.05: 0.681; x range assumed [0,1])
+  TRUSS72-H    theiner_ar1_trueg          mean frac x_rec<0.05: 0.253  (x_opt frac<0.05: 0.681; x range assumed [0,1])
+  TRUSS72-H    fixed_weight_mobo          mean frac x_rec<0.05: 0.092  (x_opt frac<0.05: 0.681; x range assumed [0,1])
+-- Wall time per arm (total, min; median over runs) --
+  residual_two_phase_lin     median 31.4 min, max 80.3 min
+  bope_then_refine           median 18.9 min, max 63.3 min
+  theiner_ar1_lin            median 10.9 min, max 26.6 min
+  residual_two_phase_trueg   median 18.4 min, max 69.4 min
+  theiner_ar1_trueg          median 8.4 min, max 23.2 min
+  fixed_weight_mobo          median 12.4 min, max 56.0 min
+
+== ANOMALIES ==
+  - TRUSS72-R theiner_ar1_lin: max regret 141.96 s > 3x centre (12.12)
+  - TRUSS72-H theiner_ar1_lin: max regret 138.97 s > 3x centre (17.43)

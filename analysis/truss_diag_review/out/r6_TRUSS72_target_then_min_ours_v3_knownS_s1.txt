@@ -1,0 +1,1 @@
+TRUSS72_target_then_min ours_v3_knownS s1 logged 56.2 | full: regret    56.1 g^   3.72 a^   5.95 h [-0.54, 1.0, 0.97] | gh: regret    56.1 g^   3.72 a^   5.95 h [-0.54, 1.0, 0.97]

@@ -1,0 +1,73 @@
+\subsection{Trusses: confirmatory test (third pre-registered study)}\label{app:exp-truss-conf}
+
+\paragraph{Motivation.} After the first truss study failed, a check of its logs (seeds 0--9) found
+\oursSD\ \emph{not} given $\Ss$ with lower regret than every preference-only arm at 100 comparisons, but not at
+20. This comparison was chosen among 378 looked at, and none survives a correction over what was
+looked at, so we registered a confirmatory test on fresh seeds.
+
+\paragraph{Registration and design.} The registration was frozen and hashed before screening and
+before any run, and fixed arms, cells, member-choice rule, seeds, tests, success criteria and the
+sentence the paper may write under each outcome; method code is byte-identical to the first
+study. Cells: the three trusses (Chebyshev $g$), each with the original unmeasured members and
+one new set chosen by rule before screening (TRUSS25: members 9, 11, 13; TRUSS72: 16, 18, 22;
+TRUSS120: 60--62); seeds 10--29; 720 runs, all valid, none dropped. Primary arm: \oursSD\ not given
+$\Ss$; comparators: matched PBO ($\Delta_1$) and the earlier PBO, the strongest not-given PBO arm
+on seeds 0--9 ($\Delta_2$). Secondary S1: \oursSD\ given $\Ss$ against PBO given $\Ss$
+($\Delta_S$). Per seed, each statistic is the mean over trusses of the mean over that truss's two
+cells; exact one-sided Wilcoxon tests, Holm over \{primary, S1\}. The registered power analysis
+made S1 the weak link (pass probability 0.53 if half the in-sample effect were real). An
+independent analyst ran the analysis script once, and an adversarial reviewer recomputed every
+registered number from the raw logs.
+
+\begin{table}[!htb]
+\caption{Third pre-registered study: every registered criterion and its verdict (100
+comparisons, 20 seeds).}
+\label{tab:app-trconf-verdicts}
+\begin{center}\small
+\begin{tabular}{@{}p{7.0cm}p{5.6cm}p{2.0cm}@{}}
+\toprule
+Criterion & Value & Verdict \\
+\midrule
+1. Holm $p\le0.05$ and mean P1 ($\Delta_1$) $\ge0.5$ & $0.0027$; $+1.98\pm0.29$ (20/20 seeds) & PASS \\
+2. Holm $p\le0.05$ and mean P2 ($\Delta_2$) $\ge0.5$ & $0.0027$; $+0.94\pm0.27$ (15/20 seeds) & PASS \\
+3. mean $\Delta_1$ and mean $\Delta_2>0$ in $\ge4$ of 6 cells & 6/6 and 6/6 & PASS \\
+4. original-only and new-only pooled $\Delta_2>0$ & $+0.943$, $+0.941$ & PASS \\
+5. pooled $\Delta_2>0$ leaving out each truss & $+1.08$ / $+1.06$ / $+0.68$ & PASS \\
+\textbf{Primary} & complete (no seed dropped) & \textbf{PASS} \\
+\midrule
+S1(a) Holm $p\le0.05$ & $0.088$ & FAIL \\
+S1(b) mean $P^S\ge0.5$ & $-2.04\pm2.88$ (median $+1.45$, 15/20 seeds) & FAIL \\
+S1(c) truss means $>0$ on $\ge2$ of 3 & $+1.36$ / $\mathbf{-8.12}$ / $+0.66$ & PASS \\
+S1(d) original-only and new-only means $>0$ & $+1.16$, $\mathbf{-5.23}$ & FAIL \\
+\textbf{S1} & & \textbf{FAIL} \\
+\midrule
+\ours\ reference replicates the collapse (median $D<0$ on $\ge2$ trusses) & truss medians $+2.48$ / $-100.2$ / $-3.93$ & replicates \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Results.} The registered outcome is ``primary passes, S1 fails''. The main text
+paraphrases the sentences written for this outcome. As filled in with the results (with ``s''
+written as ``noise scales''), they read verbatim as follows.\footnote{The registrations call the relevant variables the hint, and
+write ``told'' for ``given''.} ``In a pre-registered test on fresh
+seeds (20 seeds) --- on BOCoDe's 25-, 72- and 120-bar trusses, with the unmeasured preference on
+the originally chosen members and on a second, rule-chosen set of members --- a simulator +
+design-comparison method that asks no outcome comparisons and is not told which members carry
+the unmeasured part ended ahead of two preference-only BO baselines after 100 comparisons: by
+$1.98\pm0.29$ noise scales against the matched one and $0.94\pm0.27$ against the stronger one,
+ahead of both in 15/20 seeds (of the matched one in 20/20). The pattern was first seen post hoc
+on seeds 0--9 of the same trusses. It holds at 100 comparisons, not at 20.'' ``Told the members,
+\oursSD\ was not reliably ahead of preference-only BO told the same members: Holm $p=0.088$, mean
+$-2.04\pm2.88$; 5 of its 120 runs ended worse than the cube centre (one at 333), against none for
+its comparator.'' ``The told-$\Ss$ thesis is not supported on the trusses.'' The matched
+comparator is preference-only BO with our settings, and the stronger one is the earlier PBO
+variant. At 20 comparisons the two differences are $+0.34\pm0.49$ and $-0.01\pm0.43$. The effects are about 65--75\% of those on the discovery seeds. At
+20 comparisons there is no advantage (\cref{sec:exp-truss}). S1's negative mean comes from
+\oursSD\ given $\Ss$ ending worse than the cube centre in 5 of 120 runs (one at $333$, against a
+centre of $17.4$; its regret is in $g\circ h$), against 0 of 120 for PBO given $\Ss$ and for
+\oursSD\ not given $\Ss$. Dropping that one valid run, which the registration does not allow, S1
+would pass; but four more runs also ended above the centre. The near-maximizer screening check
+failed on 5 of 6 cells (allowed by the rule), which is why lower regret here is not evidence that
+$a$ was learned. \ours's collapse is at cliff scale only on TRUSS72; these runs were not
+diagnosed. Per-cell results are in \cref{tab:app-simb-cells}.

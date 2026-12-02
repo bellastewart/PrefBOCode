@@ -1,0 +1,111 @@
+\subsection{Trusses: simple simulator baselines (fifth pre-registered study)}\label{app:exp-truss-simb}
+
+\paragraph{Motivation and registration.} The confirmatory study compared \oursSD\ only with
+preference-only BO, while on the lifted problems, not given $\Ss$, our simple hybrids had had
+lower regret than it. This study ran simulator baselines, frozen before any truss data existed, on the
+same six cells and seeds 10--29. The registration was frozen and hashed before launch; no code
+was written for the study, and every arm first reproduced its own earlier logs bit for bit. All
+720 runs are valid; an independent analyst ran the analysis once and an adversarial reviewer
+recomputed every registered number. Arms (none given $\Ss$; all use the same simulations as
+\oursSD, 102/196/292 per run): B1, proxy plus residual with the guessed equal-weight linear $g$
+fixed for the lifted study; B2, BtR in its not-given form (the round-2 arm, run before only at
+native $d$; the lifted BtR was given $\Ss$, so this result has no lifted counterpart); B3,
+\citet{theiner2026controller}'s AR1 model with the same guess; references R1 and R2, B1 and B3
+with the true $g$ (oracles); R3, BO of the simulated outcomes under an equal-weight Chebyshev
+scalarisation with no human. $\Delta_B$ = regret(B) $-$ regret(\oursSD); per seed $P_B$ is the
+truss-weighted mean; exact two-sided Wilcoxon tests, Holm over \{H1, H2, H3\}. ``Better'' requires
+(i)~Holm $p\le0.05$, (ii)~mean $P_B\ge0.5$, (iii)~mean $\Delta_B>0$ in $\ge4$ of 6 cells and
+(iv)~a positive mean with each truss left out; ``worse'' is the mirror image.
+
+\paragraph{Disclosures.} (i)~\oursSD's results on these cells were known when this comparison
+was registered (stated in the main text). (ii)~The registration expected that 20 outcome
+comparisons might be too few for BtR, which ``can only favour \oursSD''; this did not hold.
+(iii)~It also expected B1 to do worst on TRUSS72, because of the cliff; instead B1 performed poorly on
+TRUSS120 (27 of 40 runs above the cube-centre regret, not diagnosed) and B3 on TRUSS72.
+(iv)~Query types are not matched: our simulated engineer answers outcome comparisons with the
+true $g$ and the same noise scale, and over BtR's 2{,}400 outcome comparisons only 5.5--6.2\% of
+answers disagreed with $g$, so each is a nearly noiseless reading of $g$.
+
+\begin{table}[!htb]
+\caption{Fifth pre-registered study: every registered criterion (100 comparisons, 20 seeds).
+$P_B$ in noise scales; positive means \oursSD\ better. Classes: H1 \oursSD\ better; H2
+\oursSD\ worse (BtR better); H3 \oursSD\ better.}
+\label{tab:app-simb-verdicts}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Test & mean $P_B\pm$SE; seeds $>0$ & Holm $p$ & (i) & (ii) & (iii) cells & (iv) without T25 / T72 / T120 \\
+\midrule
+H1 vs B1 & $+4.15\pm0.49$; 20/20 & $5.7\times10^{-6}$ & pass & pass & 4/6 & $+6.65$ / $+5.76$ / $\mathbf{+0.048}$ \\
+H2 vs B2 (BtR) & $-1.10\pm0.23$; 3/20 & $3.9\times10^{-4}$ & pass ($-$) & pass ($-$) & 6/6 $<0$ & $-0.99$ / $-1.10$ / $-1.20$ \\
+H3 vs B3 & $+9.30\pm2.19$; 20/20 & $5.7\times10^{-6}$ & pass & pass & 6/6 & $+13.67$ / $+4.58$ / $+9.65$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Registered sentences.} The main text paraphrases the sentences written for this
+outcome. As filled in with the results (with ``s'' written as ``noise scales''), they read
+verbatim as follows. ``\oursSD\ ended ahead of the guessed-trade-off simulator hybrid after 100
+comparisons, by $4.15\pm0.49$ noise scales (20/20 seeds; Holm-adjusted $p=5.7\times10^{-6}$), on at
+least four of six cells and with any one truss left out. The confirmatory truss advantage is
+therefore not explained by using the simulator with a guessed trade-off.'' ``Given the true
+trade-off, the hybrid ended ahead of \oursSD\ ($0.84\pm0.22$), so on the trusses the advantage lies
+in learning the trade-off, not in a better use of the simulator.'' ``BtR was ahead of it
+($1.10\pm0.23$, Holm-adjusted $p=3.9\times10^{-4}$).'' ``It was also ahead of Theiner et al.'s
+model with the guessed trade-off ($9.30\pm2.19$, Holm-adjusted $p=5.7\times10^{-6}$).'' ``On the
+trusses, \oursSD\ beat preference-only BO and the guessed-trade-off hybrid, but not BtR (which
+ended ahead of it).'' Without the 120-bar truss, the difference to the guessed-trade-off hybrid is
+$+0.05$, and on that truss the hybrid often ended worse than the box centre, which we did not
+diagnose.
+
+\paragraph{Registered references and values at 20 comparisons.} In the registered wording,
+``Given the true trade-off (an oracle), proxy-plus-residual and Theiner's model ended at 3.85 and
+9.45 against \oursSD's 4.69 (paired $\Delta=-0.84\pm0.22$ and $+4.76\pm0.72$; \oursSD\ ahead in
+4/20 and 19/20 seeds); BO on the simulated outcomes with an equal-weight Chebyshev scalarisation
+and no human ($\approx$ the true $g$, ignoring the unmeasured part) ended at 9.31 (paired
+$\Delta=+4.62\pm0.40$; 20/20).'' At 20 comparisons, mean $P_B$ is $+7.27$ (B1), $+8.19$ (B2,
+before its first design comparison), $+14.63$ (B3), $-3.33$ (R1), $+3.13$ (R2) and $-0.01$ (R3).
+Capping regret at the cube-centre regret changes no direction. The baselines' losses are mainly
+in the $g\circ h$ part of the regret. Exploratory: within the same residual engine, the guessed
+trade-off (8.84), BOPE's trade-off learned from 20 outcome comparisons (3.60) and the true one
+(3.85) order as learned $\approx$ true $\ll$ guessed (BtR minus R1: $-0.26\pm0.27$; not an
+equivalence test).
+
+\begin{table}[!htb]
+\caption{Truss confirmatory cells (third and fifth studies): mean regret at 100 comparisons
+[at 20] over 20 seeds. ``orig.''/``new'': original/new unmeasured members; mean over the six
+cells. Not given $\Ss$ unless stated.}
+\label{tab:app-simb-cells}
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Arm & T25 orig. & T25 new & T72 orig. & T72 new & T120 orig. & T120 new & mean \\
+\midrule
+\oursSD\ & 4.50 [8.13] & 4.86 [7.95] & 3.66 [7.72] & 4.04 [10.82] & 5.85 [11.64] & 5.23 [9.67] & 4.69 \\
+B1 proxy, guessed $g$ & 3.46 [6.56] & 4.22 [9.62] & 5.01 [10.42] & 4.56 [11.86] & 17.22 [36.35] & 18.60 [24.71] & 8.84 \\
+B2 BtR & 3.46 [13.49] & 3.29 [18.62] & 3.02 [19.24] & 2.50 [25.52] & 5.00 [18.59] & 4.30 [9.63] & 3.60 \\
+R1 proxy, true $g$ & 3.40 [4.83] & 3.12 [5.78] & 2.76 [4.07] & 2.79 [5.27] & 6.02 [9.60] & 5.02 [6.43] & 3.85 \\
+matched PBO & 6.44 [8.40] & 6.52 [9.88] & 4.76 [8.69] & 5.90 [11.20] & 9.42 [11.31] & 7.01 [8.48] & 6.67 \\
+earlier PBO & 5.13 [8.35] & 5.55 [9.61] & 4.16 [7.86] & 4.93 [10.48] & 7.55 [11.50] & 6.47 [8.07] & 5.63 \\
+\midrule
+\oursSD, given $\Ss$ & 4.58 [9.52] & 5.10 [11.40] & 3.76 [9.05] & 21.60 [14.51] & 6.28 [15.57] & 6.05 [10.18] & 7.89 \\
+\ours, given $\Ss$ & 4.22 [14.32] & 2.75 [22.99] & 99.66 [152.2] & 87.47 [165.4] & 8.93 [25.52] & 11.15 [16.85] & 35.70 \\
+PBO given $\Ss$ & 5.93 [9.79] & 6.45 [10.01] & 4.95 [10.45] & 4.16 [14.06] & 7.19 [13.82] & 6.45 [9.13] & 5.86 \\
+\midrule
+cube centre & 11.30 & 14.30 & 12.12 & 17.43 & 16.78 & 12.32 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{figure*}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_truss_curves.pdf}
+  \caption{Regret of the recommended design after a given number of human comparisons on the 25-, 72- and 120-bar
+  trusses, in the confirmatory cells and seeds. No method is given the relevant variables, and ``Proxy + residual,
+  true trade-off'' in black is an oracle reference that uses the true $g$. CIs are $\pm2$ standard errors of the mean
+  across 20 replications, each the mean over the truss's two cells.}
+  \label{fig:truss}
+\end{figure*}
+\FloatBarrier

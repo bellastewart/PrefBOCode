@@ -1,0 +1,10 @@
+== PM-PBO-SD, lifted held-out (20 cells)
+  rho(level, delta) = +0.94; rho(level, rmse_h_tk) = -0.35
+  rmse_h_tk: within-level rho by level {0: -0.40, 10: -0.30, 20: -0.70, 50: -0.90}; mean -0.57; pooled within-level ranks -0.58; partial given level -0.44
+  rmse_gh_tk: within-level rho by level {0: -0.10, 10: -0.10, 20: -0.40, 50: +0.60}; mean +0.00; pooled within-level ranks +0.00; partial given level -0.12
+  seed-level, ranks within level (n=200): rho(rmse_h_tk, delta) = -0.24
+== PM-PBO, lifted held-out (20 cells)
+  rho(level, delta) = +0.85; rho(level, rmse_h_tk) = -0.36
+  rmse_h_tk: within-level rho by level {0: -0.10, 10: -0.10, 20: -0.60, 50: -1.00}; mean -0.45; pooled within-level ranks -0.45; partial given level -0.25
+  rmse_gh_tk: within-level rho by level {0: +0.50, 10: +0.00, 20: -1.00, 50: -0.30}; mean -0.20; pooled within-level ranks -0.20; partial given level +0.16
+  seed-level, ranks within level (n=200): rho(rmse_h_tk, delta) = -0.23

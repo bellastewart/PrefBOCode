@@ -1,0 +1,49 @@
+\subsection{Human effort to reach a fixed regret (exploratory)}\label{app:exp-effort}
+
+Everything here is post hoc. $T_\epsilon$ is the first checkpoint (every 10 human comparisons,
+outcome plus design) whose recommendation has regret $\le\epsilon$, censored at 100; we report the
+Kaplan--Meier median, the mean with censored runs counted as 100, and its change from native $d$
+to $d=50$ paired by problem and seed (50 pairs). The targets $\epsilon\in\{1,2,3\}$ were suggested
+by a reviewer and $\epsilon=2$ was chosen for \cref{fig:effort} before any hitting time was
+computed, but after the regrets at 20, 40 and 60 comparisons had been seen.
+
+\begin{table}[!htb]
+\caption{Comparisons to reach regret $\le\epsilon$ on the lifted held-out problems, all given
+$\Ss$ (50 runs per cell; exploratory). Proxy: proxy plus residual with the guessed linear $g$.}
+\label{tab:app-effort}
+\begin{center}\small
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+$\epsilon$ & Method & KM median nat / 10 / 20 / 50 & Mean nat $\to$ 50 & Paired $50-$nat & Reached at 50 \\
+\midrule
+1 & \ours & 40 / 50 / 50 / 50 & 46.0 $\to$ 63.6 & $+17.6\pm3.7$ & 38/50 \\
+1 & \oursSD & 30 / 40 / 50 / 60 & 37.2 $\to$ 63.6 & $+26.4\pm4.4$ & 41/50 \\
+1 & PBO & 40 / 60 / $>$100 / $>$100 & 39.6 $\to$ 100 & $+60.4\pm1.6$ & 0/50 \\
+\midrule
+2 & \ours & 40 / 40 / 40 / 40 & 39.6 $\to$ 43.8 & $+4.2\pm2.3$ & 50/50 \\
+2 & \oursSD & 30 / 30 / 40 / 40 & 28.2 $\to$ 44.0 & $+15.8\pm1.9$ & 50/50 \\
+2 & BtR & 40 / 50 / 40 / 50 & 46.6 $\to$ 60.8 & $+14.2\pm4.7$ & 35/50 \\
+2 & Proxy & 20 / 30 / 30 / 30 & 25.8 $\to$ 53.8 & $+28.0\pm6.3$ & 30/50 \\
+2 & PBO & 30 / 50 / 80 / $>$100 & 33.8 $\to$ 99.8 & $+66.0\pm1.2$ & 1/50 \\
+\midrule
+3 & \ours & 40 / 40 / 40 / 40 & 36.4 $\to$ 36.8 & $+0.4\pm2.4$ & 50/50 \\
+3 & \oursSD & 20 / 30 / 30 / 40 & 23.2 $\to$ 36.4 & $+13.2\pm1.9$ & 50/50 \\
+3 & PBO & 30 / 40 / 60 / $>$100 & 31.0 $\to$ 98.4 & $+67.4\pm1.6$ & 4/50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Discussion.} \ours's flat median mostly reflects its schedule (outcome comparisons come
+first). \oursSD\ is not flat: its mean rises from 28 to 44 at $\epsilon=2$ and its median doubles
+at $\epsilon=1$; other known-$\Ss$ simulator arms are not flat either (BtR and the proxy reach
+$\epsilon=2$ in only 35 and 30 of 50 runs at $d=50$). The robust result is the contrast with PBO,
+whose effort grows far more with $d$ at every $\epsilon$. Not given $\Ss$, no arm is flat in $d$.
+Simulations rise with $d$ only because the schedule fixes them ($2(d+1)$ initial ones).
+
+\paragraph{Value of the relevant variables and outcome-model error.} As a proxy for the quantity in
+\cref{NH:rem:hintfloor}, which is not logged, we use the RMSE of $\hat h$ on 512 Sobol designs.
+For \oursSD\ it was $0.13$--$0.46$ on the trusses against $0.005$--$0.065$ on the lifted cells;
+within the lifted problems, cells with larger error gained somewhat less from the relevant variables
+(within-level Spearman $-0.57$), and within the trusses there was no consistent relation. This
+is not evidence for the floor.

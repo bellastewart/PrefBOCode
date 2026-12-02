@@ -1,0 +1,305 @@
+% ===========================================================================
+% theory_nohint.tex -- appendix block for Appendix~\ref{app:main} (input after
+% app_theory_main.tex, before "Open issues"). Revised after notes/54.
+% Uses the macros of sections/macros_theory.tex; new labels are prefixed NH:.
+% Source note: notes/53_theory_nohint_proposition.md. The hint set is \sA here
+% (= \Ss in the main text).
+% ===========================================================================
+\subsection{Without the hint: design comparisons only}\label{NH:sec}
+
+Corollary~\ref{M:cor:C1} removes $d$ from human effort only under Assumption~A7 (a known set $\sA$
+of variables on which $a$ depends). Here we study the $\{\sS,\sD\}$ core ($\nO_r=0$ in every round)
+with a kernel $\ka$ on all $d$ variables and no hint. We show four things.
+(1)~Theorem~\ref{M:thm:main} holds for any split of $U-g'\circ\hhat$ into a part in $\Ha$ and a
+bounded remainder (Proposition~\ref{NH:prop:split}).
+(2)~Without the hint, no learner removes $d$ from the exponent of $1/\epsilon$
+(Proposition~\ref{NH:prop:const}(ii)).
+(3)~For smooth kernels ($\nu>d$) and an \emph{accurate} outcome model, the algorithm matches that
+lower bound's order in $\epsilon$ and in the size $s$ of $a$, up to logarithmic and $d$-dependent
+factors (Proposition~\ref{NH:prop:const}(i)).
+(4)~If the outcome model is poor, the bound shows no advantage of the simulator in the constant
+(Lemma~\ref{NH:lem:linear} and the discussion after it).
+None of these statements covers the truss experiments: there $\nu=\frac52\ll d$, $\hhat$ was poor,
+$\hhat$ was refitted during the comparisons, and kernel hyperparameters were fitted.
+
+\paragraph{Residual and modified input.} For the frozen predictor $\hhat$ and any $g'\in\Hy$ let
+$\hat r_{g'}:=U-g'\circ\hhat$, a function on $\cX$ that depends on the simulation data through $\hhat$.
+For the true $g$, $\hat r_g=a+\delta_{\hhat}$ with $\delta_{\hhat}:=g\circ h-g\circ\hhat$. We write
+\emph{PM-MR-SD}$(\Ba,\wbar_{\rm in})$ for Algorithm~\ref{M:alg:main} with three changes: $\nO_r=0$
+for all $r$; norm bound $\Ba$ for the second component; and the $\wbar$ computed in
+line~\ref{M:line:freeze} replaced by a supplied value $\wbar_{\rm in}\ge0$ (used in $\rho_r$,
+$\beta_r$, $s_r$ and the elimination rule). Both $\Ba$ and $\wbar_{\rm in}$ are inputs and must be
+valid for the statement to apply.
+
+\begin{proposition}[Any split of the residual]\label{NH:prop:split}
+Assume A1--A5 (not A7). Let $g'\in\Hy$ with $\|g'\|_{\ky}\le\Bg$, and let $r_1,r_2:\cX\to\R$ be
+measurable functions of the simulation data with $U-g'\circ\hhat=r_1+r_2$. Let $\cE'$ be an event
+with $\P(\cE')\ge1-\delta'$ on which
+\[
+  r_1\in\Ha,\quad \|r_1\|_{\ka}\le\Ba,\qquad\text{and}\qquad 2\sup_{x\in\cX}|r_2(x)|\le\wbar_{\rm in}.
+\]
+Run PM-MR-SD$(\Ba,\wbar_{\rm in})$ with option \textsc{(A)}, finite $\Xc$ (which may depend on the
+simulation data), $\NS\ge1$ and $R\ge2$. Then with probability at least $1-\delta/2-\delta'$,
+conclusions \textup{(ii)}--\textup{(iv)} of Theorem~\ref{M:thm:main} hold with $\theta^\star$
+replaced by $\theta_1:=(g',r_1)$, with $\wbar$ and $\wbar^{+}$ replaced by $\wbar_{\rm in}$, and with
+the minimum in \eqref{M:eq:sbar} equal to its first term. In particular, under \eqref{M:eq:BI} and
+\eqref{M:eq:LOC} for round $R$, with $\ND=\nD_R$ and $\tau=\kappa_R\lambda$,
+\begin{equation}\label{NH:eq:split}
+  U^\star_{\mathrm c}-U(\xhat)\ \le\
+  C_R\Bigl[\sqrt{\tfrac{\Ga_\tau(\ND)}{\ND}}+\sqrt{\tfrac{\Gy_\tau(\ND)}{\ND}}\Bigr]
+  +A_R\,\wbar_{\rm in},
+\end{equation}
+with $C_R,A_R$ as in \eqref{M:eq:three}, $B=\sqrt{\Bg^2+\Ba^2}$, and $\kappa_R=\kappa(\frac54+\wbar_{\rm in})$,
+which is $<6$ if $\wbar_{\rm in}\le\frac1{20}$. The same replacement applies to Theorem~\ref{M:thm:U}
+(option \textsc{(U)}).
+\end{proposition}
+
+\begin{proof}
+The proof of Theorem~\ref{M:thm:main} uses Assumption~A1 and Lemma~\ref{M:lem:missp} only through
+three properties of $\theta^\star$:
+\begin{itemize}[leftmargin=2em]
+\item (P1) $\theta^\star\in\Theta_B$. This is used in (b$_1$), in
+  $\|\theta^\star\|_{V^{-1}}\le B/\sqrt{\kappa\lambda}$ in \eqref{M:eq:xi}, and in Lemma~\ref{M:lem:P}.
+\item (P2) $|U(x)-U(x')-\ip{\theta^\star}{\psihat(x,x')}|\le\wbar$ for all $x,x'$. This is used in
+  the round setting, in (b$_r$), and in (a$_r$),(c$_r$)$\Rightarrow$(d$_r$).
+\item (P3) $\theta^\star$ is $\cG_r$-measurable for every $r$. Lemmas~\ref{M:lem:SN},
+  \ref{M:lem:U} and~\ref{M:lem:P} are conditional on $\cG$, and use $\theta^\star$ only through the
+  logits $u_i$, $\|\theta^\star\|$ and $H=\nabla^2\mathcal L(\theta^\star)$.
+\end{itemize}
+Without outcome comparisons, nothing in the proof requires the first component to be the true $g$.
+
+\emph{Check of (P2).} By the reproducing property,
+$\ip{\theta_1}{\psihat(x,x')}=g'(\hhat(x))-g'(\hhat(x'))+r_1(x)-r_1(x')=U(x)-U(x')-[r_2(x)-r_2(x')]$.
+So the difference in (P2) is at most $2\sup|r_2|\le\wbar_{\rm in}$ on $\cE'$. The law of a design
+comparison is then $\Ber(\mu(u+e))$ with $u=\ip{\theta_1}{\psihat(x,x')}$ and $e=r_2(x)-r_2(x')$.
+
+\emph{Check of (P1).} $\|g'\|_{\ky}\le\Bg$, and $\|r_1\|_{\ka}\le\Ba$ on $\cE'$.
+
+\emph{Check of (P3).} $\theta_1$ is a function of the simulation data, which are $\cG_r$-measurable
+for every $r$.
+
+\emph{Events.} The proof's events are the per-round noise events $\cE_r$ and $\Omega_{r,x,x'}$, with
+total failure probability $\le\delta/2$. The simulation event $\cE_{\sS}$ is not needed. On the
+intersection of these events with $\cE'$, the induction of the proof of Theorem~\ref{M:thm:main}
+goes through with $(\theta^\star,\wbar)$ replaced by $(\theta_1,\wbar_{\rm in})$.
+
+\emph{Remaining steps.} In (b$_r$), $r\ge2$,
+$|\ip{\theta_1}{\psihat(x,x')}|\le|U(x)-U(x')|+\wbar_{\rm in}\le1+\wbar_{\rm in}=s_r$, and there are
+no outcome features. Part (iv) is deterministic. The same substitutions apply in the proof of
+Theorem~\ref{M:thm:U}.
+\end{proof}
+
+\noindent\emph{Two splits.}
+(a)~$g'=g$, $r_1=a$, $r_2=\delta_{\hhat}$, and $\wbar_{\rm in}=\wbar$ computed from the simulations.
+This is Theorem~\ref{M:thm:main} with $\NO=0$. The outcome model's error is a band amplified by
+$A_R$, and it must be made small by simulations.
+(b)~$g'=g$, $r_1=\hat r_g$, $r_2=0$, $\wbar_{\rm in}=0$ (\emph{absorption}). The simulation term
+disappears and $\kappa_R<5.95$. The price is the hypothesis $\|a+\delta_{\hhat}\|_{\ka}\le\Ba$, with
+$\Ba$ supplied to the algorithm, although $\hat r_g$ is a random function of the simulation data.
+Lemma~\ref{NH:lem:linear} gives a valid $\Ba$ in one case.
+
+\begin{lemma}[Absorbed norm for a linear trade-off]\label{NH:lem:linear}
+Assume A1 and A5(a). Assume also:
+\begin{itemize}[leftmargin=2em]
+\item $g(y)=\ip{b}{y}$ on $\cY$ for some $b\in\R^m$;
+\item the kernel-ridge mean satisfies $\mu^{\sS}_{\NS}(\cX)\subseteq\cY$, so that $\hhat=\mu^{\sS}_{\NS}$;
+\item $\Hx\subseteq\Ha$ with $\|f\|_{\ka}\le c_{xa}\|f\|_{\kx}$ for all $f\in\Hx$.
+\end{itemize}
+Then, on the event of Lemma~\ref{M:lem:sim} (probability $\ge1-\delta/2$),
+$\|h_j-\hhat_j\|_{\kx}\le\beta_h$ for every $j$, with $\beta_h$ from \eqref{M:eq:betah}. Hence
+$\|\hat r_g\|_{\ka}\le\|a\|_{\ka}+c_{xa}\|b\|_1\beta_h$, and split~(b) applies with
+$\Ba:=\Ba^{\rm old}+c_{xa}\|b\|_1\beta_h$ and $\delta'=\delta/2$.
+\end{lemma}
+\begin{proof}
+Use the notation of the proof of Lemma~\ref{M:lem:sim}. Since $V^{-1}\Phi^\top\Phi=I-\lambda_{\sS}V^{-1}$,
+\[
+  \mu_j-h_j=V^{-1}\Phi^\top\varepsilon_{\cdot j}-\lambda_{\sS}V^{-1}h_j .
+\]
+For the second term, $0\preceq\lambda_{\sS}V^{-1}\preceq I$ gives $\|\lambda_{\sS}V^{-1}h_j\|_{\kx}\le\Bh$.
+For the first term,
+$\|V^{-1}\Phi^\top\varepsilon_{\cdot j}\|_{\kx}\le\lambda_{\sS}^{-1/2}\|\Phi^\top\varepsilon_{\cdot j}\|_{V^{-1}}
+\le\lambda_{\sS}^{-1/2}\sigma_{\sS}\sqrt{2\log(2m/\delta)+2\hat\gamma^x}$ on the event of
+Lemma~\ref{M:lem:sim}. Adding the two bounds gives $\|\mu_j-h_j\|_{\kx}\le\beta_h$. Finally,
+$\delta_{\hhat}=\sum_jb_j(h_j-\mu_j)$.
+\end{proof}
+
+\noindent\emph{What absorption buys.} The bound of Lemma~\ref{NH:lem:linear} does not shrink with
+$\NS$, because $\beta_h\ge\Bh$. (The true norm of $\delta_{\hhat}$ may be smaller; we have no bound
+showing this.) In the amplitude parametrisation of Lemma~\ref{NH:lem:scale} below, $\ka=s^2k_0$ and
+$\kx=k_0$ give $c_{xa}=1/s$. The absorbed residual then has $k_0$-norm up to
+$s+\|b\|_1\beta_h\ge\|b\|_1\Bh$, which is of the order of the measured part. So with a poor $\hhat$,
+our bound shows \emph{no} advantage of the simulator in the constant. The $s$-dependent constant of
+Proposition~\ref{NH:prop:const}(i) needs an accurate $\hhat$ (split~(a)). For nonlinear $g$,
+$\hat r_g\in\Ha$ is an assumption, and no rate is proved for split~(b).
+
+\begin{lemma}[Amplitude and information gain]\label{NH:lem:scale}
+Let $k_0$ be a kernel with $\sup k_0\le1$, let $s\in(0,1]$ and $\ka:=s^2k_0$. Then:
+\begin{itemize}[leftmargin=2em]
+\item $\|f\|_{\ka}=\|f\|_{k_0}/s$ for $f\in\cH_{k_0}$;
+\item $d_{\ka}=s\,d_{k_0}$;
+\item $\Gamma^{\ka}_\tau(n)=\Gamma^{k_0}_{\tau/s^2}(n)\le\Gamma^{k_0}_\tau(n)$ for all $\tau>0$ and $n$, and the same holds for $\gamma$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+The first two claims follow from Fact~\ref{S:fact:feature} with $\Phi(x)=s\,k_0(\cdot,x)$. For the
+third, $\log\det(I+\tau^{-1}s^2K)=\log\det(I+(\tau/s^2)^{-1}K)$, and the information gain is
+monotone in $\tau$.
+\end{proof}
+
+\smallskip\noindent\textbf{Assumption (IG)} \emph{(not proved here).} \emph{For
+$k_0=k^{(d)}_{\nu,\ell}$ on $[0,1]^d$ there are constants $C_0\ge\frac12$ and $q\ge0$ such that
+$\gamma^{k_0}_\tau(n)\le C_0\,(n/\tau)^{p}\log^{q}(e+n/\tau)$ for all $n\ge1$ and $\tau>0$, where
+$p=\frac{d}{2\nu+d}$. The same holds for $\ky$ on $\cY$ with $p_y=\frac{m}{2\nu_y+m}$, with constants
+$C_0',q'$; $C_0'$ depends on $\diam(\cY)/\ell_y$.}
+The eigendecay argument behind Fact~\ref{M:fact:ig} \citep{vakili2021ig} bounds $\gamma$ through
+$n/\tau$, but we have not re-derived the dependence on $\tau$, so (IG) is an assumption. For
+$n\le\tau$ it holds trivially, because $\gamma_\tau(n)\le n/(2\tau)$. $C_0$ may grow exponentially
+in $d$.
+
+\begin{proposition}[Without the hint, no learner removes $d$ from the exponent]\label{NH:prop:const}
+Let $\cX=[0,1]^d$ with $d\ge m$. Take $\kx=k^{(d)}_{\nu_x,\ell_x}$, $k_0=k^{(d)}_{\nu,\ell}$ with
+$\nu>1$, and $\ky=k^{(m)}_{\nu_y,\ell_y}$ restricted to $\cY=[-\Bh,\Bh]^m$. Let $L\ge1$ and
+$\Bg\ge\|\pi_1\|_{\ky}$, where $\pi_1(y)=y_1$. For $s\in(0,1]$ define
+$\Theta_s:=\{(h,g,a)\in\Theta:\ \|a\|_{k_0}\le s\}$: Assumptions A1--A5 hold with $\ka=k_0$ and
+$\Ba=s$, and A7 does not. Fix $\delta\in(0,\frac14]$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{(Upper bound: no hint, design comparisons only, accurate $\hhat$.)} Assume (IG),
+  $\nu>d$, $\nu_y>m$ and $\gamma^x_1(n)^2/n\to0$. Run Algorithm~\ref{M:alg:main} as follows:
+  $\nO_1=\nO_2=0$; $R=2$; option \textsc{(A)}; $\lambda=\lambda_{\sS}=1$; $\ka:=s^2k_0$; $\Ba:=1$;
+  and $\Xc$ the net of Corollary~\ref{M:cor:net}, with $d_{\rm cov}=d$ and $\eta=\epsilon/4$.
+  There are $\epsilon_0>0$ and a burn-in length $\nD_1$, both independent of $s\in(0,1]$, such that
+  for $\epsilon\le\epsilon_0$ the refinement budget
+  \[
+    \ND=\nD_2=\tilde O\bigl(s^{d/\nu}\,\epsilon^{-(2+d/\nu)}\bigr)+\tilde O\bigl(\epsilon^{-(2+m/\nu_y)}\bigr)
+  \]
+  gives $\P(U^\star-U(\xhat)\le\epsilon)\ge1-\delta$ on every instance of $\Theta_s$. This needs
+  enough simulations that $\wbar^{+}\le\min\{\epsilon/12,\,\ND^{-1/2}\}$ (split~(a)). That number,
+  as in Corollary~\ref{M:cor:kernels}, grows polynomially in $1/\epsilon$ and in $\Bh$.
+  The $\tilde O$ hides powers of $\log(1/\epsilon)$ and constants depending on
+  $d,m,\nu,\nu_y,\ell,\ell_y,\Bg,L,\delta$. These constants do not depend on $s$. They depend on
+  $\Bh$ only through $\log|\Xc|$ and through $C_0'$ (the information gain of $\ky$ on $[-\Bh,\Bh]^m$).
+\item \emph{(Lower bound for every learner with the simulator.)} If
+  $2\epsilon\,C_\varphi(d,\nu,\ell)/s\le4^{-\nu}$, every $\{\sS,\sO,\sD\}$-learner that is
+  $(\epsilon,\delta)$-correct on $\Theta_s$ has
+  \[
+    \E_{\theta_0}[\ND]\ge4^{-d}\bigl(s/(2C_\varphi\epsilon)\bigr)^{d/\nu}/(8\epsilon^2).
+  \]
+  The hard instances have $g=0$, so the simulator carries no information on them. Every
+  $\{\sS,\sD\}$-learner that is $(\epsilon,\delta)$-correct on $\Theta_s$ also has
+  $\E_{\theta_0}[\ND]=\Omega(\epsilon^{-(2+m/\max\{\nu_y,1\})})$ as $\epsilon\to0$.
+\item \emph{(Lower bound without the simulator.)} If
+  $\epsilon\le4^{-\nu_x}\Bh/(2C_\varphi(d,\nu_x,\ell_x))$, every $\{\sO,\sD\}$-learner that is
+  $(\epsilon,\delta)$-correct on $\Theta_s$ has
+  \[
+    \E_{\theta_0}[\ND]\ge4^{-d}\bigl(\Bh/(2C_\varphi(d,\nu_x,\ell_x)\,\epsilon)\bigr)^{d/\nu_x}/(8\epsilon^2).
+  \]
+  The same bound with $(s,\nu)$ in place of $(\Bh,\nu_x)$ follows from (ii).
+\end{enumerate}
+\end{proposition}
+
+\noindent\emph{Reading.} By (ii), without the hint the exponent of $1/\epsilon$ in the number of
+design comparisons contains $d$ for every learner, with or without the simulator and outcome
+comparisons. For fixed $d$ and $\epsilon\to0$, (i) and (ii) agree in the exponent $2+d/\nu$ and in
+the factor $s^{d/\nu}$. They agree only up to polylogarithmic and $d$-dependent constants, which
+differ between the two bounds and are not compared.
+
+The comparison between (i) and (iii) depends on the smoothness of $h$:
+\begin{itemize}[leftmargin=2em]
+\item If $\nu_x<\nu$, the simulator-aware upper bound has a smaller exponent than the
+  simulator-free lower bound: $2+d/\nu<2+d/\nu_x$. So the simulator improves the exponent.
+\item If $\nu_x=\nu$, the exponents are equal, and the gap is the factor $(\Bh/s)^{d/\nu}$ in the
+  constant, up to the uncompared $d$-dependent constants. The units of $\Bh$ and $s$ are comparable
+  only for the instances used here ($g=\pi_1$).
+\end{itemize}
+In every case the simulator-aware learner pays an extra $d$-free term for learning $g$, and the
+simulations grow polynomially in $1/\epsilon$. All of this needs $\nu>d$ and an accurate $\hhat$,
+which is not the regime of our experiments.
+
+\begin{proof}
+(i) Apply Theorem~\ref{M:thm:main} via Corollary~\ref{M:cor:net} (split~(a)) with $\ka=s^2k_0$.
+
+\emph{Uniformity in $s$.} By Lemma~\ref{NH:lem:scale}:
+$\|a\|_{\ka}\le1=\Ba$ on $\Theta_s$; $B=\sqrt{\Bg^2+1}$; the net metric is
+$\Ba d_{\ka}=s\,d_{k_0}\le d_{k_0}$, which is Lipschitz for $\nu>1$
+(Lemma~\ref{S:lem:matern-metric}(a)); and $\Ga_\tau(n)\le\Gamma^{k_0}_\tau(n)$. Hence each condition
+that bounds a budget from below is implied by its $s=1$ version. These conditions are the burn-in
+\eqref{M:eq:BIplus}, \eqref{M:eq:LOC} and the sample-size form of \eqref{M:eq:SO}; they enter
+through $\Ga$, $\log|\Xc|$ and $\kappa_1=\kappa(2(\Bg+1))$. Since $p,p_y<\frac13$, the $s=1$
+versions are finite by the argument of Corollaries~\ref{M:cor:kernels} and~\ref{M:cor:ND}. This
+gives $\nD_1$ and a threshold $N_0$, both independent of $s$.
+
+\emph{Regret bound.} Suppose $\ND\ge N_0$, $\zeta_2\le1$ and $\wbar^{+}\le\min\{\epsilon/12,\ND^{-1/2}\}$.
+On the event of Corollary~\ref{M:cor:net},
+\[
+  U^\star-U(\xhat)\le2\beta^{\mathrm P}_2\sbar_2+3\wbar+\eta,\qquad
+  \beta^{\mathrm P}_2\le\bar\beta:=B+\sqrt6\,\Bigl[\sqrt{\tfrac12\log(16|\Xc|^2/\delta)}+\tfrac54\Bigr].
+\]
+Apply \eqref{M:eq:sbar} with $\NO=0$ and $\tau=\kappa_2\in[4,6)$, using $c_8(\tau)\le c_8(6)$ and
+monotonicity of $\Gamma$ in $\tau$:
+$\sbar_2\le\sqrt{2c_8(6)}\,\bigl[\sqrt{\Ga_4(\ND)/\ND}+\sqrt{\Gy_4(\ND)/\ND}\bigr]$. By
+Lemmas~\ref{M:lem:dueling-ig} and~\ref{NH:lem:scale} and (IG),
+\[
+  \frac{\Ga_4(\ND)}{\ND}\le\frac{\gamma^{k_0}_{2/s^2}(2\ND)}{\ND}\le C_0\,s^{2p}\,\ND^{-(1-p)}\log^q(e+\ND),
+\]
+and similarly $\Gy_4(\ND)/\ND\le C_0'\,\ND^{-(1-p_y)}\log^{q'}(e+\ND)$.
+
+\emph{Solving for $\ND$.} Require each of the two terms of $2\bar\beta\sbar_2$, and $3\wbar$, to be
+at most $\epsilon/4$, with $\eta=\epsilon/4$.
+\begin{itemize}[leftmargin=2em]
+\item The $a$-term is at most $\epsilon/4$ once
+  $\ND\ge\tilde O((\bar\beta^2s^{2p}/\epsilon^2)^{1/(1-p)})=\tilde O(s^{d/\nu}\epsilon^{-(2+d/\nu)})$.
+  This uses $2p/(1-p)=d/\nu$, $2/(1-p)=2+d/\nu$, and $\bar\beta^2=O((m+d)\log(1/\epsilon))$ uniformly
+  in $s$. The $\log|\Xc|$ in $\bar\beta^2$ contains $m\log(1+8\Bg L_y\sqrt m\,\Bh/\eta)$.
+\item The $g$-term is at most $\epsilon/4$ once $\ND\ge\tilde O(\epsilon^{-(2+m/\nu_y)})$.
+\end{itemize}
+Take $\ND$ to be the larger of $N_0$ and the sum of the two requirements. The $g$-requirement alone
+diverges as $\epsilon\to0$, so a single $\epsilon_0$ works for all $s$.
+
+(ii) For the first claim, apply Proposition~\ref{S:prop:ND}(d) with $\sA=\{1,\dots,d\}$, $\kpa=k_0$,
+$d_a=d$, $\Ba=s$ and $\nu_a=\nu$, and any admissible $h^\circ$. Its instances $(h^\circ,0,a_j)$ lie
+in $\Theta_s$. For the second claim, apply Proposition~\ref{S:prop:ND}(b) with $h^\circ$ from
+Lemma~\ref{S:lem:cube}; its instances have $a=0$.
+
+(iii) The proof of Theorem~\ref{S:thm:sep}(ii) uses only instances $((f_j,0,\dots,0),\pi_1,0)$.
+Under the stated conditions on $\cY$, $\ky$, $\Bg$ and $L$, these lie in $\Theta_s$.
+\end{proof}
+
+\begin{remark}[Under the hint: a floor of the bound]\label{NH:rem:hintfloor}
+Under A7 with index set $\sA$, every $r_1\in\Ha$ takes equal values at $x,x'$ with
+$x_{\sA}=x'_{\sA}$ (Lemma~\ref{S:lem:rkhs}(d)). So every split admissible in
+Proposition~\ref{NH:prop:split} has
+\[
+  \wbar_{\rm in}\ \ge\ \inf_{\|g'\|_{\ky}\le\Bg}\ \osc_{\sA}\bigl(U-g'\circ\hhat\bigr),\qquad
+  \osc_{\sA}(f):=\sup\{|f(x)-f(x')|:\ x_{\sA}=x'_{\sA}\},
+\]
+and the right side of \eqref{NH:eq:split} keeps at least twice this value at every $\ND$. This is a
+floor of the \emph{bound}, that is, a statement that the hinted model class cannot represent $U$. It
+is not a floor on the regret of any learner. The infimum over $g'$ matters: the first component,
+learned on $\hhat$-inputs, can represent any part of $\hhat$'s error that factors through $\hhat$.
+The floor is $0$, for example, if $\hhat=\phi\circ h$ with $\phi$ invertible and
+$g\circ\phi^{-1}$ in the $\Bg$-ball. On the trusses $a$ is placed on the hinted members by
+construction, so a positive floor could come only from the part of $\hhat$'s error that varies
+outside $\sA$ and does not factor through $\hhat$. That part was not measured. The truss diagnosis
+was also run on the variant with outcome comparisons, to which Proposition~\ref{NH:prop:split} does
+not apply. We therefore do not use this remark to explain the truss results.
+\end{remark}
+
+\begin{remark}[What the bounds say about small budgets]\label{NH:rem:budget}
+(1)~\emph{At our budgets the bounds are silent.} The burn-in alone needs $10^3$--$10^5$
+comparisons on a toy problem (Proposition~\ref{M:prop:BI}). Proposition~\ref{NH:prop:const}(i)
+needs $\nu>d$, whereas the trusses have $\nu=\frac52$ and $d=25$--$120$. In that regime the
+kernel-rate corollaries give nothing. The lower bounds bind only for astronomically small
+$\epsilon$ (Remark~\ref{S:rem:sep-caveats}(2)). So the theory neither predicts nor explains an
+advantage at $100$ comparisons, or its absence at $20$.
+(2)~\emph{Shape of the bounds.} Compare Proposition~\ref{NH:prop:split} (split~(a), $\ka=s^2k_0$)
+with Corollary~\ref{M:cor:m0} for preference-only BO with kernel $s_U^2k_0$, where
+$s_U\ge\|U\|_{k_0}$ and we assume $U\in\cH_{k_0}$. Under (IG), the design terms are of order
+\[
+  s^{p}N^{-(1-p)/2}+c_yN^{-(1-p_y)/2}\qquad\text{and}\qquad s_U^{p}N^{-(1-p)/2}.
+\]
+The first needs the split-(a) simulation budget. The $\{\sS,\sD\}$ learner also has a longer
+burn-in: $\kappa_1=\kappa(2(\Bg+1))$ against $\kappa(2)$, and $\Gy$ enters $G_1$. Since $p>p_y$, its
+bound is the smaller one only beyond a crossover $N^\ast$ with $c_yN^{\ast(p_y-p)/2}=s_U^{p}-s^{p}$,
+and never if $s\ge s_U$. This compares upper bounds with uncomputed constants, so $N^\ast$ is not a
+prediction.
+\end{remark}

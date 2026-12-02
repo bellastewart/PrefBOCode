@@ -1,0 +1,74 @@
+\section{Method}\label{sec:method}
+
+\paragraph{Joint model.} We follow the structure of the analysed algorithm. An outcome model
+$\hat h$ is a Gaussian process (GP) per outcome, fitted to the simulations. The utility is
+modelled as one latent GP
+\begin{align*}
+  f(x)&=g\bigl(\hat h(x)\bigr)+a(x_\Ss),\\
+  k_f(x,x')&=\sigma_f^2\bigl[k_y(\hat h(x),\hat h(x'))+\rho\,k_a(x_\Ss,x'_\Ss)\bigr],
+\end{align*}
+with automatic-relevance kernels $k_y$ on the $m$ outcomes and $k_a$ on the $d_a$ variables
+in $\Ss$. A design comparison is a logistic duel of $f$; an outcome comparison of $(y,y')$, if
+used, is a duel of the $g$-component alone. The posterior is a Laplace approximation, as in standard
+preferential GPs.
+
+\begin{algorithm}[t]
+\caption{\ours: preferential BO with partially measurable preferences}
+\label{alg:practical}
+\begin{algorithmic}[1]
+\REQUIRE simulator $h$; hint set $\Ss$; budget $n$ of comparisons; width $\omega$;
+  optional outcome stage with target $\tau_\mathrm{O}$
+\STATE \textbf{Initialize:} simulate $2(d+1)$ Sobol designs; fit $\hat h$
+\FOR{$t=1,\dots,n$}
+  \STATE Fit the joint model; $\hat x\leftarrow\arg\max_x\mu(x)$ (multi-start L-BFGS)
+  \STATE $u(x):=\mu(x)-\mu(\hat x)+\omega\,\mathrm{sd}(f(x)-f(\hat x))$; candidates: random pool,
+    seen designs, local maximizers of $u$; plausible set $\mathcal M\leftarrow\{x:u(x)\ge0\}$
+  \IF{stage on, $N_\mathrm{O}<\frac n2$, stage 1 not ended}
+    \STATE $(y,y')\leftarrow$ predicted profiles of the plausible maximizers of $g\circ\hat h$
+      with the most uncertain $g$-difference
+    \STATE \textbf{if} its sd $>\tau_\mathrm{O}$: \textbf{outcome comparison} of $(y,y')$;
+      \textbf{else} end stage 1
+  \ENDIF
+  \IF{no outcome comparison was asked in line 7}
+    \STATE $(x,x')\leftarrow$ the pair in $\mathcal M$ with the most uncertain $f$-difference
+    \STATE \textbf{if} stage on, $N_\mathrm{O}<\frac n2$ and sd of its $g$-difference
+      $>\max\{\tau_\mathrm{O},\text{sd of its }a\text{-difference}\}$: \textbf{outcome
+      comparison} of $(\hat h(x),\hat h(x'))$; \textbf{else} \textbf{design comparison} of $(x,x')$
+  \ENDIF
+  \IF{$t$ is even}
+    \STATE \textbf{Simulate} the design in $\mathcal M$ (stage 1: plausible maximizers of
+      $g\circ\hat h$) whose utility is most uncertain due to $\hat h$; refit $\hat h$
+  \ENDIF
+\ENDFOR
+\ENSURE $\hat x=\arg\max_x\mu(x)$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Algorithm.} The core of \cref{alg:practical} is the $\{\sS,\sD\}$ learner of
+\cref{sec:theory} (\cref{thm:main-informal} allows $N_\mathrm{O}=0$): it simulates plausibly
+optimal designs to refine $\hat h$ and asks design comparisons with the analysed pair rule.
+Lines 5--12 add an optional outcome stage: outcome comparisons until the trade-off is resolved
+among plausible maximizers of $g\circ\hat h$, then in place of a design pair whose measured part
+is less certain than both $\tau_\mathrm{O}$ and its unmeasured part (about 3 of 15 per run at
+$d=50$). With the stage off the method is \oursSD, our main variant; with it on, \ours, the
+version frozen for the held-out test (effort against $d$ for both: \cref{sec:exp-heldout}). On
+the trusses told $\Ss$, \ours\ collapsed on one truss and \oursSD\ did not; not told $\Ss$, a
+method that asks outcome comparisons first was the best without oracle information
+(\cref{sec:exp-truss}).
+
+\paragraph{A family of hybrids.} Simpler methods use the same simulator, design comparisons
+on $\Ss$ and (told $\Ss$) search, and differ mainly in where the trade-off comes from, but
+also in the simulation schedule and the model:
+\textbf{Assumed} (proxy plus residual): a fixed proxy $g_0$ (a guessed equal-weight linear
+trade-off, or the true $g$ as an oracle) enters as $c\,g_0(\hat h(x))$ with a learned scale $c$,
+and a GP residual (on $x_\Ss$ when told $\Ss$, else on $x$) is learned from design comparisons;
+all simulations come first. This is our adaptation of the multi-fidelity model of
+\citet{theiner2026controller}. \textbf{Learned first} (BOPE, then refine): BOPE runs for 20
+outcome comparisons; its $\hat g$ is then frozen and used as the proxy for 80 design
+comparisons. \textbf{Learned jointly}: \ours\ and \oursSD; all comparisons update $g$
+throughout. All are members of one family within our three-query framework; which is best
+depends on the problem (\cref{sec:experiments}).
+
+\Cref{thm:main-informal} covers PM-MR, not \ours\ or \oursSD: they share the joint model, the plausible set
+and the pair rule, but not \ours's posterior, refitting, width, lack of rounds or continuous
+search (\cref{app:exp-method}).

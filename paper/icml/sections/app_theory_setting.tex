@@ -1,0 +1,200 @@
+% Readable theory appendix (2026-12-01, v3). Full statements with explicit constants and complete
+% proofs: paper_work/tech_supplement/supplement.tex (built from the long version in
+% paper_backups/icml_before_cuts_20261201). "Suppl. S1.x" numbers refer to that document.
+This appendix proves the results of \cref{sec:theory} in the order in which they appear. Each
+proof starts with a one-sentence reminder of the result, then lists its ingredients.
+Full statements with explicit constants and complete proofs are in the technical supplement
+(cited as Suppl.); the statements here hide constants only where it is said what they depend on.
+
+\paragraph{Setting.} We use the notation of \cref{tab:notation}, with utilities in units of the
+noise scale. A1--A7 are the assumptions of \cref{sec:setting} (formal statements in \supp{Section~S1.1}). A
+\emph{learner} chooses each question from the answers so far, stops, and recommends a design
+$\hat x$. It is \emph{$(\epsilon,\delta)$-correct} on a class of instances if on every instance its
+regret is at most $\epsilon$ with probability at least $1-\delta$. For a kernel $k$, the
+\emph{kernel distance} is
+\[
+  d_k(x,x')=\|k(\cdot,x)-k(\cdot,x')\|_k .
+\]
+Thus $d_k(x,x')$ is the largest difference $f(x)-f(x')$ that a function of unit norm in the
+RKHS of $k$ can have.
+
+\begin{lemma}[Ceteris paribus questions are well posed iff the utility is additive]\label{S:lem:cp}
+Suppose a comparison of profiles $y,y'$ at a common level $q$ of the unmeasured qualities is
+answered with probability $\sigma(V(y,q)-V(y',q))$. This probability is independent of $q$ for all
+$y,y'$ if and only if $V(y,q)=g(y)+b(q)$ for some functions $g$ and $b$.
+\end{lemma}
+\begin{proof}
+``If'' is immediate. For ``only if'', $\sigma$ is one-to-one, so $V(y,q)-V(y_0,q)$ does not depend
+on $q$. Take $g(y)=V(y,q_0)-V(y_0,q_0)$ and $b(q)=V(y_0,q)$.
+\end{proof}
+
+\subsection{Identifiability (\cref{sec:setting})}\label{S:sec:ident}
+
+\noindent\textbf{Recall.} Simulations and design comparisons identify $U$ up to a constant, hence the
+optimum, but in general not the split into $g$ and $a$; outcome comparisons make the split
+identifiable.
+
+\begin{proposition}[Identifiability; \supp{Prop.~S1.6}]\label{S:prop:P1}
+Assume A1--A5.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item With unlimited simulations and design comparisons, two instances are indistinguishable
+  if and only if they have the same $h$ and their utilities differ by a constant. Hence the
+  maximisers and the regret of every design are identified.
+\item Suppose $\Bg,L,\Ba>0$ and the kernels of $g$ and $a$ \emph{overlap along $h$}: some non-constant
+  $\delta\circ h$, with $\delta$ Lipschitz in the RKHS of $g$, also lies in the RKHS of $a$ up to a constant.
+  Then there are two admissible instances, $(h,t\delta,0)$ and $(h,0,t(\delta\circ h+c))$ for some $t>0$,
+  that attribute the same non-constant utility to $g$ and to $a$ respectively and are indistinguishable.
+\item Adding outcome comparisons whose comparison graph connects $h(\cX)$ (and design comparisons
+  whose graph is connected) identifies $g$ on $h(\cX)$ and $a$, each up to a constant.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Proof idea.} A comparison probability is the same as a utility difference, because
+$\sigma$ is one-to-one; and mean-zero simulation noise reveals $h$. So design comparisons reveal
+every difference $U(x)-U(x')$, which determines $U$ up to a constant, and this is (a). For (b), the
+instances $(h,t\delta,0)$ and $(h,0,t(\delta\circ h+c))$ have utilities that differ by the constant
+$tc$, so (a) applies. For (c), outcome comparisons make $g-g'$ constant along the comparison graph,
+and then $a-a'=(U-U')-(g-g')\circ h$ is constant too. For example, with a linear kernel for $g$ and
+$\ka=\kx$, ``the engineer values outcome $j$'' and ``the engineer values an unmeasured quality equal
+to $h_j$'' cannot be told apart without outcome comparisons.
+
+\subsection{Proof of \cref{thm:floor-informal} (regret floor without design comparisons)}\label{S:sec:T2a}
+
+\noindent\textbf{Recall.} A learner that only simulates and asks outcome comparisons has regret at
+least half the blind-spot gap on one of two instances that differ only in the sign of $a$.
+
+\paragraph{The blind-spot gap.} Write $f=g\circ h$ for the measured utility and
+$s(x)=\max f-f(x)$ for the shortfall of $x$ in measured utility. The blind-spot gap is
+\begin{equation}\label{S:eq:Delta}
+  \Delta_{a}(h,g)=\max_{x_1,x_2\in\cX}\bigl[\Ba\,d_{\ka}(x_1,x_2)-s(x_1)-s(x_2)\bigr]\ \ge\ 0 .
+\end{equation}
+The gap is large when two designs are far apart for the unmeasured part (so an admissible $a$
+can separate them) yet both nearly optimal in measured utility.
+
+\begin{theorem}[Regret floor; \supp{Thm.~S1.15}]\label{S:thm:T2a}
+Assume A1--A5 and fix $(h,g)$. There is an admissible $a^\star$ ($\|a^\star\|_{\ka}\le\Ba$) such that
+every learner that uses only simulations and outcome comparisons (randomised or not, with any
+number of queries, even if told $h$, $g$ and $a^\star$ but not its sign) has expected regret at
+least $\Delta_a(h,g)/2$ on one of $(h,g,a^\star)$, $(h,g,-a^\star)$, and regret at least
+$\Delta_a(h,g)/2$ with probability at least $\frac12$ on one of them (possibly the other).
+Hence no such learner is
+$(\epsilon,\delta)$-correct for $\epsilon<\Delta_a/2$ and $\delta<\frac12$.
+\end{theorem}
+
+\noindent The proof has three ingredients, namely a hard pair of designs, the fact that no design is good
+for both signs, and the fact that the data cannot reveal the sign.
+
+\paragraph{A function of norm $\Ba$ separates the hard pair.} Let $(x_1,x_2)$ attain
+\eqref{S:eq:Delta}. A scaled difference of kernel functions gives an admissible $a^\star$ with
+\[
+  a^\star(x_1)-a^\star(x_2)=\Ba\,d_{\ka}(x_1,x_2).
+\]
+
+\paragraph{No design is good under both signs.} Under $+a^\star$ the design $x_1$ is attractive,
+under $-a^\star$ the design $x_2$ is. For every design $x$ the two regrets therefore add up to at
+least the gap:
+\[
+  r_+(x)+r_-(x)\ \ge\ f(x_1)+a^\star(x_1)+f(x_2)-a^\star(x_2)-2\max f\ =\ \Delta_a(h,g).
+\]
+
+\paragraph{The data cannot reveal the sign.} Simulation answers depend only on $h$, and
+outcome-comparison answers only on $g$ (A4, A5). So every answer has the same law under both
+instances, and so do the whole transcript and $\hat x$. Averaging the previous display over this
+common law, one of the two expected regrets is at least $\Delta_a/2$. \hfill$\square$
+
+\begin{corollary}[When the floor vanishes; tightness; \supp{Cor.~S1.16}]\label{S:cor:T2a}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item If $g\circ h$ is constant, $\Delta_a=\Ba\diam_{\ka}(\cX)$.
+\item $\Delta_a=0$ if and only if $s(x)\ge\Ba\,d_{\ka}(x_0,x)$ for all $x$, for a maximiser $x_0$ of
+  $g\circ h$. Then $x_0$ maximises $U$ for every admissible $a$.
+\item Recommending a maximiser of $g\circ h$ has worst-case regret at most $\Delta_a$, so the floor
+  is tight within a factor $2$.
+\end{enumerate}
+\end{corollary}
+
+\noindent The floor therefore vanishes only when $g\circ h$ has a peak sharp enough to dominate
+every admissible $a$. Near a smooth maximiser $s$ grows quadratically while $d_{\ka}$ grows
+linearly, so near-ties, and a positive floor, are the generic case.
+
+\subsection{Proof of \cref{thm:lower-informal} (lower bound without a simulator)}\label{S:sec:T2b}
+
+\noindent\textbf{Recall.} Without a simulator, every learner needs
+$\Omega(\epsilon^{-(2+d/\nu)})$ design comparisons when $h$ ranges over a Mat\'ern-$\nu$ ball on
+$[0,1]^d$, however many outcome comparisons it asks.
+
+\begin{theorem}[Separation on one class; \supp{Thm.~S1.30}]\label{S:thm:sep}
+Let $\cX=[0,1]^d$, let $h$ range over a ball of radius $\Bh$ in a Mat\'ern-$\nu$ RKHS, let
+$\cY=[-\Bh,\Bh]^m$, let $a$ satisfy A7, and let the kernel of $g$ contain $y\mapsto y_1$ with norm at
+most $\Bg$, with $L\ge1$ (the class $\Tsep$ of \supp{Def.~S1.29}, which also has $\Ba>0$). Assume A1--A5.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item Every learner without design comparisons has expected regret at least
+  $\frac12\Ba\diam_{\kpa}([0,1]^{d_a})$ on some instance.
+\item Let $\delta\le\frac14$ and $\epsilon\le\epsilon_{\max}$, a constant that depends only on $d$,
+  $\nu$, the length-scale and $\Bh$. Every learner using only outcome and design comparisons that is
+  $(\epsilon,\delta)$-correct on the class asks, on the instance $h\equiv0$, $g(y)=y_1$, $a\equiv0$,
+  \[
+    \E[\ND]\ \ge\ \frac{M}{8\epsilon^{2}},\qquad
+    M\ \ge\ 4^{-d}\Bigl(\frac{\Bh}{2C_\varphi\epsilon}\Bigr)^{d/\nu}
+  \]
+  design comparisons. Here $C_\varphi$ depends only on $d$, $\nu$ and the length-scale.
+\end{enumerate}
+\end{theorem}
+
+\noindent Part (i) is \cref{S:thm:T2a} with $h=g=0$. The proof of (ii) has three ingredients. Many
+narrow bumps, which we call needles, fit in the RKHS ball; each question can only be informative about two of
+them, and a correct learner must find the right one.
+
+\paragraph{Many needles fit in the ball.} A smooth bump of width $w$ has Mat\'ern norm of order
+$w^{-\nu}$ (a Fourier calculation, as in \citealp{bull2011,cai2021lower}). With
+$w\asymp\epsilon^{1/\nu}$ we fit $M\asymp w^{-d}$ disjoint bumps $f_j$ of height $2\epsilon$ into the
+$\Bh$-ball. Instance $j$ has $h=(f_j,0,\dots,0)$, $g(y)=y_1$ and $a=0$, so its utility is $f_j$.
+
+\paragraph{Each question informs about at most two needles.} An outcome comparison has the same
+answer law under every instance. A design comparison $(x,x')$ differs from a fair coin only if $x$ or
+$x'$ lies in a needle. Then its logit gap is at most $2\epsilon$, and the Bernoulli divergence obeys
+\[
+  \KL\bigl(\Ber(\sigma(u))\,\|\,\Ber(\sigma(v))\bigr)\ \le\ (u-v)^2/8\ \le\ \epsilon^2/2 .
+\]
+
+\paragraph{A correct learner must find the needle.} An $(\epsilon,\delta)$-correct learner must
+recommend a design inside the needle of the true instance. Summing Pinsker's inequality over the $M$
+instances, with each informative question counted at most twice, gives $\E[\ND]\ge M/(8\epsilon^2)$
+(the ``needle lemma'', \supp{Lemma~S1.21}). \hfill$\square$
+
+\begin{remark}[Scope]\label{S:rem:lower-scope}
+The bound is asymptotic. Numerically, $\epsilon_{\max}$ and the constant shrink with $d$ (for $d=4$,
+$\nu=\frac52$ and unit length-scale, $\epsilon_{\max}\approx3\times10^{-5}\Bh$; numerical estimates,
+not proved bounds). It is minimax over the whole
+$d$-dimensional ball and says nothing about instances with inactive variables. It adapts
+\citet{bull2011,cai2021lower} (rate of \citealp{scarlett2017lower}, scalar Gaussian feedback) to
+Bradley--Terry answers; \citet[Remark~4.6]{kayal2025bohf} note that the scalar bound does not formally
+apply to preferences.
+\end{remark}
+
+\subsection{Proof of the lower half of \cref{prop:realloc-informal}}\label{S:sec:roleO}
+
+\noindent\textbf{Recall.} Outcome comparisons can take over the comparisons that learn $g$, but they
+cannot reduce their total number.
+
+\begin{proposition}[Lower bounds with outcome comparisons; \supp{Prop.~S1.36}]\label{S:prop:ND}
+Assume A1--A5 and A7, a Mat\'ern-$\nu_y$ kernel for $g$, and a fixed admissible $h$ whose image
+contains a cube (one exists for $\cX=[0,1]^d$ with $d\ge m$, a Mat\'ern kernel for $h$ and
+$\cY\supseteq[-\Bh,\Bh]^m$; \supp{Lemma~S1.35}). Let $\delta\le\frac14$ and $\epsilon$
+be small enough. On this class:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item every learner, with all three query types, needs
+  $\E[\NO+\ND]=\Omega(\epsilon^{-(2+m/\max\{\nu_y,1\})})$, even if told $h$ and that $a=0$;
+\item every learner without outcome comparisons needs that many design comparisons;
+\item if the kernel of $a$ is Mat\'ern-$\nu_a$ on the $d_a$ relevant variables, every learner needs
+  $\E[\ND]=\Omega(\epsilon^{-(2+d_a/\nu_a)})$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Proof idea.} The needles of \cref{S:thm:sep} are now hidden in the trade-off $g$, inside
+the cube of achievable outcomes. Simulations are uninformative because $h$ is fixed. A question is
+informative only if one of its two outcome profiles (given, or predicted from $h$) lies in a needle,
+so outcome and design comparisons both count towards the same total. This gives (a), and (b) is the
+case without outcome comparisons. The Lipschitz bound on $g$ (A2) limits how narrow a needle can be,
+which is why $\max\{\nu_y,1\}$ appears. For (c) the needles are hidden in $a$ on the relevant variables,
+and only design comparisons see them. For $\nu_y>m$ and $\nu_a>d_a$, the matching upper bound is
+\cref{M:cor:ND}.

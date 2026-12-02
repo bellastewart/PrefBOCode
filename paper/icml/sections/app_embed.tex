@@ -1,0 +1,45 @@
+\subsection{Lift-subspace reference for preference-only BO (fourth pre-registered study)}\label{app:exp-embed}
+
+\paragraph{Question and arms.} On the lifted problems $U$ depends on $x$ only through $Wx$
+($d_0=3$--$7$ directions) and $x_\Ss$. We ask how much of the $d=50$ gap between PBO given $\Ss$ and
+our method remains when PBO's kernel is given the lift. The primary reference runs PBO's loop
+unchanged with the kernel $\mathrm{RBF}_{\mathrm{ARD}}(Wx)+\rho\,\mathrm{RBF}_{\mathrm{ARD}}(x_\Ss)$,
+$W$ the task's true lift matrix. It is a reference, not a competing method and not a formal
+upper bound: it is given $\Ss$ and the exact $W$ at no simulation cost, while our method is given
+$\Ss$ and runs about 150 simulations of $h$ at $d=50$, from which $W$ and $h_0$ are both
+identifiable, and also models $g$ in outcome space; neither side's information contains the
+other's. The registration was frozen and hashed before the single held-out job; all 800 logs
+carry the frozen code hash, and an adversarial reviewer reproduced every registered number. The
+development protocol allowed one change in its second round and three were made, and the oracle
+arm not given $\Ss$ was added post hoc.
+
+\paragraph{Registered results} ($d=50$, 10 seeds). In the pre-written wording: ``Preference-only
+BO told $\Ss$ and the true lift matrix (which no method observes; our method instead runs 149.5
+simulations of $h$) ends $0.62\pm0.16$ noise scales behind \ours\ at $d=50$ (4/5 problems,
+$p=0.002$). The true linear subspace closes 0.87 of the gap. The remainder reflects what the
+simulations give beyond the subspace (the non-linear map $h_0$ and modelling $g$ in outcome
+space), together with every other difference between the two methods.'' Against \oursSD, its regret
+is $0.60\pm0.15$ higher (4/5 problems, $p=0.002$). ``Giving PBO the true linear subspace
+reduces its $d=50$ regret from 5.33 to 1.25 (share of the gap to \ours\ closed: 0.87, 95\% CI
+$[0.80,0.93]$).'' The difference is concentrated in two problems: only RE41 ($+1.98$) and RE61
+($+0.86$) are significant after Holm, and without RE41 it is $+0.28\pm0.16$ (one-sided $p=0.08$,
+exploratory); its direction is robust, its size is not. On RE41 the oracle explores poorly at
+$d=50$: the optimum lies at a corner of $z=Wx$, and reaching it takes about seven coordinated moves
+in $x$.
+
+\paragraph{Secondary arms.} In the registered wording, ``A learned rank-10 linear-embedding PBO
+(MAP, Gaussian prior on the projection) was worse than ARD-PBO by 4.69''. As registered, ``this arm failed its development sanity check (worse than ARD-PBO
+on the development task); it is a documented MAP failure, not a tuned embedding baseline''. In the held-out runs the
+fitted metric's share in the lift subspace stayed at chance (median share 0.10, against a chance level of
+$d_0/d=0.06$--$0.14$; the registration stated the chance level as 0.2, and its inclusion condition of at most 0.4 holds
+under either value). A registered single-subspace HeSBO check
+\citep{nayebi2019hesbo} found no design within our regret in any random 10-dimensional subspace
+drawn. Per-cell results are in the supplementary record.
+
+\paragraph{Scope.} The study says nothing about methods that search in a random or learned
+low-dimensional subspace (REMBO, HeSBO, ALEBO, BAxUS;
+\citealp{wang2016rembo,letham2020alebo,papenmeier2022baxus}) beyond the single-subspace check above,
+about fully Bayesian embedding models, about nonlinear embeddings, or about problems other than
+the lift. A SAAS-type axis-sparsity prior was not run, because in the lift every variable carries
+$1/3$ to $3$ times its group's mean weight, so no axis-aligned lengthscale can switch a variable
+off for $g\circ h$.

@@ -1,0 +1,1838 @@
+{
+ "frozen_at": "2026-11-30T14:31:55",
+ "budget": 100,
+ "seeds": 10,
+ "blocks": [
+  {
+   "name": "B_lambda",
+   "x_name": "log2(\u03bb / matched \u03bb)",
+   "chains": [
+    {
+     "id": "RE61 chebyshev bump[0,1,2]",
+     "arms": [
+      {
+       "x": -2,
+       "task": {
+        "problem": "RE61",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 3,
+        "m": 5,
+        "d_a": 3,
+        "lam": 0.69,
+        "s": 0.009400628528401725,
+        "cost_s": 0.8277841436364437,
+        "cost_min_s": 0.40336706681439866,
+        "cost_max_s": 1.4551135117705434,
+        "corner_s": 11.499307125122757,
+        "corner_exact": true,
+        "sdU_s": 5.19506755585186,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE61\", \"target_err\": 0.3}|lam=0.69|pad=None",
+        "short": "RE61_chebyshev_bump_lam0.69_dnat_1c6483",
+        "u_opt": -0.14888126189698936
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": -1,
+       "task": {
+        "problem": "RE61",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 3,
+        "m": 5,
+        "d_a": 3,
+        "lam": 1.38,
+        "s": 0.009400628528401725,
+        "cost_s": 3.351817133615193,
+        "cost_min_s": 2.4029829799709694,
+        "cost_max_s": 4.506475869881118,
+        "corner_s": 13.053090256118928,
+        "corner_exact": true,
+        "sdU_s": 7.3080571335013165,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE61\", \"target_err\": 0.3}|lam=1.38|pad=None",
+        "short": "RE61_chebyshev_bump_lam1.38_dnat_51baac",
+        "u_opt": -0.16150581483193877
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE61",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 3,
+        "m": 5,
+        "d_a": 3,
+        "lam": 2.76,
+        "s": 0.009400628528401725,
+        "cost_s": 10.010765643347137,
+        "cost_min_s": 8.01309733605789,
+        "cost_max_s": 12.220083141321185,
+        "corner_s": 17.77153904788571,
+        "corner_exact": true,
+        "sdU_s": 12.0577870606789,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE61\", \"target_err\": 0.3}|lam=2.76|pad=None",
+        "short": "RE61_chebyshev_bump_lam2.76_dnat_85c11a",
+        "u_opt": -0.17161161243653605
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 1,
+       "task": {
+        "problem": "RE61",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 3,
+        "m": 5,
+        "d_a": 3,
+        "lam": 5.52,
+        "s": 0.009400628528401725,
+        "cost_s": 24.801316326334184,
+        "cost_min_s": 20.70597971170772,
+        "cost_max_s": 29.119951271408276,
+        "corner_s": 28.68109029494244,
+        "corner_exact": true,
+        "sdU_s": 22.043902330403593,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE61\", \"target_err\": 0.3}|lam=5.52|pad=None",
+        "short": "RE61_chebyshev_bump_lam5.52_dnat_fdb3f7",
+        "u_opt": -0.17797933760395948
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "RE41 chebyshev bump[0,1,2]",
+     "arms": [
+      {
+       "x": -2,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 3,
+        "lam": 1.3,
+        "s": 0.012544804862239783,
+        "cost_s": 1.2353000382750214,
+        "cost_min_s": 0.7560339807252091,
+        "cost_max_s": 2.1867259426351606,
+        "corner_s": 3.6809378120395633,
+        "corner_exact": true,
+        "sdU_s": 5.22157662401935,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=1.3|pad=None",
+        "short": "RE41_chebyshev_bump_lam1.3_dnat_d37879",
+        "u_opt": -0.19005043313191763
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": -1,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 3,
+        "lam": 2.6,
+        "s": 0.012544804862239783,
+        "cost_s": 3.902006815695883,
+        "cost_min_s": 2.843474700596327,
+        "cost_max_s": 5.7048586243892325,
+        "corner_s": 7.294738987173553,
+        "corner_exact": true,
+        "sdU_s": 8.547424348071399,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=2.6|pad=None",
+        "short": "RE41_chebyshev_bump_lam2.6_dnat_597bd8",
+        "u_opt": -0.19628800767961974
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 3,
+        "lam": 5.2,
+        "s": 0.012544804862239783,
+        "cost_s": 9.987652428558636,
+        "cost_min_s": 7.770588198349259,
+        "cost_max_s": 13.493356045945402,
+        "corner_s": 15.274573395462562,
+        "corner_exact": true,
+        "sdU_s": 15.604055874054053,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=5.2|pad=None",
+        "short": "RE41_chebyshev_bump_lam5.2_dnat_a8f0be",
+        "u_opt": -0.1993265523960291
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 1,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 3,
+        "lam": 10.4,
+        "s": 0.012544804862239783,
+        "cost_s": 22.524575702954685,
+        "cost_min_s": 17.990447242521594,
+        "cost_max_s": 29.435982937728927,
+        "corner_s": 31.59987426071113,
+        "corner_exact": true,
+        "sdU_s": 29.995105196751556,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=10.4|pad=None",
+        "short": "RE41_chebyshev_bump_lam10.4_dnat_265f94",
+        "u_opt": -0.20081685912689473
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "RE42 target_then_min bump[0,1,2]",
+     "arms": [
+      {
+       "x": -2,
+       "task": {
+        "problem": "RE42",
+        "g": "target_then_min",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 6,
+        "m": 3,
+        "d_a": 3,
+        "lam": 0.325,
+        "s": 0.115973244623189,
+        "cost_s": 1.561012572006135,
+        "cost_min_s": 0.9202913777714619,
+        "cost_max_s": 1.9408269580317061,
+        "corner_s": 5.917783609842981,
+        "corner_exact": true,
+        "sdU_s": 10.459796622751172,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"target_then_min\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE42\", \"target_err\": 0.3}|lam=0.325|pad=None",
+        "short": "RE42_target_then_min_bump_lam0.325_dnat_96280c",
+        "u_opt": 0.9801429225761153
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": -1,
+       "task": {
+        "problem": "RE42",
+        "g": "target_then_min",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 6,
+        "m": 3,
+        "d_a": 3,
+        "lam": 0.65,
+        "s": 0.115973244623189,
+        "cost_s": 4.293274000672934,
+        "cost_min_s": 2.91183161225927,
+        "cost_max_s": 4.95290277405221,
+        "corner_s": 9.168436945065137,
+        "corner_exact": true,
+        "sdU_s": 12.225817569714685,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"target_then_min\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE42\", \"target_err\": 0.3}|lam=0.65|pad=None",
+        "short": "RE42_target_then_min_bump_lam0.65_dnat_2386fd",
+        "u_opt": 0.9562608467282839
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE42",
+        "g": "target_then_min",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 6,
+        "m": 3,
+        "d_a": 3,
+        "lam": 1.3,
+        "s": 0.115973244623189,
+        "cost_s": 10.006960401780427,
+        "cost_min_s": 7.144075624963343,
+        "cost_max_s": 11.226218501140163,
+        "corner_s": 15.91890715928335,
+        "corner_exact": true,
+        "sdU_s": 16.891882145610513,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"target_then_min\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE42\", \"target_err\": 0.3}|lam=1.3|pad=None",
+        "short": "RE42_target_then_min_bump_lam1.3_dnat_5b1ac0",
+        "u_opt": 0.9373929996458918
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 1,
+       "task": {
+        "problem": "RE42",
+        "g": "target_then_min",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 6,
+        "m": 3,
+        "d_a": 3,
+        "lam": 2.6,
+        "s": 0.115973244623189,
+        "cost_s": 21.656535003791166,
+        "cost_min_s": 15.830765450150755,
+        "cost_max_s": 23.995051297437087,
+        "corner_s": 29.64204938751552,
+        "corner_exact": true,
+        "sdU_s": 27.92883682847675,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"target_then_min\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE42\", \"target_err\": 0.3}|lam=2.6|pad=None",
+        "short": "RE42_target_then_min_bump_lam2.6_dnat_2fb6a3",
+        "u_opt": 0.9254267691645333
+       },
+       "out": "suite_lam",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "bope"
+       ]
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "B1",
+     "A": "ours_v2_beta1",
+     "B": "pbo_v2_beta1",
+     "metric": "AUC",
+     "predicted": "positive"
+    },
+    {
+     "id": "B2",
+     "A": "ours_v2_beta1",
+     "B": "bope",
+     "metric": "Rfinal",
+     "predicted": "negative"
+    }
+   ]
+  },
+  {
+   "name": "C_da",
+   "x_name": "d_a (number of coordinates of a)",
+   "chains": [
+    {
+     "id": "RE37 chebyshev bump chain [1, 2, 3, 0]",
+     "arms": [
+      {
+       "x": 1,
+       "task": {
+        "problem": "RE37",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         1
+        ],
+        "lift_d": null,
+        "d": 4,
+        "m": 2,
+        "d_a": 1,
+        "lam": 0.809,
+        "s": 0.016444728277104706,
+        "cost_s": 9.988306526565614,
+        "cost_min_s": 4.932693013180077,
+        "cost_max_s": 11.53019339816043,
+        "corner_s": 11.306299915033097,
+        "corner_exact": true,
+        "sdU_s": 5.39272364025042,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0.809|pad=None",
+        "short": "RE37_chebyshev_bump_lam0.809_dnat_ae99d9",
+        "u_opt": -0.22303272587511258
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      },
+      {
+       "x": 2,
+       "task": {
+        "problem": "RE37",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 4,
+        "m": 2,
+        "d_a": 2,
+        "lam": 0.754,
+        "s": 0.016444728277104706,
+        "cost_s": 10.020256940542417,
+        "cost_min_s": 6.722532305258557,
+        "cost_max_s": 11.07050942401742,
+        "corner_s": 10.245037915776276,
+        "corner_exact": true,
+        "sdU_s": 4.69318692925801,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0.754|pad=None",
+        "short": "RE37_chebyshev_bump_lam0.754_dnat_086ad4",
+        "u_opt": -0.30088910216551484
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      },
+      {
+       "x": 3,
+       "task": {
+        "problem": "RE37",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         1,
+         2,
+         3
+        ],
+        "lift_d": null,
+        "d": 4,
+        "m": 2,
+        "d_a": 3,
+        "lam": 0.838,
+        "s": 0.016444728277104706,
+        "cost_s": 10.009106163747301,
+        "cost_min_s": 6.513792478493674,
+        "cost_max_s": 10.971467842370998,
+        "corner_s": 11.70650674578543,
+        "corner_exact": true,
+        "sdU_s": 5.136481430290997,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [1, 2, 3], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0.838|pad=None",
+        "short": "RE37_chebyshev_bump_lam0.838_dnat_7082cd",
+        "u_opt": -0.2998524814200452
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      },
+      {
+       "x": 4,
+       "task": {
+        "problem": "RE37",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         1,
+         2,
+         3,
+         0
+        ],
+        "lift_d": null,
+        "d": 4,
+        "m": 2,
+        "d_a": 4,
+        "lam": 0.931,
+        "s": 0.016444728277104706,
+        "cost_s": 9.99326826639822,
+        "cost_min_s": 7.709667227094336,
+        "cost_max_s": 11.309325211088455,
+        "corner_s": 12.689139327209617,
+        "corner_exact": true,
+        "sdU_s": 5.467445614091581,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [1, 2, 3, 0], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0.931|pad=None",
+        "short": "RE37_chebyshev_bump_lam0.931_dnat_d6f250",
+        "u_opt": -0.3136563116578152
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "RE41 chebyshev bump chain [0, 1, 2, 3]",
+     "arms": [
+      {
+       "x": 1,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 1,
+        "lam": 5.76,
+        "s": 0.012544804862239783,
+        "cost_s": 10.012354118067913,
+        "cost_min_s": 5.823713593175381,
+        "cost_max_s": 10.112354118067978,
+        "corner_s": 11.2398796597912,
+        "corner_exact": true,
+        "sdU_s": 16.620436910278933,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=5.76|pad=None",
+        "short": "RE41_chebyshev_bump_lam5.76_dnat_37a82b",
+        "u_opt": -0.17218004431614803
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      },
+      {
+       "x": 2,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 2,
+        "lam": 6.63,
+        "s": 0.012544804862239783,
+        "cost_s": 10.002806815272438,
+        "cost_min_s": 6.492417784188279,
+        "cost_max_s": 15.420993839034775,
+        "corner_s": 17.417102942465007,
+        "corner_exact": true,
+        "sdU_s": 19.54593857505079,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=6.63|pad=None",
+        "short": "RE41_chebyshev_bump_lam6.63_dnat_e991b2",
+        "u_opt": -0.18091404803004624
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      },
+      {
+       "x": 3,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 3,
+        "lam": 5.2,
+        "s": 0.012544804862239783,
+        "cost_s": 9.987652428558636,
+        "cost_min_s": 7.770588198349259,
+        "cost_max_s": 13.493356045945402,
+        "corner_s": 15.274573395462562,
+        "corner_exact": true,
+        "sdU_s": 15.604055874054053,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=5.2|pad=None",
+        "short": "RE41_chebyshev_bump_lam5.2_dnat_a8f0be",
+        "u_opt": -0.1993265523960291
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      },
+      {
+       "x": 4,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 4,
+        "lam": 4.27,
+        "s": 0.012544804862239783,
+        "cost_s": 9.976635540271081,
+        "cost_min_s": 8.428877216326475,
+        "cost_max_s": 12.498569473689574,
+        "corner_s": 14.169247828273203,
+        "corner_exact": true,
+        "sdU_s": 13.58682653320041,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=4.27|pad=None",
+        "short": "RE41_chebyshev_bump_lam4.27_dnat_c34b24",
+        "u_opt": -0.2025043264163907
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "RE34 chebyshev bump chain [0, 1, 2, 3]",
+     "arms": [
+      {
+       "x": 1,
+       "task": {
+        "problem": "RE34",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0
+        ],
+        "lift_d": null,
+        "d": 5,
+        "m": 2,
+        "d_a": 1,
+        "lam": 5.08,
+        "s": 0.03278612479186149,
+        "cost_s": 10.016171155025253,
+        "cost_min_s": 8.319995261075624,
+        "cost_max_s": 10.116171155284654,
+        "corner_s": 10.016171155025253,
+        "corner_exact": true,
+        "sdU_s": 17.677494459783784,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE34\", \"target_err\": 0.3}|lam=5.08|pad=None",
+        "short": "RE34_chebyshev_bump_lam5.08_dnat_e42ef3",
+        "u_opt": -0.02667504241124477
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      },
+      {
+       "x": 2,
+       "task": {
+        "problem": "RE34",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1
+        ],
+        "lift_d": null,
+        "d": 5,
+        "m": 2,
+        "d_a": 2,
+        "lam": 3.86,
+        "s": 0.03278612479186149,
+        "cost_s": 9.989806777173957,
+        "cost_min_s": 7.932983589189382,
+        "cost_max_s": 10.089806777374823,
+        "corner_s": 9.989806777173957,
+        "corner_exact": true,
+        "sdU_s": 13.645374611341607,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE34\", \"target_err\": 0.3}|lam=3.86|pad=None",
+        "short": "RE34_chebyshev_bump_lam3.86_dnat_852c09",
+        "u_opt": -0.05473776706011906
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      },
+      {
+       "x": 3,
+       "task": {
+        "problem": "RE34",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 5,
+        "m": 2,
+        "d_a": 3,
+        "lam": 3.28,
+        "s": 0.03278612479186149,
+        "cost_s": 9.974340575633034,
+        "cost_min_s": 8.577913860237619,
+        "cost_max_s": 10.074340576342067,
+        "corner_s": 9.974340575633034,
+        "corner_exact": true,
+        "sdU_s": 11.820181926394909,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE34\", \"target_err\": 0.3}|lam=3.28|pad=None",
+        "short": "RE34_chebyshev_bump_lam3.28_dnat_7668b1",
+        "u_opt": -0.07120085751147895
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      },
+      {
+       "x": 4,
+       "task": {
+        "problem": "RE34",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "lift_d": null,
+        "d": 5,
+        "m": 2,
+        "d_a": 4,
+        "lam": 2.12,
+        "s": 0.03278612479186149,
+        "cost_s": 9.961399937495504,
+        "cost_min_s": 9.223777879758,
+        "cost_max_s": 10.061399937495576,
+        "corner_s": 9.961399937495504,
+        "corner_exact": true,
+        "sdU_s": 6.943127605338039,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2, 3], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE34\", \"target_err\": 0.3}|lam=2.12|pad=None",
+        "short": "RE34_chebyshev_bump_lam2.12_dnat_7d8137",
+        "u_opt": -0.3063744331396227
+       },
+       "out": "suite_da",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth"
+       ]
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "C1",
+     "A": "ours_v2_beta1",
+     "metric": "AUC",
+     "predicted": "positive"
+    },
+    {
+     "id": "C3",
+     "A": "ours_v2_beta1",
+     "B": "pbo_v2_beta1",
+     "metric": "AUC",
+     "predicted": "positive"
+    }
+   ]
+  },
+  {
+   "name": "D_lift",
+   "x_name": "log2(d)",
+   "chains": [
+    {
+     "id": "RE37 chebyshev bump[0,1,2] lifted",
+     "arms": [
+      {
+       "x": 2.0,
+       "task": {
+        "problem": "RE37",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 4,
+        "m": 2,
+        "d_a": 3,
+        "lam": 3.93,
+        "s": 0.016444728277104706,
+        "cost_s": 9.996295611536775,
+        "cost_min_s": 5.407797166010864,
+        "cost_max_s": 15.55802996650704,
+        "corner_s": 20.101265074490595,
+        "corner_exact": true,
+        "sdU_s": 21.617921619280263,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=3.93|pad=None",
+        "short": "RE37_chebyshev_bump_lam3.93_dnat_fa5087",
+        "u_opt": -0.23761459590830805
+       },
+       "out": "suite_lift",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "sim_design_composite_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 2.0,
+       "task": {
+        "problem": "RE37",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 4,
+        "m": 2,
+        "d_a": 3,
+        "lam": 3.93,
+        "s": 0.016444728277104706,
+        "cost_s": 9.996295611536775,
+        "cost_min_s": 5.407797166010864,
+        "cost_max_s": 15.55802996650704,
+        "corner_s": 20.101265074490595,
+        "corner_exact": true,
+        "sdU_s": 21.617921619280263,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=3.93|pad=None",
+        "short": "RE37_chebyshev_bump_lam3.93_dnat_fa5087",
+        "u_opt": -0.23761459590830805
+       },
+       "out": "suite_lift_NS10d",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ],
+       "n_init_sim": 40,
+       "n_init_sim_methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ]
+      },
+      {
+       "x": 3.321928094887362,
+       "task": {
+        "problem": "RE37",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": 10,
+        "d": 10,
+        "m": 2,
+        "d_a": 3,
+        "lam": 3.45,
+        "s": 0.016444728277104706,
+        "cost_s": 9.977525225854851,
+        "cost_min_s": 4.171459369075198,
+        "cost_max_s": 44.0054988636393,
+        "corner_s": 16.90368602973345,
+        "corner_exact": true,
+        "sdU_s": 17.280709657078393,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=3.45|pad=None|lift=10,0",
+        "short": "RE37_chebyshev_bump_lam3.45_L10_c45f8e",
+        "u_opt": -0.21202839561669953
+       },
+       "out": "suite_lift",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "sim_design_composite_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 3.321928094887362,
+       "task": {
+        "problem": "RE37",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": 10,
+        "d": 10,
+        "m": 2,
+        "d_a": 3,
+        "lam": 3.45,
+        "s": 0.016444728277104706,
+        "cost_s": 9.977525225854851,
+        "cost_min_s": 4.171459369075198,
+        "cost_max_s": 44.0054988636393,
+        "corner_s": 16.90368602973345,
+        "corner_exact": true,
+        "sdU_s": 17.280709657078393,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=3.45|pad=None|lift=10,0",
+        "short": "RE37_chebyshev_bump_lam3.45_L10_c45f8e",
+        "u_opt": -0.21202839561669953
+       },
+       "out": "suite_lift_NS10d",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ],
+       "n_init_sim": 100,
+       "n_init_sim_methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ]
+      },
+      {
+       "x": 4.321928094887363,
+       "task": {
+        "problem": "RE37",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": 20,
+        "d": 20,
+        "m": 2,
+        "d_a": 3,
+        "lam": 3.14,
+        "s": 0.016444728277104706,
+        "cost_s": 9.997573368750814,
+        "cost_min_s": 3.3207592520285347,
+        "cost_max_s": 40.74206854682274,
+        "corner_s": 16.06442020603245,
+        "corner_exact": false,
+        "sdU_s": 15.259106009906919,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=3.14|pad=None|lift=20,0",
+        "short": "RE37_chebyshev_bump_lam3.14_L20_07fd2a",
+        "u_opt": -0.19883744018001995
+       },
+       "out": "suite_lift",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "sim_design_composite_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 4.321928094887363,
+       "task": {
+        "problem": "RE37",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": 20,
+        "d": 20,
+        "m": 2,
+        "d_a": 3,
+        "lam": 3.14,
+        "s": 0.016444728277104706,
+        "cost_s": 9.997573368750814,
+        "cost_min_s": 3.3207592520285347,
+        "cost_max_s": 40.74206854682274,
+        "corner_s": 16.06442020603245,
+        "corner_exact": false,
+        "sdU_s": 15.259106009906919,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=3.14|pad=None|lift=20,0",
+        "short": "RE37_chebyshev_bump_lam3.14_L20_07fd2a",
+        "u_opt": -0.19883744018001995
+       },
+       "out": "suite_lift_NS10d",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ],
+       "n_init_sim": 200,
+       "n_init_sim_methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "RE41 chebyshev bump[0,1,2] lifted",
+     "arms": [
+      {
+       "x": 2.807354922057604,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 3,
+        "lam": 5.2,
+        "s": 0.012544804862239783,
+        "cost_s": 9.987652428558636,
+        "cost_min_s": 7.770588198349259,
+        "cost_max_s": 13.493356045945402,
+        "corner_s": 15.274573395462562,
+        "corner_exact": true,
+        "sdU_s": 15.604055874054053,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=5.2|pad=None",
+        "short": "RE41_chebyshev_bump_lam5.2_dnat_a8f0be",
+        "u_opt": -0.1993265523960291
+       },
+       "out": "suite_lift",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "sim_design_composite_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 2.807354922057604,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 3,
+        "lam": 5.2,
+        "s": 0.012544804862239783,
+        "cost_s": 9.987652428558636,
+        "cost_min_s": 7.770588198349259,
+        "cost_max_s": 13.493356045945402,
+        "corner_s": 15.274573395462562,
+        "corner_exact": true,
+        "sdU_s": 15.604055874054053,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=5.2|pad=None",
+        "short": "RE41_chebyshev_bump_lam5.2_dnat_a8f0be",
+        "u_opt": -0.1993265523960291
+       },
+       "out": "suite_lift_NS10d",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ],
+       "n_init_sim": 70,
+       "n_init_sim_methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ]
+      },
+      {
+       "x": 3.321928094887362,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": 10,
+        "d": 10,
+        "m": 3,
+        "d_a": 3,
+        "lam": 4.31,
+        "s": 0.012544804862239783,
+        "cost_s": 9.982414861805713,
+        "cost_min_s": 4.78992513391282,
+        "cost_max_s": 33.23395059022443,
+        "corner_s": 13.145546613397842,
+        "corner_exact": true,
+        "sdU_s": 12.670136609481377,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=4.31|pad=None|lift=10,0",
+        "short": "RE41_chebyshev_bump_lam4.31_L10_54d0e0",
+        "u_opt": -0.17221926224983544
+       },
+       "out": "suite_lift",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "sim_design_composite_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 3.321928094887362,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": 10,
+        "d": 10,
+        "m": 3,
+        "d_a": 3,
+        "lam": 4.31,
+        "s": 0.012544804862239783,
+        "cost_s": 9.982414861805713,
+        "cost_min_s": 4.78992513391282,
+        "cost_max_s": 33.23395059022443,
+        "corner_s": 13.145546613397842,
+        "corner_exact": true,
+        "sdU_s": 12.670136609481377,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=4.31|pad=None|lift=10,0",
+        "short": "RE41_chebyshev_bump_lam4.31_L10_54d0e0",
+        "u_opt": -0.17221926224983544
+       },
+       "out": "suite_lift_NS10d",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ],
+       "n_init_sim": 100,
+       "n_init_sim_methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ]
+      },
+      {
+       "x": 4.321928094887363,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": 20,
+        "d": 20,
+        "m": 3,
+        "d_a": 3,
+        "lam": 4.24,
+        "s": 0.012544804862239783,
+        "cost_s": 10.011492157810634,
+        "cost_min_s": 3.405583461235202,
+        "cost_max_s": 33.06457446451446,
+        "corner_s": 13.131444106411344,
+        "corner_exact": false,
+        "sdU_s": 12.234496779353636,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=4.24|pad=None|lift=20,0",
+        "short": "RE41_chebyshev_bump_lam4.24_L20_f5af82",
+        "u_opt": -0.1697172914388643
+       },
+       "out": "suite_lift",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1",
+        "pbo_v2_beta1",
+        "ours_v2_beta1_exacth",
+        "sim_design_composite_v2_beta1_exacth",
+        "bope"
+       ]
+      },
+      {
+       "x": 4.321928094887363,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": 20,
+        "d": 20,
+        "m": 3,
+        "d_a": 3,
+        "lam": 4.24,
+        "s": 0.012544804862239783,
+        "cost_s": 10.011492157810634,
+        "cost_min_s": 3.405583461235202,
+        "cost_max_s": 33.06457446451446,
+        "corner_s": 13.131444106411344,
+        "corner_exact": false,
+        "sdU_s": 12.234496779353636,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=4.24|pad=None|lift=20,0",
+        "short": "RE41_chebyshev_bump_lam4.24_L20_f5af82",
+        "u_opt": -0.1697172914388643
+       },
+       "out": "suite_lift_NS10d",
+       "methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ],
+       "n_init_sim": 200,
+       "n_init_sim_methods": [
+        "ours_v2_beta1",
+        "sim_design_composite_v2_beta1"
+       ]
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "D1",
+     "A": "pbo_v2_beta1",
+     "B": "ours_v2_beta1+NS",
+     "metric": "AUC",
+     "predicted": "positive"
+    },
+    {
+     "id": "D2",
+     "A": "ours_v2_beta1+NS",
+     "metric": "AUC",
+     "predicted": "positive (hypothesis predicts ~0; reported as an estimate against a 1 s margin)"
+    }
+   ]
+  },
+  {
+   "name": "E_repl",
+   "x_name": "0: \u03bb = 0 (BOPE's setting); 1: matched \u03bb (other methods' runs at the matched \u03bb are the breadth runs, seeds 0-9)",
+   "chains": [
+    {
+     "id": "RE41 chebyshev bump[0,1,2]",
+     "arms": [
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 3,
+        "lam": 0.0,
+        "s": 0.012544804862239783,
+        "cost_s": 0.0,
+        "cost_min_s": 0.0,
+        "cost_max_s": 0.10000000000000898,
+        "corner_s": 1.2275255417232862,
+        "corner_exact": true,
+        "sdU_s": 2.784162431122376,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=0|pad=None",
+        "short": "RE41_chebyshev_bump_lam0_dnat_042e31",
+        "u_opt": -0.16585614036313603
+       },
+       "out": "suite_repl",
+       "methods": [
+        "ours_v2_beta1",
+        "pbo_v2_beta1",
+        "pbo_eubo",
+        "bope"
+       ]
+      },
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 3,
+        "lam": 0.0,
+        "s": 0.012544804862239783,
+        "cost_s": 0.0,
+        "cost_min_s": 0.0,
+        "cost_max_s": 0.10000000000000898,
+        "corner_s": 1.2275255417232862,
+        "corner_exact": true,
+        "sdU_s": 2.784162431122376,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=0|pad=None",
+        "short": "RE41_chebyshev_bump_lam0_dnat_042e31",
+        "u_opt": -0.16585614036313603
+       },
+       "out": "suite_repl",
+       "methods": [
+        "pbo_restricted_ts"
+       ],
+       "code": "bopepbo"
+      },
+      {
+       "x": 1,
+       "task": {
+        "problem": "RE41",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 3,
+        "d_a": 3,
+        "lam": 5.2,
+        "s": 0.012544804862239783,
+        "cost_s": 9.987652428558636,
+        "cost_min_s": 7.770588198349259,
+        "cost_max_s": 13.493356045945402,
+        "corner_s": 15.274573395462562,
+        "corner_exact": true,
+        "sdU_s": 15.604055874054053,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.3}|lam=5.2|pad=None",
+        "short": "RE41_chebyshev_bump_lam5.2_dnat_a8f0be",
+        "u_opt": -0.1993265523960291
+       },
+       "out": "suite_repl",
+       "methods": [
+        "pbo_restricted_ts"
+       ],
+       "code": "bopepbo"
+      }
+     ]
+    },
+    {
+     "id": "RE42 target_then_min bump[0,1,2]",
+     "arms": [
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE42",
+        "g": "target_then_min",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 6,
+        "m": 3,
+        "d_a": 3,
+        "lam": 0.0,
+        "s": 0.115973244623189,
+        "cost_s": 0.0,
+        "cost_min_s": 0.0,
+        "cost_max_s": 0.10000000985060083,
+        "corner_s": 1.159354087224878,
+        "corner_exact": true,
+        "sdU_s": 9.376757684972326,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"target_then_min\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE42\", \"target_err\": 0.3}|lam=0|pad=None",
+        "short": "RE42_target_then_min_bump_lam0_dnat_fe9040",
+        "u_opt": 1.1398585285920844
+       },
+       "out": "suite_repl",
+       "methods": [
+        "ours_v2_beta1",
+        "pbo_v2_beta1",
+        "pbo_eubo",
+        "bope"
+       ]
+      },
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE42",
+        "g": "target_then_min",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 6,
+        "m": 3,
+        "d_a": 3,
+        "lam": 0.0,
+        "s": 0.115973244623189,
+        "cost_s": 0.0,
+        "cost_min_s": 0.0,
+        "cost_max_s": 0.10000000985060083,
+        "corner_s": 1.159354087224878,
+        "corner_exact": true,
+        "sdU_s": 9.376757684972326,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"target_then_min\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE42\", \"target_err\": 0.3}|lam=0|pad=None",
+        "short": "RE42_target_then_min_bump_lam0_dnat_fe9040",
+        "u_opt": 1.1398585285920844
+       },
+       "out": "suite_repl",
+       "methods": [
+        "pbo_restricted_ts"
+       ],
+       "code": "bopepbo"
+      },
+      {
+       "x": 1,
+       "task": {
+        "problem": "RE42",
+        "g": "target_then_min",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 6,
+        "m": 3,
+        "d_a": 3,
+        "lam": 1.3,
+        "s": 0.115973244623189,
+        "cost_s": 10.006960401780427,
+        "cost_min_s": 7.144075624963343,
+        "cost_max_s": 11.226218501140163,
+        "corner_s": 15.91890715928335,
+        "corner_exact": true,
+        "sdU_s": 16.891882145610513,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"target_then_min\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE42\", \"target_err\": 0.3}|lam=1.3|pad=None",
+        "short": "RE42_target_then_min_bump_lam1.3_dnat_5b1ac0",
+        "u_opt": 0.9373929996458918
+       },
+       "out": "suite_repl",
+       "methods": [
+        "pbo_restricted_ts"
+       ],
+       "code": "bopepbo"
+      }
+     ]
+    },
+    {
+     "id": "RE61 chebyshev bump[0,1,2]",
+     "arms": [
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE61",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 3,
+        "m": 5,
+        "d_a": 3,
+        "lam": 0.0,
+        "s": 0.009400628528401725,
+        "cost_s": 0.0,
+        "cost_min_s": 0.0,
+        "cost_max_s": 0.10000000000000954,
+        "corner_s": 11.03825829076479,
+        "corner_exact": true,
+        "sdU_s": 3.690250654561544,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE61\", \"target_err\": 0.3}|lam=0|pad=None",
+        "short": "RE61_chebyshev_bump_lam0_dnat_0b2fa0",
+        "u_opt": -0.12031090366584592
+       },
+       "out": "suite_repl",
+       "methods": [
+        "ours_v2_beta1",
+        "pbo_v2_beta1",
+        "pbo_eubo",
+        "bope"
+       ]
+      },
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE61",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 3,
+        "m": 5,
+        "d_a": 3,
+        "lam": 0.0,
+        "s": 0.009400628528401725,
+        "cost_s": 0.0,
+        "cost_min_s": 0.0,
+        "cost_max_s": 0.10000000000000954,
+        "corner_s": 11.03825829076479,
+        "corner_exact": true,
+        "sdU_s": 3.690250654561544,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE61\", \"target_err\": 0.3}|lam=0|pad=None",
+        "short": "RE61_chebyshev_bump_lam0_dnat_0b2fa0",
+        "u_opt": -0.12031090366584592
+       },
+       "out": "suite_repl",
+       "methods": [
+        "pbo_restricted_ts"
+       ],
+       "code": "bopepbo"
+      },
+      {
+       "x": 1,
+       "task": {
+        "problem": "RE61",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 3,
+        "m": 5,
+        "d_a": 3,
+        "lam": 2.76,
+        "s": 0.009400628528401725,
+        "cost_s": 10.010765643347137,
+        "cost_min_s": 8.01309733605789,
+        "cost_max_s": 12.220083141321185,
+        "corner_s": 17.77153904788571,
+        "corner_exact": true,
+        "sdU_s": 12.0577870606789,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE61\", \"target_err\": 0.3}|lam=2.76|pad=None",
+        "short": "RE61_chebyshev_bump_lam2.76_dnat_85c11a",
+        "u_opt": -0.17161161243653605
+       },
+       "out": "suite_repl",
+       "methods": [
+        "pbo_restricted_ts"
+       ],
+       "code": "bopepbo"
+      }
+     ]
+    },
+    {
+     "id": "RE35 chebyshev bump[0,1,2]",
+     "arms": [
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE35",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 2,
+        "d_a": 3,
+        "lam": 0.0,
+        "s": 0.027401946289705922,
+        "cost_s": 0.0,
+        "cost_min_s": 0.0,
+        "cost_max_s": 0.10000000000416608,
+        "corner_s": 0.0,
+        "corner_exact": true,
+        "sdU_s": 4.2808486389969715,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE35\", \"target_err\": 0.3}|lam=0|pad=None",
+        "short": "RE35_chebyshev_bump_lam0_dnat_1c5dd9",
+        "u_opt": -0.02544896647591883
+       },
+       "out": "suite_repl",
+       "methods": [
+        "ours_v2_beta1",
+        "pbo_v2_beta1",
+        "pbo_eubo",
+        "bope"
+       ]
+      },
+      {
+       "x": 0,
+       "task": {
+        "problem": "RE35",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 2,
+        "d_a": 3,
+        "lam": 0.0,
+        "s": 0.027401946289705922,
+        "cost_s": 0.0,
+        "cost_min_s": 0.0,
+        "cost_max_s": 0.10000000000416608,
+        "corner_s": 0.0,
+        "corner_exact": true,
+        "sdU_s": 4.2808486389969715,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE35\", \"target_err\": 0.3}|lam=0|pad=None",
+        "short": "RE35_chebyshev_bump_lam0_dnat_1c5dd9",
+        "u_opt": -0.02544896647591883
+       },
+       "out": "suite_repl",
+       "methods": [
+        "pbo_restricted_ts"
+       ],
+       "code": "bopepbo"
+      },
+      {
+       "x": 1,
+       "task": {
+        "problem": "RE35",
+        "g": "chebyshev",
+        "a": "bump",
+        "a_coords": [
+         0,
+         1,
+         2
+        ],
+        "lift_d": null,
+        "d": 7,
+        "m": 2,
+        "d_a": 3,
+        "lam": 1.09,
+        "s": 0.027401946289705922,
+        "cost_s": 10.297902113338152,
+        "cost_min_s": 10.229260240356599,
+        "cost_max_s": 10.706509366492165,
+        "corner_s": 3.8614988521807616,
+        "corner_exact": true,
+        "sdU_s": 7.211345164105656,
+        "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE35\", \"target_err\": 0.3}|lam=1.09|pad=None",
+        "short": "RE35_chebyshev_bump_lam1.09_dnat_711ec4",
+        "u_opt": -0.09453643417371008
+       },
+       "out": "suite_repl",
+       "methods": [
+        "pbo_restricted_ts"
+       ],
+       "code": "bopepbo"
+      }
+     ]
+    }
+   ],
+   "tests": []
+  }
+ ]
+}

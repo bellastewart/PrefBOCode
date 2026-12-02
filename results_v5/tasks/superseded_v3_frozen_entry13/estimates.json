@@ -1,0 +1,46 @@
+[
+ {
+  "file": "/global/u2/i/istewart/prefBO/results_v5/tasks/H1_heldout_core.tasks",
+  "runs": 2030,
+  "core_hours": 78.23940972222222,
+  "longest_run_min": 5.433333333333334,
+  "node_wall_min": 60.88529265873015,
+  "per_method": {
+   "sim_design_composite_v3": 270,
+   "ours_v3_O30": 170,
+   "ours_v3": 270,
+   "ours_v3_pool": 170,
+   "ours_v3_costaware": 170,
+   "ours_v3_nosim": 170,
+   "ours_v2_beta1": 270,
+   "pbo_v3": 270,
+   "pbo_v2_beta1": 270
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/results_v5/tasks/H2_heldout_bope.tasks",
+  "runs": 540,
+  "core_hours": 76.41944444444445,
+  "longest_run_min": 18.716666666666665,
+  "node_wall_min": 59.58531746031746,
+  "per_method": {
+   "bope": 270,
+   "bope_then_pick": 270
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/results_v5/tasks/N1_breadth_noregression.tasks",
+  "runs": 510,
+  "core_hours": 10.844444444444445,
+  "longest_run_min": 1.9708333333333334,
+  "node_wall_min": 12.746031746031745,
+  "per_method": {
+   "sim_design_composite_v3": 170,
+   "ours_v3": 170,
+   "pbo_v3": 170
+  }
+ },
+ {
+  "total_runs": 3080
+ }
+]

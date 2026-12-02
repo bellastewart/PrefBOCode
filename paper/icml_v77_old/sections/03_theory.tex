@@ -1,0 +1,114 @@
+\section{What Each Kind of Information Buys}\label{sec:theory}
+
+We name a learner by the query types it may use: $\{\sD\}$ is preference-only BO,
+$\{\sS,\sO\}$ is BOPE, $\{\sS,\sD\}$ uses the simulator and design comparisons, and
+$\{\sS,\sO,\sD\}$ uses all three. Formal statements, explicit constants and all proofs are in
+\cref{app:setting,app:main}; \cref{tab:classes} summarizes them.
+
+\subsection{Each extreme has a failure mode}
+
+\begin{theorem}[Regret floor without design comparisons; \cref{S:thm:T2a}]\label{thm:floor-informal}
+Assume A1--A5. For every simulator $h$ and trade-off $g$ there is an unmeasured part $a^\star$
+in the RKHS ball such that every $\{\sS,\sO\}$-learner, with any number of queries and even if
+told $h$, $g$ and $a^\star$ up to its sign, has expected regret at least $\Delta_a(h,g)/2$ on
+$(h,g,a^\star)$ or on $(h,g,-a^\star)$. The floor is tight within a factor $2$.
+\end{theorem}
+\noindent\emph{In words:} simulations and outcome comparisons never depend on $a$, so the
+learner cannot tell $a^\star$ from $-a^\star$. The floor $\Delta_a(h,g)$ is the largest
+difference that an admissible $a$ can make between two designs that are both nearly optimal in
+measured utility; it vanishes only when $g\circ h$ has a peak sharp enough to dominate any
+admissible $a$ (\cref{S:cor:T2a}).
+
+\begin{theorem}[Simulator-free learners; \cref{S:thm:sep}(ii)]\label{thm:lower-informal}
+Let $h$ range over a ball of a Mat\'ern-$\nu$ RKHS on $[0,1]^d$. Every $\{\sO,\sD\}$-learner
+that reaches regret $\epsilon$ with probability $1-\delta$ ($\delta\le\frac14$) on this class
+needs $\E[N_\mathrm{D}]=\Omega\bigl(\epsilon^{-(2+d/\nu)}\bigr)$ design comparisons as
+$\epsilon\to0$, however many outcome comparisons it asks.
+\end{theorem}
+\noindent\emph{In words:} without the simulator, comparisons must locate a narrow bump anywhere
+in $[0,1]^d$. The bound is asymptotic and minimax (\cref{S:rem:lower-scope}); it adapts
+\citet{scarlett2017lower,cai2021lower} to Bradley--Terry.
+
+\subsection{Using both sources removes $d$ from human effort}
+
+Our upper bound is for PM-MR, a round-batched elimination algorithm
+(\cref{M:alg:main}). It simulates designs, freezes an outcome predictor $\hat h$, and models
+both comparison types as duels of one function
+$F(y,x)=g(y)+a(x)$: an outcome comparison of $(y,y')$ is a duel of $g$, and a design comparison
+of $(x,x')$ is a duel of $g(\hat h(\cdot))+a(\cdot)$. In each round it asks the pairs with the
+largest posterior variance among the plausibly optimal designs, then eliminates designs. Write $\Gamma_y(n)$ and $\Gamma_a(n)$ for the maximal information gains of
+$n$ duels under the kernels of $g$ (on $\R^m$) and of $a$, and $\gamma_x$ for that of the
+kernel of $h$.
+
+\begin{theorem}[Main regret bound; \cref{M:thm:main}, informal]\label{thm:main-informal}
+Assume A1--A5 and a finite candidate set $\cX_\mathrm{c}$ with best value $U^\star_\mathrm{c}$.
+With probability at least $1-\delta$, after a burn-in round, the recommendation of PM-MR
+satisfies
+\begin{multline*}
+  U^\star_\mathrm{c}-U(\hat x)\ \lesssim\
+  \beta\Bigl[\underbrace{\sqrt{\tfrac{\Gamma_a(N_\mathrm{D})}{N_\mathrm{D}}}}_{\text{design}}\Bigr.\\
+  \Bigl.+\underbrace{\min\Bigl\{\sqrt{\tfrac{\Gamma_y(N_\mathrm{D})}{N_\mathrm{D}}},
+     \sqrt{\tfrac{\Gamma_y(N_\mathrm{O})}{N_\mathrm{O}}}\Bigr\}}_{\text{outcome}}\Bigr]
+  +\underbrace{\alpha\,\bar w(N_\mathrm{S})}_{\text{simulation}},
+\end{multline*}
+where $\beta$ is a confidence multiplier ($\beta^2\asymp B^2+\log(|\cX_\mathrm{c}|/\delta)$,
+$B$ the RKHS norm bound), $\bar w(N_\mathrm{S})$ is the error of $\hat h$ in utility units, and
+the amplification is $\alpha\lesssim\sqrt{\Gamma_a+\Gamma_y}$. $N_\mathrm{O}=0$ is allowed;
+the minimum then takes its first term.
+\end{theorem}
+\noindent\emph{In words:} errors in $g$ and in $a$ are part of one estimated parameter, so
+they do not amplify each other; only the simulator's error is amplified, and $d$ appears
+only in that term.
+
+\begin{corollary}[Human effort; \cref{M:cor:C1,M:cor:net}]\label{cor:effort-informal}
+Under A7, regret $\epsilon$ is reached after burn-in with human effort
+$N_\mathrm{O}+N_\mathrm{D}=\tilde O\bigl((\gamma_y+\gamma_a)\min\{\gamma_y+\gamma_a,\,m+d_a\}/\epsilon^2\bigr)$,
+where $\gamma_y$ and $\gamma_a$ are information gains on $\R^m$ and on the $d_a$ hint variables.
+This does not depend on $d$; after burn-in it uses design comparisons only.
+\end{corollary}
+\noindent\emph{In words:} the engineer's effort scales with $m$ and $d_a$; $d$ enters only
+through the simulations, which must make the amplified error of $\hat h$ smaller than
+$\epsilon/2$ (\cref{M:cor:C1,M:cor:kernels}). Without A7, a design-comparison-only version has a bound that matches a lower bound for
+every learner in order, up to logarithmic and $d$-dependent factors, only in an idealised
+regime ($\nu>d$, accurate outcome model); it has no $d$-free guarantee and does not cover our truss experiments (\cref{NH:sec}). On a toy
+problem the bound exceeds the utility's range at 100--200 comparisons (\cref{M:prop:BI}); it is
+a statement about scaling.
+
+\subsection{What outcome comparisons are for}\label{sec:theory-roleO}
+
+\begin{proposition}[Reallocation, not reduction; \cref{S:prop:ND,M:cor:ND}]\label{prop:realloc-informal}
+On a class with a Mat\'ern trade-off, every learner with all three query types needs
+$N_\mathrm{O}+N_\mathrm{D}=\Omega(\epsilon^{-(2+m/\max\{\nu_y,1\})})$. With outcome
+comparisons, PM-MR needs only $\tilde O(\epsilon^{-(2+d_a/\nu_a)})$ design comparisons
+($\nu_y>m$, $\nu_a>d_a$), and the total stays of the same order.
+\end{proposition}
+\noindent\emph{In words:} outcome comparisons can take over the part of the human effort
+that learns $g$, but they do not shrink it. They pay off only if they are sufficiently cheaper for the
+engineer than design comparisons (\cref{M:prop:cost}); human effort is already free of $d$
+without them (\cref{tab:classes}).
+
+\begin{table}[t]
+\caption{\textbf{Only learners with a simulator and design comparisons combine vanishing
+regret with human effort free of $d$} (under A7). Orders of the proved bounds as
+$\epsilon\to0$; upper bounds for the last two rows are for PM-MR after burn-in, up to the squared confidence multiplier; $\Gamma$: information gains; $\Delta_a$: blind-spot gap of
+\cref{thm:floor-informal}; $\bar\nu_y=\max\{\nu_y,1\}$.}
+\label{tab:classes}
+\vskip -0.05in
+\begin{center}\small\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Queries & Human effort & Proved limitation \\
+\midrule
+$\{\sD\}$ (PBO) & $\tilde O(\epsilon^{-(2+d/\nu)})$, as stated & $N_\mathrm{D}=\Omega(\epsilon^{-(2+d/\nu)})$ \\
+ & by \citet{kayal2025bohf} & \\
+$\{\sS,\sO\}$ (BOPE) & $N_\mathrm{O}\asymp\Gamma_y/\epsilon^2$ if $a\equiv0$ & regret $\ge\frac12\Delta_a$ \\
+$\{\sS,\sD\}$ & $N_\mathrm{D}\asymp(\Gamma_y+\Gamma_a)/\epsilon^2$ & $N_\mathrm{D}=\Omega(\epsilon^{-(2+m/\bar\nu_y)})$ \\
+$\{\sS,\sO,\sD\}$ & $N_\mathrm{D}\asymp\Gamma_a/\epsilon^2$, & same total order \\
+ & $N_\mathrm{O}\asymp\Gamma_y/\epsilon^2$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vskip -0.15in
+\end{table}
+
+

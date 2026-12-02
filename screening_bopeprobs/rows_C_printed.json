@@ -1,0 +1,167 @@
+[
+ {
+  "problem": "TRUSS25g",
+  "g": "chebyshev",
+  "a_coords": [
+   0,
+   1,
+   2
+  ],
+  "d": 8,
+  "m": 3,
+  "lam": 0.496,
+  "centre_s": 9.2599,
+  "sdU_s": 7.5458,
+  "cost_s": 9.9804,
+  "corner_s": 16.992,
+  "boundary_share": 0.25,
+  "uopt_check_s": -0.0,
+  "cost_min_s": 5.981,
+  "cost_max_s": 13.6036,
+  "fails": [],
+  "pass": true,
+  "screen_wall_s": 8.4872
+ },
+ {
+  "problem": "TRUSS25",
+  "g": "chebyshev",
+  "a_coords": [
+   0,
+   1,
+   5
+  ],
+  "d": 25,
+  "m": 3,
+  "lam": 0.891,
+  "centre_s": 11.2978,
+  "sdU_s": 5.5021,
+  "cost_s": 9.9987,
+  "corner_s": 12.8702,
+  "boundary_share": 0.36,
+  "uopt_check_s": -0.0,
+  "cost_min_s": 5.582,
+  "cost_max_s": 15.7881,
+  "fails": [],
+  "pass": true,
+  "screen_wall_s": 18.3295
+ },
+ {
+  "problem": "TRUSS120",
+  "g": "chebyshev",
+  "a_coords": [
+   0,
+   1,
+   2
+  ],
+  "d": 120,
+  "m": 3,
+  "lam": 3.58,
+  "centre_s": 16.7755,
+  "sdU_s": 13.0379,
+  "cost_s": 10.0085,
+  "corner_s": 25.7316,
+  "boundary_share": 0.1333,
+  "uopt_check_s": -0.0,
+  "cost_min_s": 0.0,
+  "cost_max_s": 47.2222,
+  "fails": [
+   "min cost over near-maximisers >= 3 s"
+  ],
+  "pass": false,
+  "screen_wall_s": 189.0545
+ },
+ {
+  "problem": "TRUSS120",
+  "g": "target_then_min",
+  "a_coords": [
+   0,
+   1,
+   2
+  ],
+  "d": 120,
+  "m": 3,
+  "lam": 0.498,
+  "centre_s": 36.1111,
+  "sdU_s": 11.2262,
+  "cost_s": 10.0046,
+  "corner_s": 35.9045,
+  "boundary_share": 0.1583,
+  "uopt_check_s": -0.0,
+  "cost_min_s": 6.2269,
+  "cost_max_s": 12.0292,
+  "fails": [],
+  "pass": true,
+  "screen_wall_s": 187.8441
+ },
+ {
+  "problem": "TRUSS72g",
+  "g": "chebyshev",
+  "a_coords": [
+   0,
+   1,
+   2
+  ],
+  "d": 16,
+  "m": 3,
+  "lam": 0.323,
+  "centre_s": 17.974,
+  "sdU_s": 12.9789,
+  "cost_s": 10.0117,
+  "corner_s": 6.4085,
+  "boundary_share": 0.3125,
+  "uopt_check_s": -0.0,
+  "cost_min_s": 7.6131,
+  "cost_max_s": 17.734,
+  "fails": [],
+  "pass": true,
+  "screen_wall_s": 34.5593
+ },
+ {
+  "problem": "TRUSS72",
+  "g": "chebyshev",
+  "a_coords": [
+   0,
+   4,
+   12
+  ],
+  "d": 72,
+  "m": 3,
+  "lam": 0.747,
+  "centre_s": 12.1227,
+  "sdU_s": 4.934,
+  "cost_s": 10.1402,
+  "corner_s": 4.4041,
+  "boundary_share": 0.25,
+  "uopt_check_s": -0.0867,
+  "cost_min_s": -0.0399,
+  "cost_max_s": 13.1709,
+  "fails": [
+   "min cost over near-maximisers >= 3 s"
+  ],
+  "pass": false,
+  "screen_wall_s": 110.7434
+ },
+ {
+  "problem": "TRUSS72",
+  "g": "target_then_min",
+  "a_coords": [
+   0,
+   4,
+   12
+  ],
+  "d": 72,
+  "m": 3,
+  "lam": 0.498,
+  "centre_s": 33.8569,
+  "sdU_s": 9.558,
+  "cost_s": 10.0176,
+  "corner_s": 16.584,
+  "boundary_share": 0.75,
+  "uopt_check_s": -0.0,
+  "cost_min_s": 7.8902,
+  "cost_max_s": 10.0182,
+  "fails": [],
+  "pass": true,
+  "screen_wall_s": 43.4755
+ }
+]

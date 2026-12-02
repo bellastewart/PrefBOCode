@@ -1,0 +1,7 @@
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+reruns/RE61_chebyshev_bump_lam1.79_L50_0d1d21__ours_v3_knownS__b100__s3.json
+
+real	16m49.543s
+user	14m7.325s
+sys	2m0.957s

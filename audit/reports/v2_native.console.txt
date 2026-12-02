@@ -1,0 +1,60 @@
+audit: 130 logs, 2 task(s) in ../results_v2/native
+
+[WARN] A. Ground truth (U, regret, optimum, reference levels)
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.3/b60: boundary optimum — 2/4 coordinates of x* on a bound; best cube corner has regret 1.8 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: boundary optimum — 3/4 coordinates of x* on a bound; best cube corner has regret 1.5 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: 8 method(s) do not beat a trivial reference level in mean final regret (best corner 0.0249, centre 0.3264, BOPE floor 0.0948)
+   NA   normalisation ranges (lo, hi), the lift matrix and the cached x_opt are not in the logs; ranges were read from the config file given to the audit
+   PASS × 11
+
+[WARN] B. Simulated human (calibration, orientation, dependence, query quality)
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: pbo_eubo [D] 34 % of pairs repeat an earlier pair of the same run
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: pbo_v2_beta05 [D] 15.0 % near-duplicate pairs (max-norm distance < 0.001); PairwiseGP merges points closer than 1e-4
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: pbo_v2_beta05 [D] 26 % of pairs repeat an earlier pair of the same run
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.3/b60: for 3 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: for 25 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   PASS × 39
+
+[WARN] C. Information access and budgets
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.3/b60: simulation counts differ across simulator-based methods (mean N_S: {'bope': '40.0', 'ours_v2_beta1': '22.2', 'sim_design_composite_v2_beta1': '19.6'}); a regret comparison at equal human budget is not at equal simulation budget
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: simulation counts differ across simulator-based methods (mean N_S: {'bope': '40.0', 'ours_v2': '12.0', 'ours_v2_beta05': '20.2', 'ours_v2_beta1': '19.0', 'ours_v2_eubo': '14.8', 'ours_v2_hyp': '12.0', 'ours_v2_interleaved': '40.0', 'ours_v2_maxsd': '10.6', 'ours_v2_offset': '40.0', 'ours_v2_opt': '13.6', 'ours_v2_twophase': '40.0', 'sim_design_composite_v2': '11.6', 'sim_design_composite_v2_beta05': '20.0', 'sim_design_composite_v2_beta1': '21.2', 'sim_design_composite_v2_opt': '12.2'}); a regret comparison at equal human budget is not at equal simulation budget
+   NA   λ-invariance of methods without design comparisons: no such method was run independently at two values of λ in this directory (5 pair(s) exist but one side is a rescored copy of the other, `derived_from`)
+   PASS × 2
+
+[FAIL] D. Completeness, balance, mixtures
+   FAIL RE37/chebyshev/held_back/lam=0/native/err=0.3/b60: method(s) run on other tasks of this directory but absent here: ['ours_v2', 'ours_v2_beta05', 'ours_v2_eubo', 'ours_v2_hyp', 'ours_v2_interleaved', 'ours_v2_maxsd', 'ours_v2_offset', 'ours_v2_opt', 'ours_v2_twophase', 'pbo_v2', 'pbo_v2_beta05', 'pbo_v2_eubo', 'pbo_v2_opt', 'sim_design_composite_v2', 'sim_design_composite_v2_beta05', 'sim_design_composite_v2_opt']
+   FAIL method ours_v2_beta1: logs with 2 different schemas/engines in one directory (mixed code versions)
+   FAIL method pbo_v2_beta1: logs with 2 different schemas/engines in one directory (mixed code versions)
+   FAIL method sim_design_composite_v2_beta1: logs with 2 different schemas/engines in one directory (mixed code versions)
+   WARN 5 log(s) carry `derived_from`: they are rescored copies of other logs, not independent runs (bope on RE37/chebyshev/held_back/lam=0/native/err=0.3/b60: 5); they must not be counted as additional evidence, and checks that compare them with their source are vacuous
+   WARN mixed engines in one directory: {'pilot': ['bope', 'pbo_eubo'], 'v2': ['ours_v2', 'ours_v2_beta05', 'ours_v2_beta1', 'ours_v2_eubo', 'ours_v2_hyp', 'ours_v2_interleaved', 'ours_v2_maxsd', 'ours_v2_offset', 'ours_v2_opt', 'ours_v2_twophase', 'pbo_v2', 'pbo_v2_beta05', 'pbo_v2_beta1', 'pbo_v2_eubo', 'pbo_v2_opt', 'sim_design_composite_v2', 'sim_design_composite_v2_beta05', 'sim_design_composite_v2_beta1', 'sim_design_composite_v2_opt']}
+   NA   no task list given (--tasks): cells or whole methods/problems that never produced a log cannot be detected, only imbalance among what is present
+   NA   code version (commit/hash of pmpbo) is not in the logs: mixed code versions can only be inferred from schema/engine/config differences. Log files were written over 49 min
+   PASS × 5
+
+[WARN] E. Model health
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.3/b60: amplitude shrinkage at the final checkpoint for 3 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: amplitude shrinkage at the final checkpoint for 20 method(s) — the fitted utility has less than half the true amplitude on the latent scale (slope 1 = correct); consistent with an output scale that cannot grow to the latent variance of the task
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: pbo_eubo — final recommendation is an exact cube vertex in 2/5 runs (true optimum is not a vertex: 3/4 coordinates on a bound); its regret is then the regret of a corner (best corner: 0.0249), not evidence of learning
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: pbo_v2 — final recommendation is an exact cube vertex in 2/5 runs (true optimum is not a vertex: 3/4 coordinates on a bound); its regret is then the regret of a corner (best corner: 0.0249), not evidence of learning
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: pbo_v2_opt — final recommendation is an exact cube vertex in 2/5 runs (true optimum is not a vertex: 3/4 coordinates on a bound); its regret is then the regret of a corner (best corner: 0.0249), not evidence of learning
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: sim_design_composite_v2_opt — final recommendation is an exact cube vertex in 2/5 runs (true optimum is not a vertex: 3/4 coordinates on a bound); its regret is then the regret of a corner (best corner: 0.0249), not evidence of learning
+   WARN RE37/chebyshev/held_back/lam=0/native/err=0.3/b60: ours_v2_beta1 and sim_design_composite_v2_beta1 have identical comparison sequences in 1/5 seeds and identical recommendations at every checkpoint in 1/5 — the two settings do not differ in effect
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: ours_v2_beta05 and sim_design_composite_v2_beta05 have identical comparison sequences in 1/5 seeds and identical recommendations at every checkpoint in 1/5 — the two settings do not differ in effect
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: ours_v2_beta1 and sim_design_composite_v2_beta1 have identical comparison sequences in 1/5 seeds and identical recommendations at every checkpoint in 1/5 — the two settings do not differ in effect
+   NA   hyperparameter bounds/priors are not logged: pile-up at the directory-wide extreme is used as a proxy for 'at bound'
+   NA   fields absent from the logs that would make model-health checks direct: `code_version` (commit / content hash of pmpbo); `outcome_ranges` (normalisation ranges lo/hi used by the run); `x_opt` (the cached optimiser, not only u_opt); `hyperparameters` (kernel hyperparameters after every fit, with their bounds/priors); `fit_log` (per-fit convergence flag, iterations, gradient norm); `env` (OMP/MKL thread env, hostname, device)
+   PASS × 5
+
+[NA  ] F. Determinism (reruns)
+   NA   determinism not checked in this invocation (use --rerun K --code-dir DIR)
+   PASS × 0
+
+[PASS] G. Statistics (independent recomputation)
+   PASS × 2
+
+[NA  ] H. Metamorphic tests on the code
+   NA   metamorphic tests not run in this invocation (use --meta --code-dir DIR, or --meta-only)
+   PASS × 0
+
+AUDIT FAIL: 4 FAIL, 21 WARN. Report: ../results_v2/native/AUDIT_REPORT.md

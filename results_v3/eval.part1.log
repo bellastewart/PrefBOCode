@@ -1,0 +1,12 @@
+[  270.3s]  263.9s OK     --problem CRE31 --g chebyshev --a held_back --lam 4 --constrained --target-err 0.3 --method ours_v2_beta1 --seed 0 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval 
+[  543.8s]  260.5s OK     --problem CRE31 --g chebyshev --a held_back --lam 4 --constrained --target-err 0.3 --method sim_design_composite_v2_beta1 --seed 0 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval 
+[  582.1s]   16.7s OK     --problem CRE32 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 1 --constrained --target-err 0.3 --method pbo_v2_beta1_feasoracle --seed 0 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval 
+[  665.3s]   61.7s OK     --problem CRE24 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 2 --constrained --target-err 0.3 --method pbo_eubo --seed 0 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval 
+[  704.6s]   19.2s OK     --problem CRE31 --g chebyshev --a held_back --lam 4 --constrained --target-err 0.3 --method pbo_v2_beta1 --seed 1 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval 
+[ 1094.6s]  371.0s OK     --problem CRE32 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 1 --constrained --target-err 0.3 --method ours_v2_beta1 --seed 1 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval 
+[ 1292.4s]  171.3s OK     --problem CRE32 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 1 --constrained --target-err 0.3 --method sim_design_composite_v2_beta1 --seed 1 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval 
+[ 1574.5s]  137.6s OK     --problem CRE24 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 2 --constrained --target-err 0.3 --method pbo_v2_beta1_feasoracle --seed 1 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval 
+[ 1678.9s]   47.3s OK     --problem CRE31 --g chebyshev --a held_back --lam 4 --constrained --target-err 0.3 --method pbo_eubo --seed 2 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval 
+[ 1893.8s]   16.4s OK     --problem CRE32 --g chebyshev --a bump --a-coords 0 1 2 3 --all-outcomes --lam 1 --constrained --target-err 0.3 --method pbo_v2_beta1 --seed 2 --budget 60 --out /global/u2/i/istewart/prefBO/results_v3/eval 
+/pscratch/sd/i/istewart/uv_python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

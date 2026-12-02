@@ -1,0 +1,36 @@
+[
+ {
+  "problem": "RE61",
+  "d": 3,
+  "m": 5,
+  "tag": "def",
+  "seed": 0,
+  "N_S": 58,
+  "stage1_wall_s": 64.34731984138489,
+  "timing": {
+   "fit": 20.8402,
+   "acq": 43.473,
+   "total": 64.4248,
+   "other": 0.1116
+  },
+  "n_front": 55,
+  "acq_failures": 0
+ },
+ {
+  "problem": "RE41",
+  "d": 7,
+  "m": 3,
+  "tag": "def",
+  "seed": 0,
+  "N_S": 66,
+  "stage1_wall_s": 293.0120642185211,
+  "timing": {
+   "fit": 53.7976,
+   "acq": 239.1325,
+   "total": 293.0195,
+   "other": 0.0895
+  },
+  "n_front": 48,
+  "acq_failures": 0
+ }
+]

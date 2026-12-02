@@ -1,0 +1,43 @@
+audit: 5 logs, 1 task(s) in ../results_v2/prefix_logs
+
+[WARN] A. Ground truth (U, regret, optimum, reference levels)
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: boundary optimum — 3/4 coordinates of x* on a bound; best cube corner has regret 1.5 s. A method that parks on corners looks good without learning; compare every method with the best-corner line
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: 1 method(s) do not beat a trivial reference level in mean final regret (best corner 0.0249, centre 0.3264, BOPE floor 0.0948)
+   NA   normalisation ranges (lo, hi), the lift matrix and the cached x_opt are not in the logs; ranges were read from the config file given to the audit
+   PASS × 6
+
+[WARN] B. Simulated human (calibration, orientation, dependence, query quality)
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: pbo_eubo [D] 37 % of pairs repeat an earlier pair of the same run
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: for 1 (method, query type) cell(s) more than half of the asked pairs are foregone conclusions (|gap| > 3 s): the human budget is mostly spent on questions whose answer is known in advance
+   PASS × 2
+
+[PASS] C. Information access and budgets
+   NA   λ-invariance of methods without design comparisons: no such method was run at two values of λ in this directory
+   PASS × 2
+
+[PASS] D. Completeness, balance, mixtures
+   NA   no task list given (--tasks): cells or whole methods/problems that never produced a log cannot be detected, only imbalance among what is present
+   NA   code version (commit/hash of pmpbo) is not in the logs: mixed code versions can only be inferred from schema/engine/config differences. Log files were written over 1 min
+   PASS × 4
+
+[FAIL] E. Model health
+   FAIL pbo_eubo: 37 hyperparameter fits per run end 'not converged' (0.61 per human comparison) — the model fits are not at an optimum; typical of a hyperparameter pinned at a bound/prior cliff
+   WARN RE37/chebyshev/held_back/lam=1/native/err=0.3/b60: pbo_eubo — final recommendation is an exact cube vertex in 2/5 runs (true optimum is not a vertex: 3/4 coordinates on a bound); its regret is then the regret of a corner (best corner: 0.0249), not evidence of learning
+   NA   kernel hyperparameters (output scales, lengthscales, rho) are NOT logged in this directory: 'hyperparameter at bound' cannot be checked directly; only its symptoms (non-converged fits, amplitude slopes, λ-identical query sequences) are checked
+   NA   identical-queries-across-λ: only one λ per method in this directory
+   NA   fields absent from the logs that would make model-health checks direct: `code_version` (commit / content hash of pmpbo); `outcome_ranges` (normalisation ranges lo/hi used by the run); `x_opt` (the cached optimiser, not only u_opt); `hyperparameters` (kernel hyperparameters after every fit, with their bounds/priors); `fit_log` (per-fit convergence flag, iterations, gradient norm); `env` (OMP/MKL thread env, hostname, device)
+   PASS × 1
+
+[NA  ] F. Determinism (reruns)
+   NA   determinism not checked in this invocation (use --rerun K --code-dir DIR)
+   PASS × 0
+
+[PASS] G. Statistics (independent recomputation)
+   NA   no project summary given (--diff-summary FILE): the audit's tables were not diffed against the project's
+   PASS × 1
+
+[NA  ] H. Metamorphic tests on the code
+   NA   metamorphic tests not run in this invocation (use --meta --code-dir DIR, or --meta-only)
+   PASS × 0
+
+AUDIT FAIL: 1 FAIL, 5 WARN. Report: ../results_v2/prefix_logs/AUDIT_REPORT.md

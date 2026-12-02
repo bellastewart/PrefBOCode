@@ -1,0 +1,22 @@
+{
+ "CRE23": {
+  "cached_or_new": -0.2702804752729265,
+  "de_best_feasible": -0.2702804755582745,
+  "de_minus_cached_in_s": -1.8523137629491292e-08
+ },
+ "CRE31": {
+  "cached_or_new": 1.635108811289384,
+  "de_best_feasible": 1.6351087779606521,
+  "de_minus_cached_in_s": -1.5825035978253948e-06
+ },
+ "CRE32": {
+  "cached_or_new": -0.10571164451937665,
+  "de_best_feasible": -0.10571301071600922,
+  "de_minus_cached_in_s": -5.652689432731051e-05
+ },
+ "CRE24": {
+  "cached_or_new": -0.8017044573160311,
+  "de_best_feasible": -0.8005075541773826,
+  "de_minus_cached_in_s": 0.050196309450961984
+ }
+}

@@ -1,0 +1,658 @@
+{
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"CTS1\", \"target_err\": 0.2}|lam=1|pad=None": {
+  "gradients": "finite differences",
+  "n_sobol": 2048,
+  "n_starts": 3,
+  "seed": 20261202,
+  "sobol_best": 0.8072432288559113,
+  "u_opt": 2.3628158193368765,
+  "x_opt_native": [
+   0.0,
+   1.0,
+   0.9687501153090055,
+   0.06286669673511613,
+   1.0,
+   1.0,
+   0.5445981928021376,
+   0.9613791688957778,
+   0.9808372702755509,
+   0.03414991274993135,
+   1.0,
+   1.0,
+   0.26521912879281323,
+   0.10477058587681701,
+   0.41869285422904334,
+   0.06853227936290823,
+   1.0,
+   1.0,
+   0.5659984420192254,
+   0.35690089795544067
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE32\", \"target_err\": 0.2}|lam=0|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.034102512013959696,
+  "u_opt": -0.03398387348349877,
+  "x_opt_native": [
+   0.0,
+   0.0,
+   0.4529630713520899,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE32\", \"target_err\": 0.2}|lam=1|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.7066633664643014,
+  "u_opt": 0.706843521809024,
+  "x_opt_native": [
+   0.039632841342455885,
+   0.17872320576695305,
+   1.0,
+   0.008820512820387396
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE33\", \"target_err\": 0.2}|lam=0|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.0313762651663816,
+  "u_opt": -0.021852613529845577,
+  "x_opt_native": [
+   1.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE33\", \"target_err\": 0.2}|lam=1|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.003937452975604994,
+  "u_opt": -0.002937809716269911,
+  "x_opt_native": [
+   1.0,
+   0.13403840466258798,
+   1.0,
+   1.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE34\", \"target_err\": 0.2}|lam=0|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.024173633558060216,
+  "u_opt": 0.009622233078199424,
+  "x_opt_native": [
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE34\", \"target_err\": 0.2}|lam=1|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.4085600745040574,
+  "u_opt": 0.4567963038725151,
+  "x_opt_native": [
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=0|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.19153476555165902,
+  "u_opt": -0.18998667863774787,
+  "x_opt_native": [
+   0.3962957511343316,
+   0.9613849828556793,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=10": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.12446671220899586,
+  "u_opt": 0.13476746471375795,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   0.43860464057576143,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=12": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.12446671220899586,
+  "u_opt": 0.13476746471375795,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   0.43860464057576143,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=20": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.12446671220899586,
+  "u_opt": 0.13476746471375795,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   0.43860464057576143,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=50": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.12446671220899586,
+  "u_opt": 0.13476746471375795,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   0.43860464057576143,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.12446671220899586,
+  "u_opt": 0.13476746471375795,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   0.43860464057576143,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=20": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.19153476555165902,
+  "u_opt": -0.18998667863774787,
+  "x_opt_native": [
+   0.3962957511343316,
+   0.9613849828556793,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=50": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.19153476555165902,
+  "u_opt": -0.18998667863774787,
+  "x_opt_native": [
+   0.3962957511343316,
+   0.9613849828556793,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=7": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.19153476555165902,
+  "u_opt": -0.18998667863774787,
+  "x_opt_native": [
+   0.3962957511343316,
+   0.9613849828556793,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.19153476555165902,
+  "u_opt": -0.18998667863774787,
+  "x_opt_native": [
+   0.3962957511343316,
+   0.9613849828556793,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None|lift=10,0": {
+  "gradients": "autograd",
+  "lifted": true,
+  "n_starts": 25,
+  "seed": 20261202,
+  "u_native": -0.18998667863774787,
+  "u_opt": -0.18998667863774787,
+  "u_upper": -0.18998667863774787,
+  "x_opt_native": [
+   0.3962957511343316,
+   0.9613849828556793,
+   0.0,
+   0.0,
+   0.9613849828556793,
+   0.9613849828556793,
+   0.0,
+   0.3962957511343316,
+   0.0,
+   0.3962957511343316
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None|lift=20,0": {
+  "gradients": "autograd",
+  "lifted": true,
+  "n_starts": 25,
+  "seed": 20261202,
+  "u_native": -0.18998667863774787,
+  "u_opt": -0.18998667863774787,
+  "u_upper": -0.18998667863774787,
+  "x_opt_native": [
+   0.33256025244582427,
+   0.9834717917464199,
+   0.0,
+   0.0,
+   0.0,
+   0.4377670328613439,
+   0.0,
+   0.2954725119808873,
+   0.4066716593836856,
+   0.0,
+   0.9781871282547909,
+   0.958480901055054,
+   0.0,
+   0.0,
+   0.0,
+   0.8682722976407143,
+   0.44688421255118127,
+   0.9737736933060959,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=0|pad=None|lift=50,0": {
+  "gradients": "autograd",
+  "lifted": true,
+  "n_starts": 25,
+  "seed": 20261202,
+  "u_native": -0.18998667863774787,
+  "u_opt": -0.1899866786377479,
+  "u_upper": -0.18998667863774787,
+  "x_opt_native": [
+   0.3962957511343316,
+   0.9613849828556793,
+   0.0,
+   0.0,
+   0.0,
+   0.9613849828556793,
+   0.0,
+   0.3962957511343316,
+   0.3962957511343316,
+   0.0,
+   0.9613849828556793,
+   0.0,
+   0.9613849828556793,
+   0.0,
+   0.3962957511343316,
+   0.0,
+   0.3962957511343316,
+   0.3962957511343316,
+   0.0,
+   0.9613849828556793,
+   0.3962957511343316,
+   0.0,
+   0.0,
+   0.9613849828556793,
+   0.9613849828556793,
+   0.9613849828556793,
+   0.3962957511343316,
+   0.9613849828556793,
+   0.0,
+   0.3962957511343316,
+   0.0,
+   0.9613849828556793,
+   0.0,
+   0.3962957511343316,
+   0.0,
+   0.3962957511343316,
+   0.0,
+   0.3962957511343316,
+   0.0,
+   0.0,
+   0.0,
+   0.3962957511343316,
+   0.9613849828556793,
+   0.0,
+   0.0,
+   0.0,
+   0.9613849828556793,
+   0.0,
+   0.9613849828556793,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=20": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.12446671220899586,
+  "u_opt": 0.13476746471375795,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   0.43860464057576143,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=50": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.12446671220899586,
+  "u_opt": 0.13476746471375795,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   0.43860464057576143,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=7": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.12446671220899586,
+  "u_opt": 0.13476746471375795,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   0.43860464057576143,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 0.12446671220899586,
+  "u_opt": 0.13476746471375795,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   0.43860464057576143,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=10,0": {
+  "gradients": "autograd",
+  "lifted": true,
+  "n_starts": 25,
+  "seed": 20261202,
+  "u_native": 0.13476746471375795,
+  "u_opt": 0.22126643756892111,
+  "u_upper": 0.2875283471442544,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   0.8570649060753007,
+   0.8434201729017978,
+   0.0,
+   1.0,
+   0.0,
+   1.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=20,0": {
+  "gradients": "autograd",
+  "lifted": true,
+  "n_starts": 25,
+  "seed": 20261202,
+  "u_native": 0.13476746471375795,
+  "u_opt": 0.25874319874832974,
+  "u_upper": 0.2875283471442544,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.4517612924472811,
+   0.0,
+   0.680462270062072,
+   0.5017389182169445,
+   0.0,
+   0.9154817454660403,
+   0.8984439658205987,
+   0.0,
+   0.0,
+   0.0,
+   0.9571988689849137,
+   0.43710782655657515,
+   0.9116659398644278,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.3}|lam=1|pad=None|lift=50,0": {
+  "gradients": "autograd",
+  "lifted": true,
+  "n_starts": 25,
+  "seed": 20261202,
+  "u_native": 0.13476746471375795,
+  "u_opt": 0.2746935435706007,
+  "u_upper": 0.2875283471442544,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.9334364422613338,
+   0.0,
+   0.7236506407997654,
+   0.7762660401287267,
+   0.0,
+   0.9700190839410061,
+   0.0,
+   0.9595506775877762,
+   0.0,
+   0.422732432336991,
+   0.0,
+   0.33138059583761215,
+   0.21237887838940644,
+   0.0,
+   0.9533594480885628,
+   0.2869128155375225,
+   0.0,
+   0.0,
+   0.9226546214950069,
+   0.9333019869877067,
+   0.9400826526634215,
+   0.6499152809860762,
+   0.9282486309305904,
+   0.0,
+   0.47100812647017215,
+   0.0,
+   0.9495806968222391,
+   0.0,
+   0.4134974349039316,
+   0.0,
+   0.460026155424551,
+   0.0,
+   0.5583695165033903,
+   0.0,
+   0.0,
+   0.0,
+   0.44042622888950433,
+   0.9584887354273365,
+   0.0,
+   0.0,
+   0.0,
+   0.9293091598189281,
+   0.0,
+   0.9502715734832482,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.2}|lam=0|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.182394639262971,
+  "u_opt": -0.16585614036313603,
+  "x_opt_native": [
+   0.0,
+   0.5332737841958085,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE41\", \"target_err\": 0.2}|lam=1|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.05251219851244923,
+  "u_opt": -0.03627564599901603,
+  "x_opt_native": [
+   0.0,
+   0.8619248035914704,
+   0.0,
+   1.0,
+   0.9360823783130391,
+   1.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"priority\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=2|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 4.375033922820039,
+  "u_opt": 4.672674483422394,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   1.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"target_then_min\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=0.5|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": 1.824588650086666,
+  "u_opt": 1.86145359647869,
+  "x_opt_native": [
+   1.0,
+   1.0,
+   0.23100934718110339,
+   0.0
+  ]
+ },
+ "{\"a\": \"none\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.19153476555165902,
+  "u_opt": -0.18998667863774787,
+  "x_opt_native": [
+   0.3962957511343316,
+   0.9613849828556793,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"synthetic\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=10": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.1702286965182348,
+  "u_opt": -0.16219986165523276,
+  "x_opt_native": [
+   0.5057243257366537,
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"synthetic\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=50": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.1702286965182348,
+  "u_opt": -0.16219986165523276,
+  "x_opt_native": [
+   0.5057243257366537,
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ "{\"a\": \"synthetic\", \"a_K\": 2, \"a_coords\": [0, 1], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"RE37\", \"target_err\": 0.2}|lam=1|pad=None": {
+  "gradients": "autograd",
+  "n_sobol": 65536,
+  "n_starts": 24,
+  "seed": 20261202,
+  "sobol_best": -0.1702286965182348,
+  "u_opt": -0.16219986165523276,
+  "x_opt_native": [
+   0.5057243257366537,
+   1.0,
+   0.0,
+   0.0
+  ]
+ }
+}

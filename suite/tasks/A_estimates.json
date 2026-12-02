@@ -1,0 +1,28 @@
+[
+ {
+  "file": "/global/u2/i/istewart/prefBO/suite/tasks/A1_breadth_core.tasks",
+  "runs": 3360,
+  "core_hours": 36.91597222222222,
+  "longest_run_min": 1.2566666666666668,
+  "node_wall_min": 26.973792989417987,
+  "per_method": {
+   "pbo_eubo": 480,
+   "oracle": 480,
+   "ours_v2_beta1": 480,
+   "sim_design_composite_v2_beta1": 480,
+   "ours_v2_beta1_exacth": 480,
+   "sim_design_composite_v2_beta1_exacth": 480,
+   "pbo_v2_beta1": 480
+  }
+ },
+ {
+  "file": "/global/u2/i/istewart/prefBO/suite/tasks/A2_breadth_bope.tasks",
+  "runs": 480,
+  "core_hours": 66.45833333333333,
+  "longest_run_min": 9.375,
+  "node_wall_min": 44.55853174603174,
+  "per_method": {
+   "bope": 480
+  }
+ }
+]

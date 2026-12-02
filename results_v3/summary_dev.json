@@ -1,0 +1,387 @@
+{
+ "CRE23, a = bump[0, 1, 2, 3], \u03bb = 1, human = penalised, budget 60, scored at 60": {
+  "task": {
+   "problem": "CRE23",
+   "g": "chebyshev",
+   "g_params": {},
+   "a": "bump",
+   "held_back": null,
+   "a_coords": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "a_K": 2,
+   "lam": 1.0,
+   "pad_d": null,
+   "sim_noise": 0.0,
+   "target_err": 0.3,
+   "lift_d": null,
+   "lift_seed": 0,
+   "constrained": true,
+   "human": "penalised",
+   "pen_margin": 5.0,
+   "tie_nu": 0.0,
+   "flip_prob": 0.0
+  },
+  "s": 0.01540495075379468,
+  "refs": {
+   "best_corner_exact": true,
+   "best_corner_regret": 0.33689136035583206,
+   "best_feasible_corner_regret": 0.33689136035583206,
+   "bope_floor": 0.3276825631261487,
+   "constraint_gain": 5.99119748923016e-07,
+   "feasible_fraction": 0.6427764892578125,
+   "max_infeasible_Uc_gap": 0.0846781006299911,
+   "n_feasible_corners": 12,
+   "pen_delta": 0.07702535288872232,
+   "random_120": 0.023706597750455638,
+   "random_feasible_60": 0.02677680824456491,
+   "s": 0.01540495075379468,
+   "sd_latent": 5.961752737244516,
+   "sd_latent_Uc": 7.487418924913663
+  },
+  "feasible_fraction": 0.6429023742675781,
+  "methods": {
+   "ours_v2_beta1": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "regret_s": [
+     0.3765498413934409,
+     0.08372008882839214,
+     0.41094014150013225
+    ],
+    "infeasible_final": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "infeasible_all": 0.0,
+    "feasible_regret_s": [
+     0.3765498413934409,
+     0.08372008882839214,
+     0.41094014150013225
+    ],
+    "share_infeasible_design_duels": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share_infeasible_comparisons": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n_sims": 40.0
+   },
+   "sim_design_composite_v2_beta1": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "regret_s": [
+     0.041113768540157615,
+     0.7345835634633392,
+     0.5923351131449245
+    ],
+    "infeasible_final": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "infeasible_all": 0.0,
+    "feasible_regret_s": [
+     0.041113768540157615,
+     0.7345835634633392,
+     0.5923351131449245
+    ],
+    "share_infeasible_design_duels": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share_infeasible_comparisons": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n_sims": 31.0
+   },
+   "ours_v2_beta1_noverify": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "regret_s": [
+     0.1064810350403186,
+     0.2477248029204664,
+     1.3788093461690498
+    ],
+    "infeasible_final": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "infeasible_all": 0.0,
+    "feasible_regret_s": [
+     0.1064810350403186,
+     0.2477248029204664,
+     1.3788093461690498
+    ],
+    "share_infeasible_design_duels": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share_infeasible_comparisons": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n_sims": 15.333333333333334
+   },
+   "ours_v2_beta1_nocon": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "regret_s": [
+     1.921060511643614,
+     0.7826897541071776,
+     0.28188217040067604
+    ],
+    "infeasible_final": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "infeasible_all": 0.0,
+    "feasible_regret_s": [
+     1.921060511643614,
+     0.7826897541071776,
+     0.28188217040067604
+    ],
+    "share_infeasible_design_duels": [
+     0.3898305084745763,
+     0.3559322033898305,
+     0.22033898305084745
+    ],
+    "share_infeasible_comparisons": [
+     0.4,
+     0.36666666666666664,
+     0.21666666666666667
+    ],
+    "n_sims": 14.333333333333334
+   },
+   "pbo_v2_beta1": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "regret_s": [
+     1.5743210331543458,
+     0.9626556956443114,
+     0.6580111497695657
+    ],
+    "infeasible_final": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "infeasible_all": 0.08333333333333333,
+    "feasible_regret_s": [
+     1.5743210331543458,
+     0.9626556956443114,
+     0.6580111497695657
+    ],
+    "share_infeasible_design_duels": [
+     0.4,
+     0.3,
+     0.38333333333333336
+    ],
+    "share_infeasible_comparisons": [
+     0.4,
+     0.3,
+     0.38333333333333336
+    ],
+    "n_sims": 0.0
+   },
+   "pbo_eubo": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "regret_s": [
+     0.8478129972701419,
+     0.16359268676176214,
+     2.4134879709584407
+    ],
+    "infeasible_final": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "infeasible_all": 0.05555555555555555,
+    "feasible_regret_s": [
+     0.8478129972701419,
+     0.16359268676176214,
+     2.4134879709584407
+    ],
+    "share_infeasible_design_duels": [
+     0.16666666666666666,
+     0.23333333333333334,
+     0.31666666666666665
+    ],
+    "share_infeasible_comparisons": [
+     0.16666666666666666,
+     0.23333333333333334,
+     0.31666666666666665
+    ],
+    "n_sims": 0.0
+   },
+   "pbo_v2_beta1_feasoracle": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "regret_s": [
+     0.9587867398559788,
+     0.16953955530996204,
+     0.06008941145825605
+    ],
+    "infeasible_final": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "infeasible_all": 0.0,
+    "feasible_regret_s": [
+     0.9587867398559788,
+     0.16953955530996204,
+     0.06008941145825605
+    ],
+    "share_infeasible_design_duels": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share_infeasible_comparisons": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n_sims": 0.0
+   },
+   "oracle": {
+    "seeds": [
+     0
+    ],
+    "regret_s": [
+     0.011634898254682243
+    ],
+    "infeasible_final": [
+     0.0
+    ],
+    "infeasible_all": 0.0,
+    "feasible_regret_s": [
+     0.011634898254682243
+    ],
+    "share_infeasible_design_duels": [],
+    "share_infeasible_comparisons": [],
+    "n_sims": 70.0
+   }
+  },
+  "pairs": {
+   "ours_v2_beta1 - pbo_v2_beta1": {
+    "mean": -0.7745926022820858,
+    "se": 0.27935837596716756,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_better": 3
+   },
+   "ours_v2_beta1 - pbo_eubo": {
+    "mean": -0.8512278610894598,
+    "se": 0.5866429619411999,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_better": 3
+   },
+   "ours_v2_beta1 - sim_design_composite_v2_beta1": {
+    "mean": -0.1656074578088187,
+    "se": 0.2848295592915834,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_better": 2
+   },
+   "ours_v2_beta1 - pbo_v2_beta1_feasoracle": {
+    "mean": -0.10573521163407724,
+    "se": 0.2695431989469917,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_better": 2
+   },
+   "pbo_v2_beta1_feasoracle - pbo_v2_beta1": {
+    "mean": -0.6688573906480086,
+    "se": 0.06233706275430518,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_better": 3
+   },
+   "sim_design_composite_v2_beta1 - pbo_v2_beta1": {
+    "mean": -0.6089851444732671,
+    "se": 0.46448287319746584,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_better": 3
+   },
+   "ours_v2_beta1 - ours_v2_beta1_noverify": {
+    "mean": -0.2872683708026232,
+    "se": 0.3626375953035129,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_better": 2
+   },
+   "ours_v2_beta1 - ours_v2_beta1_nocon": {
+    "mean": -0.7048074548098343,
+    "se": 0.4831264703874711,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_better": 2
+   }
+  }
+ }
+}

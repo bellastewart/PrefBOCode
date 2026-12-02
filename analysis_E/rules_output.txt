@@ -1,0 +1,283 @@
+=== E1 decision rule: 'on both E1 tasks, ours − PBO v2 < 0 with |mean| ≥ 2 SE at λ=0 or λ=1, and ours − BOPE < 0 at λ=1' ===
+  ours_v2_beta1 - pbo_v2_beta1                     RE33 bump[0,1,2,3] lam=0 native err=0.3    +0.0017±0.0010 (+0.06±0.04 s) t=+1.65 p=0.1155 wilc p=0.0929 [3/5/12] n=20
+  ours_v2_beta1 - pbo_v2_beta1                     RE33 bump[0,1,2,3] lam=1 native err=0.3    -0.0056±0.0058 (-0.21±0.21 s) t=-0.96 p=0.3496 wilc p=0.4091 [13/7/0] n=20
+  ours_v2_beta1 - pbo_v2_beta1                     RE37 bump[0,1,2,3] lam=0 native err=0.3    -0.0039±0.0018 (-0.24±0.11 s) t=-2.13 p=0.0468 wilc p=0.0484 [14/6/0] n=20
+  ours_v2_beta1 - pbo_v2_beta1                     RE37 bump[0,1,2,3] lam=1 native err=0.3    -0.0016±0.0015 (-0.10±0.09 s) t=-1.08 p=0.2949 wilc p=0.4524 [10/10/0] n=20
+  ours_v2_beta1 - bope                             RE33 bump[0,1,2,3] lam=0 native err=0.3    +0.0017±0.0014 (+0.06±0.05 s) t=+1.18 p=0.2525 wilc p=0.2489 [1/5/14] n=20
+  ours_v2_beta1 - bope                             RE33 bump[0,1,2,3] lam=1 native err=0.3    -0.3025±0.0050 (-11.22±0.18 s) t=-60.94 p=0.0000 wilc p=0.0000 [20/0/0] n=20
+  ours_v2_beta1 - bope                             RE37 bump[0,1,2,3] lam=0 native err=0.3    +0.0018±0.0007 (+0.11±0.05 s) t=+2.47 p=0.0232 wilc p=0.0973 [9/11/0] n=20
+  ours_v2_beta1 - bope                             RE37 bump[0,1,2,3] lam=1 native err=0.3    -0.1451±0.0015 (-8.82±0.09 s) t=-98.28 p=0.0000 wilc p=0.0000 [20/0/0] n=20
+  ours_v2_beta1 - pbo_eubo                         RE33 bump[0,1,2,3] lam=0 native err=0.3    -0.0009±0.0021 (-0.03±0.08 s) t=-0.42 p=0.6762 wilc p=0.7671 [5/4/11] n=20
+  ours_v2_beta1 - pbo_eubo                         RE33 bump[0,1,2,3] lam=1 native err=0.3    -0.0187±0.0070 (-0.69±0.26 s) t=-2.66 p=0.0153 wilc p=0.0121 [15/5/0] n=20
+  ours_v2_beta1 - pbo_eubo                         RE37 bump[0,1,2,3] lam=0 native err=0.3    -0.0038±0.0019 (-0.23±0.12 s) t=-1.93 p=0.0682 wilc p=0.1054 [13/7/0] n=20
+  ours_v2_beta1 - pbo_eubo                         RE37 bump[0,1,2,3] lam=1 native err=0.3    -0.0120±0.0043 (-0.73±0.26 s) t=-2.77 p=0.0123 wilc p=0.0014 [15/5/0] n=20
+  ours_v2_beta1 - sim_design_composite_v2_beta1    RE33 bump[0,1,2,3] lam=0 native err=0.3    +0.0018±0.0012 (+0.07±0.04 s) t=+1.54 p=0.1393 wilc p=0.1282 [2/5/13] n=20
+  ours_v2_beta1 - sim_design_composite_v2_beta1    RE33 bump[0,1,2,3] lam=1 native err=0.3    +0.0024±0.0037 (+0.09±0.14 s) t=+0.66 p=0.5152 wilc p=0.8313 [9/8/3] n=20
+  ours_v2_beta1 - sim_design_composite_v2_beta1    RE37 bump[0,1,2,3] lam=0 native err=0.3    -0.0004±0.0013 (-0.02±0.08 s) t=-0.29 p=0.7764 wilc p=0.7226 [8/9/3] n=20
+  ours_v2_beta1 - sim_design_composite_v2_beta1    RE37 bump[0,1,2,3] lam=1 native err=0.3    -0.0027±0.0023 (-0.16±0.14 s) t=-1.16 p=0.2596 wilc p=0.6051 [8/8/4] n=20
+  RE37: literal PASS=True | two-chance Bonferroni p=0.094 (pass at 0.05: False) | screening-corrected (λ=1 only) PASS=False (t=-1.08, p=0.295)
+  RE33: literal PASS=False | two-chance Bonferroni p=0.699 (pass at 0.05: False) | screening-corrected (λ=1 only) PASS=False (t=-0.96, p=0.350)
+
+=== E2 decision rule: 'ours − PBO v2 negative by ≥ 2 SE at some (d, N_S) AND exact-h better than PBO v2' (regret at 60) ===
+  chances (task × d × N_S): 16
+  RE33 bump[0,1,2,3] lam=1 lift10 err=0.3    NS_init=  -1 -0.0123±0.0131 (-0.46±0.48 s) t=-0.94 p=0.3723 wilc p=0.4316 [6/4/0] n=10 | Holm-16 p=1.0000 Bonf-16 p=1.0000
+  RE33 bump[0,1,2,3] lam=1 lift10 err=0.3    NS_init= 100 -0.0128±0.0135 (-0.47±0.50 s) t=-0.95 p=0.3677 wilc p=0.3223 [6/4/0] n=10 | Holm-16 p=1.0000 Bonf-16 p=1.0000
+  RE33 bump[0,1,2,3] lam=1 lift10 err=0.3    NS_init= 300 -0.0131±0.0153 (-0.49±0.57 s) t=-0.86 p=0.4131 wilc p=0.4316 [5/5/0] n=10 | Holm-16 p=1.0000 Bonf-16 p=1.0000
+  RE33 bump[0,1,2,3] lam=1 lift20 err=0.3    NS_init=  -1 -0.0242±0.0143 (-0.90±0.53 s) t=-1.70 p=0.1240 wilc p=0.1309 [7/3/0] n=10 | Holm-16 p=1.0000 Bonf-16 p=1.0000
+  RE33 bump[0,1,2,3] lam=1 lift20 err=0.3    NS_init= 200 -0.0617±0.0091 (-2.29±0.34 s) t=-6.81 p=0.0001 wilc p=0.0020 [10/0/0] n=10 | Holm-16 p=0.0012 Bonf-16 p=0.0013
+  RE33 bump[0,1,2,3] lam=1 lift20 err=0.3    NS_init= 600 -0.0332±0.0185 (-1.23±0.69 s) t=-1.79 p=0.1069 wilc p=0.0840 [9/1/0] n=10 | Holm-16 p=1.0000 Bonf-16 p=1.0000
+  RE33 bump[0,1,2,3] lam=1 lift50 err=0.3    NS_init=  -1 -0.0413±0.0057 (-1.53±0.21 s) t=-7.22 p=0.0000 wilc p=0.0020 [10/0/0] n=10 | Holm-16 p=0.0008 Bonf-16 p=0.0008
+  RE33 bump[0,1,2,3] lam=1 lift50 err=0.3    NS_init= 500 -0.0468±0.0124 (-1.74±0.46 s) t=-3.79 p=0.0043 wilc p=0.0098 [8/2/0] n=10 | Holm-16 p=0.0602 Bonf-16 p=0.0688
+  RE37 bump[0,1,2,3] lam=1 lift10 err=0.3    NS_init=  -1 -0.0032±0.0081 (-0.20±0.49 s) t=-0.40 p=0.6973 wilc p=0.5566 [5/5/0] n=10 | Holm-16 p=1.0000 Bonf-16 p=1.0000
+  RE37 bump[0,1,2,3] lam=1 lift10 err=0.3    NS_init= 100 -0.0087±0.0056 (-0.53±0.34 s) t=-1.56 p=0.1533 wilc p=0.0645 [8/2/0] n=10 | Holm-16 p=1.0000 Bonf-16 p=1.0000
+  RE37 bump[0,1,2,3] lam=1 lift10 err=0.3    NS_init= 300 -0.0040±0.0068 (-0.24±0.41 s) t=-0.59 p=0.5725 wilc p=0.7695 [6/4/0] n=10 | Holm-16 p=1.0000 Bonf-16 p=1.0000
+  RE37 bump[0,1,2,3] lam=1 lift20 err=0.3    NS_init=  -1 -0.0183±0.0103 (-1.11±0.63 s) t=-1.78 p=0.1083 wilc p=0.1309 [8/2/0] n=10 | Holm-16 p=1.0000 Bonf-16 p=1.0000
+  RE37 bump[0,1,2,3] lam=1 lift20 err=0.3    NS_init= 200 -0.0250±0.0098 (-1.52±0.60 s) t=-2.54 p=0.0315 wilc p=0.0371 [8/2/0] n=10 | Holm-16 p=0.3781 Bonf-16 p=0.5041
+  RE37 bump[0,1,2,3] lam=1 lift20 err=0.3    NS_init= 600 -0.0250±0.0126 (-1.52±0.76 s) t=-1.99 p=0.0782 wilc p=0.1055 [7/3/0] n=10 | Holm-16 p=0.8603 Bonf-16 p=1.0000
+  RE37 bump[0,1,2,3] lam=1 lift50 err=0.3    NS_init=  -1 -0.0130±0.0137 (-0.79±0.83 s) t=-0.95 p=0.3654 wilc p=0.5566 [5/5/0] n=10 | Holm-16 p=1.0000 Bonf-16 p=1.0000
+  RE37 bump[0,1,2,3] lam=1 lift50 err=0.3    NS_init= 500 -0.0222±0.0082 (-1.35±0.50 s) t=-2.71 p=0.0241 wilc p=0.0371 [8/2/0] n=10 | Holm-16 p=0.3138 Bonf-16 p=0.3862
+  exact-h − PBO v2:
+  RE33 bump[0,1,2,3] lam=1 lift10 err=0.3    -0.0154±0.0198 (-0.57±0.73 s) t=-0.78 p=0.4561 wilc p=0.4316 [6/4/0] n=10 | Holm-6 p=0.9123
+  RE33 bump[0,1,2,3] lam=1 lift20 err=0.3    -0.0548±0.0103 (-2.03±0.38 s) t=-5.31 p=0.0005 wilc p=0.0020 [10/0/0] n=10 | Holm-6 p=0.0028
+  RE33 bump[0,1,2,3] lam=1 lift50 err=0.3    -0.0455±0.0085 (-1.69±0.32 s) t=-5.35 p=0.0005 wilc p=0.0020 [10/0/0] n=10 | Holm-6 p=0.0028
+  RE37 bump[0,1,2,3] lam=1 lift10 err=0.3    -0.0032±0.0070 (-0.19±0.43 s) t=-0.46 p=0.6582 wilc p=0.3223 [6/4/0] n=10 | Holm-6 p=0.9123
+  RE37 bump[0,1,2,3] lam=1 lift20 err=0.3    -0.0219±0.0100 (-1.33±0.61 s) t=-2.18 p=0.0572 wilc p=0.0488 [7/3/0] n=10 | Holm-6 p=0.2288
+  RE37 bump[0,1,2,3] lam=1 lift50 err=0.3    -0.0168±0.0085 (-1.02±0.52 s) t=-1.97 p=0.0801 wilc p=0.1309 [7/3/0] n=10 | Holm-6 p=0.2404
+  RE37: literal: cells with ours−PBO ≤ −2 SE: 2/8; exact-h mean better in 3/3 d, by ≥2 SE in 1/3 | after Holm over 16: cells with p<0.05: 0; exact-h Holm-6 p<0.05: 0
+  RE33: literal: cells with ours−PBO ≤ −2 SE: 3/8; exact-h mean better in 3/3 d, by ≥2 SE in 2/3 | after Holm over 16: cells with p<0.05: 2; exact-h Holm-6 p<0.05: 2
+
+  more simulation: ours[NS] − ours[default] and exact-h − ours at 60 comparisons
+  ours_v2_beta1_exacth - ours_v2_beta1                 RE33 bump[0,1,2,3] lam=1 lift10 err=0.3    -0.0031±0.0168 (-0.12±0.62 s) t=-0.19 p=0.8571 wilc p=0.6953 [7/3/0] n=10
+  ours_v2_beta1[NS=100] - ours_v2_beta1[default]       RE33 bump[0,1,2,3] lam=1 lift10 err=0.3    -0.0005±0.0136 (-0.02±0.50 s) t=-0.04 p=0.9713 wilc p=1.0000 [5/5/0] n=10
+  ours_v2_beta1[NS=300] - ours_v2_beta1[default]       RE33 bump[0,1,2,3] lam=1 lift10 err=0.3    -0.0009±0.0127 (-0.03±0.47 s) t=-0.07 p=0.9474 wilc p=1.0000 [5/5/0] n=10
+  ours_v2_beta1_exacth - ours_v2_beta1                 RE33 bump[0,1,2,3] lam=1 lift20 err=0.3    -0.0306±0.0156 (-1.13±0.58 s) t=-1.97 p=0.0809 wilc p=0.1602 [6/4/0] n=10
+  ours_v2_beta1[NS=200] - ours_v2_beta1[default]       RE33 bump[0,1,2,3] lam=1 lift20 err=0.3    -0.0375±0.0134 (-1.39±0.50 s) t=-2.79 p=0.0210 wilc p=0.0195 [9/1/0] n=10
+  ours_v2_beta1[NS=600] - ours_v2_beta1[default]       RE33 bump[0,1,2,3] lam=1 lift20 err=0.3    -0.0090±0.0249 (-0.33±0.92 s) t=-0.36 p=0.7265 wilc p=0.5566 [7/3/0] n=10
+  ours_v2_beta1_exacth - ours_v2_beta1                 RE33 bump[0,1,2,3] lam=1 lift50 err=0.3    -0.0042±0.0092 (-0.16±0.34 s) t=-0.46 p=0.6583 wilc p=0.7695 [6/4/0] n=10
+  ours_v2_beta1[NS=500] - ours_v2_beta1[default]       RE33 bump[0,1,2,3] lam=1 lift50 err=0.3    -0.0056±0.0093 (-0.21±0.35 s) t=-0.60 p=0.5644 wilc p=0.3750 [8/2/0] n=10
+  ours_v2_beta1_exacth - ours_v2_beta1                 RE37 bump[0,1,2,3] lam=1 lift10 err=0.3    +0.0000±0.0079 (+0.00±0.48 s) t=+0.00 p=0.9970 wilc p=0.9219 [5/5/0] n=10
+  ours_v2_beta1[NS=100] - ours_v2_beta1[default]       RE37 bump[0,1,2,3] lam=1 lift10 err=0.3    -0.0055±0.0059 (-0.33±0.36 s) t=-0.93 p=0.3771 wilc p=0.3750 [6/4/0] n=10
+  ours_v2_beta1[NS=300] - ours_v2_beta1[default]       RE37 bump[0,1,2,3] lam=1 lift10 err=0.3    -0.0007±0.0067 (-0.04±0.41 s) t=-0.11 p=0.9164 wilc p=0.6250 [4/6/0] n=10
+  ours_v2_beta1_exacth - ours_v2_beta1                 RE37 bump[0,1,2,3] lam=1 lift20 err=0.3    -0.0035±0.0078 (-0.21±0.48 s) t=-0.45 p=0.6631 wilc p=0.3750 [7/3/0] n=10
+  ours_v2_beta1[NS=200] - ours_v2_beta1[default]       RE37 bump[0,1,2,3] lam=1 lift20 err=0.3    -0.0067±0.0071 (-0.41±0.43 s) t=-0.94 p=0.3724 wilc p=0.4316 [7/3/0] n=10
+  ours_v2_beta1[NS=600] - ours_v2_beta1[default]       RE37 bump[0,1,2,3] lam=1 lift20 err=0.3    -0.0067±0.0086 (-0.40±0.53 s) t=-0.77 p=0.4609 wilc p=0.4316 [6/4/0] n=10
+  ours_v2_beta1_exacth - ours_v2_beta1                 RE37 bump[0,1,2,3] lam=1 lift50 err=0.3    -0.0037±0.0132 (-0.23±0.80 s) t=-0.28 p=0.7833 wilc p=0.6953 [6/4/0] n=10
+  ours_v2_beta1[NS=500] - ours_v2_beta1[default]       RE37 bump[0,1,2,3] lam=1 lift50 err=0.3    -0.0091±0.0109 (-0.56±0.66 s) t=-0.84 p=0.4235 wilc p=0.4922 [5/5/0] n=10
+  sign of the mean over these 16 cells: negative in 15; |t|≥2 in 1; smallest p=0.0210 -> Holm p=0.336; mean of means -0.35 s
+
+=== E5 pre-registered predictions (0.1.10) ===
+P1a: regret (in s) by d — PBO grows? ours flat (within 2 SE of its d=4 value; Welch on the two cells, different tasks)?
+  d_a=1 (bump[1], λ=2)         @ 60: ours 0.20±0.09 → 0.96±0.28 → 1.89±0.29 → 3.63±0.29 | PBO v2 0.09±0.04 → 1.06±0.28 → 2.74±0.41 → 4.69±0.20 | PBO-EUBO 1.05 → 1.96 → 3.43 → 5.13 | ours vs its d=4 value, z at d=10/20/50: +2.6/+5.6/+11.4
+  d_a=1 (bump[1], λ=2)         @150: ours 0.19±0.10 → 0.49±0.13 → 1.10±0.24 → 3.15±0.31 | PBO v2 0.06±0.02 → 0.46±0.07 → 1.65±0.23 → 4.02±0.25 | PBO-EUBO 0.77 → 1.44 → 3.10 → 4.51 | ours vs its d=4 value, z at d=10/20/50: +1.9/+3.5/+9.1
+  d_a=2 (bump[0,1], λ=2)       @ 60: ours 0.17±0.03 → 0.85±0.18 → 2.59±0.52 → 3.41±0.36 | PBO v2 0.20±0.04 → 1.26±0.33 → 2.93±0.41 → 4.82±0.22 | PBO-EUBO 0.98 → 2.00 → 3.80 → 5.48 | ours vs its d=4 value, z at d=10/20/50: +3.6/+4.6/+9.1
+  d_a=2 (bump[0,1], λ=2)       @150: ours 0.13±0.03 → 0.53±0.06 → 1.76±0.33 → 3.14±0.38 | PBO v2 0.14±0.03 → 0.67±0.14 → 1.79±0.40 → 3.65±0.29 | PBO-EUBO 1.01 → 1.53 → 2.22 → 4.82 | ours vs its d=4 value, z at d=10/20/50: +5.6/+5.0/+8.0
+  d_a=4 (λ=2)                  @ 60: ours 0.38±0.11 → 1.25±0.38 → 2.66±0.37 → 5.60±0.62 | PBO v2 0.24±0.10 → 1.29±0.26 → 3.82±0.29 → 6.12±0.17 | PBO-EUBO 0.84 → 2.97 → 5.20 → 7.44 | ours vs its d=4 value, z at d=10/20/50: +2.2/+5.9/+8.2
+  d_a=4 (λ=2)                  @150: ours 0.20±0.07 → 0.72±0.15 → 1.44±0.22 → 3.50±0.40 | PBO v2 0.12±0.02 → 0.73±0.26 → 2.44±0.34 → 4.93±0.20 | PBO-EUBO 0.80 → 1.02 → 2.95 → 5.13 | ours vs its d=4 value, z at d=10/20/50: +3.1/+5.4/+8.2
+  d_a=4 (λ=1)                  @ 60: ours 0.19±0.04 → 1.01±0.10 → 2.13±0.31 → 4.83±0.39 | PBO v2 0.23±0.10 → 1.72±0.45 → 3.96±0.43 → 5.60±0.32 | PBO-EUBO 0.50 → 2.40 → 3.79 → 5.88 | ours vs its d=4 value, z at d=10/20/50: +7.5/+6.3/+11.8
+  d_a=4 (λ=1)                  @150: ours 0.16±0.03 → 0.69±0.08 → 1.48±0.27 → 2.93±0.36 | PBO v2 0.17±0.10 → 0.89±0.16 → 1.37±0.28 → 4.47±0.32 | PBO-EUBO 0.29 → 1.40 → 3.07 → 4.54 | ours vs its d=4 value, z at d=10/20/50: +6.1/+4.8/+7.7
+  held-back (fails screening)  @ 60: ours 0.07±0.03 → 0.59±0.14 → 1.50±0.20 → 6.70±1.09 | PBO v2 0.23±0.15 → 1.66±0.72 → 3.48±0.67 → 7.12±0.87 | PBO-EUBO 0.80 → 2.53 → 3.54 → 8.54 | ours vs its d=4 value, z at d=10/20/50: +3.6/+7.0/+6.1
+  held-back (fails screening)  @150: ours 0.06±0.03 → 0.47±0.10 → 1.33±0.31 → 2.68±0.32 | PBO v2 0.17±0.15 → 0.49±0.14 → 1.48±0.47 → 4.40±0.63 | PBO-EUBO 0.62 → 1.65 → 3.01 → 6.87 | ours vs its d=4 value, z at d=10/20/50: +4.0/+4.1/+8.1
+P1b + failure criterion: ours − PBO v2 (s units) at d=20, 50; exact-h − PBO v2
+  d_a=1 (bump[1], λ=2)         d=10: ours−PBO @60 -0.10±0.27 (t=-0.4, p=0.714, 5/5) @150 +0.03±0.12 (t=+0.3, p=0.800, 4/6) || exact-h−PBO @60 -0.62±0.27 (t=-2.3) @150 -0.10±0.12 (t=-0.8) || exact-h−ours @60 -0.52±0.34 @150 -0.13±0.16
+  d_a=1 (bump[1], λ=2)         d=20: ours−PBO @60 -0.86±0.57 (t=-1.5, p=0.168, 6/4) @150 -0.55±0.32 (t=-1.7, p=0.116, 9/1) || exact-h−PBO @60 -1.29±0.44 (t=-2.9) @150 -0.30±0.39 (t=-0.8) || exact-h−ours @60 -0.43±0.53 @150 +0.25±0.46
+  d_a=1 (bump[1], λ=2)         d=50: ours−PBO @60 -1.06±0.30 (t=-3.5, p=0.007, 9/1) @150 -0.86±0.30 (t=-2.8, p=0.020, 9/1) || exact-h−PBO @60 -0.99±0.32 (t=-3.1) @150 -0.82±0.48 (t=-1.7) || exact-h−ours @60 +0.07±0.29 @150 +0.05±0.38
+  d_a=2 (bump[0,1], λ=2)       d=10: ours−PBO @60 -0.41±0.34 (t=-1.2, p=0.255, 6/4) @150 -0.14±0.17 (t=-0.8, p=0.432, 4/6) || exact-h−PBO @60 -0.53±0.37 (t=-1.4) @150 -0.17±0.13 (t=-1.3) || exact-h−ours @60 -0.12±0.27 @150 -0.03±0.14
+  d_a=2 (bump[0,1], λ=2)       d=20: ours−PBO @60 -0.34±0.71 (t=-0.5, p=0.644, 4/6) @150 -0.02±0.54 (t=-0.0, p=0.964, 4/6) || exact-h−PBO @60 -1.17±0.62 (t=-1.9) @150 -0.14±0.60 (t=-0.2) || exact-h−ours @60 -0.83±0.54 @150 -0.11±0.28
+  d_a=2 (bump[0,1], λ=2)       d=50: ours−PBO @60 -1.41±0.42 (t=-3.3, p=0.009, 9/1) @150 -0.50±0.55 (t=-0.9, p=0.388, 6/4) || exact-h−PBO @60 -1.45±0.53 (t=-2.7) @150 -1.20±0.48 (t=-2.5) || exact-h−ours @60 -0.04±0.43 @150 -0.70±0.43
+  d_a=4 (λ=2)                  d=10: ours−PBO @60 -0.04±0.37 (t=-0.1, p=0.917, 5/5) @150 -0.02±0.22 (t=-0.1, p=0.943, 6/4) || exact-h−PBO @60 -0.45±0.26 (t=-1.7) @150 -0.31±0.27 (t=-1.2) || exact-h−ours @60 -0.41±0.48 @150 -0.30±0.19
+  d_a=4 (λ=2)                  d=20: ours−PBO @60 -1.16±0.26 (t=-4.4, p=0.002, 9/1) @150 -1.00±0.39 (t=-2.6, p=0.030, 8/2) || exact-h−PBO @60 -0.76±0.69 (t=-1.1) @150 -0.47±0.36 (t=-1.3) || exact-h−ours @60 +0.40±0.77 @150 +0.53±0.35
+  d_a=4 (λ=2)                  d=50: ours−PBO @60 -0.53±0.59 (t=-0.9, p=0.393, 7/3) @150 -1.43±0.53 (t=-2.7, p=0.025, 7/3) || exact-h−PBO @60 -1.35±0.55 (t=-2.5) @150 -1.99±0.29 (t=-6.7) || exact-h−ours @60 -0.82±0.82 @150 -0.56±0.62
+  d_a=4 (λ=1)                  d=10: ours−PBO @60 -0.71±0.48 (t=-1.5, p=0.174, 5/5) @150 -0.20±0.20 (t=-1.0, p=0.340, 5/5) || exact-h−PBO @60 -0.50±0.33 (t=-1.5) @150 -0.40±0.19 (t=-2.1) || exact-h−ours @60 +0.21±0.23 @150 -0.20±0.08
+  d_a=4 (λ=1)                  d=20: ours−PBO @60 -1.82±0.54 (t=-3.4, p=0.008, 9/1) @150 +0.11±0.39 (t=+0.3, p=0.793, 5/5) || exact-h−PBO @60 -1.39±0.48 (t=-2.9) @150 +0.16±0.47 (t=+0.3) || exact-h−ours @60 +0.43±0.39 @150 +0.05±0.51
+  d_a=4 (λ=1)                  d=50: ours−PBO @60 -0.77±0.47 (t=-1.6, p=0.138, 7/3) @150 -1.54±0.47 (t=-3.3, p=0.009, 9/1) || exact-h−PBO @60 -2.26±0.48 (t=-4.7) @150 -1.62±0.52 (t=-3.1) || exact-h−ours @60 -1.49±0.70 @150 -0.08±0.60
+  held-back (fails screening)  d=10: ours−PBO @60 -1.07±0.75 (t=-1.4, p=0.187, 7/3) @150 -0.03±0.15 (t=-0.2, p=0.852, 5/5) || exact-h−PBO @60 -0.60±0.43 (t=-1.4) @150 +0.10±0.17 (t=+0.6) || exact-h−ours @60 +0.47±0.39 @150 +0.13±0.14
+  held-back (fails screening)  d=20: ours−PBO @60 -1.98±0.69 (t=-2.9, p=0.018, 8/2) @150 -0.15±0.56 (t=-0.3, p=0.790, 5/5) || exact-h−PBO @60 -0.35±1.30 (t=-0.3) @150 +0.15±0.73 (t=+0.2) || exact-h−ours @60 +1.63±0.72 @150 +0.30±0.52
+  held-back (fails screening)  d=50: ours−PBO @60 -0.43±1.42 (t=-0.3, p=0.771, 7/3) @150 -1.72±0.78 (t=-2.2, p=0.056, 8/2) || exact-h−PBO @60 -0.33±1.28 (t=-0.3) @150 -0.96±1.10 (t=-0.9) || exact-h−ours @60 +0.09±1.57 @150 +0.76±1.04
+  P1b cells (d_a∈{1,2} × d∈{20,50} × budget∈{60,150}) = 8: ours−PBO ≤ −2 SE in 3; Holm-8 p<0.05 in 0; smallest p=0.0065 (Holm 0.052)
+    d_a=1 d=20 @60: t=-1.5 Holm p=0.671; d_a=1 d=20 @150: t=-1.7 Holm p=0.578; d_a=1 d=50 @60: t=-3.5 Holm p=0.052; d_a=1 d=50 @150: t=-2.8 Holm p=0.117; d_a=2 d=20 @60: t=-0.5 Holm p=1.000; d_a=2 d=20 @150: t=-0.0 Holm p=1.000; d_a=2 d=50 @60: t=-3.3 Holm p=0.062; d_a=2 d=50 @150: t=-0.9 Holm p=1.000
+  exact-h−PBO on the same 8 cells: ≤ −2 SE in 4; Holm-8 p<0.05 in 0
+  exact-h−PBO, all 30 lifted E5 cells (5 arms × 3 d × 2 budgets): mean<0 in 27, ≤ −2 SE in 11, ≥ +2 SE in 0; ours−PBO: mean<0 in 28, ≤ −2 SE in 10, ≥ +2 SE in 0
+  P3 exact-h−ours, all 40 E5 cells: mean ≤ 0 in 18, ≤ −2 SE in 2, ≥ +2 SE in 1; mean of means -0.01 s; lifted only: -0.05 s
+P2: is the gap (ours − PBO v2) smaller at d_a=4 than at d_a∈{1,2} at λ=2?  per-seed gap, Welch between arms (different tasks, same seeds)
+  d=20 @60: gap d_a=1 -0.86 vs d_a=4(λ=2) -1.16: difference +0.30 (Welch t=+0.48, p=0.64) | vs held-back -1.98: +1.13 (t=+1.26, p=0.22)
+  d=20 @60: gap d_a=2 -0.34 vs d_a=4(λ=2) -1.16: difference +0.82 (Welch t=+1.07, p=0.30) | vs held-back -1.98: +1.64 (t=+1.65, p=0.12)
+  d=20 @150: gap d_a=1 -0.55 vs d_a=4(λ=2) -1.00: difference +0.44 (Welch t=+0.88, p=0.39) | vs held-back -0.15: -0.40 (t=-0.62, p=0.54)
+  d=20 @150: gap d_a=2 -0.02 vs d_a=4(λ=2) -1.00: difference +0.97 (Welch t=+1.47, p=0.16) | vs held-back -0.15: +0.13 (t=+0.17, p=0.87)
+  d=50 @60: gap d_a=1 -1.06 vs d_a=4(λ=2) -0.53: difference -0.54 (Welch t=-0.81, p=0.43) | vs held-back -0.43: -0.64 (t=-0.44, p=0.67)
+  d=50 @60: gap d_a=2 -1.41 vs d_a=4(λ=2) -0.53: difference -0.89 (Welch t=-1.23, p=0.24) | vs held-back -0.43: -0.99 (t=-0.67, p=0.52)
+  d=50 @150: gap d_a=1 -0.86 vs d_a=4(λ=2) -1.43: difference +0.56 (Welch t=+0.92, p=0.37) | vs held-back -1.72: +0.85 (t=+1.02, p=0.33)
+  d=50 @150: gap d_a=2 -0.50 vs d_a=4(λ=2) -1.43: difference +0.93 (Welch t=+1.21, p=0.24) | vs held-back -1.72: +1.22 (t=+1.27, p=0.22)
+
+=== scan: ours − PBO v2, every cell and checkpoint (default N_S arms) ===
+  E1: cells 4, cell×checkpoint 48: ours better ≥2 SE in 16, PBO better ≥2 SE in 0; at final budget: 1 / 0 of 4
+  E2: cells 6, cell×checkpoint 72: ours better ≥2 SE in 22, PBO better ≥2 SE in 7; at final budget: 1 / 0 of 6
+  E3: cells 6, cell×checkpoint 144: ours better ≥2 SE in 21, PBO better ≥2 SE in 2; at final budget: 0 / 0 of 6
+  E5: cells 20, cell×checkpoint 300: ours better ≥2 SE in 77, PBO better ≥2 SE in 4; at final budget: 5 / 0 of 20
+  cells/checkpoints where PBO v2 is ahead by ≥ 2 SE:
+    E2 RE33 bump[0,1,2,3] lam=1 lift10 err=0.3 b=60 @5: +0.0760±0.0226 (+2.82±0.84 s) t=+3.37 p=0.0083 wilc p=0.0137 [2/8/0] n=10
+    E2 RE33 bump[0,1,2,3] lam=1 lift20 err=0.3 b=60 @5: +0.1466±0.0385 (+5.44±1.43 s) t=+3.81 p=0.0041 wilc p=0.0039 [1/9/0] n=10
+    E2 RE33 bump[0,1,2,3] lam=1 lift20 err=0.3 b=60 @10: +0.0782±0.0266 (+2.90±0.99 s) t=+2.94 p=0.0165 wilc p=0.0137 [2/8/0] n=10
+    E2 RE33 bump[0,1,2,3] lam=1 lift50 err=0.3 b=60 @5: +0.1167±0.0252 (+4.33±0.93 s) t=+4.63 p=0.0012 wilc p=0.0039 [1/9/0] n=10
+    E2 RE33 bump[0,1,2,3] lam=1 lift50 err=0.3 b=60 @10: +0.0436±0.0179 (+1.62±0.66 s) t=+2.44 p=0.0375 wilc p=0.0488 [2/8/0] n=10
+    E2 RE37 bump[0,1,2,3] lam=1 lift20 err=0.3 b=60 @5: +0.0491±0.0209 (+2.98±1.27 s) t=+2.34 p=0.0438 wilc p=0.0371 [1/9/0] n=10
+    E2 RE37 bump[0,1,2,3] lam=1 lift50 err=0.3 b=60 @5: +0.0685±0.0128 (+4.17±0.78 s) t=+5.34 p=0.0005 wilc p=0.0020 [0/10/0] n=10
+    E3 RE37 bump[0,1,2,3] lam=1 native err=0.2 b=120 @5: +0.0274±0.0112 (+3.25±1.33 s) t=+2.45 p=0.0240 wilc p=0.0153 [3/17/0] n=20
+    E3 RE37 bump[0,1,2,3] lam=1 native err=0.2 b=120 @65: +0.0009±0.0004 (+0.11±0.05 s) t=+2.28 p=0.0346 wilc p=0.0400 [6/14/0] n=20
+    E5 RE37 bump[1] lam=2 native err=0.3 b=150 @50: +0.0047±0.0021 (+0.28±0.13 s) t=+2.26 p=0.0502 wilc p=0.0488 [2/8/0] n=10
+    E5 RE37 bump[0,1] lam=2 lift50 err=0.3 b=150 @10: +0.0281±0.0074 (+1.71±0.45 s) t=+3.77 p=0.0044 wilc p=0.0098 [2/8/0] n=10
+    E5 RE37 held-back lam=1 lift10 err=0.3 b=150 @30: +0.0235±0.0097 (+1.43±0.59 s) t=+2.42 p=0.0388 wilc p=0.0645 [3/7/0] n=10
+    E5 RE37 held-back lam=1 lift20 err=0.3 b=150 @30: +0.0346±0.0156 (+2.10±0.95 s) t=+2.22 p=0.0537 wilc p=0.0488 [1/9/0] n=10
+
+=== scan: ours − sim+design (outcome duels), every cell (final budget) ===
+  cells 54: ours better ≥2 SE in 1, sim+design better ≥2 SE in 0; mean<0 in 29; all checkpoints: 33 / 55 of 780
+    E2 v2_E2_dim_NS500 RE33 bump[0,1,2,3] lam=1 lift50 err=0.3 b=60: -0.0266±0.0097 (-0.99±0.36 s) t=-2.74 p=0.0227 wilc p=0.0195 [8/2/0] n=10
+  smallest p at final: 0.0227 → Holm over 54 cells: 1.000
+
+=== outcome duels asked by ours (N_O of budget), per experiment ===
+  E1 budget 60 c_D=1: cells 4, mean N_O per cell from 1.9 to 2.2 (min run 0, max run 8); runs with zero outcome duels: 12/80
+  E2 budget 60 c_D=1: cells 16, mean N_O per cell from 3.4 to 12.6 (min run 0, max run 30); runs with zero outcome duels: 1/160
+  E3 budget 120 c_D=1: cells 6, mean N_O per cell from 2.5 to 5.5 (min run 0, max run 74); runs with zero outcome duels: 18/120
+  E4 budget 60 c_D=1: cells 2, mean N_O per cell from 2.1 to 2.2 (min run 0, max run 5); runs with zero outcome duels: 7/40
+  E4 budget 60 c_D=2: cells 2, mean N_O per cell from 7.1 to 7.9 (min run 4, max run 12); runs with zero outcome duels: 0/40
+  E4 budget 60 c_D=4: cells 2, mean N_O per cell from 14.1 to 15.8 (min run 6, max run 25); runs with zero outcome duels: 0/40
+  E4 budget 60 c_D=8: cells 2, mean N_O per cell from 20.1 to 26.1 (min run 8, max run 38); runs with zero outcome duels: 0/40
+  E5 budget 150 c_D=1: cells 30, mean N_O per cell from 1.5 to 13.9 (min run 0, max run 80); runs with zero outcome duels: 8/300
+
+=== ours vs BOPE at final budget, by cost of ignoring a (cached floor, s) ===
+  E1 RE33 bump[0,1,2,3] lam=0 native err=0.3      b= 60 floor   0.0 s, BOPE regret  0.04 s: ours−BOPE  +0.06±0.05 s (t=+1.2) seeds ours/BOPE better 1/5 n=20; recovered -156% of BOPE's regret
+  E1 RE37 bump[0,1,2,3] lam=0 native err=0.3      b= 60 floor   0.0 s, BOPE regret  0.09 s: ours−BOPE  +0.11±0.05 s (t=+2.5) seeds ours/BOPE better 9/11 n=20; recovered -119% of BOPE's regret
+  E5 RE37 bump[0,1] lam=2 native err=0.3          b=150 floor   3.2 s, BOPE regret  2.73 s: ours−BOPE  -2.60±0.37 s (t=-7.1) seeds ours/BOPE better 10/0 n=10; recovered 95% of BOPE's regret
+  E5 RE37 bump[0,1] lam=2 lift10 err=0.3          b=150 floor   3.7 s, BOPE regret  7.26 s: ours−BOPE  -6.73±2.12 s (t=-3.2) seeds ours/BOPE better 10/0 n=10; recovered 93% of BOPE's regret
+  E5 RE37 bump[0,1] lam=2 lift50 err=0.3          b=150 floor   3.7 s, BOPE regret 10.38 s: ours−BOPE  -7.23±2.49 s (t=-2.9) seeds ours/BOPE better 10/0 n=10; recovered 70% of BOPE's regret
+  E5 RE37 bump[0,1] lam=2 lift20 err=0.3          b=150 floor   3.9 s, BOPE regret  6.06 s: ours−BOPE  -4.30±1.05 s (t=-4.1) seeds ours/BOPE better 9/1 n=10; recovered 71% of BOPE's regret
+  E3 RE37 bump[0,1,2,3] lam=1 native err=0.4      b=120 floor   4.0 s, BOPE regret  3.98 s: ours−BOPE  -3.64±0.13 s (t=-27.7) seeds ours/BOPE better 20/0 n=20; recovered 91% of BOPE's regret
+  E3 RE33 bump[0,1,2,3] lam=1 native err=0.4      b=120 floor   5.1 s, BOPE regret  5.12 s: ours−BOPE  -4.76±0.06 s (t=-79.7) seeds ours/BOPE better 20/0 n=20; recovered 93% of BOPE's regret
+  E5 RE37 held-back lam=1 native err=0.3          b=150 floor   5.8 s, BOPE regret  6.05 s: ours−BOPE  -6.00±0.09 s (t=-66.5) seeds ours/BOPE better 10/0 n=10; recovered 99% of BOPE's regret
+  E1 RE37 bump[0,1,2,3] lam=1 native err=0.3      b= 60 floor   9.0 s, BOPE regret  9.03 s: ours−BOPE  -8.82±0.09 s (t=-98.3) seeds ours/BOPE better 20/0 n=20; recovered 98% of BOPE's regret
+  E5 RE37 bump[0,1,2,3] lam=1 native err=0.3      b=150 floor   9.0 s, BOPE regret  8.93 s: ours−BOPE  -8.77±0.15 s (t=-59.5) seeds ours/BOPE better 10/0 n=10; recovered 98% of BOPE's regret
+  E3 RE37 bump[0,1,2,3] lam=1 native err=0.3      b=120 floor   9.0 s, BOPE regret  9.01 s: ours−BOPE  -8.87±0.09 s (t=-97.8) seeds ours/BOPE better 20/0 n=20; recovered 98% of BOPE's regret
+  E2 RE37 bump[0,1,2,3] lam=1 lift10 err=0.3      b= 60 floor   9.8 s, BOPE regret 11.39 s: ours−BOPE -10.18±0.65 s (t=-15.6) seeds ours/BOPE better 10/0 n=10; recovered 89% of BOPE's regret
+  E5 RE37 bump[0,1,2,3] lam=1 lift10 err=0.3      b=150 floor   9.8 s, BOPE regret 11.20 s: ours−BOPE -10.51±0.80 s (t=-13.1) seeds ours/BOPE better 10/0 n=10; recovered 94% of BOPE's regret
+  E2 RE37 bump[0,1,2,3] lam=1 lift20 err=0.3      b= 60 floor  10.6 s, BOPE regret 11.45 s: ours−BOPE  -9.18±0.51 s (t=-18.0) seeds ours/BOPE better 10/0 n=10; recovered 80% of BOPE's regret
+  E5 RE37 bump[0,1,2,3] lam=1 lift20 err=0.3      b=150 floor  10.6 s, BOPE regret 11.50 s: ours−BOPE -10.02±0.36 s (t=-27.6) seeds ours/BOPE better 10/0 n=10; recovered 87% of BOPE's regret
+  E5 RE37 bump[0,1,2,3] lam=1 lift50 err=0.3      b=150 floor  10.9 s, BOPE regret 13.32 s: ours−BOPE -10.39±1.08 s (t=-9.6) seeds ours/BOPE better 10/0 n=10; recovered 78% of BOPE's regret
+  E2 RE37 bump[0,1,2,3] lam=1 lift50 err=0.3      b= 60 floor  10.9 s, BOPE regret 13.22 s: ours−BOPE  -8.58±1.36 s (t=-6.3) seeds ours/BOPE better 10/0 n=10; recovered 65% of BOPE's regret
+  E5 RE37 held-back lam=1 lift10 err=0.3          b=150 floor  11.0 s, BOPE regret 11.61 s: ours−BOPE -11.15±0.81 s (t=-13.7) seeds ours/BOPE better 10/0 n=10; recovered 96% of BOPE's regret
+  E3 RE33 bump[0,1,2,3] lam=1 native err=0.3      b=120 floor  11.9 s, BOPE regret 11.71 s: ours−BOPE -11.47±0.16 s (t=-70.8) seeds ours/BOPE better 20/0 n=20; recovered 98% of BOPE's regret
+  E1 RE33 bump[0,1,2,3] lam=1 native err=0.3      b= 60 floor  11.9 s, BOPE regret 11.71 s: ours−BOPE -11.22±0.18 s (t=-60.9) seeds ours/BOPE better 20/0 n=20; recovered 96% of BOPE's regret
+  E5 RE37 held-back lam=1 lift20 err=0.3          b=150 floor  13.9 s, BOPE regret 14.41 s: ours−BOPE -13.08±1.00 s (t=-13.1) seeds ours/BOPE better 10/0 n=10; recovered 91% of BOPE's regret
+  E5 RE37 held-back lam=1 lift50 err=0.3          b=150 floor  14.3 s, BOPE regret 13.62 s: ours−BOPE -10.94±1.02 s (t=-10.8) seeds ours/BOPE better 10/0 n=10; recovered 80% of BOPE's regret
+  E3 RE37 bump[0,1,2,3] lam=1 native err=0.2      b=120 floor  17.6 s, BOPE regret 17.79 s: ours−BOPE -17.59±0.19 s (t=-92.4) seeds ours/BOPE better 20/0 n=20; recovered 99% of BOPE's regret
+  E2 RE33 bump[0,1,2,3] lam=1 lift10 err=0.3      b= 60 floor  17.9 s, BOPE regret 18.13 s: ours−BOPE -16.08±0.38 s (t=-42.5) seeds ours/BOPE better 10/0 n=10; recovered 89% of BOPE's regret
+  E5 RE37 bump[0,1,2,3] lam=2 native err=0.3      b=150 floor  19.3 s, BOPE regret 19.03 s: ours−BOPE -18.83±0.24 s (t=-77.1) seeds ours/BOPE better 10/0 n=10; recovered 99% of BOPE's regret
+  E2 RE33 bump[0,1,2,3] lam=1 lift20 err=0.3      b= 60 floor  19.5 s, BOPE regret 19.45 s: ours−BOPE -15.43±0.53 s (t=-29.0) seeds ours/BOPE better 10/0 n=10; recovered 79% of BOPE's regret
+  E2 RE33 bump[0,1,2,3] lam=1 lift50 err=0.3      b= 60 floor  20.5 s, BOPE regret 20.52 s: ours−BOPE -14.66±0.28 s (t=-52.9) seeds ours/BOPE better 10/0 n=10; recovered 71% of BOPE's regret
+  E5 RE37 bump[0,1,2,3] lam=2 lift10 err=0.3      b=150 floor  20.8 s, BOPE regret 23.38 s: ours−BOPE -22.66±1.46 s (t=-15.6) seeds ours/BOPE better 10/0 n=10; recovered 97% of BOPE's regret
+  E5 RE37 bump[0,1,2,3] lam=2 lift20 err=0.3      b=150 floor  21.8 s, BOPE regret 23.40 s: ours−BOPE -21.96±0.76 s (t=-28.8) seeds ours/BOPE better 10/0 n=10; recovered 94% of BOPE's regret
+  E5 RE37 bump[0,1,2,3] lam=2 lift50 err=0.3      b=150 floor  22.0 s, BOPE regret 26.61 s: ours−BOPE -23.11±1.77 s (t=-13.1) seeds ours/BOPE better 10/0 n=10; recovered 87% of BOPE's regret
+  E3 RE33 bump[0,1,2,3] lam=1 native err=0.2      b=120 floor  23.7 s, BOPE regret 23.40 s: ours−BOPE -23.17±0.32 s (t=-71.8) seeds ours/BOPE better 20/0 n=20; recovered 99% of BOPE's regret
+  E5 RE37 bump[1] lam=2 native err=0.3            b=150 floor  27.0 s, BOPE regret 25.28 s: ours−BOPE -25.09±1.45 s (t=-17.4) seeds ours/BOPE better 10/0 n=10; recovered 99% of BOPE's regret
+  E5 RE37 bump[1] lam=2 lift10 err=0.3            b=150 floor  29.5 s, BOPE regret 28.62 s: ours−BOPE -28.13±2.17 s (t=-13.0) seeds ours/BOPE better 10/0 n=10; recovered 98% of BOPE's regret
+  E5 RE37 bump[1] lam=2 lift50 err=0.3            b=150 floor  29.7 s, BOPE regret 27.65 s: ours−BOPE -24.50±2.96 s (t=-8.3) seeds ours/BOPE better 10/0 n=10; recovered 89% of BOPE's regret
+  E5 RE37 bump[1] lam=2 lift20 err=0.3            b=150 floor  31.6 s, BOPE regret 24.23 s: ours−BOPE -23.13±3.47 s (t=-6.7) seeds ours/BOPE better 9/1 n=10; recovered 95% of BOPE's regret
+
+=== comparisons to reach regret ≤ 1 s / ≤ 3 s : ours vs PBO v2 (first hit; censored at budget; paired difference with censored = budget) ===
+  E1 RE33 bump[0,1,2,3] lam=0 native err=0.3      b= 60 hit1: median ours 25 (cens 0/20) PBO 20 (cens 0/20); paired diff +3.8±1.5 comparisons (t=+2.4), ours earlier/PBO earlier/tie 4/12/4
+  E1 RE33 bump[0,1,2,3] lam=0 native err=0.3      b= 60 hit3: median ours 10 (cens 0/20) PBO 10 (cens 0/20); paired diff +0.0±1.8 comparisons (t=+0.0), ours earlier/PBO earlier/tie 8/8/4
+  E1 RE33 bump[0,1,2,3] lam=1 native err=0.3      b= 60 hit1: median ours 32 (cens 2/20) PBO 35 (cens 1/20); paired diff +0.0±3.8 comparisons (t=+0.0), ours earlier/PBO earlier/tie 11/7/2
+  E1 RE33 bump[0,1,2,3] lam=1 native err=0.3      b= 60 hit3: median ours 15 (cens 0/20) PBO 10 (cens 0/20); paired diff +2.8±2.4 comparisons (t=+1.1), ours earlier/PBO earlier/tie 8/9/3
+  E1 RE37 bump[0,1,2,3] lam=0 native err=0.3      b= 60 hit1: median ours 15 (cens 0/20) PBO 20 (cens 0/20); paired diff -5.8±2.2 comparisons (t=-2.6), ours earlier/PBO earlier/tie 13/4/3
+  E1 RE37 bump[0,1,2,3] lam=0 native err=0.3      b= 60 hit3: median ours 5 (cens 0/20) PBO 5 (cens 0/20); paired diff -0.8±1.0 comparisons (t=-0.8), ours earlier/PBO earlier/tie 6/3/11
+  E1 RE37 bump[0,1,2,3] lam=1 native err=0.3      b= 60 hit1: median ours 25 (cens 0/20) PBO 35 (cens 1/20); paired diff -7.2±3.6 comparisons (t=-2.0), ours earlier/PBO earlier/tie 9/5/6
+  E1 RE37 bump[0,1,2,3] lam=1 native err=0.3      b= 60 hit3: median ours 10 (cens 0/20) PBO 10 (cens 0/20); paired diff -1.5±2.1 comparisons (t=-0.7), ours earlier/PBO earlier/tie 6/7/7
+  E2 RE33 bump[0,1,2,3] lam=1 lift10 err=0.3      b= 60 hit1: median ours censored (cens 7/10) PBO censored (cens 7/10); paired diff +2.0±1.5 comparisons (t=+1.3), ours earlier/PBO earlier/tie 1/3/6
+  E2 RE33 bump[0,1,2,3] lam=1 lift10 err=0.3      b= 60 hit3: median ours 45 (cens 1/10) PBO 50 (cens 0/10); paired diff -4.5±3.9 comparisons (t=-1.2), ours earlier/PBO earlier/tie 6/3/1
+  E2 RE33 bump[0,1,2,3] lam=1 lift20 err=0.3      b= 60 hit1: median ours censored (cens 10/10) PBO censored (cens 10/10); paired diff +0.0±0.0 comparisons (t=+nan), ours earlier/PBO earlier/tie 0/0/10
+  E2 RE33 bump[0,1,2,3] lam=1 lift20 err=0.3      b= 60 hit3: median ours censored (cens 5/10) PBO censored (cens 10/10); paired diff -2.5±1.1 comparisons (t=-2.2), ours earlier/PBO earlier/tie 4/0/6
+  E2 RE33 bump[0,1,2,3] lam=1 lift50 err=0.3      b= 60 hit1: median ours censored (cens 10/10) PBO censored (cens 10/10); paired diff +0.0±0.0 comparisons (t=+nan), ours earlier/PBO earlier/tie 0/0/10
+  E2 RE33 bump[0,1,2,3] lam=1 lift50 err=0.3      b= 60 hit3: median ours censored (cens 10/10) PBO censored (cens 10/10); paired diff +0.0±0.0 comparisons (t=+nan), ours earlier/PBO earlier/tie 0/0/10
+  E2 RE37 bump[0,1,2,3] lam=1 lift10 err=0.3      b= 60 hit1: median ours 58 (cens 3/10) PBO censored (cens 5/10); paired diff -1.0±4.3 comparisons (t=-0.2), ours earlier/PBO earlier/tie 3/3/4
+  E2 RE37 bump[0,1,2,3] lam=1 lift10 err=0.3      b= 60 hit3: median ours 12 (cens 0/10) PBO 22 (cens 1/10); paired diff -11.5±4.9 comparisons (t=-2.3), ours earlier/PBO earlier/tie 8/2/0
+  E2 RE37 bump[0,1,2,3] lam=1 lift20 err=0.3      b= 60 hit1: median ours censored (cens 7/10) PBO censored (cens 8/10); paired diff -2.5±1.3 comparisons (t=-1.9), ours earlier/PBO earlier/tie 3/0/7
+  E2 RE37 bump[0,1,2,3] lam=1 lift20 err=0.3      b= 60 hit3: median ours 25 (cens 0/10) PBO censored (cens 5/10); paired diff -29.0±6.0 comparisons (t=-4.8), ours earlier/PBO earlier/tie 9/1/0
+  E2 RE37 bump[0,1,2,3] lam=1 lift50 err=0.3      b= 60 hit1: median ours censored (cens 10/10) PBO censored (cens 10/10); paired diff +0.0±0.0 comparisons (t=+nan), ours earlier/PBO earlier/tie 0/0/10
+  E2 RE37 bump[0,1,2,3] lam=1 lift50 err=0.3      b= 60 hit3: median ours censored (cens 7/10) PBO censored (cens 10/10); paired diff -8.0±4.4 comparisons (t=-1.8), ours earlier/PBO earlier/tie 3/0/7
+  E3 RE33 bump[0,1,2,3] lam=1 native err=0.2      b=120 hit1: median ours 35 (cens 0/20) PBO 40 (cens 1/20); paired diff -9.5±5.3 comparisons (t=-1.8), ours earlier/PBO earlier/tie 12/5/3
+  E3 RE33 bump[0,1,2,3] lam=1 native err=0.2      b=120 hit3: median ours 30 (cens 0/20) PBO 30 (cens 0/20); paired diff +1.2±3.2 comparisons (t=+0.4), ours earlier/PBO earlier/tie 7/9/4
+  E3 RE33 bump[0,1,2,3] lam=1 native err=0.3      b=120 hit1: median ours 32 (cens 0/20) PBO 35 (cens 0/20); paired diff +0.2±4.2 comparisons (t=+0.1), ours earlier/PBO earlier/tie 12/7/1
+  E3 RE33 bump[0,1,2,3] lam=1 native err=0.3      b=120 hit3: median ours 15 (cens 0/20) PBO 10 (cens 0/20); paired diff +2.8±2.4 comparisons (t=+1.1), ours earlier/PBO earlier/tie 8/9/3
+  E3 RE33 bump[0,1,2,3] lam=1 native err=0.4      b=120 hit1: median ours 25 (cens 0/20) PBO 22 (cens 1/20); paired diff -0.5±6.6 comparisons (t=-0.1), ours earlier/PBO earlier/tie 8/12/0
+  E3 RE33 bump[0,1,2,3] lam=1 native err=0.4      b=120 hit3: median ours 5 (cens 0/20) PBO 5 (cens 0/20); paired diff +0.8±1.4 comparisons (t=+0.5), ours earlier/PBO earlier/tie 4/4/12
+  E3 RE37 bump[0,1,2,3] lam=1 native err=0.2      b=120 hit1: median ours 30 (cens 0/20) PBO 35 (cens 0/20); paired diff -6.5±2.5 comparisons (t=-2.6), ours earlier/PBO earlier/tie 12/5/3
+  E3 RE37 bump[0,1,2,3] lam=1 native err=0.2      b=120 hit3: median ours 15 (cens 0/20) PBO 25 (cens 0/20); paired diff -8.0±2.2 comparisons (t=-3.7), ours earlier/PBO earlier/tie 13/3/4
+  E3 RE37 bump[0,1,2,3] lam=1 native err=0.3      b=120 hit1: median ours 25 (cens 0/20) PBO 35 (cens 0/20); paired diff -8.5±4.5 comparisons (t=-1.9), ours earlier/PBO earlier/tie 9/5/6
+  E3 RE37 bump[0,1,2,3] lam=1 native err=0.3      b=120 hit3: median ours 10 (cens 0/20) PBO 10 (cens 0/20); paired diff -1.5±2.1 comparisons (t=-0.7), ours earlier/PBO earlier/tie 6/7/7
+  E3 RE37 bump[0,1,2,3] lam=1 native err=0.4      b=120 hit1: median ours 10 (cens 0/20) PBO 15 (cens 0/20); paired diff -4.0±2.6 comparisons (t=-1.6), ours earlier/PBO earlier/tie 8/6/6
+  E3 RE37 bump[0,1,2,3] lam=1 native err=0.4      b=120 hit3: median ours 5 (cens 0/20) PBO 5 (cens 0/20); paired diff +0.5±0.8 comparisons (t=+0.6), ours earlier/PBO earlier/tie 3/4/13
+  E5 RE37 bump[0,1,2,3] lam=1 lift10 err=0.3      b=150 hit1: median ours 65 (cens 0/10) PBO 60 (cens 1/10); paired diff -10.0±13.6 comparisons (t=-0.7), ours earlier/PBO earlier/tie 4/6/0
+  E5 RE37 bump[0,1,2,3] lam=1 lift10 err=0.3      b=150 hit3: median ours 20 (cens 0/10) PBO 40 (cens 0/10); paired diff -15.0±5.2 comparisons (t=-2.9), ours earlier/PBO earlier/tie 8/1/1
+  E5 RE37 bump[0,1,2,3] lam=1 lift20 err=0.3      b=150 hit1: median ours 110 (cens 4/10) PBO 135 (cens 4/10); paired diff -13.0±15.3 comparisons (t=-0.9), ours earlier/PBO earlier/tie 6/3/1
+  E5 RE37 bump[0,1,2,3] lam=1 lift20 err=0.3      b=150 hit3: median ours 40 (cens 0/10) PBO 70 (cens 0/10); paired diff -34.0±9.1 comparisons (t=-3.7), ours earlier/PBO earlier/tie 9/1/0
+  E5 RE37 bump[0,1,2,3] lam=1 lift50 err=0.3      b=150 hit1: median ours censored (cens 10/10) PBO censored (cens 10/10); paired diff +0.0±0.0 comparisons (t=+nan), ours earlier/PBO earlier/tie 0/0/10
+  E5 RE37 bump[0,1,2,3] lam=1 lift50 err=0.3      b=150 hit3: median ours 140 (cens 2/10) PBO censored (cens 9/10); paired diff -31.0±13.5 comparisons (t=-2.3), ours earlier/PBO earlier/tie 7/0/3
+  E5 RE37 bump[0,1,2,3] lam=1 native err=0.3      b=150 hit1: median ours 20 (cens 0/10) PBO 40 (cens 0/10); paired diff -16.0±4.8 comparisons (t=-3.4), ours earlier/PBO earlier/tie 9/1/0
+  E5 RE37 bump[0,1,2,3] lam=1 native err=0.3      b=150 hit3: median ours 15 (cens 0/10) PBO 20 (cens 0/10); paired diff -7.0±4.0 comparisons (t=-1.8), ours earlier/PBO earlier/tie 6/2/2
+  E5 RE37 bump[0,1,2,3] lam=2 lift10 err=0.3      b=150 hit1: median ours 60 (cens 2/10) PBO 65 (cens 1/10); paired diff +9.0±9.5 comparisons (t=+0.9), ours earlier/PBO earlier/tie 4/4/2
+  E5 RE37 bump[0,1,2,3] lam=2 lift10 err=0.3      b=150 hit3: median ours 30 (cens 0/10) PBO 50 (cens 0/10); paired diff -16.0±5.4 comparisons (t=-3.0), ours earlier/PBO earlier/tie 8/2/0
+  E5 RE37 bump[0,1,2,3] lam=2 lift20 err=0.3      b=150 hit1: median ours 100 (cens 3/10) PBO censored (cens 8/10); paired diff -45.0±12.7 comparisons (t=-3.6), ours earlier/PBO earlier/tie 7/1/2
+  E5 RE37 bump[0,1,2,3] lam=2 lift20 err=0.3      b=150 hit3: median ours 55 (cens 0/10) PBO 95 (cens 2/10); paired diff -38.0±12.0 comparisons (t=-3.2), ours earlier/PBO earlier/tie 9/1/0
+  E5 RE37 bump[0,1,2,3] lam=2 lift50 err=0.3      b=150 hit1: median ours censored (cens 10/10) PBO censored (cens 10/10); paired diff +0.0±0.0 comparisons (t=+nan), ours earlier/PBO earlier/tie 0/0/10
+  E5 RE37 bump[0,1,2,3] lam=2 lift50 err=0.3      b=150 hit3: median ours censored (cens 7/10) PBO censored (cens 10/10); paired diff -21.0±11.4 comparisons (t=-1.8), ours earlier/PBO earlier/tie 3/0/7
+  E5 RE37 bump[0,1,2,3] lam=2 native err=0.3      b=150 hit1: median ours 30 (cens 0/10) PBO 40 (cens 0/10); paired diff -10.0±3.3 comparisons (t=-3.0), ours earlier/PBO earlier/tie 8/1/1
+  E5 RE37 bump[0,1,2,3] lam=2 native err=0.3      b=150 hit3: median ours 15 (cens 0/10) PBO 35 (cens 0/10); paired diff -16.0±3.1 comparisons (t=-5.2), ours earlier/PBO earlier/tie 9/0/1
+  E5 RE37 bump[0,1] lam=2 lift10 err=0.3          b=150 hit1: median ours 50 (cens 0/10) PBO 65 (cens 3/10); paired diff -33.0±16.6 comparisons (t=-2.0), ours earlier/PBO earlier/tie 7/2/1
+  E5 RE37 bump[0,1] lam=2 lift10 err=0.3          b=150 hit3: median ours 30 (cens 0/10) PBO 40 (cens 0/10); paired diff -6.0±4.5 comparisons (t=-1.3), ours earlier/PBO earlier/tie 6/2/2
+  E5 RE37 bump[0,1] lam=2 lift20 err=0.3          b=150 hit1: median ours censored (cens 5/10) PBO censored (cens 7/10); paired diff -19.0±16.4 comparisons (t=-1.2), ours earlier/PBO earlier/tie 3/2/5
+  E5 RE37 bump[0,1] lam=2 lift20 err=0.3          b=150 hit3: median ours 40 (cens 0/10) PBO 75 (cens 1/10); paired diff -39.0±16.4 comparisons (t=-2.4), ours earlier/PBO earlier/tie 6/2/2
+  E5 RE37 bump[0,1] lam=2 lift50 err=0.3          b=150 hit1: median ours censored (cens 10/10) PBO censored (cens 10/10); paired diff +0.0±0.0 comparisons (t=+nan), ours earlier/PBO earlier/tie 0/0/10
+  E5 RE37 bump[0,1] lam=2 lift50 err=0.3          b=150 hit3: median ours 75 (cens 4/10) PBO censored (cens 6/10); paired diff -48.0±18.9 comparisons (t=-2.5), ours earlier/PBO earlier/tie 6/2/2
+  E5 RE37 bump[0,1] lam=2 native err=0.3          b=150 hit1: median ours 20 (cens 0/10) PBO 25 (cens 0/10); paired diff -5.0±3.7 comparisons (t=-1.3), ours earlier/PBO earlier/tie 5/2/3
+  E5 RE37 bump[0,1] lam=2 native err=0.3          b=150 hit3: median ours 15 (cens 0/10) PBO 20 (cens 0/10); paired diff -6.0±3.4 comparisons (t=-1.8), ours earlier/PBO earlier/tie 5/1/4
+  E5 RE37 bump[1] lam=2 lift10 err=0.3            b=150 hit1: median ours 50 (cens 1/10) PBO 40 (cens 0/10); paired diff +6.0±14.1 comparisons (t=+0.4), ours earlier/PBO earlier/tie 4/5/1
+  E5 RE37 bump[1] lam=2 lift10 err=0.3            b=150 hit3: median ours 30 (cens 0/10) PBO 30 (cens 0/10); paired diff +1.0±5.9 comparisons (t=+0.2), ours earlier/PBO earlier/tie 5/2/3
+  E5 RE37 bump[1] lam=2 lift20 err=0.3            b=150 hit1: median ours censored (cens 5/10) PBO censored (cens 7/10); paired diff -16.0±14.9 comparisons (t=-1.1), ours earlier/PBO earlier/tie 4/1/5
+  E5 RE37 bump[1] lam=2 lift20 err=0.3            b=150 hit3: median ours 40 (cens 0/10) PBO 50 (cens 0/10); paired diff -10.0±11.1 comparisons (t=-0.9), ours earlier/PBO earlier/tie 5/2/3
+  E5 RE37 bump[1] lam=2 lift50 err=0.3            b=150 hit1: median ours censored (cens 9/10) PBO censored (cens 10/10); paired diff -4.0±4.0 comparisons (t=-1.0), ours earlier/PBO earlier/tie 1/0/9
+  E5 RE37 bump[1] lam=2 lift50 err=0.3            b=150 hit3: median ours censored (cens 5/10) PBO censored (cens 7/10); paired diff -26.0±15.4 comparisons (t=-1.7), ours earlier/PBO earlier/tie 4/1/5
+  E5 RE37 bump[1] lam=2 native err=0.3            b=150 hit1: median ours 25 (cens 0/10) PBO 20 (cens 0/10); paired diff +3.0±3.0 comparisons (t=+1.0), ours earlier/PBO earlier/tie 2/4/4
+  E5 RE37 bump[1] lam=2 native err=0.3            b=150 hit3: median ours 20 (cens 0/10) PBO 20 (cens 0/10); paired diff +3.0±2.6 comparisons (t=+1.2), ours earlier/PBO earlier/tie 1/3/6
+  E5 RE37 held-back lam=1 lift10 err=0.3          b=150 hit1: median ours 50 (cens 0/10) PBO 50 (cens 0/10); paired diff -8.0±8.7 comparisons (t=-0.9), ours earlier/PBO earlier/tie 3/3/4
+  E5 RE37 held-back lam=1 lift10 err=0.3          b=150 hit3: median ours 40 (cens 0/10) PBO 40 (cens 0/10); paired diff -6.0±6.5 comparisons (t=-0.9), ours earlier/PBO earlier/tie 2/2/6
+  E5 RE37 held-back lam=1 lift20 err=0.3          b=150 hit1: median ours 100 (cens 4/10) PBO 105 (cens 4/10); paired diff -9.0±17.4 comparisons (t=-0.5), ours earlier/PBO earlier/tie 4/3/3
+  E5 RE37 held-back lam=1 lift20 err=0.3          b=150 hit3: median ours 50 (cens 0/10) PBO 65 (cens 1/10); paired diff -20.0±10.5 comparisons (t=-1.9), ours earlier/PBO earlier/tie 6/0/4
+  E5 RE37 held-back lam=1 lift50 err=0.3          b=150 hit1: median ours censored (cens 10/10) PBO censored (cens 10/10); paired diff +0.0±0.0 comparisons (t=+nan), ours earlier/PBO earlier/tie 0/0/10
+  E5 RE37 held-back lam=1 lift50 err=0.3          b=150 hit3: median ours 145 (cens 4/10) PBO censored (cens 9/10); paired diff -25.0±11.3 comparisons (t=-2.2), ours earlier/PBO earlier/tie 5/1/4
+  E5 RE37 held-back lam=1 native err=0.3          b=150 hit1: median ours 20 (cens 0/10) PBO 25 (cens 1/10); paired diff -13.0±11.1 comparisons (t=-1.2), ours earlier/PBO earlier/tie 3/1/6
+  E5 RE37 held-back lam=1 native err=0.3          b=150 hit3: median ours 20 (cens 0/10) PBO 20 (cens 0/10); paired diff +2.0±2.0 comparisons (t=+1.0), ours earlier/PBO earlier/tie 1/3/6
+  ≤1 s: 36 cells; ours earlier by ≥2 SE in 6, PBO earlier by ≥2 SE in 1; mean of paired means -6.2 comparisons
+  ≤3 s: 36 cells; ours earlier by ≥2 SE in 13, PBO earlier by ≥2 SE in 0; mean of paired means -11.6 comparisons
+
+=== iteration-limit stops, E5 and E2 (share of optimiser starts; runs with ≥1 stop) ===
+E5
+                                     share                       runs                       
+d                                       4      10     20     50    4      10      20      50
+method                                                                                      
+bope                                   NaN    NaN    NaN    NaN  0/50   0/50    0/50    0/50
+ours_v2_beta1                          0.0    0.8    1.9    3.2  0/50  14/50  54/100  84/100
+ours_v2_beta1_exacth                   0.0    0.2    3.0    3.4  0/50   9/50   29/50   43/50
+pbo_eubo                               NaN  100.0  100.0  100.0  0/50  25/50   50/50   48/50
+pbo_v2_beta1                           0.0    0.0    0.0    1.4  0/50   0/50    2/50   31/50
+sim_design_composite_v2_beta1          0.0    1.2    2.7    4.4  0/50  10/50   29/50   43/50
+sim_design_composite_v2_beta1_exacth   0.0    0.6    2.7    4.2  0/50  11/50   25/50   45/50
+E2
+                                      share                runs              
+d                                        10     20     50    10     20     50
+method                                                                       
+bope                                    NaN    NaN    NaN  0/60   0/54   0/40
+ours_v2_beta1                           0.0    0.0    0.0  0/60   1/60   0/40
+ours_v2_beta1_exacth                    0.0    0.0    0.0  0/20   0/20   0/20
+pbo_eubo                              100.0  100.0  100.0  8/20  15/20  18/20
+pbo_v2_beta1                            0.0    0.0    0.0  0/20   0/20   0/20
+sim_design_composite_v2_beta1           0.0    0.0    0.0  0/60   0/60   0/40
+sim_design_composite_v2_beta1_exacth    0.0    0.0    0.0  0/20   0/20   0/20
+E1/E3/E4: total limit stops 3 in 2 runs of 1400

@@ -1,0 +1,43 @@
+\section{Problem Setting}\label{sec:setting}
+
+Here, we define the three kinds of query and state the assumptions of the analysis.
+An engineer wants a design $x$ that maximizes the utility $U(x)=g(h(x))+a(x)$ of
+\cref{eq:model}, and \cref{tab:notation} in the appendix lists the notation. The learner can ask
+three kinds of question.
+A \textbf{simulation} of a design $x$ returns $h(x)$, possibly with noise. An
+\textbf{outcome comparison} of two (possibly hypothetical) outcome profiles $y,y'\in\R^m$ asks
+``all else being equal, which profile do you prefer?'' A \textbf{design comparison} of two
+designs $x,x'$ asks ``which design do you prefer?''
+Following standard preferential BO, we assume that the engineer answers comparisons with
+Bradley--Terry noise,
+\begin{equation}\label{eq:bt}
+  \P(x\succ x')=\sigma\bigl(\tfrac{U(x)-U(x')}{s}\bigr),\;
+  \P(y\succ y')=\sigma\bigl(\tfrac{g(y)-g(y')}{s}\bigr),
+\end{equation}
+where $\sigma(u)=1/(1+e^{-u})$ is the logistic function and $s$ sets the noise level. We measure
+utility and regret in units of $s$ and call this unit the \emph{noise scale}. A gap of one noise
+scale means that the engineer prefers the better of two designs about 73\% of the time, and a gap
+of three means 95\% of the time.
+
+The analysis uses standard assumptions, which we state formally in \cref{app:setting}. The functions
+$h$, $g$ and $a$ lie in balls of known reproducing-kernel Hilbert spaces (RKHSs), the outcome region
+contains every achievable outcome (A1), and the trade-off $g$ is Lipschitz (A2). Simulation
+noise is sub-Gaussian, comparison answers are conditionally independent, and preferences do not
+change over time (A5). Constraints, if any, are further measured outcomes (A6), which the results
+do not use. Two assumptions are specific to this setting. First, the utility is additive (A3), and the engineer judges outcome comparisons \emph{ceteris paribus} (A4).
+That is, the engineer uses the same $g$, answers for hypothetical profiles, and does not let
+unmeasured qualities leak into the answer. A ceteris paribus question is well posed if and only
+if the utility is additive (\cref{S:lem:cp}). Second, the dimension-free result assumes that
+\textbf{the unmeasured part depends on a known small set of variables} (A7),
+\begin{equation*}
+  a(x)=\tilde a(x_\Ss),\qquad d_a=|\Ss|\ll d,
+\end{equation*}
+where the index set $\Ss$ is known. We call $\Ss$ the relevant variables of $a$. In practice,
+the engineer can name them in one sentence, for example
+``manufacturability depends only on the three sheet thicknesses'', and we state results with
+and without it.
+
+The three kinds of query identify different things. Simulations and design comparisons identify
+$U$ up to a constant, and hence the optimum, but in general not the split into $g$ and $a$.
+Outcome comparisons make the split identifiable (\cref{S:prop:P1}), although optimization does
+not need the split.

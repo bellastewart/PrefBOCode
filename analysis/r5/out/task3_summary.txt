@@ -1,0 +1,129 @@
+
+== PM-PBO: per cell (delta = not told - told; + = hint helps)
+      group                                               cell   d  n    delta  delta_se  reg_tk  reg_nt  rmse_h_tk  rmse_h_nt  rmse_gh_tk  rel_gh_tk
+ BOPE-probs       BOPE_CC_bope_lin_cc_bump_lam4.02_dnat_3ea475   7 10   -0.113     0.440   0.604   0.491      0.002      0.002       2.014      0.142
+ BOPE-probs       BOPE_CC_bope_pwl_cc_bump_lam2.97_dnat_3242cc   7 10   -0.124     0.299   1.262   1.138      0.002      0.001       3.791      0.181
+ BOPE-probs      BOPE_VS_bope_kuma_vs_bump_lam4.63_dnat_03a0b0   5 10    0.254     0.254   0.296   0.550      0.015      0.013       1.612      0.125
+ BOPE-probs       BOPE_VS_bope_pwl_vs_bump_lam5.63_dnat_efa404   5 10   -0.348     0.131   0.594   0.246      0.015      0.012       1.709      0.125
+     lifted            RE34_chebyshev_bump_lam3.28_dnat_7668b1   5 10    0.025     0.044   0.105   0.131      0.016      0.012       1.793      0.151
+     lifted             RE34_chebyshev_bump_lam2.99_L10_9a31e9  10 10    0.973     0.411   0.371   1.343      0.015      0.012       1.338      0.128
+     lifted              RE34_chebyshev_bump_lam2.8_L20_b8a32d  20 10    1.609     0.242   0.156   1.765      0.011      0.010       0.999      0.104
+     lifted             RE34_chebyshev_bump_lam2.72_L50_9e563e  50 10    3.859     0.227   0.612   4.471      0.007      0.006       0.684      0.074
+     lifted            RE35_chebyshev_bump_lam1.09_dnat_711ec4   7 10    0.409     0.161   0.365   0.774      0.022      0.021       2.901      0.403
+     lifted            RE35_chebyshev_bump_lam0.996_L10_f33c1c  10 10    0.459     0.164   0.284   0.743      0.022      0.020       2.343      0.385
+     lifted            RE35_chebyshev_bump_lam0.973_L20_0a186a  20 10    1.341     0.214   0.305   1.647      0.020      0.018       1.488      0.299
+     lifted            RE35_chebyshev_bump_lam0.893_L50_ca87ff  50 10    2.790     0.227   0.411   3.200      0.018      0.018       0.858      0.204
+     lifted             RE41_chebyshev_bump_lam5.2_dnat_a8f0be   7 10    0.029     0.166   0.509   0.538      0.009      0.007       1.536      0.098
+     lifted             RE41_chebyshev_bump_lam4.31_L10_54d0e0  10 10    0.500     0.147   0.196   0.696      0.010      0.007       1.753      0.138
+     lifted             RE41_chebyshev_bump_lam4.24_L20_f5af82  20 10    2.363     0.380   0.161   2.524      0.007      0.007       0.778      0.064
+     lifted             RE41_chebyshev_bump_lam4.15_L50_87df07  50 10    4.212     0.246   0.297   4.509      0.005      0.005       0.508      0.043
+     lifted       RE42_target_then_min_bump_lam1.3_dnat_5b1ac0   6 10    0.188     0.099   0.173   0.360      0.022      0.019       7.999      0.473
+     lifted       RE42_target_then_min_bump_lam1.17_L10_1bdbfb  10 10    5.458     4.614   0.344   5.802      0.021      0.014       6.878      0.476
+     lifted       RE42_target_then_min_bump_lam1.15_L20_cac1b6  20 10    1.322     0.411   0.996   2.318      0.015      0.014       3.399      0.287
+     lifted       RE42_target_then_min_bump_lam1.13_L50_26617e  50 10    3.528     0.509   1.377   4.905      0.010      0.007       2.341      0.211
+     lifted            RE61_chebyshev_bump_lam2.76_dnat_85c11a   3 10    0.000     0.000   0.180   0.180      0.069      0.069       2.353      0.192
+     lifted             RE61_chebyshev_bump_lam1.86_L10_61548a  10 10    0.559     0.125   0.378   0.938      0.103      0.073       1.458      0.201
+     lifted             RE61_chebyshev_bump_lam4.09_L20_176a1c  20 10    1.589     0.330   0.408   1.998      0.039      0.042       1.037      0.067
+     lifted             RE61_chebyshev_bump_lam1.79_L50_0d1d21  50 10    1.618     0.262   0.443   2.061      0.037      0.050       0.666      0.100
+lifted-RE33           RE33_chebyshev_bump_lam0.821_dnat_b026bf   4 10    0.306     0.570   0.544   0.849      0.012      0.012       1.846      0.579
+lifted-RE33            RE33_chebyshev_bump_lam0.564_L10_b00f0a  10 10    0.619     0.259   0.411   1.030      0.016      0.014       1.114      0.463
+lifted-RE33            RE33_chebyshev_bump_lam0.504_L20_6d3300  20 10    1.543     0.449   0.544   2.086      0.010      0.009       0.869      0.425
+    truss-1        TRUSS120_chebyshev_bump_lam3.58_dnat_254d3c 120 10   -3.834     1.492   9.407   5.573      0.146      0.147       3.032      0.234
+    truss-1 TRUSS120_target_then_min_bump_lam0.498_dnat_4241b3 120 10  -29.291     6.420  54.950  25.659      0.153      0.150       9.805      0.873
+    truss-1        TRUSS25_chebyshev_bump_lam0.891_dnat_de7e12  25 10    0.232     0.819   3.832   4.064      0.139      0.145       3.822      0.666
+    truss-1       TRUSS25g_chebyshev_bump_lam0.496_dnat_000400   8 10    0.354     0.178   0.921   1.275      0.183      0.163       5.209      0.693
+    truss-1        TRUSS72_chebyshev_bump_lam0.747_dnat_7a4185  72 10 -129.432    49.080 134.250   4.817      0.850      0.699       4.435      0.836
+    truss-1  TRUSS72_target_then_min_bump_lam0.498_dnat_68f736  72 10 -571.772   193.708 600.169  28.397      1.000      0.831       9.997      0.920
+    truss-1       TRUSS72g_chebyshev_bump_lam0.323_dnat_10fad9  16 10  -31.405    31.310  34.172   2.768      0.524      0.564      11.729      0.925
+
+-- PM-PBO: group summaries
+              delta  rmse_h_tk  rmse_gh_tk  rel_gh_tk
+group                                                
+BOPE-probs   -0.118      0.008       1.862      0.134
+lifted        1.332      0.017       1.512      0.172
+lifted-RE33   0.619      0.012       1.114      0.463
+truss-1     -29.291      0.183       5.209      0.836
+
+-- PM-PBO: Spearman rank correlation across cells, delta vs measure (told run)
+  all cells        n=34  rmse_h: rho=-0.42 (p=0.013); rmse_gh: rho=-0.67 (p=0.000); rel_gh: rho=-0.44 (p=0.009)
+  all excl. RE33   n=31  rmse_h: rho=-0.44 (p=0.013); rmse_gh: rho=-0.65 (p=0.000); rel_gh: rho=-0.48 (p=0.007)
+  BOPE-probs       n= 4  rmse_h: rho=+0.40 (p=0.600); rmse_gh: rho=-0.40 (p=0.600); rel_gh: rho=+0.20 (p=0.800)
+  lifted           n=20  rmse_h: rho=-0.40 (p=0.081); rmse_gh: rho=-0.51 (p=0.023); rel_gh: rho=-0.23 (p=0.319)
+  lifted-RE33      n= 3  
+  truss-1          n= 7  rmse_h: rho=-0.79 (p=0.036); rmse_gh: rho=-0.50 (p=0.253); rel_gh: rho=-0.68 (p=0.094)
+-- PM-PBO: within-cell seed-level Spearman(rmse_h_tk, delta): mean over cells by group
+             mean  count  <lambda_0>
+group                               
+BOPE-probs   0.08      4           2
+lifted       0.06     19          11
+lifted-RE33  0.07      3           1
+truss-1     -0.23      7           2
+
+== PM-PBO-SD: per cell (delta = not told - told; + = hint helps)
+      group                                               cell   d  n   delta  delta_se  reg_tk  reg_nt  rmse_h_tk  rmse_h_nt  rmse_gh_tk  rel_gh_tk
+ BOPE-probs       BOPE_CC_bope_lin_cc_bump_lam4.02_dnat_3ea475   7 10   0.031     0.109   0.411   0.442      0.003      0.002       2.634      0.186
+ BOPE-probs       BOPE_CC_bope_pwl_cc_bump_lam2.97_dnat_3242cc   7 10   0.104     0.171   0.983   1.087      0.002      0.002       4.759      0.228
+ BOPE-probs      BOPE_VS_bope_kuma_vs_bump_lam4.63_dnat_03a0b0   5 10   0.204     0.101   0.115   0.318      0.017      0.013       2.308      0.180
+ BOPE-probs       BOPE_VS_bope_pwl_vs_bump_lam5.63_dnat_efa404   5 10  -0.190     0.099   0.379   0.189      0.016      0.014       2.232      0.163
+     lifted            RE34_chebyshev_bump_lam3.28_dnat_7668b1   5 10  -0.017     0.086   0.211   0.195      0.011      0.009       2.765      0.233
+     lifted             RE34_chebyshev_bump_lam2.99_L10_9a31e9  10 10   1.235     0.383   0.249   1.484      0.013      0.010       1.764      0.169
+     lifted              RE34_chebyshev_bump_lam2.8_L20_b8a32d  20 10   1.948     0.488   0.456   2.404      0.011      0.010       1.408      0.146
+     lifted             RE34_chebyshev_bump_lam2.72_L50_9e563e  50 10   3.953     0.460   0.497   4.450      0.006      0.006       1.028      0.112
+     lifted            RE35_chebyshev_bump_lam1.09_dnat_711ec4   7 10   0.262     0.189   0.667   0.929      0.026      0.020       3.222      0.447
+     lifted            RE35_chebyshev_bump_lam0.996_L10_f33c1c  10 10   0.672     0.210   0.405   1.077      0.020      0.021       2.831      0.466
+     lifted            RE35_chebyshev_bump_lam0.973_L20_0a186a  20 10   1.225     0.376   0.456   1.681      0.020      0.019       1.586      0.318
+     lifted            RE35_chebyshev_bump_lam0.893_L50_ca87ff  50 10   2.630     0.379   0.394   3.025      0.017      0.018       0.912      0.217
+     lifted             RE41_chebyshev_bump_lam5.2_dnat_a8f0be   7 10   0.494     0.222   0.296   0.790      0.010      0.008       1.976      0.126
+     lifted             RE41_chebyshev_bump_lam4.31_L10_54d0e0  10 10   0.923     0.428   0.225   1.148      0.010      0.008       1.394      0.110
+     lifted             RE41_chebyshev_bump_lam4.24_L20_f5af82  20 10   2.456     0.486   0.893   3.348      0.008      0.007       1.284      0.105
+     lifted             RE41_chebyshev_bump_lam4.15_L50_87df07  50 10   5.204     0.284   0.384   5.587      0.005      0.005       0.932      0.080
+     lifted       RE42_target_then_min_bump_lam1.3_dnat_5b1ac0   6 10   0.264     0.143   0.143   0.407      0.025      0.019       8.418      0.498
+     lifted       RE42_target_then_min_bump_lam1.17_L10_1bdbfb  10 10   1.059     0.547   0.511   1.570      0.019      0.014       6.524      0.451
+     lifted       RE42_target_then_min_bump_lam1.15_L20_cac1b6  20 10   1.075     0.623   1.124   2.198      0.015      0.014       3.338      0.282
+     lifted       RE42_target_then_min_bump_lam1.13_L50_26617e  50 10   4.103     0.830   1.355   5.457      0.011      0.007       2.029      0.183
+     lifted            RE61_chebyshev_bump_lam2.76_dnat_85c11a   3 10   0.000     0.000   0.100   0.100      0.065      0.065       3.723      0.304
+     lifted             RE61_chebyshev_bump_lam1.86_L10_61548a  10 10   0.458     0.302   0.368   0.826      0.015      0.030       1.794      0.247
+     lifted             RE61_chebyshev_bump_lam4.09_L20_176a1c  20 10   1.220     0.290   0.634   1.854      0.036      0.028       1.136      0.074
+     lifted             RE61_chebyshev_bump_lam1.79_L50_0d1d21  50 10   2.729     0.223   0.623   3.352      0.016      0.005       0.695      0.104
+lifted-RE33           RE33_chebyshev_bump_lam0.821_dnat_b026bf   4 10   0.018     0.127   0.304   0.322      0.018      0.014       3.179      0.997
+lifted-RE33            RE33_chebyshev_bump_lam0.564_L10_b00f0a  10 10   0.610     0.266   0.338   0.948      0.016      0.012       1.720      0.714
+lifted-RE33            RE33_chebyshev_bump_lam0.504_L20_6d3300  20 10   1.817     0.248   0.265   2.082      0.011      0.010       0.725      0.354
+    truss-1        TRUSS120_chebyshev_bump_lam3.58_dnat_254d3c 120 10  -0.619     0.970   4.903   4.284      0.144      0.143       2.868      0.221
+    truss-1 TRUSS120_target_then_min_bump_lam0.498_dnat_4241b3 120 10  -1.924     1.899  25.941  24.017      0.144      0.136       9.778      0.871
+    truss-1        TRUSS25_chebyshev_bump_lam0.891_dnat_de7e12  25 10  -1.541     1.991   6.110   4.569      0.132      0.139       3.857      0.672
+    truss-1       TRUSS25g_chebyshev_bump_lam0.496_dnat_000400   8 10   0.070     0.373   1.160   1.231      0.164      0.139       5.197      0.692
+    truss-1        TRUSS72_chebyshev_bump_lam0.747_dnat_7a4185  72 10  -0.344     0.502   3.577   3.232      0.194      0.316       4.121      0.777
+    truss-1  TRUSS72_target_then_min_bump_lam0.498_dnat_68f736  72 10   5.175     0.926  16.571  21.747      0.212      0.224       9.962      0.917
+    truss-1       TRUSS72g_chebyshev_bump_lam0.323_dnat_10fad9  16 10  -0.279     0.370   2.271   1.992      0.462      0.346      11.409      0.900
+ truss-conf        TRUSS120_chebyshev_bump_lam1.03_dnat_05db47 120 20  -0.819     0.707   6.054   5.235      0.143      0.141       2.944      0.575
+ truss-conf        TRUSS120_chebyshev_bump_lam3.58_dnat_254d3c 120 20  -0.422     0.957   6.277   5.855      0.141      0.144       2.901      0.224
+ truss-conf        TRUSS25_chebyshev_bump_lam0.891_dnat_de7e12  25 20  -0.072     0.537   4.577   4.505      0.131      0.134       3.718      0.648
+ truss-conf         TRUSS25_chebyshev_bump_lam2.27_dnat_121ee4  25 20  -0.241     1.064   5.097   4.855      0.148      0.133       3.830      0.360
+ truss-conf        TRUSS72_chebyshev_bump_lam0.747_dnat_7a4185  72 20  -0.101     0.702   3.761   3.660      0.239      0.346       4.108      0.775
+ truss-conf          TRUSS72_chebyshev_bump_lam3.4_dnat_6c0a38  72 20 -17.561    16.636  21.600   4.039      0.257      0.273       4.200      0.282
+
+-- PM-PBO-SD: group summaries
+             delta  rmse_h_tk  rmse_gh_tk  rel_gh_tk
+group                                               
+BOPE-probs   0.068      0.009       2.471      0.183
+lifted       1.147      0.015       1.779      0.200
+lifted-RE33  0.610      0.016       1.720      0.714
+truss-1     -0.344      0.164       5.197      0.777
+truss-conf  -0.332      0.146       3.774      0.468
+
+-- PM-PBO-SD: Spearman rank correlation across cells, delta vs measure (told run)
+  all cells        n=40  rmse_h: rho=-0.59 (p=0.000); rmse_gh: rho=-0.61 (p=0.000); rel_gh: rho=-0.48 (p=0.002)
+  all excl. RE33   n=37  rmse_h: rho=-0.59 (p=0.000); rmse_gh: rho=-0.59 (p=0.000); rel_gh: rho=-0.52 (p=0.001)
+  BOPE-probs       n= 4  rmse_h: rho=+0.20 (p=0.800); rmse_gh: rho=+0.40 (p=0.600); rel_gh: rho=+0.40 (p=0.600)
+  lifted           n=20  rmse_h: rho=-0.48 (p=0.034); rmse_gh: rho=-0.71 (p=0.000); rel_gh: rho=-0.59 (p=0.006)
+  lifted-RE33      n= 3  
+  truss-1          n= 7  rmse_h: rho=+0.79 (p=0.036); rmse_gh: rho=+0.46 (p=0.294); rel_gh: rho=+0.46 (p=0.294)
+  truss-conf       n= 6  rmse_h: rho=-0.49 (p=0.329); rmse_gh: rho=-0.09 (p=0.872); rel_gh: rho=+0.66 (p=0.156)
+-- PM-PBO-SD: within-cell seed-level Spearman(rmse_h_tk, delta): mean over cells by group
+             mean  count  <lambda_0>
+group                               
+BOPE-probs   0.18      4           3
+lifted       0.01     19           8
+lifted-RE33  0.21      3           3
+truss-1     -0.05      7           4
+truss-conf  -0.11      3           1

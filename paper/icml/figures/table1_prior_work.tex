@@ -1,0 +1,36 @@
+% Table 1 draft (settings and bounds vs prior work), modelled on Kayal et al. (2025) Table 1.
+% Sources: prior-work bounds as printed in Kayal et al. Table 1 (viewed: figures/references/ref_kayal_table1.png);
+% "no regret bound" facts from notes/01_novelty_check.md (rows 4, 23) and notes/06_adversarial_novelty.md (sec. 4);
+% our row from paper/main_theorem.tex (Summary of findings; "How the design dimension d enters human effort").
+% TODO(paper agent): cross-check the "Ours" entries against the final statements of Theorem T1 / Cor. net before
+% submission (proposal: "cross-check every bound between main text, appendix and Table 1"). Prior PBO bounds are on
+% CUMULATIVE regret in T comparisons; ours is a simple-regret / effort statement -- keep the column header honest.
+% Requires \usepackage{booktabs}; macros \Gamma, \tilde{O} are standard.
+\begin{table*}[t]
+\caption{Settings and guarantees of preferential BO methods. $T$: number of comparisons; $\Gamma(T)$: information
+gain of the (dueling) kernel on the full design space; $\kappa$: curvature constant of the link; $m$: number of measured
+outcomes; $d_a$: number of design coordinates the unmeasured part depends on. Prior bounds as stated by
+\citet{kayal2025}.}
+\label{tab:prior-work}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Work & Measured by simulator & Human feedback & Guarantee & Dependence on design dimension $d$ \\
+\midrule
+MaxMinLCB \citep{pasztor2024} & nothing & design comparisons & $\tilde O\big(\Gamma(T)\kappa^2\sqrt{T}\big)$ cumulative & through $\Gamma(T)$ on $\mathbb{R}^d$ \\
+POP-BO \citep{xu2024} & nothing & design comparisons & $\tilde O\big((\Gamma(T)T)^{3/4}\big)$ cumulative & through $\Gamma(T)$ on $\mathbb{R}^d$ \\
+MR-LPF \citep{kayal2025} & nothing & design comparisons & $\tilde O\big(\sqrt{\Gamma(T)T}\big)$ cumulative & through $\Gamma(T)$ on $\mathbb{R}^d$ \\
+BOPE \citep{lin2022} & all outcomes ($a=0$) & outcome comparisons & none (one-step results only) & -- \\
+\citet{dubey2026} & all outcomes ($a=0$) & outcome comparisons & conditional simple-regret decomposition$^{\dagger}$ & -- \\
+\textbf{Ours} & outcomes $h$; $a$ unmeasured & outcome \emph{and} design comparisons & simple regret, three terms (Thm.~1) & human effort: none through $h$; $(m+d_a)\log(1/\epsilon)$ factor \\
+ & & & human effort $\tilde O\big((\gamma^y+\gamma^a)\min\{\gamma^y+\gamma^a, m+d_a\}/\epsilon^2\big)^{\ddagger}$ & if $a$'s coordinates are known, linear in $d$ otherwise \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.05in
+{\footnotesize $^{\dagger}$Preference error enters as an input and is not bounded in the number of comparisons (notes/06, sec.~4; arXiv 2603.28410; check author list and citation key).
+$^{\ddagger}$After burn-in, with $d_{\mathrm{cov}}=d_a$ (known coordinates); the $d$-dependence through $h$ is paid by simulations (main\_theorem.tex, ``How the design dimension $d$ enters human effort'').}
+\end{table*}
