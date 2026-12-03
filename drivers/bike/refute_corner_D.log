@@ -1,0 +1,58 @@
+salloc: Pending job allocation 62462113
+salloc: job 62462113 queued and waiting for resources
+salloc: job 62462113 has been allocated resources
+salloc: Granted job allocation 62462113
+salloc: Waiting for resource configuration
+salloc: Nodes nid005415 are ready for job
+{
+ "rounded_opt_regret_s": 20.410793585366758,
+ "seed1": {
+  "best_corner_regret_s": 7.487015062288662,
+  "re_eval_batch1_s": 7.4870165884094675,
+  "regret_gh_s": 0.10311223201073101,
+  "regret_a_s": 7.383904356398734,
+  "geom_pass": true,
+  "SF": [
+   3.542975425720215,
+   3.825493574142456
+  ],
+  "hamming_to_rounded_opt": 11
+ },
+ "seed2": {
+  "best_corner_regret_s": 7.487015062288662,
+  "re_eval_batch1_s": 7.4870165884094675,
+  "regret_gh_s": 0.10311223201073101,
+  "regret_a_s": 7.383904356398734,
+  "geom_pass": true,
+  "SF": [
+   3.542975425720215,
+   3.825493574142456
+  ],
+  "hamming_to_rounded_opt": 9
+ },
+ "seed3": {
+  "best_corner_regret_s": 7.52206030792518,
+  "re_eval_batch1_s": 7.522059621420555,
+  "regret_gh_s": 0.13815526502181893,
+  "regret_a_s": 7.383904356398734,
+  "geom_pass": true,
+  "SF": [
+   3.571816921234131,
+   3.6201093196868896
+  ],
+  "hamming_to_rounded_opt": 9
+ },
+ "seed4": {
+  "best_corner_regret_s": 7.617031237363554,
+  "re_eval_batch1_s": 7.617032841750146,
+  "regret_gh_s": 0.23312848535140943,
+  "regret_a_s": 7.383904356398734,
+  "geom_pass": true,
+  "SF": [
+   3.4906039237976074,
+   3.7060728073120117
+  ],
+  "hamming_to_rounded_opt": 14
+ }
+}
+salloc: Relinquishing job allocation 62462113

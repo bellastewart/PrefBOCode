@@ -1,0 +1,16 @@
+salloc: Pending job allocation 62461213
+salloc: job 62461213 queued and waiting for resources
+salloc: job 62461213 has been allocated resources
+salloc: Granted job allocation 62461213
+salloc: Waiting for resource configuration
+salloc: Nodes nid006300 are ready for job
+0 Mass (kg) step 0.01: mismatch frac 0.2604; step 0.001: mismatch frac 0.0240; step 0.0001: mismatch frac 0.0000
+1 Planar Compliance Score step 0.01: mismatch frac 0.2484; step 0.001: mismatch frac 0.0276; step 0.0001: mismatch frac 0.0016
+2 Transverse Compliance Score step 0.01: mismatch frac 0.2437; step 0.001: mismatch frac 0.0177; step 0.0001: mismatch frac 0.0010
+3 Eccentric Compliance Score step 0.01: mismatch frac 0.2135; step 0.001: mismatch frac 0.0224; step 0.0001: mismatch frac 0.0005
+4 Planar Safety Factor step 0.01: mismatch frac 0.2260; step 0.001: mismatch frac 0.0161; step 0.0001: mismatch frac 0.0005
+5 Eccentric Safety Factor step 0.01: mismatch frac 0.2625; step 0.001: mismatch frac 0.0260; step 0.0001: mismatch frac 0.0005
+6 Usability Score step 0.01: mismatch frac 0.0448; step 0.001: mismatch frac 0.0120; step 0.0001: mismatch frac 0.0005
+float64 cast path grad finite True torch.float64
+usab grad nonzero outside first 3 vars: False
+salloc: Relinquishing job allocation 62461213

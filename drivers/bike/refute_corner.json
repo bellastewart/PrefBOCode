@@ -1,0 +1,27 @@
+{
+ "rounded_opt_regret_s": 1.7325381346734856,
+ "seed1": {
+  "best_corner_regret_s": 1.1101822579593303,
+  "re_eval_batch1_s": 1.1101835628112455,
+  "regret_gh_s": 0.5019198015211792,
+  "regret_a_s": 0.6082637612900644,
+  "geom_pass": true,
+  "SF": [
+   3.0090861320495605,
+   2.985900402069092
+  ],
+  "hamming_to_rounded_opt": 11
+ },
+ "seed2": {
+  "best_corner_regret_s": 0.9441625135730819,
+  "re_eval_batch1_s": 0.9441629487631433,
+  "regret_gh_s": 0.3358991874730793,
+  "regret_a_s": 0.6082637612900644,
+  "geom_pass": true,
+  "SF": [
+   3.0984649658203125,
+   3.0788302421569824
+  ],
+  "hamming_to_rounded_opt": 9
+ }
+}

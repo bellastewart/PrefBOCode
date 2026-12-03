@@ -1,0 +1,108 @@
+[
+ {
+  "problem": "BIKE",
+  "g": "chebyshev",
+  "a": "held_back",
+  "a_coords": null,
+  "lift_d": null,
+  "d": 48,
+  "d_native": 48,
+  "m": 5,
+  "m_total": 6,
+  "s": 0.011336594464013292,
+  "std_g": 0.03485427049995321,
+  "c_a": 0.15513351533915654,
+  "differentiable": true,
+  "d_a": null,
+  "eval_ms_single": 1.141822338104248,
+  "eval_ms_batch4096": 33.39838981628418,
+  "gh_max": -0.05786195882564865,
+  "lam": 2.25,
+  "centre_s": 21.940769082279182,
+  "key": "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"BIKE\", \"target_err\": 0.3}|lam=2.25|pad=None",
+  "short": "BIKE_chebyshev_held_back_lam2.25_dnat_7f709c",
+  "u_opt": 0.30292784334524203,
+  "sdU_s": 7.690273494817818,
+  "err_random": 0.047671267600806734,
+  "cost_s": 10.304160338251798,
+  "corner_s": 7.885431394527163,
+  "corner_exact": false,
+  "n_boundary": 26,
+  "boundary_share": 0.5416666666666666,
+  "uopt_check_s": -0.26334799933468583,
+  "cost_min_s": 2.3278243745405995,
+  "cost_max_s": 32.42684589183933,
+  "n_near_starts": 7,
+  "matched": true,
+  "fails": [
+   "min cost over near-maximisers >= 3 s"
+  ],
+  "pass": false,
+  "a_coords_task": [
+   0,
+   1,
+   2
+  ],
+  "amendment": "D",
+  "frac_box_geom_all31": 0.848419189453125,
+  "corr_usability": {
+   "0": {
+    "pearson": -0.10020952197391832,
+    "spearman": -0.09487523578669603
+   },
+   "1": {
+    "pearson": -0.027280573028999253,
+    "spearman": -0.045477075278034546
+   },
+   "2": {
+    "pearson": -0.10400786537877683,
+    "spearman": -0.09420342019227573
+   },
+   "3": {
+    "pearson": -0.011848057498108838,
+    "spearman": -0.01608806385292223
+   },
+   "4": {
+    "pearson": 0.21961298426505702,
+    "spearman": 0.31150155338618757
+   }
+  },
+  "screen_wall_s": 111.72486352920532,
+  "code_version": "633a6ef5ae67f135",
+  "box_w": 0.1,
+  "fd_check": [
+   {
+    "outcome": 0,
+    "autograd_dir": -0.051114651932227695,
+    "central_dir_h1e-3": -0.05080996534045923
+   },
+   {
+    "outcome": 1,
+    "autograd_dir": -0.010143185717856459,
+    "central_dir_h1e-3": -0.010104350528672423
+   },
+   {
+    "outcome": 2,
+    "autograd_dir": 0.057249339122991544,
+    "central_dir_h1e-3": 0.05744239334656842
+   },
+   {
+    "outcome": 3,
+    "autograd_dir": 0.01864538196271408,
+    "central_dir_h1e-3": 0.018625933760396673
+   },
+   {
+    "outcome": 4,
+    "autograd_dir": 7.311188990346703e-09,
+    "central_dir_h1e-3": 7.289169268176465e-09
+   },
+   {
+    "outcome": 5,
+    "autograd_dir": 0.0019074354084008087,
+    "central_dir_h1e-3": 0.0020825585989037165
+   }
+  ],
+  "prereg_pass": true,
+  "pass_under_mopta_amendment": true
+ }
+]

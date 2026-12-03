@@ -1,0 +1,55 @@
+salloc: Pending job allocation 62460801
+salloc: job 62460801 queued and waiting for resources
+salloc: job 62460801 has been allocated resources
+salloc: Granted job allocation 62460801
+salloc: Waiting for resource configuration
+salloc: Nodes nid004413 are ready for job
++ cd /pscratch/sd/i/istewart/prefbo_runs/drivers/bike
++ hostname
+nid004413
++ /pscratch/sd/i/istewart/envs/bikebench/bin/python -I export_bike.py
+/pscratch/sd/i/istewart/prefbo_runs/external/bikebench/repo/src/bikebench/validation/bike_bench_validation_functions.py:129: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  eps_vec = torch.tensor(
+torch 2.7.1+cpu threads 128
+integer-valued count parameters (excluded): ['Number of cogs', 'Number of chainrings', 'SPOKES composite front', 'SPOKES composite rear']
+d = 48
+variables: ['Saddle height', 'Stack', 'CS textfield', 'Seatpost LENGTH', 'BB textfield', 'Head angle', 'Head tube length textfield', 'Seat stay junction0', 'Seat tube length', 'Seat angle', 'DT Length', 'FORK0R', 'BB diameter', 'ttd', 'dtd', 'csd', 'std', 'htd', 'ssd', 'Chain stay position on BB', 'SSTopZOFFSET', 'Head tube upper extension2', 'Seat tube extension2', 'Head tube lower extension2', 'SEATSTAYbrdgshift', 'CHAINSTAYbrdgshift', 'SEATSTAYbrdgdia1', 'CHAINSTAYbrdgdia1', 'Dropout spacing', 'Wall thickness Bottom Bracket', 'Wall thickness Top tube', 'Wall thickness Head tube', 'Wall thickness Down tube', 'Wall thickness Chain stay', 'Wall thickness Seat stay', 'Wall thickness Seat tube', 'Wheel diameter front', 'RDBSD', 'Wheel diameter rear', 'FDBSD', 'BB length', 'Wheel cut', 'FIRST color R_RGB', 'FIRST color G_RGB', 'FIRST color B_RGB', 'SBLADEW front', 'SBLADEW rear', 'Saddle length']
+output names: ['Mass (kg)', 'Planar Compliance Score', 'Transverse Compliance Score', 'Eccentric Compliance Score', 'Planar Safety Factor', 'Eccentric Safety Factor', 'Usability Score', 'Predicted Frame Validity', 'Saddle Height Too Small', 'Saddle Collides With Seat Tube', 'Saddle Too Short', 'Head Angle Over Limit', 'Seat Angle Over Limit', 'Seat Post Too Short', 'Seat Post Too Long', 'Rear Wheel Inner Diameter Too Small', 'Front Wheel Inner Diameter Too Small', 'Seat Tube Extension Longer Than Seat Tube', 'Head Tube Upper Extension And Lower Extension Overlap', 'Seat Stay Junction Longer Than Seat Tube', 'Non-negative Parameter Is Negative', 'Chain Stay Smaller Than Rear Wheel Radius', 'Chain Stay Shorter Than BB Drop', 'Seat Stay Smaller Than Rear Wheel Radius', 'Seat Tube Collides With Rear Wheel', "Down Tube Can't Reach Head Tube", 'Rear Wheel Cutout Severs Seat Tube', 'Foot Collides With Front Wheel', 'Crank Hits Ground In Lowest Position', 'RGB Value Greater Than 255', 'Chain Stays Intersect', 'Tube Wall Thickness Exceeds Radius', 'Seat Tube Too Narrow For Seat Post', 'Down Tube Improperly Joins Head Tube', 'Top Tube Improperly Joins Head Tube', 'Top Tube Improperly Joins Seat Tube', 'Down Tube Collides With Front Wheel', 'Saddle Hits Top Tube', 'Saddle Hits Head Tube']
+dataset: geom pass 1516, +val<=0 1506, +SF>=1 59
+count geom 1516
+count inside 1976
+count geom&val<=-.25 1504
+count geom&SF>=1.5 7
+count geom&SF>=1.25 18
+count geom&SF>=1.1 42
+count geom&SF>=1.25&inside 10
+candidates (val<=-0.25, SFcon<=-0.5, inside): 3
+REFERENCE bike: positional index 2416 df index label 1709 rule (-0.25, -0.5) dist 2.0387744434857247
+reference outputs: {'Mass (kg)': 3.3842101097106934, 'Planar Compliance Score': 0.695900022983551, 'Transverse Compliance Score': 1.247789978981018, 'Eccentric Compliance Score': 1.219670057296753, 'Planar Safety Factor': -1.5912699699401855, 'Eccentric Safety Factor': -1.0486600399017334, 'Usability Score': 0.2957099974155426, 'Predicted Frame Validity': -0.49998000264167786}
+saved /pscratch/sd/i/istewart/prefbo_runs/external/bikebench/export/bike_f.pt sha256 f7b09c999e66aa1fb346a9bfaec5fa9e89b9d13e946d0780ef92260a6bb396ce
+[q01q99_box traced-vs-bikebench] n=1000 max|diff|=0.000e+00 max rel(denom max(|ref|,1e-6))=0.000e+00 non-identical entries=0 / 39000
+[q01q99_box traced batch=1 vs bikebench] n=50 max|diff|=6.104e-05 max rel(denom max(|ref|,1e-6))=2.999e-05 non-identical entries=229 / 1950
+q01q99_box frac geom pass 0.040, frac val<=0 0.999, frac SF ok 0.642
+[ref_pm0.3 traced-vs-bikebench] n=1000 max|diff|=0.000e+00 max rel(denom max(|ref|,1e-6))=0.000e+00 non-identical entries=0 / 39000
+[ref_pm0.3 traced batch=1 vs bikebench] n=50 max|diff|=6.104e-05 max rel(denom max(|ref|,1e-6))=6.173e-06 non-identical entries=191 / 1950
+ref_pm0.3 frac geom pass 0.161, frac val<=0 0.999, frac SF ok 0.650
+[batch 1 traced-vs-bikebench] n=1 max|diff|=0.000e+00 max rel(denom max(|ref|,1e-6))=0.000e+00 non-identical entries=0 / 39
+[batch 3 traced-vs-bikebench] n=3 max|diff|=0.000e+00 max rel(denom max(|ref|,1e-6))=0.000e+00 non-identical entries=0 / 117
+[batch 64 traced-vs-bikebench] n=64 max|diff|=0.000e+00 max rel(denom max(|ref|,1e-6))=0.000e+00 non-identical entries=0 / 2496
+[batch 4096 traced-vs-bikebench] n=4096 max|diff|=0.000e+00 max rel(denom max(|ref|,1e-6))=0.000e+00 non-identical entries=0 / 159744
+[gradient traced-vs-bikebench (outputs 0..6)] n=200 max|diff|=0.000e+00 max rel(denom max(|ref|,1e-6))=0.000e+00 non-identical entries=0 / 9600
+[reference bike traced-vs-dataset-eval] n=1 max|diff|=4.768e-07 max rel(denom max(|ref|,1e-6))=2.997e-07 non-identical entries=4 / 39
+wrote bike_spec.json
++ /pscratch/sd/i/istewart/envs/prefbo/bin/python -I check_prefbo_load.py
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+torch 2.15.0+cu132 sha256 f7b09c999e66aa1fb346a9bfaec5fa9e89b9d13e946d0780ef92260a6bb396ce matches spec: True
+[q01q99_box] prefbo-load vs Y_bikebench: max|diff| 0.000e+00 max rel 0.000e+00 non-identical 0 / 39000
+[q01q99_box] prefbo-load vs Y_traced: max|diff| 0.000e+00 max rel 0.000e+00 non-identical 0 / 39000
+[q01q99_box] batch=1 vs bikebench non-identical 229
+[ref_pm0.3] prefbo-load vs Y_bikebench: max|diff| 0.000e+00 max rel 0.000e+00 non-identical 0 / 39000
+[ref_pm0.3] prefbo-load vs Y_traced: max|diff| 0.000e+00 max rel 0.000e+00 non-identical 0 / 39000
+[ref_pm0.3] batch=1 vs bikebench non-identical 191
+float64 path: finite grads True grad shape (20, 48)
+reference outputs reproduced: False
+salloc: Relinquishing job allocation 62460801

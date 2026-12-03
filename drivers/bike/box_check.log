@@ -1,0 +1,16 @@
+salloc: Pending job allocation 62461395
+salloc: job 62461395 queued and waiting for resources
+salloc: job 62461395 has been allocated resources
+salloc: Granted job allocation 62461395
+salloc: Waiting for resource configuration
+salloc: Nodes nid006752 are ready for job
+/pscratch/sd/i/istewart/envs/prefbo/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{"w": 0.05, "geom": 0.994, "validity": 1.0, "geom_and_validity": 0.994, "sf_ge_1": 1.0, "all": 0.994, "n": 16384, "n_one_sided": 8, "per_check_fail": {"Foot Collides With Front Wheel": 0.0059814453125}}
+{"w": 0.1, "geom": 0.8469, "validity": 1.0, "geom_and_validity": 0.8469, "sf_ge_1": 0.8896, "all": 0.7535, "n": 16384, "n_one_sided": 8, "per_check_fail": {"Seat Post Too Short": 0.0137939453125, "Seat Tube Collides With Rear Wheel": 0.00897216796875, "Foot Collides With Front Wheel": 0.1328125, "Down Tube Improperly Joins Head Tube": 6.103515625e-05, "Top Tube Improperly Joins Seat Tube": 0.000244140625}}
+{"w": 0.15, "geom": 0.6018, "validity": 1.0, "geom_and_validity": 0.6018, "sf_ge_1": 0.7959, "all": 0.4813, "n": 16384, "n_one_sided": 11, "per_check_fail": {"Seat Post Too Short": 0.08441162109375, "Seat Tube Collides With Rear Wheel": 0.05712890625, "Foot Collides With Front Wheel": 0.21014404296875, "Down Tube Improperly Joins Head Tube": 0.01910400390625, "Top Tube Improperly Joins Head Tube": 6.103515625e-05, "Top Tube Improperly Joins Seat Tube": 0.11907958984375, "Down Tube Collides With Front Wheel": 0.001953125}}
+{"w": 0.2, "geom": 0.4281, "validity": 0.9999, "geom_and_validity": 0.4281, "sf_ge_1": 0.7405, "all": 0.3221, "n": 16384, "n_one_sided": 13, "per_check_fail": {"Saddle Collides With Seat Tube": 0.0009765625, "Seat Post Too Short": 0.154541015625, "Head Tube Upper Extension And Lower Extension Overlap": 0.00360107421875, "Seat Tube Collides With Rear Wheel": 0.1031494140625, "Foot Collides With Front Wheel": 0.2584228515625, "Down Tube Improperly Joins Head Tube": 0.06982421875, "Top Tube Improperly Joins Head Tube": 0.0072021484375, "Top Tube Improperly Joins Seat Tube": 0.2174072265625, "Down Tube Collides With Front Wheel": 0.017822265625, "Saddle Hits Top Tube": 0.0001220703125}}
+{"w": 0.3, "geom": 0.2512, "validity": 0.9997, "geom_and_validity": 0.2511, "sf_ge_1": 0.6486, "all": 0.1693, "n": 16384, "n_one_sided": 19, "per_check_fail": {"Saddle Collides With Seat Tube": 0.07403564453125, "Seat Post Too Short": 0.20550537109375, "Head Tube Upper Extension And Lower Extension Overlap": 0.07952880859375, "Seat Stay Smaller Than Rear Wheel Radius": 0.0069580078125, "Seat Tube Collides With Rear Wheel": 0.16912841796875, "Down Tube Can't Reach Head Tube": 0.01397705078125, "Foot Collides With Front Wheel": 0.3150634765625, "Seat Tube Too Narrow For Seat Post": 0.01336669921875, "Down Tube Improperly Joins Head Tube": 0.1920166015625, "Top Tube Improperly Joins Head Tube": 0.06549072265625, "Top Tube Improperly Joins Seat Tube": 0.1829833984375, "Down Tube Collides With Front Wheel": 0.105224609375, "Saddle Hits Top Tube": 0.0418701171875, "Saddle Hits Head Tube": 0.00335693359375}}
+CHOSEN w = 0.05
+salloc: Relinquishing job allocation 62461395
+salloc: Job allocation 62461395 has been revoked.

@@ -1,0 +1,117 @@
+salloc: Pending job allocation 62461136
+salloc: job 62461136 queued and waiting for resources
+salloc: job 62461136 has been allocated resources
+salloc: Granted job allocation 62461136
+salloc: Waiting for resource configuration
+salloc: Nodes nid006496 are ready for job
+sha ok True
+SHA256.txt: f7b09c999e66aa1fb346a9bfaec5fa9e89b9d13e946d0780ef92260a6bb396ce  bike_f.pt
+8aa90943d826d7c86b1f78c9fec01eb5f33cdb8a12b31803fc6d52a7dcaacda2  bike_spec.json
+6f2e203e8e06ae448faf6b06f3ad09e3452e9e04c2a2c7eb9ff6c488c2ba1f13  verify_q01q99_box.npz
+6eb47c17ad534a6f8f05dcc203f44cd69142533efc2d88fa80db6ba990a35e78  verify_ref_pm0.3.npz
+
+df shape (3036, 83) cols match True index dtype int64
+n cont 52 cont-not-in-var ['Number of cogs', 'Number of chainrings', 'SPOKES composite front', 'SPOKES composite rear']
+var in oh/bool: []
+var dup False first3 ['Saddle height', 'Stack', 'CS textfield']
+var_idx consistent True
+  integer-valued kept: Seatpost LENGTH 83
+  integer-valued kept: FIRST color R_RGB 150
+  integer-valued kept: FIRST color G_RGB 162
+  integer-valued kept: FIRST color B_RGB 158
+ref by label == ref by pos 2416: True spec full83 match: True
+names == spec True
+quantiles == spec True True
+[box] n=1500 nonidentical=0 maxabs=0.00e+00 nanM=0 nanB=0 infM=0
+[corners] n=500 nonidentical=0 maxabs=0.00e+00 nanM=0 nanB=0 infM=0
+[allq01_allq99_ref_q50] n=4 nonidentical=0 maxabs=0.00e+00 nanM=0 nanB=0 infM=0
+[one_axis_bounds_minmax] n=192 nonidentical=0 maxabs=0.00e+00 nanM=0 nanB=0 infM=0
+[minmax_box] n=500 nonidentical=0 maxabs=0.00e+00 nanM=0 nanB=0 infM=0
+dataframe-path nonidentical 0 maxabs 0.00e+00
+  separate StructuralEvaluator ['Mass (kg)', 'Planar Compliance Score'] nonident 0 maxabs 0.00e+00
+  separate UsabilityEvaluator ['Usability Score'] nonident 0 maxabs 0.00e+00
+  separate FrameValidityEvaluator ['Predicted Frame Validity'] nonident 0 maxabs 0.00e+00
+  separate ValidationEvaluator ['Saddle Height Too Small', 'Saddle Collides With Seat Tube'] nonident 0 maxabs 0.00e+00
+usability = clip(1-raw): maxabs 0.0
+  var 0 Saddle height: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8128610253334045, 0.0] n outputs changed 7 ['Usability Score', 'Saddle Height Too Small', 'Saddle Collides With Seat Tube', 'Seat Post Too Short', 'Seat Post Too Long']
+  var 1 Stack: max change outputs0-7 [0.0030129998922348022, 0.015420000068843365, 0.003108999924734235, 0.003871999913826585, 0.005197999998927116, 0.012849000282585621, 0.6002950072288513, 0.0] n outputs changed 17 ['Mass (kg)', 'Planar Compliance Score', 'Transverse Compliance Score', 'Eccentric Compliance Score', 'Planar Safety Factor']
+  var 2 CS textfield: max change outputs0-7 [1.8140870332717896, 0.6287720203399658, 0.5628470182418823, 0.6015769839286804, 1.6274319887161255, 0.9861260056495667, 0.5170829892158508, 1.2000000424450263e-05] n outputs changed 13 ['Mass (kg)', 'Planar Compliance Score', 'Transverse Compliance Score', 'Eccentric Compliance Score', 'Planar Safety Factor']
+  var 3 Seatpost LENGTH: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 3 ['Seat Post Too Short', 'Seat Post Too Long', 'Non-negative Parameter Is Negative']
+  var 11 FORK0R: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 3 ['Non-negative Parameter Is Negative', 'Foot Collides With Front Wheel', 'Down Tube Collides With Front Wheel']
+  var 36 Wheel diameter front: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 4 ['Front Wheel Inner Diameter Too Small', 'Non-negative Parameter Is Negative', 'Foot Collides With Front Wheel', 'Down Tube Collides With Front Wheel']
+  var 37 RDBSD: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 2 ['Rear Wheel Inner Diameter Too Small', 'Non-negative Parameter Is Negative']
+  var 38 Wheel diameter rear: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 8 ['Rear Wheel Inner Diameter Too Small', 'Non-negative Parameter Is Negative', 'Chain Stay Smaller Than Rear Wheel Radius', 'Seat Stay Smaller Than Rear Wheel Radius', 'Seat Tube Collides With Rear Wheel']
+  var 39 FDBSD: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 2 ['Front Wheel Inner Diameter Too Small', 'Non-negative Parameter Is Negative']
+  var 41 Wheel cut: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 1 ['Non-negative Parameter Is Negative']
+  var 42 FIRST color R_RGB: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 2 ['Non-negative Parameter Is Negative', 'RGB Value Greater Than 255']
+  var 43 FIRST color G_RGB: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 2 ['Non-negative Parameter Is Negative', 'RGB Value Greater Than 255']
+  var 44 FIRST color B_RGB: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 2 ['Non-negative Parameter Is Negative', 'RGB Value Greater Than 255']
+  var 45 SBLADEW front: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 1 ['Non-negative Parameter Is Negative']
+  var 46 SBLADEW rear: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 1 ['Non-negative Parameter Is Negative']
+  var 47 Saddle length: max change outputs0-7 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] n outputs changed 1 ['Saddle Too Short']
+RGB 0 vs 255 outputs 0-7 nonident 0 all 400
+candidates [1230 2172 2416] [496, 2373, 1709] dist [2.74203312 2.50775335 2.03877444]
+chosen pos 2416 label 1709
+  near 1230 496 SFcon [-0.5664065  -0.65786576] batch1 [-0.5664065  -0.65786576] val -0.49997023 dist 2.742
+  near 1544 710 SFcon [-0.4920473 -0.4616742] batch1 [-0.49204743 -0.46167397] val -0.5 dist 2.622
+  near 2172 2373 SFcon [-1.5722513 -1.4557633] batch1 [-1.5722513 -1.4557633] val -0.5 dist 2.508
+  near 2416 1709 SFcon [-1.5912652 -1.0486643] batch1 [-1.5912647 -1.0486641] val -0.49998137 dist 2.039
+ref SF: 2.5912652 2.0486643 usab 0.2957096 mass 3.3842075
+ref label in usability train/test idx: False False
+ref label in structure_X_test idx: False n bb idx in struct test 589
+train X cols ['Saddle height', 'Stack', 'CS textfield'] Y ['average_rating'] idx equal True
+  model raw vs average_rating: pearson 0.867 spearman 0.872 R2 0.731; y range 0.00-0.94 mean 0.50
+  (if inputs permuted: R2 -1.227)
+test X cols ['Saddle height', 'Stack', 'CS textfield'] Y ['average_rating'] idx equal True
+  model raw vs average_rating: pearson 0.630 spearman 0.616 R2 0.392; y range 0.04-0.94 mean 0.51
+  (if inputs permuted: R2 -0.905)
+usab clip frac box: at0 0.0013333333333333333 at1 0.0013333333333333333 quantiles [0.    0.244 0.577 0.816 1.   ]
+usab clip frac ref+-0.3: at0 0.0 at1 0.0 [0.131 0.247 0.491 0.644 0.961]
+usab clip frac 3-var box: at0 0.0014 at1 0.0016 [0.    0.244 0.572 0.822 1.   ]
+usab train X range [250.     342.2247 295.    ] [840.     705.3558 870.    ] box q01/q99 first3 [300.        388.1969805 320.       ] [850.        698.1987605 553.25     ]
+  struct Mass: R2 0.968 median y 4.820 median p 4.834 slope 0.896
+  struct Planar Compliance: R2 0.900 median y 0.568 median p 0.632 slope 0.824
+  struct Transverse Compliance: R2 0.854 median y 0.782 median p 0.771 slope 0.742
+  struct Eccentric Compliance: R2 0.546 median y 0.772 median p 0.771 slope 0.503
+  struct Planar Safety Factor: R2 0.884 median y 0.809 median p 0.802 slope 0.797
+  struct Eccentric Safety Factor: R2 0.883 median y 1.257 median p 1.212 slope 0.787
+label SF fail frac (planar,ecc) <1: 0.5772467182766745 0.34803096600471223  <1.5: 0.7330865028609895 0.6435543588017503
+bike_bench dataset model SF fail <1: 0.953227931488801 0.8119235836627141  <1.5: 0.9917654808959157 0.9604743083003953
+  batch 1: nonident 1100 max abs diff first8 [9.5367432e-07 4.7683716e-07 4.7683716e-07 4.7683716e-07 9.5367432e-07
+ 1.9073486e-06 1.1920929e-07 0.0000000e+00] 
+  batch 2: nonident 1071 max abs diff first8 [9.5367432e-07 8.3446503e-07 4.7683716e-07 4.7683716e-07 9.5367432e-07
+ 1.9073486e-06 1.7881393e-07 0.0000000e+00] 
+  batch 7: nonident 556 max abs diff first8 [9.5367432e-07 8.3446503e-07 2.3841858e-07 4.7683716e-07 5.9604645e-07
+ 9.5367432e-07 1.1920929e-07 0.0000000e+00] 
+  batch 64: nonident 0 max abs diff first8 [0. 0. 0. 0. 0. 0. 0. 0.] 
+  batch 256: nonident 0 max abs diff first8 [0. 0. 0. 0. 0. 0. 0. 0.] 
+  batch mixed: nonident 0 max abs diff first8 [0. 0. 0. 0. 0. 0. 0. 0.] 
+  max batch diff / across-design std (outputs 0-7): [9.9956571e-07 1.3399342e-06 1.1054433e-06 9.7915665e-07 1.0183143e-06
+ 1.5261010e-06 1.0550399e-06 0.0000000e+00]
+  feasibility sign flips 1 0
+  feasibility sign flips 2 0
+  feasibility sign flips 7 0
+  feasibility sign flips 64 0
+  feasibility sign flips 256 0
+  feasibility sign flips mixed 0
+  output change for 1e-4*range step (median abs, outputs0-7): [2.1648407e-04 1.1485815e-04 1.0265410e-04 1.2594461e-04 2.1356344e-04
+ 3.1167269e-04 5.2064657e-05 0.0000000e+00]
+  batch noise (median abs nonzero, outputs 0-7): [4.76837158203125e-07, 5.960464477539063e-08, 1.1920928955078125e-07, 5.960464477539063e-08, 1.1920928955078125e-07, 2.384185791015625e-07, 5.960464477539063e-08, 0]
+  repeat-call identical: True
+  threads 1 vs 128 nonident 0 maxabs 0.00e+00
+float64 input ERROR: RuntimeError The following operation failed in the TorchScript interpreter.
+Traceback of TorchScript, serialized code (most recent call last):
+  File "code/__torch__.py", line 21, in forward
+    _1 = ops.prim.NumT
+  max rel cast error z: 5.862791637587787e-08
+  grad FD check out 0 Mass (kg): max|FD-AD|*range 1.384e+00, median 3.288e-05, scale max|AD|*range 1.347e+01
+  grad FD check out 1 Planar Compliance Score: max|FD-AD|*range 2.504e+00, median 1.698e-05, scale max|AD|*range 3.028e+01
+  grad FD check out 2 Transverse Compliance Score: max|FD-AD|*range 1.236e+00, median 1.791e-05, scale max|AD|*range 5.225e+00
+  grad FD check out 3 Eccentric Compliance Score: max|FD-AD|*range 8.288e-01, median 1.887e-05, scale max|AD|*range 6.157e+00
+  grad FD check out 4 Planar Safety Factor: max|FD-AD|*range 1.499e+01, median 1.792e-05, scale max|AD|*range 1.190e+02
+  grad FD check out 5 Eccentric Safety Factor: max|FD-AD|*range 1.773e+00, median 2.064e-05, scale max|AD|*range 1.684e+01
+  grad FD check out 6 Usability Score: max|FD-AD|*range 2.704e-01, median 0.000e+00, scale max|AD|*range 2.485e+00
+  grad FD check out 7 Predicted Frame Validity: max|FD-AD|*range 1.399e-05, median 2.787e-15, scale max|AD|*range 3.409e-02
+  grads finite True
+DONE
+salloc: Relinquishing job allocation 62461136

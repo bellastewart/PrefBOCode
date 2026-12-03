@@ -1,0 +1,29 @@
+salloc: Pending job allocation 62461497
+salloc: job 62461497 queued and waiting for resources
+salloc: job 62461497 has been allocated resources
+salloc: Granted job allocation 62461497
+salloc: Waiting for resource configuration
+salloc: Nodes nid005962 are ready for job
+nid005962
+Wed Dec  2 04:46:08 PM PST 2026
+[     1.1s] code_version 1477c71b51894454 BOX_W 0.05 d 48 m_total 5
+[     1.1s] out_lo [-3.590197020769119, -0.8437457859516144, -1.436627334356308, 0.8767017900943225, -0.3955638438463211]
+[     1.1s] out_hi [-3.1635406851768497, -0.44630219489336026, -1.0142403304576875, 1.4872917830346841, -0.21141468137502673]
+[     1.1s] ref through problem: max|diff| vs spec outputs 4.76837158203125e-07
+[     1.7s] KS - max c: max 0.0133 median 0.00000; corr(KS, max c) 1.000000
+[     1.7s] range sample: frac geom 0.994, validity 1.000, SF>=1 both 1.000 (planar 1.000, ecc 1.000), all 0.994
+[     1.7s] normalised outcome spread: frac > 0.95 per output [0.0107, 0.0099, 0.0107, 0.0072, 0.0156] min [-0.22, -0.313, -0.228, -0.131, -0.106] max [1.217, 1.318, 1.349, 1.634, 1.056]
+[     1.7s] corr matrix of normalised outputs (h0..h3, a):
+[[ 1.    -0.12  -0.234 -0.136  0.131]
+ [-0.12   1.     0.821  0.77   0.044]
+ [-0.234  0.821  1.     0.64   0.073]
+ [-0.136  0.77   0.64   1.    -0.018]
+ [ 0.131  0.044  0.073 -0.018  1.   ]]
+[     1.9s] FD gradient check [{'outcome': 0, 'autograd_dir': -0.07703088359045125, 'central_dir_h1e-3': -0.07627716579478028}, {'outcome': 1, 'autograd_dir': -0.02235606175794182, 'central_dir_h1e-3': -0.021745660734928673}, {'outcome': 2, 'autograd_dir': 0.06751338847566342, 'central_dir_h1e-3': 0.06787574871466862}, {'outcome': 3, 'autograd_dir': 0.028147100406754597, 'central_dir_h1e-3': 0.028504489879510597}, {'outcome': 4, 'autograd_dir': 0.006933653528875485, 'central_dir_h1e-3': 0.006959031719017128}]
+{"problem": "BIKE", "g": "chebyshev", "a": "held_back", "a_coords": null, "lift_d": null, "d": 48, "d_native": 48, "m": 4, "m_total": 5, "s": 0.021168881603450505, "std_g": 0.0409692147365032, "c_a": 0.18808436811027793, "differentiable": true, "d_a": null, "eval_ms_single": 1.090085506439209, "eval_ms_batch4096": 31.484603881835938, "gh_max": 0.06232767763919021, "lam": 2.53, "centre_s": 26.095100070898557, "key": "{\"a\": \"held_back\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": -1, \"problem\": \"BIKE\", \"target_err\": 0.3}|lam=2.53|pad=None", "short": "BIKE_chebyshev_held_back_lam2.53_dnat_b4013d", "u_opt": 0.5676228388038301, "sdU_s": 5.402283638478546, "err_random": 0.07143591473547814, "cost_s": 10.619008282845035, "corner_s": 1.1101822579593303, "corner_exact": false, "n_boundary": 27, "boundary_share": 0.5625, "uopt_check_s": -0.04424351781250626, "cost_min_s": 0.09433398749543638, "cost_max_s": 16.347741345810288, "n_near_starts": 7, "matched": true, "fails": ["min cost over near-maximisers >= 3 s", "best corner (bound) >= 4 s"], "pass": false, "a_coords_task": [0, 1, 2], "screen_wall_s": 63.04638886451721, "code_version": "1477c71b51894454", "box_w": 0.05, "fd_check": [{"outcome": 0, "autograd_dir": -0.07703088359045125, "central_dir_h1e-3": -0.07627716579478028}, {"outcome": 1, "autograd_dir": -0.02235606175794182, "central_dir_h1e-3": -0.021745660734928673}, {"outcome": 2, "autograd_dir": 0.06751338847566342, "central_dir_h1e-3": 0.06787574871466862}, {"outcome": 3, "autograd_dir": 0.028147100406754597, "central_dir_h1e-3": 0.028504489879510597}, {"outcome": 4, "autograd_dir": 0.006933653528875485, "central_dir_h1e-3": 0.006959031719017128}], "prereg_pass": false, "pass_under_mopta_amendment": false}
+[    66.3s] optimum at lam 0.0 {"u_opt": 0.06232767763919021, "h": [1.3141565041197016, 1.5114693869518443, 1.3437136332039699, 1.864272075623272], "a_raw_norm": 0.5894727280037935, "mass": 3.02950382232666, "SF_planar": 3.048182964324951, "SF_ecc": 3.0192313194274902, "usability_score": 0.2870129346847534, "validity": -0.4999997317790985, "geom_pass": true, "n_geom_fail": 0, "x_usab": [0.9105496974661946, 0.36099031707338497, 0.0], "n_boundary": 23}
+[    66.3s] optimum at lam 2.53 {"u_opt": 0.5676228388038301, "h": [1.3136546953659747, 1.5142816257801321, 1.3516934787633577, 1.9148423869637563], "a_raw_norm": 1.057929496609297, "mass": 3.0297179222106934, "SF_planar": 3.0661606788635254, "SF_ecc": 3.0549004077911377, "usability_score": 0.20074701309204102, "validity": -0.4999997913837433, "geom_pass": false, "n_geom_fail": 1, "x_usab": [0.8281566568118118, 1.0, 0.0], "n_boundary": 27}
+[    66.3s] DONE
+Wed Dec  2 04:47:24 PM PST 2026
+salloc: Relinquishing job allocation 62461497
+exit 0

@@ -1,0 +1,105 @@
+{
+ "rule": "BIKE step 2a (prefbo env, compute node; no bikebench import): choose the box half-width w.\nRule (frozen in PLAN.md before running): box_j = [max(q01_j, ref_j - w (q99_j - q01_j)), min(q99_j, ref_j + w (q99_j - q01_j))];\nw = the largest value in {0.05, 0.1, 0.15, 0.2, 0.3} such that >= 90 % of a scrambled Sobol sample (2^14 points, seed\n20261202) of the box passes all 31 geometric checks AND the validity model (<= 0). Safety factors are NOT part of this rule.",
+ "results": {
+  "0.05": {
+   "w": 0.05,
+   "geom": 0.9940185546875,
+   "validity": 1.0,
+   "geom_and_validity": 0.9940185546875,
+   "sf_ge_1": 1.0,
+   "all": 0.9940185546875,
+   "n": 16384,
+   "n_one_sided": 8,
+   "per_check_fail": {
+    "Foot Collides With Front Wheel": 0.0059814453125
+   }
+  },
+  "0.1": {
+   "w": 0.1,
+   "geom": 0.846923828125,
+   "validity": 1.0,
+   "geom_and_validity": 0.846923828125,
+   "sf_ge_1": 0.88958740234375,
+   "all": 0.7535400390625,
+   "n": 16384,
+   "n_one_sided": 8,
+   "per_check_fail": {
+    "Seat Post Too Short": 0.0137939453125,
+    "Seat Tube Collides With Rear Wheel": 0.00897216796875,
+    "Foot Collides With Front Wheel": 0.1328125,
+    "Down Tube Improperly Joins Head Tube": 6.103515625e-05,
+    "Top Tube Improperly Joins Seat Tube": 0.000244140625
+   }
+  },
+  "0.15": {
+   "w": 0.15,
+   "geom": 0.601806640625,
+   "validity": 1.0,
+   "geom_and_validity": 0.601806640625,
+   "sf_ge_1": 0.7958984375,
+   "all": 0.4813232421875,
+   "n": 16384,
+   "n_one_sided": 11,
+   "per_check_fail": {
+    "Seat Post Too Short": 0.08441162109375,
+    "Seat Tube Collides With Rear Wheel": 0.05712890625,
+    "Foot Collides With Front Wheel": 0.21014404296875,
+    "Down Tube Improperly Joins Head Tube": 0.01910400390625,
+    "Top Tube Improperly Joins Head Tube": 6.103515625e-05,
+    "Top Tube Improperly Joins Seat Tube": 0.11907958984375,
+    "Down Tube Collides With Front Wheel": 0.001953125
+   }
+  },
+  "0.2": {
+   "w": 0.2,
+   "geom": 0.4281005859375,
+   "validity": 0.99993896484375,
+   "geom_and_validity": 0.4281005859375,
+   "sf_ge_1": 0.740478515625,
+   "all": 0.3221435546875,
+   "n": 16384,
+   "n_one_sided": 13,
+   "per_check_fail": {
+    "Saddle Collides With Seat Tube": 0.0009765625,
+    "Seat Post Too Short": 0.154541015625,
+    "Head Tube Upper Extension And Lower Extension Overlap": 0.00360107421875,
+    "Seat Tube Collides With Rear Wheel": 0.1031494140625,
+    "Foot Collides With Front Wheel": 0.2584228515625,
+    "Down Tube Improperly Joins Head Tube": 0.06982421875,
+    "Top Tube Improperly Joins Head Tube": 0.0072021484375,
+    "Top Tube Improperly Joins Seat Tube": 0.2174072265625,
+    "Down Tube Collides With Front Wheel": 0.017822265625,
+    "Saddle Hits Top Tube": 0.0001220703125
+   }
+  },
+  "0.3": {
+   "w": 0.3,
+   "geom": 0.25115966796875,
+   "validity": 0.99969482421875,
+   "geom_and_validity": 0.2510986328125,
+   "sf_ge_1": 0.6485595703125,
+   "all": 0.16925048828125,
+   "n": 16384,
+   "n_one_sided": 19,
+   "per_check_fail": {
+    "Saddle Collides With Seat Tube": 0.07403564453125,
+    "Seat Post Too Short": 0.20550537109375,
+    "Head Tube Upper Extension And Lower Extension Overlap": 0.07952880859375,
+    "Seat Stay Smaller Than Rear Wheel Radius": 0.0069580078125,
+    "Seat Tube Collides With Rear Wheel": 0.16912841796875,
+    "Down Tube Can't Reach Head Tube": 0.01397705078125,
+    "Foot Collides With Front Wheel": 0.3150634765625,
+    "Seat Tube Too Narrow For Seat Post": 0.01336669921875,
+    "Down Tube Improperly Joins Head Tube": 0.1920166015625,
+    "Top Tube Improperly Joins Head Tube": 0.06549072265625,
+    "Top Tube Improperly Joins Seat Tube": 0.1829833984375,
+    "Down Tube Collides With Front Wheel": 0.105224609375,
+    "Saddle Hits Top Tube": 0.0418701171875,
+    "Saddle Hits Head Tube": 0.00335693359375
+   }
+  }
+ },
+ "w": 0.05,
+ "sobol_seed": 20261202,
+ "n": 16384
+}
