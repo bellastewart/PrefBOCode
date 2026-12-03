@@ -1,0 +1,48 @@
+{
+ "set_poly_train": {
+  "n": 9000,
+  "seed": 5,
+  "wall_s": 30.720680236816406,
+  "evals_per_s": 292.9622628998359
+ },
+ "poly_test": {
+  "linear": {
+   "rel_rmse_mass": 6.930887900183485e-13,
+   "rel_rmse_con_median": 0.3698455507549915,
+   "rel_rmse_con_max": 0.9232205067153254,
+   "max_abs_err_mass": 9.890754881780595e-12,
+   "max_abs_err_con": 1.7185688202292686
+  },
+  "quadratic": {
+   "rel_rmse_mass": 7.856996362078838e-14,
+   "rel_rmse_con_median": 0.382914887079343,
+   "rel_rmse_con_max": 2.3188871456281417,
+   "max_abs_err_mass": 3.126388037344441e-12,
+   "max_abs_err_con": 2.233071174891477
+  }
+ },
+ "set_stats": {
+  "n": 16384,
+  "seed": 20261201,
+  "wall_s": 34.318514347076416,
+  "evals_per_s": 477.4099436328236
+ },
+ "set_screen11": {
+  "n": 16384,
+  "seed": 11,
+  "wall_s": 34.52526044845581,
+  "evals_per_s": 474.55109062711784
+ },
+ "set_range": {
+  "n": 65536,
+  "seed": 20261130,
+  "wall_s": 138.48015999794006,
+  "evals_per_s": 473.2519084392657
+ },
+ "set_opt": {
+  "n": 65536,
+  "seed": 20261202,
+  "wall_s": 138.6739625930786,
+  "evals_per_s": 472.59051933424007
+ }
+}

@@ -1,0 +1,69 @@
+[
+ {
+  "problem": "MOPTA08",
+  "g": "chebyshev",
+  "a": "bump",
+  "a_coords": [
+   0,
+   1,
+   2
+  ],
+  "lift_d": null,
+  "d": 124,
+  "d_native": 124,
+  "m": 3,
+  "m_total": 3,
+  "s": 0.019533904001193154,
+  "std_g": 0.061618585886956186,
+  "c_a": 0.7765204834513919,
+  "differentiable": true,
+  "d_a": 3,
+  "eval_ms_single": 0.13506412506103516,
+  "eval_ms_batch4096": 9.173393249511719,
+  "gh_max": 0.008225407022407715,
+  "lam": 1.31,
+  "centre_s": 11.823829052623152,
+  "key": "{\"a\": \"bump\", \"a_K\": 2, \"a_coords\": [0, 1, 2], \"g\": \"chebyshev\", \"g_params\": {}, \"held_back\": null, \"problem\": \"MOPTA08\", \"target_err\": 0.3}|lam=1.31|pad=None",
+  "short": "MOPTA08_chebyshev_bump_lam1.31_dnat_e6671b",
+  "u_opt": 0.007430851814475459,
+  "sdU_s": 5.202053250939846,
+  "err_random": 0.07435125174364975,
+  "cost_s": 10.111486126026897,
+  "corner_s": 5.544329110158107,
+  "corner_exact": false,
+  "n_boundary": 63,
+  "boundary_share": 0.5080645161290323,
+  "uopt_check_s": 0.022286327116272018,
+  "cost_min_s": -0.02641550564283435,
+  "cost_max_s": 18.63299261912364,
+  "n_near_starts": 7,
+  "matched": true,
+  "fails": [
+   "min cost over near-maximisers >= 3 s",
+   "cached optimum not beaten (> 0.01 s)"
+  ],
+  "pass": false,
+  "cell": "A",
+  "screen_wall_s": 630.301828622818,
+  "code_version": "4f5e74095dde2415",
+  "binary_calls": 222073,
+  "prereg_pass": false,
+  "fd_check": [
+   {
+    "outcome": 0,
+    "autograd_dir": -0.00138722999282463,
+    "central_dir": -0.0013872301224404637
+   },
+   {
+    "outcome": 1,
+    "autograd_dir": 0.09242307091665419,
+    "central_dir": 0.09242325028746556
+   },
+   {
+    "outcome": 2,
+    "autograd_dir": 0.02598991552837548,
+    "central_dir": 0.02598980491985703
+   }
+  ]
+ }
+]
