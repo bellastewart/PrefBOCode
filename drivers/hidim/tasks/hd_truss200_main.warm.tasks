@@ -1,0 +1,1 @@
+--problem HD_TRUSS200 --g chebyshev --a bump --a-coords 0 1 2 --held-back none --lam 1.26 --target-err 0.3 --method pbo_v2_beta1 --seed 0 --budget 5 --out /pscratch/sd/i/istewart/prefbo_runs/v14_hidim/warm_hd_truss200_main

@@ -1,0 +1,2 @@
+--problem HD_CEC_p44 --g chebyshev --a bump --a-coords 0 1 2 --held-back none --lam 5.64 --target-err 0.3 --method pbo_v2_beta1 --seed 0 --budget 5 --out /pscratch/sd/i/istewart/prefbo_runs/v14_hidim/warm_hd_small1_btr
+--problem HD_CEC_p6 --g chebyshev --a bump --a-coords 0 1 2 --held-back none --lam 1.28 --target-err 0.3 --method pbo_v2_beta1 --seed 0 --budget 5 --out /pscratch/sd/i/istewart/prefbo_runs/v14_hidim/warm_hd_small1_btr

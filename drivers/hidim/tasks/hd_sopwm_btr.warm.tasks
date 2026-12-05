@@ -1,0 +1,6 @@
+--problem HD_CEC_p45 --g chebyshev --a bump --a-coords 0 1 2 --held-back none --lam 10.2 --target-err 0.3 --method pbo_v2_beta1 --seed 0 --budget 5 --out /pscratch/sd/i/istewart/prefbo_runs/v14_hidim/warm_hd_sopwm_btr
+--problem HD_CEC_p46 --g chebyshev --a bump --a-coords 0 1 2 --held-back none --lam 2.38 --target-err 0.3 --method pbo_v2_beta1 --seed 0 --budget 5 --out /pscratch/sd/i/istewart/prefbo_runs/v14_hidim/warm_hd_sopwm_btr
+--problem HD_CEC_p47 --g chebyshev --a bump --a-coords 0 1 2 --held-back none --lam 6.16 --target-err 0.3 --method pbo_v2_beta1 --seed 0 --budget 5 --out /pscratch/sd/i/istewart/prefbo_runs/v14_hidim/warm_hd_sopwm_btr
+--problem HD_CEC_p48 --g chebyshev --a bump --a-coords 0 1 2 --held-back none --lam 2.43 --target-err 0.3 --method pbo_v2_beta1 --seed 0 --budget 5 --out /pscratch/sd/i/istewart/prefbo_runs/v14_hidim/warm_hd_sopwm_btr
+--problem HD_CEC_p49 --g chebyshev --a bump --a-coords 0 1 2 --held-back none --lam 3.84 --target-err 0.3 --method pbo_v2_beta1 --seed 0 --budget 5 --out /pscratch/sd/i/istewart/prefbo_runs/v14_hidim/warm_hd_sopwm_btr
+--problem HD_CEC_p50 --g chebyshev --a bump --a-coords 0 1 2 --held-back none --lam 4.04 --target-err 0.3 --method pbo_v2_beta1 --seed 0 --budget 5 --out /pscratch/sd/i/istewart/prefbo_runs/v14_hidim/warm_hd_sopwm_btr
