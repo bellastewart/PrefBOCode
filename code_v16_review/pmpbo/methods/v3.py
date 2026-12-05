@@ -46,6 +46,7 @@ V3_KINDS = {
     "sim_design_composite_v3": dict(types="D", model="joint", sim=True),
     "pbo_v3": dict(types="D", model="plain", sim=False),
     "sipbo_v3": dict(types="D", model="concat", sim=True),  # v16: simulator-informed PBO, GP on [x, h_hat(x)]
+    "sipbo_sp_v3": dict(types="D", model="concat_sp", sim=True),  # v16b: same, h_hat lengthscales get the m-dim prior
 }
 
 

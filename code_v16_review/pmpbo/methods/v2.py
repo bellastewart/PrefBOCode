@@ -149,10 +149,16 @@ class V2Engine:
             if S is not None or self.mcfg.ka_saas:
                 return LP.Kern("joint", m=self.m, D=self.D, a_dims=S, saas=self.mcfg.ka_saas)
             return LP.Kern("joint", m=self.m, D=self.D, ls_loc_a=loc, ls_scale_a=scale)
-        if self.spec["model"] == "concat":  # v16 simulator-informed PBO: z = [x, h_hat(x)]
+        if self.spec["model"] in ("concat", "concat_sp"):  # v16 simulator-informed PBO: z = [x, h_hat(x)]
             if S is not None:
-                return LP.Kern("joint", m=self.D + self.m, D=self.D, a_dims=S, saas=self.mcfg.ka_saas)
-            return LP.Kern("plain", dim=self.D + self.m, saas=self.mcfg.ka_saas)
+                kern = LP.Kern("joint", m=self.D + self.m, D=self.D, a_dims=S, saas=self.mcfg.ka_saas)
+            else:
+                kern = LP.Kern("plain", dim=self.D + self.m, saas=self.mcfg.ka_saas)
+            if self.spec["model"] == "concat_sp":  # v16b: z's lengthscales = ls_loc[0:D+m] in both kernels
+                kern.ls_loc = kern.ls_loc.clone()
+                kern.ls_loc[: self.D] = LP.ls_prior_loc(self.D)
+                kern.ls_loc[self.D : self.D + self.m] = LP.ls_prior_loc(self.m)
+            return kern
         if S is not None:  # preference-only BO told S: k_all(x, x') + rho * k_S(x_S, x_S') = the joint kernel with y := x
             return LP.Kern("joint", m=self.D, D=self.D, a_dims=S, saas=self.mcfg.ka_saas)
         return LP.Kern("plain", dim=self.D, ls_loc_a=loc, ls_scale_a=scale, saas=self.mcfg.ka_saas)
@@ -167,7 +173,7 @@ class V2Engine:
                     Zw = torch.cat([M.aug_outcome(self.Yw, self.D), M.aug_design(self.hmean(self.Xw), self.Xw) if len(self.Xw) else torch.empty(0, self.m + self.D + 1, dtype=torch.double)])
                     Zl = torch.cat([M.aug_outcome(self.Yl, self.D), M.aug_design(self.hmean(self.Xl), self.Xl) if len(self.Xl) else torch.empty(0, self.m + self.D + 1, dtype=torch.double)])
                 self.pm = LP.PairModel(self._kern(), Zw, Zl, theta=prev)
-            elif kind in ("plain", "concat"):
+            elif kind in ("plain", "concat", "concat_sp"):
                 self.pm = LP.PairModel(self._kern(), self.feat(self.Xw), self.feat(self.Xl), theta=prev)
             else:  # offset ablation: g from outcome duels (frozen once design duels start), a on designs with prior mean g_hat(h_hat(x))
                 if not self.g_frozen:
@@ -183,7 +189,7 @@ class V2Engine:
     def feat(self, X: Tensor, Yhat: Tensor | None = None) -> Tensor:
         if self.spec["model"] == "joint":
             return M.aug_design(self.hmean(X) if Yhat is None else Yhat, X)
-        if self.spec["model"] == "concat":
+        if self.spec["model"] in ("concat", "concat_sp"):
             if len(X) == 0:
                 z = torch.empty(0, self.D + self.m, dtype=torch.double)
             else:
@@ -247,7 +253,7 @@ class V2Engine:
                 g = torch.Generator().manual_seed(self.seed * 15485863 + self._calls)
                 eps = torch.randn(self.mcfg.h_samples, *Yhat.shape, generator=g, dtype=torch.double)
                 gs = self.g_mean_y((Yhat + Ysd * eps).reshape(-1, self.m))
-                if gs is None and kind == "concat":
+                if gs is None and kind in ("concat", "concat_sp"):
                     Ys = (Yhat + Ysd * eps).reshape(-1, self.m)
                     gs = self.pm.mean(self.feat(C.repeat(self.mcfg.h_samples, 1), Ys))
                 if gs is not None:

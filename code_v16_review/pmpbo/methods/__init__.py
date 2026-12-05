@@ -109,6 +109,10 @@ REGISTRY.update({
     # knownS: k_all(z, z') + rho k_S(x_S, x_S'), as pbo_v3_knownS.
     "sipbo_v3": _v3("sipbo_v3"),
     "sipbo_v3_knownS": _v3("sipbo_v3", ka_known_S=True),
+    # v16b: separate lengthscale priors: design dims LogNormal(loc(D)), predicted-outcome dims LogNormal(loc(m)) as in
+    # the trade-off part of MOCHI's joint kernel (otherwise identical to sipbo_v3).
+    "sipbo_sp_v3": _v3("sipbo_sp_v3"),
+    "sipbo_sp_v3_knownS": _v3("sipbo_sp_v3", ka_known_S=True),
 })
 
 
