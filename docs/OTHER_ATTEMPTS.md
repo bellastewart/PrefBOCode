@@ -126,7 +126,7 @@ Last updated: 2026-12-05.
 ### 2.5 Target-then-minimize on the natural problems
 - **CEC2020:** not run (user, 2026-12-05). 17 of 18 CEC problems had no feasible design in 65,536 random samples;
   most have equality constraints.
-- **Mazda two-car and three-car:** screening running on 2026-12-05 (`drivers/mazda_ttm/`). Not in the paper yet.
+- **Mazda two-car and three-car:** screening started 2026-12-05 (`drivers/mazda_ttm/`) but dropped by the user the same evening ("we drop target-then-minimize thing") before it finished; the reference-optimum search had run over 2 h. No runs, not in the paper.
 - **MOPTA08:** run and reported in C.4.
 
 ---
