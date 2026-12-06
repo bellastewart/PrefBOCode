@@ -1,5 +1,9 @@
 # Other attempts: what was tried, what it showed, and why it is not in the paper
 
+> **Do not write any of this into the paper.** These are attempts we have decided to keep out of the paper. This file
+> is an internal record of what was done and why it was left out. Do not add these experiments, baselines, benchmarks
+> or decisions to the main text or the appendix unless the user explicitly asks for a specific item.
+
 This file records the experiments, baselines, benchmarks and method variants that were run or considered for
 the MOCHI paper but are **not reported** in it, or are reported only in one sentence. For each one: what was done,
 what it showed, why it is left out, and where the evidence lives.
