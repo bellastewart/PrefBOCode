@@ -156,6 +156,25 @@ v2 (`ours_v2_beta1`), v3 development versions and v4 are superseded by v3 (`ours
 
 ---
 
+### 3.6 MOCHI-MR, a round-based variant for the regret theorem (2026-12-05, dropped)
+
+**What:** a round-based MOCHI (simulations first, outcome model frozen, 5 rounds of 10 outcome + 10 design comparisons chosen by answer-independent variance, elimination with beta = 2 over a fixed candidate set built from simulation data), implemented so that the MR-LPF-style regret theorem (restored briefly in orange as Theorem 3 and a new appendix, then moved to theory.tex) would cover an algorithm we ran.
+
+**Result (partial, 361 of 400 runs, not independently checked; regret in noise scales, mean over embedded problems):**
+```
+ours_mr d=orig: 3.54 (50 runs)
+ours_mr d=10: 5.68 (50 runs)
+ours_mr d=20: 8.05 (34 runs)
+ours_mr d=50: 8.71 (19 runs)
+ours_mr_knownS d=orig: 1.95 (50 runs)
+ours_mr_knownS d=10: 4.06 (50 runs)
+ours_mr_knownS d=20: 6.02 (38 runs)
+ours_mr_knownS d=50: 7.28 (20 runs)
+```
+For comparison, MOCHI-Joint with the list: 0.27 / 0.31 / 0.41 / 0.63; PBO with the list at d=50: 5.33. MR's best candidate design already had regret about 1.3, 3.4, 5.4 and 7 at d = original, 10, 20, 50: the fixed candidate set that the round-based proof requires is the bottleneck, and MOCHI-Joint avoids it by continuous search after every answer.
+
+**Why not in the paper:** user decision 2026-12-05, "delete mochi-mr we will not do it that way and delete that theory". The MR theorem was removed from the paper and from theory.tex; code (workcopies/v22_mr), runs and drivers were deleted. A proof sketch for a theory version of MOCHI-Joint is in paper_work/joint_proof/ instead.
+
 ## 4. Protocol decisions worth remembering
 
 - **One screening rule for all problems (2026-12-05).** Cost of ignoring a within 10 ± 20%, best corner regret at
