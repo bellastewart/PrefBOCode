@@ -211,3 +211,14 @@ For comparison, MOCHI-Joint with the list: 0.27 / 0.31 / 0.41 / 0.63; PBO with t
 | Sobol normalization leakage | Only a quick code search; not properly confirmed |
 | "Best known optimum" wording | Not adopted yet |
 | Human study | Not done. Listed as a limitation |
+
+### Theory-version check of MOCHI-Joint (2026-12-05)
+- **What:** MOCHI-Joint with the two structural changes the regret bound needs (`theory.tex`, MOCHI-J-T): (a) design
+  comparisons keep the predicted outcomes they were asked with (`ours_jt_frozen*`); (b) additionally a fixed
+  2048-point Sobol candidate set, nested plausible sets, incumbent recommendation (`ours_jt_nested*`). Five embedded
+  problems at d=50, 10 seeds. Code `prefbo_runs/workcopies/v24_jt`, runs `prefbo_runs/v24_jt`, gate reproduced exactly.
+- **Result:** (a) 0.47 / 3.56 vs 0.49 / 3.41 (p=0.85, 0.38): no measurable change. (b) 6.77 / 7.02; the best
+  candidate in the fixed set already has regret 6.22, and the method ends 0.55 / 0.80 above it. With the list the
+  nested set shrinks to one design in 48/50 runs after ~35 questions, so later design questions are self-comparisons.
+- **Why not in the paper:** theory is kept out of the paper; reported only in `theory.tex`. Checked independently
+  (`paper_work/jt_check/`).
