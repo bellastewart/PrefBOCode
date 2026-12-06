@@ -199,14 +199,14 @@ For comparison, MOCHI-Joint with the list: 0.27 / 0.31 / 0.41 / 0.63; PBO with t
 | Item | Status |
 |---|---|
 | Held-back real objectives | Dismissed with evidence (2.3). The sentence is still to be added |
-| Varying how much the unmeasured part matters | Not done. An old native-dimension λ sweep exists (`prefbo_runs/suite_lam`, v2 code) |
+| Varying how much the unmeasured part matters | Done (2026-12-05): no a, cost 3 and cost 30, in `tab:sims` |
 | Other shapes of the unmeasured part (multimodal, non-smooth, non-axis-aligned, dense) | Not done |
 | Non-additive utility | Not done. Additivity is a stated assumption |
-| Other engineer models (random flips, probit, heteroscedastic) | Not done. Different noise for the two query types is done |
+| Other engineer models (random flips, probit, heteroscedastic) | Random flips of 10% done (2026-12-05, App C). Different noise for the two query types done. Probit and heteroscedastic not done |
 | Learning the relevant variables (expert kernel plus weak all-variable kernel) | Not done. See 3.2 for the sparsity attempt |
 | MR-LPF, multi-modal surrogate BO, GLISp | Not run. Related work frozen 2026-12-02 |
 | Fixed, equal or random query allocation | Not done |
-| Cost model; fixed simulator dataset | Not done |
+| Cost model; fixed simulator dataset | Fewer simulations (76/38/15) done (2026-12-05, `tab:sims`). Cost model not done |
 | More simulated users, budgets of 10–200, 20–30 seeds, medians and failure rates | Not done |
 | Sobol normalization leakage | Only a quick code search; not properly confirmed |
 | "Best known optimum" wording | Not adopted yet |
